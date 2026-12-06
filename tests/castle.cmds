@@ -1,0 +1,39 @@
+# game: game.ms
+# Once a Knight, first pass: the castle.  Exercises the parser (articles,
+# abbreviations, AND/THEN/commas/periods, verb sharing, "it", "again",
+# "what?" prompts, quoted text), "all", containers, keys and locked doors,
+# door disambiguation, a one-way exit, and a daemon (the rat).
+
+x hans
+get hans
+get the broach
+open door
+unlock door
+w
+close grate. open the grate
+w
+get all
+i
+put key and toothbrush in pockets
+put robe in robe
+look in robe
+get key from robe
+drop robe
+examine
+door
+e, e
+unlock door with toothbrush
+unlock the door with the key
+open it then go north
+get gauntlets and sandwich
+open door
+w
+x window
+w
+look
+say "Frippin on the jim jam. Footen on the wazza."
+xyzzy
+wait
+g
+help
+quit

@@ -1,0 +1,108 @@
+# Once a Knight
+
+A remake, in command-line MiniScript, of Joe's unfinished mid-1980s
+Applesoft BASIC text adventure.  You wake as an undead skeleton in a
+castle dungeon and must rebuild yourself into a living knight.  The tone
+is wry and jokey, Infocom-style.
+
+## Layout
+
+- `oak-ms/textAdventure.ms` -- general text-adventure library (no game
+  code in it).  Our own fork: change it freely; it is separate from the
+  copy that ships with Mini Micro.
+- `oak-ms/game.ms` -- Once a Knight itself.  So far only the castle
+  (5 rooms); it doubles as a test bed for library features.
+- `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
+  demo puzzle; kept as a regression test.
+- `play.sh` -- play a game one turn at a time (see below).
+- `run_tests.sh`, `tests/*.cmds`, `tests/*.expected` -- walkthrough tests.
+- `reference/Once a Knight — Design Doc.md` -- map, characters, objects,
+  puzzles with solutions, original engine notes, gaps.  Start here for
+  anything about game content.  (Also on claude.ai:
+  https://claude.ai/artifact/7pRPtrbP9QKMeDwSZ6MBHK)
+- `reference/Applesoft-source/` -- the original disk files.  `PARSER9.TXT`
+  is the main program as text (CR line endings, some high-bit chars).
+  `*.INFO` are the room/object/character tables; `*.DESC` and `EFFECTS`
+  hold the prose in 207-byte random-access records, chained by a
+  trailing `NNN@`.
+- `reference/ConvertedData/*.txt` -- the same prose already joined into
+  full text, one numbered entry per record (CR line endings: read with
+  `tr '\r' '\n'`).  Use these when porting room/object/character text.
+
+## Running and testing
+
+- Run a game: `cd oak-ms && miniscript game.ms`
+- Play turn by turn: `./play.sh <command>` appends the command to
+  `.play/session.txt`, replays the whole session from the start, and
+  prints only that command's output.  `./play.sh --new` starts over,
+  `./play.sh ""` sends an empty line (needed once for "[Press Return.]"),
+  `./play.sh --transcript` shows everything.  `GAME=oak-ms/gargoyle.ms`
+  plays another script.
+  - Because it replays, a code change can change what earlier moves did.
+    Start a `--new` session after changing the game.
+  - Joe prefers that playtesting show genuine exploration: don't use
+    `--undo` to hide wrong guesses unless asked.
+- Tests: `./run_tests.sh` replays each `tests/*.cmds` (first line
+  `# game: FILE`) and diffs against `tests/*.expected`.  After an
+  intended change, check the new `tests/*.out` by eye, then
+  `./run_tests.sh --update`.  Run the tests after every library change.
+- Both scripts run the game with `TA_FAST=1` (skips `pause`) and
+  `TA_SEED` (the library seeds `rnd` with it), so output must be
+  deterministic.  Random events are fine -- use `rnd` -- but never make
+  output depend on wall-clock time.
+- Seeds: `./play.sh --new 42` starts a session with seed 42 (default 1);
+  `./play.sh --seed` shows the seed, `./play.sh --seed N` changes it and
+  replays.  The seed is stored in `.play/session.seed`.  A test picks
+  its seed with a `# seed: N` line in its `.cmds` file (default 1).  To
+  test a random event both ways, write two tests with different seeds.
+
+## Library design (textAdventure.ms)
+
+- Prototype classes: `Object` > `Room`, `Exit`, `Thing` > `CountableThing`,
+  `Liquid`, `Container`, `Player`.  Build objects with `new`, then set
+  `name`, `altNames`, `desc`, and `moveTo` a location.
+- `parseInput(line)` turns a line into a list of simple lowercase command
+  strings ("put key in robe"): splits on . , ; and AND/THEN, lets a
+  verbless command borrow the previous verb, drops articles, expands
+  abbreviations, keeps "quoted text" intact.  A new verb must be
+  registered with `addVerbs` or the parser treats it as an object and
+  glues the previous verb onto it.
+- `dispatch(cmd)` offers the command to each object (room contents, then
+  inventory, then the room, then `Player`) via `handleCommand(cmd, pass)`,
+  in two passes; first to return true wins.  Game-specific behavior =
+  override `handleCommand`, `contain`, `canGet`, etc. on that object.
+- Helpers for handlers: `match(verbs, cmd)`, `matchPrep(verb, prep, cmd)`,
+  `obj.matches(verbs, cmd)` (also sets "it").
+- Shared state lives in the `state` map (`it`, `turns`, `done`,
+  `pendingVerb`, ...), never in loose globals: games copy the library's
+  names into globals, so a plain variable would not stay in sync.
+- Per-turn behavior: `addDaemon obj`; `obj.tick` runs after every turn.
+- Print messages with `printWrap` (wraps to 79 columns and honors
+  `state.prefix`), not `print`.  Use `pause` instead of `wait`.
+- `descInRoom` must return a string (or null), not print.
+
+## MiniScript notes
+
+- Command-line MiniScript 2.0 at `/usr/local/bin/miniscript`.
+  `import "name"` finds modules beside the script and standard ones
+  (e.g. `import "mapUtil"` adds `map.get(key, default)`; plain maps have
+  no `.get`).
+- In a module, `globals` is the main program's globals; module-level
+  names are reachable from its functions via `outer`.
+- Calling a method through a function reference does not bind `self`:
+  `f = @Player.get; f self, item` fails.  Call methods with dot syntax.
+- `input` returns null at end of input; the main loop exits cleanly.
+
+## Status and next steps
+
+Done: library cleanup and parser; castle rooms; locked doors and keys;
+containers; countables; lighting; daemons; tests.
+
+Next: wearing clothes (robe and gauntlets fool the gate guard); hidden
+objects and secret exits revealed by LOOK (the broach, the grate);
+characters who talk, follow and move (Hans, Nilrem); asking "which do you
+mean?" for ambiguous non-door names; then the rest of the map, per the
+design doc.
+
+Content fixes so far: the shack said "To the west is the castle"; the
+castle is east, so it now says east.

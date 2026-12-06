@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# play.sh session state
+.play/
+
+# test output (compare against tests/*.expected)
+tests/*.out
+
+# Claude Code local files
+.claude/settings.local.json
+.claude/.cc-writes/

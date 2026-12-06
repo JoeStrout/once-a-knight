@@ -1,0 +1,22 @@
+# game: gargoyle.ms
+# The Greedy Gargoyle: the library's original demo puzzle, solved.
+# Exercises countable things, lighting, and "give all".
+
+help
+x pool
+x gargoyle
+give gold coin to gargoyle
+get coins from pool
+x two coins
+drop one tin coin
+look
+get coin
+i
+get coin
+give all coins to gargoyle
+get all coins. turn off the lamp
+look
+i
+give the tin coins to the gargoyle, then n
+x credits
+quit
