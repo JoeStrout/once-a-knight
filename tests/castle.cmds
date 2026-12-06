@@ -2,17 +2,30 @@
 # Once a Knight, first pass: the castle.  Exercises the parser (articles,
 # abbreviations, AND/THEN/commas/periods, verb sharing, "it", "again",
 # "what?" prompts, quoted text), "all", containers, keys and locked doors,
-# door disambiguation, a one-way exit, and a daemon (the rat).
+# door disambiguation, a one-way exit, a daemon (the rat), "*" comments,
+# scenery (the rat, the shackles), searching for hidden things, USE X ON Y,
+# opening doors by walking through them, and Hans: speech and following.
 
 x hans
 get hans
+say hello
+hello, Hans
+get rat
+x rat
+x shackles
 get the broach
+search trash
+get it
+get trash
+search
 open door
 unlock door
+free hans
 w
 close grate. open the grate
 w
 get all
+open toothbrush
 i
 put key and toothbrush in pockets
 put robe in robe
@@ -23,16 +36,23 @@ examine
 door
 e, e
 unlock door with toothbrush
-unlock the door with the key
-open it then go north
+use key
+door
+unlock hans
+free hans
+x shackles
+say "Guten Tag"
+north
 get gauntlets and sandwich
 open door
 w
 x window
 w
 look
+e
 say "Frippin on the jim jam. Footen on the wazza."
 xyzzy
+* a playtester comment: ignored here, since tests turn the log off
 wait
 g
 help

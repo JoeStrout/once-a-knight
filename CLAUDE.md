@@ -42,6 +42,12 @@ is wry and jokey, Infocom-style.
     Start a `--new` session after changing the game.
   - Joe prefers that playtesting show genuine exploration: don't use
     `--undo` to hide wrong guesses unless asked.
+- Playtest log: failed commands and `*` comments typed during play go
+  to `playtest-log.txt` (git-ignored; `game.ms` calls `enableLog`,
+  tests set `TA_LOG=0`).  When asked to triage, move real problems
+  into `playtest.md` as checklist items, with a suggested fix, then
+  delete the log.  When fixing an item, check it off and add the
+  command to a test walkthrough.
 - Tests: `./run_tests.sh` replays each `tests/*.cmds` (first line
   `# game: FILE`) and diffs against `tests/*.expected`.  After an
   intended change, check the new `tests/*.out` by eye, then
@@ -77,6 +83,18 @@ is wry and jokey, Infocom-style.
   `pendingVerb`, ...), never in loose globals: games copy the library's
   names into globals, so a plain variable would not stay in sync.
 - Per-turn behavior: `addDaemon obj`; `obj.tick` runs after every turn.
+  `state.lastExit` is the exit the player took this turn (or null), for
+  followers like Hans.
+- Other hooks: `obj.hear(said)` (called on everything in the room when
+  the player speaks), `obj.useWith(tool)` ("use X on Y"; return false
+  if it makes no sense), `obj.hide thing` + `obj.search` (hidden things
+  appear in the room when searched; bare `search` searches the room and
+  everything in it).
+- Exits are not listed in room descriptions by default (`salient =
+  false`; the room text mentions them).  Walking through a closed,
+  unlocked exit calls `openDoor` first (`autoOpen = false` to stop that).
+- Scenery the room text mentions (the rat, the shackles) should still
+  be an object, with `salient = false`, so the player can refer to it.
 - Print messages with `printWrap` (wraps to 79 columns and honors
   `state.prefix`), not `print`.  Use `pause` instead of `wait`.
 - `descInRoom` must return a string (or null), not print.
@@ -92,17 +110,23 @@ is wry and jokey, Infocom-style.
 - Calling a method through a function reference does not bind `self`:
   `f = @Player.get; f self, item` fails.  Call methods with dot syntax.
 - `input` returns null at end of input; the main loop exits cleanly.
+- Strings have no `.trim` unless you `import "stringUtil"` (the library
+  does).
+- A string can't span lines.  For a long docstring, end each line with
+  `+`:  `"Turn on the log.  The TA_LOG " +` / `"variable overrides it."`
+- `env.MS_SCRIPT_DIR` may be relative (`.`), and `file.parent(".")` is
+  `.`; use `file.child(env.MS_SCRIPT_DIR, "../x")` to reach the parent.
 
 ## Status and next steps
 
 Done: library cleanup and parser; castle rooms; locked doors and keys;
-containers; countables; lighting; daemons; tests.
+containers; countables; lighting; daemons; tests; searching and hidden
+things; USE X ON Y; auto-opening doors; Hans (free, talk, follow).
 
-Next: wearing clothes (robe and gauntlets fool the gate guard); hidden
-objects and secret exits revealed by LOOK (the broach, the grate);
-characters who talk, follow and move (Hans, Nilrem); asking "which do you
-mean?" for ambiguous non-door names; then the rest of the map, per the
-design doc.
+Next: wearing clothes (robe and gauntlets fool the gate guard); characters
+who move on their own (Nilrem), probably a Character class generalizing
+Hans' following; asking "which do you mean?" for ambiguous non-door
+names; then the rest of the map, per the design doc.
 
 Content fixes so far: the shack said "To the west is the castle"; the
 castle is east, so it now says east.

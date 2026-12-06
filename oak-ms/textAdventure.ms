@@ -9,12 +9,14 @@
 // Environment variables (handy for automated play-testing):
 //   TA_FAST   if set (and not "0"), pause() returns immediately
 //   TA_SEED   if set, seeds the random number generator
+//   TA_LOG    path of the playtest log (see enableLog); "0" turns it off
 
 //----------------------------------------------------------------------
 // Settings and shared state
 //----------------------------------------------------------------------
 
 import "mapUtil"
+import "stringUtil"
 
 screenWidth = 79
 fastMode = env.get("TA_FAST", "0") != "0"
@@ -31,6 +33,8 @@ state.lastCommand = ""    // last command executed, for "again"
 state.pendingVerb = null  // verb waiting for an object ("Get what?")
 state.prompt = ">"
 state.prefix = ""         // text printWrap puts before its next message
+state.logPath = null      // playtest log file, if enabled (see enableLog)
+state.lastExit = null     // exit the player went through this turn, if any
 
 // Objects with a .tick method, called once after every turn.
 daemons = []
@@ -78,6 +82,41 @@ end function
 waitForReturn = function(msg="[Press Return.]")
 	"Wait for the user to press Return.  (Consumes one line of input.)"
 	input msg
+end function
+
+//----------------------------------------------------------------------
+// Playtest log
+//
+// When enabled, every command the game fails to understand, and every
+// player comment (a line starting with "*"), is appended to a text file,
+// one line each:
+//     FAILED | Dungeon | free hans | I don't know the word "free".
+//     NOTE   | Dungeon | free hans | should be able to free Hans with the key
+// (the third field is the command, or for a note, the last command).
+// A line already in the log is not added again, so replaying a session
+// doesn't fill it with copies.
+//----------------------------------------------------------------------
+
+enableLog = function(path)
+	"Turn on the playtest log, writing to path.  The TA_LOG environment " +
+	"variable, if set, overrides path; TA_LOG=0 turns the log off."
+	path = env.get("TA_LOG", path)
+	if path == "0" or path == "" then path = null
+	state.logPath = path
+end function
+
+logEntry = function(kind, cmd, detail)
+	if not state.logPath then return
+	room = "-"
+	if Player.location then room = Player.location.name
+	line = [(kind + "      ")[:6], room, cmd, detail].join(" | ")
+	if file.exists(state.logPath) then
+		if file.readLines(state.logPath).indexOf(line) != null then return
+	end if
+	f = file.open(state.logPath, "a")
+	if f == null then return
+	f.writeLine line
+	f.close
 end function
 
 aOrAn = function(s)
@@ -150,25 +189,33 @@ oppositeDir = {"north":"south", "south":"north", "east":"west", "west":"east",
 //   - expands abbreviations: n/s/e/w/ne/nw/se/sw/u/d for directions, and
 //     x (examine), l (look), i (inventory), z (wait), g (again), q (quit)
 //   - keeps "quoted text" exactly as typed, as a single word
+//   - keeps unquoted speech together: "hello, Hans" -> "hello hans"
 //----------------------------------------------------------------------
 
 knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "examine", "read", "inventory", "inv", "go", "walk", "run", "head",
   "exit", "leave", "enter", "open", "close", "shut", "say", "help", "quit",
-  "wait", "again", "unlock", "lock"] + directions
+  "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
+  "hello", "hi"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
-  "examine", "read", "open", "close", "shut", "unlock", "lock"]
+  "examine", "read", "open", "close", "shut", "unlock", "lock", "use"]
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
-  "look inside", "look under", "turn on", "turn off", "put out"]
+  "look inside", "look under", "look through", "turn on", "turn off",
+  "put out", "dig in", "dig through", "rummage in", "rummage through",
+  "search through"]
 
 prepositions = ["in", "into", "inside", "on", "onto", "to", "from", "with",
   "at", "under", "behind"]
 
 articles = ["the", "a", "an"]
+
+// verbs whose command takes in following verbless segments, so that
+// "hello, Hans" stays one thing to say
+speechVerbs = ["say", "hello", "hi"]
 
 verbAbbrevs = {"x":"examine", "l":"look", "i":"inventory", "z":"wait",
   "g":"again", "q":"quit"}
@@ -266,6 +313,10 @@ parseInput = function(line)
 		// answer to a "Get what?" question?
 		if not cmds and state.pendingVerb and not isVerb(seg[0]) then
 			seg = state.pendingVerb.split + seg
+		end if
+		if verb and speechVerbs.indexOf(verb[0]) != null and not isVerb(seg[0]) and not isQuoted(seg[0]) then
+			cmds[-1] += " " + seg.join
+			continue
 		end if
 		if isVerb(seg[0]) or isQuoted(seg[0]) or verb == null then
 			verb = verbPhrase(seg)
@@ -402,6 +453,10 @@ Object.handleCommand = function(cmd, pass)
 		state.it = self.name
 		return true
 	end if
+	if self.matches(searchVerbs, cmd) then
+		if not self.search then printWrap "You find nothing of interest."
+		return true
+	end if
 	if pass == 2 then
 		for item in self.contents
 			if item.handleCommand(cmd, 1) then return true
@@ -421,6 +476,46 @@ end function
 
 Object.contain = function(obj)
 	printWrap "The " + self.name + " can't contain things."
+end function
+
+// Things hidden in (or under, or among) this object, which turn up when
+// the player searches it.  Use hide to put them there.
+Object.hiddenThings = []
+
+searchVerbs = ["search", "search through", "look in", "look inside",
+  "look through", "dig in", "dig through", "rummage in", "rummage through"]
+
+Object.hide = function(thing)
+	"Hide thing here, out of the world until the player searches us."
+	thing.moveTo null
+	self.hiddenThings = self.hiddenThings + [thing]
+end function
+
+Object.search = function
+	"Reveal what's hidden here (into our room) and return true, " +
+	"or return false if nothing is."
+	if not self.hiddenThings then return false
+	room = self
+	while room.location != null and not (room isa Room)
+		room = room.location
+	end while
+	for thing in self.hiddenThings
+		thing.moveTo room
+		state.it = thing.name
+		printWrap "You find " + thing.fullName + "!"
+	end for
+	self.hiddenThings = []
+	return true
+end function
+
+// Called on everything in the room when the player says something.
+Object.hear = function(said)
+end function
+
+// Use tool on this object ("use key on door").  Return true if that
+// did something (or printed why not); false means it makes no sense.
+Object.useWith = function(tool)
+	return false
 end function
 
 //----------------------------------------------------------------------
@@ -451,7 +546,20 @@ Room.handleCommand = function(cmd, pass)
 		look true
 		return true
 	end if
+	if ["search", "search room", "search here", "search around"].indexOf(cmd) != null then
+		if not self.search then printWrap "You find nothing of interest."
+		return true
+	end if
 	return false
+end function
+
+// Searching a room searches everything in it, too.
+Room.search = function
+	found = super.search
+	for item in self.contents[:]
+		if item != Player and item.search then found = true
+	end for
+	return found
 end function
 
 //----------------------------------------------------------------------
@@ -461,6 +569,8 @@ Exit.type = "door"		// passage, exit, door, archway, etc.
 Exit.desc = "It looks like an ordinary exit."
 Exit.open = true
 Exit.dest = null	// destination: Room this exit leads to
+Exit.salient = false	// rooms usually describe their exits themselves
+Exit.autoOpen = true	// going through it when closed tries to open it first
 
 Exit.fullName = function
 	if self.name == "up" or self.name == "down" then return self.type + " leading " + self.name
@@ -578,6 +688,13 @@ Exit.useKey = function(verb, tool)
 	end if
 end function
 
+// "use key on door": unlock it with the key (if it has a lock at all).
+Exit.useWith = function(tool)
+	if self.key == null then return false
+	self.useKey "unlock", tool
+	return true
+end function
+
 Exit.openDoor = function
 	if self.open then
 		printWrap "The " + self.fullName + " is already open."
@@ -605,8 +722,13 @@ Exit.failureMsg = function
 end function
 
 Exit.invoke = function
+	if not self.open and not self.locked and self.autoOpen then
+		self.openDoor
+		if not self.open then return
+	end if
 	if self.open and self.dest != null then
 		printIfNonEmpty self.successMsg
+		state.lastExit = self
 		Player.moveTo self.dest
 		look
 	else
@@ -897,12 +1019,39 @@ Player.handleCommand = function(cmd, pass)
 	end if
 
 	said = match("say", cmd)
+	if said == null and ["hello", "hi"].indexOf(cmd.split[0]) != null then said = cmd
 	if said != null then
 		if isQuoted(said) then said = said[1:]
 		if said and said[-1] == """" then said = said[:-1]
 		printWrap "You say, """ + said + """"
+		for item in self.location.contents[:]
+			if item != self then item.hear said
+		end for
 		return true
 	end if
+
+	for prep in ["on", "with"]
+		objStrs = matchPrep("use", prep, cmd)
+		if not objStrs then continue
+		tool = self.findObj(objStrs[0], true)
+		if tool and tool.location != self and (tool.location == null or tool.location.location != self) then tool = null
+		if not tool then
+			printWrap "You don't have any " + objStrs[0] + "."
+			return true
+		end if
+		target = self.findObj(objStrs[1])
+		if not target then
+			printWrap "You don't see any " + objStrs[1] + " here."
+			return true
+		end if
+		state.it = objStrs[1]
+		if not target.useWith(tool) then
+			targetName = target.fullName
+			if target isa Exit then targetName = "the " + targetName
+			printWrap "You can't see how to use " + tool.fullName + " on " + targetName + "."
+		end if
+		return true
+	end for
 
 	getVerbs = ["get", "pick up", "take"]
 	objStrs = matchPrep(getVerbs, "from", cmd)
@@ -1081,39 +1230,45 @@ dispatch = function(cmd)
 	return false
 end function
 
-// Report why nothing could handle a command.
+// Report why nothing could handle a command (and log it).
 reportFailure = function(cmd)
+	msg = failureMessage(cmd)
+	printWrap msg
+	logEntry "FAILED", cmd, msg
+end function
+
+// Return the message explaining why nothing could handle a command.
+failureMessage = function(cmd)
 	words = cmd.split
 	if words.len == 1 and transitiveVerbs.indexOf(cmd) != null then
-		printWrap cmd[0].upper + cmd[1:] + " what?"
 		state.pendingVerb = cmd
-		return
+		return cmd[0].upper + cmd[1:] + " what?"
 	end if
 	if directions.indexOf(cmd) != null or (words[0] == "go" and words.len > 1) then
-		printWrap "You can't go that way."
-		return
+		return "You can't go that way."
 	end if
-	obj = match(["look at", "look", "examine", "get", "take", "pick up",
-	  "drop", "open", "close", "read"], cmd)
-	if obj then
-		printWrap "You don't see any " + obj + " here."
-		return
+	if words[0] == "use" and prepTail(cmd) == "" then
+		state.pendingVerb = cmd + " on"
+		return "Use " + cmd[4:] + " on what?"
 	end if
 	for vp in [["put", "in"], ["put", "into"], ["give", "to"]]
 		objs = matchPrep(vp[0], vp[1], cmd)
 		if not objs then continue
-		if not Player.findObj(objs[0]) then
-			printWrap "I don't know what " + objs[0] + " you mean."
-		else
-			printWrap "I don't know what " + objs[1] + " you mean."
-		end if
-		return
+		if not Player.findObj(objs[0]) then return "I don't know what " + objs[0] + " you mean."
+		return "I don't know what " + objs[1] + " you mean."
 	end for
 	if not isVerb(words[0]) and not isQuoted(words[0]) then
-		printWrap "I don't know the word """ + words[0] + """."
-	else
-		printWrap "I don't understand that."
+		return "I don't know the word """ + words[0] + """."
 	end if
+	// a known verb and an object: is the object here at all?
+	verb = verbPhrase(words).join
+	tail = prepTail(cmd)
+	objStr = cmd[verb.len:cmd.len - tail.len].trim
+	if objStr then
+		if not Player.findObj(objStr) then return "You don't see any " + objStr + " here."
+		return "That's not something you can " + verb + "."
+	end if
+	return "I don't understand that."
 end function
 
 // Execute one parsed command.  Return true if it was understood.
@@ -1140,6 +1295,7 @@ execute = function(cmd)
 		cmd = words.join
 	end if
 
+	state.lastExit = null
 	if not dispatch(cmd) then
 		reportFailure cmd
 		return false
@@ -1154,8 +1310,17 @@ execute = function(cmd)
 	return true
 end function
 
-// Handle one line of input from the player.
+// Handle one line of input from the player.  A line starting with "*" is
+// a playtester's comment: it goes in the log, and no time passes.
 handleInput = function(line)
+	note = line.trim
+	if note and note[0] == "*" then
+		note = note[1:].trim
+		if not note then return
+		logEntry "NOTE", state.lastCommand, note
+		if state.logPath then printWrap "Noted." else printWrap "(Comment ignored.)"
+		return
+	end if
 	for cmd in parseInput(line)
 		if not execute(cmd) then break
 		if state.done then break

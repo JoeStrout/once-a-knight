@@ -14,10 +14,8 @@ the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
 walls, and despair hangs in the air.
-You see a broach here.
+You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-The heavy wooden door to the north is closed.
-There is an open grate to the west.
 
 >
 
@@ -32,17 +30,68 @@ Hans is chained to the wall.  Also, he's heavier than he looks, and he looks
 pretty heavy.
 
 >
+say hello
+You say, "hello"
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  'Yumpin Yehosophat!' he says
+intelligently.
+The rat in the corner twitches its whiskers at you.
+
+>
+hello, Hans
+You say, "hello hans"
+Hans gives you a wobbly smile and edges a little farther away.
+
+>
+get rat
+The rat scurries out of reach, then settles back down to watch you.  It has
+clearly done this before.
+
+>
+x rat
+It's a fat grey rat with beady eyes and a twitchy nose.  It seems to be eyeing
+your bones with professional interest.
+The rat in the corner twitches its whiskers at you.
+
+>
+x shackles
+Rusty iron shackles hold Hans to the wall.  Each has a keyhole.
+
+>
 get the broach
+You don't see any broach here.
+
+>
+search trash
+You find a broach!
+
+>
+get it
 You get a broach.
 The rat in the corner twitches its whiskers at you.
 
 >
+get trash
+You'd need a shovel and a strong stomach.  You don't have a shovel, and come to
+think of it, you don't have a stomach either.
+
+>
+search
+You find nothing of interest.
+
+>
 open door
 The heavy wooden door to the north is locked.
+The rat in the corner twitches its whiskers at you.
 
 >
 unlock door
 You don't have the key.
+
+>
+free hans
+You don't have a key for his shackles!
 
 >
 w
@@ -52,8 +101,6 @@ The castle looms over you to the east, where a small stream of dirty water runs
 out of a grate from the dungeon.  It runs towards a small run-down shack west
 of here.  To the north, you can see the small town, and in the other direction
 appears to be a forest.
-There is an open grate to the east.
-There is an open rickety door to the west.
 
 >
 close grate. open the grate
@@ -70,13 +117,16 @@ the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
-There is an open rickety door to the east.
 
 >
 get all
 a key: You get a key.
 a toothbrush: You get a toothbrush.
 a robe: You get a robe.
+
+>
+open toothbrush
+That's not something you can open.
 
 >
 i
@@ -120,13 +170,10 @@ The shack's door hangs crookedly from one leather hinge.
 >
 e, e
 West of Castle
-There is an open grate to the east.
-There is an open rickety door to the west.
 You squeeze your bony frame through the grate.
 Dungeon
+You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-The heavy wooden door to the north is closed.
-There is an open grate to the west.
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -134,13 +181,37 @@ unlock door with toothbrush
 You don't have any toothbrush.
 
 >
-unlock the door with the key
+use key
+Use key on what?
+
+>
+door
 You unlock the heavy wooden door to the north.
 
 >
-open it then go north
-You open the heavy wooden door to the north.
+unlock hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
 The rat in the corner twitches its whiskers at you.
+
+>
+free hans
+Hans is already free.
+
+>
+x shackles
+The empty shackles dangle from the wall.
+
+>
+say "Guten Tag"
+You say, "Guten Tag"
+'Ja, ja,' Hans mumbles, nodding vaguely.
+The rat in the corner twitches its whiskers at you.
+
+>
+north
+You open the heavy wooden door to the north.
 Guard Room
 At the top of a short flight of steps from the dungeon is a small guard room.
 Or rather, that's what it would be if not for the extreme (and very lucky for
@@ -150,8 +221,7 @@ door to the north is locked for some unfathomable reason, but an
 average-looking door to the west is marked 'comfort station.'
 You see a pair of gauntlets here.
 You see a sandwich here.
-There is an open heavy wooden door to the south.
-The door to the west is closed.
+Hans follows faithfully.
 
 >
 get gauntlets and sandwich
@@ -171,8 +241,7 @@ unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
 the west wall is missing, the water in the stool is murky enough to hide any
 beasts that lurk within, and, well, you get the picture.  This section of the
 castle has apparently been the victim of budget cutbacks.
-There is an open door to the east.
-The window to the west is missing entirely.
+Hans follows faithfully.
 
 >
 x window
@@ -182,8 +251,7 @@ The window is missing.  Not broken; missing.
 w
 You climb out through the empty window frame and drop to the ground.
 West of Castle
-There is an open grate to the east.
-There is an open rickety door to the west.
+Hans follows faithfully.
 
 >
 look
@@ -192,8 +260,14 @@ The castle looms over you to the east, where a small stream of dirty water runs
 out of a grate from the dungeon.  It runs towards a small run-down shack west
 of here.  To the north, you can see the small town, and in the other direction
 appears to be a forest.
-There is an open grate to the east.
-There is an open rickety door to the west.
+Hans is here, keeping close to you.
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -204,8 +278,13 @@ xyzzy
 I don't know the word "xyzzy".
 
 >
+* a playtester comment: ignored here, since tests turn the log off
+(Comment ignored.)
+
+>
 wait
 Time passes.
+The rat in the corner twitches its whiskers at you.
 
 >
 g
@@ -239,3 +318,4 @@ Common commands:
 >
 quit
 Quitting game.
+The rat in the corner twitches its whiskers at you.

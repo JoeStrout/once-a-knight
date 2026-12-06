@@ -10,6 +10,11 @@
 import "textAdventure"
 textAdventure.useGlobals
 
+addVerbs ["free", "release", "unchain"], true
+
+// failed commands and "*" comments go to playtest-log.txt in the project
+enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
+
 //----------------------------------------------------------------------
 // Helpers
 //----------------------------------------------------------------------
@@ -116,22 +121,159 @@ sandwich = makeThing("sandwich", [],
   "It's an object which is trying valiantly to maintain its identity" +
   " as a sandwich.  It's not faring very well.", guardRoom)
 
-broach = makeThing("broach", ["brooch", "sun"],
-  "Looking very out of place here, a gold broach lies forlornly in the" +
-  " filth.  It is in the shape of a sun, with a magnificent gold corona" +
-  " and a red ruby at the center.", dungeon)
-
-hans = makeThing("Hans", ["hans", "man", "prisoner"],
-  "A scraggly, portly man is chained to an adjacent wall.  You can just" +
-  " barely make out the words he is mumbling: 'Yusta shtinkin" +
-  " shpeedentickit, dat's all it vas...'", dungeon)
-hans.a = ""
-hans.fullName = "Hans"
-hans.descInRoom = "A scraggly, portly man is chained to the wall."
-hans.canGet = function
-	printWrap "Hans is chained to the wall.  Also, he's heavier than he looks, and he looks pretty heavy."
+// the broach starts out hidden in the trash, until you search it
+trash = makeThing("pile of trash", ["trash", "pile", "filth", "garbage",
+  "refuse", "straw"],
+  "It's a soggy heap of straw, gnawed bones (not yours, you hope) and" +
+  " things best left unidentified.  The water trickles around it on its" +
+  " way across the floor.", dungeon)
+trash.canGet = function
+	printWrap "You'd need a shovel and a strong stomach.  You don't have a" +
+	" shovel, and come to think of it, you don't have a stomach either."
 	return false
 end function
+
+broach = makeThing("broach", ["brooch", "sun", "gold broach"],
+  "It's a gold broach in the shape of a sun, with a magnificent gold" +
+  " corona and a red ruby at the center.", null)
+broach.descInRoom = "Looking very out of place here, a gold broach lies" +
+  " forlornly in the filth.  It is in the shape of a sun, with a" +
+  " magnificent gold corona and a red ruby at the center."
+trash.hide broach
+
+rat = makeThing("rat", ["rodent"],
+  "It's a fat grey rat with beady eyes and a twitchy nose.  It seems to" +
+  " be eyeing your bones with professional interest.", dungeon)
+rat.salient = false   // the room description mentions it
+rat.canGet = function
+	printWrap "The rat scurries out of reach, then settles back down to" +
+	" watch you.  It has clearly done this before."
+	return false
+end function
+
+shackles = makeThing("shackles", ["shackle", "chains", "chain", "manacles",
+  "irons"], "", dungeon)
+shackles.salient = false
+shackles.a = "some"
+shackles.desc = function
+	if hans.isFree then return "The empty shackles dangle from the wall."
+	return "Rusty iron shackles hold Hans to the wall.  Each has a keyhole."
+end function
+shackles.canGet = function
+	printWrap "They're bolted to the wall."
+	return false
+end function
+
+hans = makeThing("Hans", ["hans", "man", "prisoner"], "", dungeon)
+hans.a = ""
+hans.fullName = "Hans"
+hans.isFree = false
+hans.spoken = false   // has the player said anything to him yet?
+hans.desc = function
+	if self.isFree then
+		return "Hans is a short bearded man with a pronounced 'berus" +
+		" gutus,' as the Romans used to say.  He's very scraggly-looking," +
+		" from his ratty old hat and tangled beard down to his worn out shoes."
+	end if
+	return "A scraggly, portly man is chained to an adjacent wall.  You" +
+	" can just barely make out the words he is mumbling: 'Yusta shtinkin" +
+	" shpeedentickit, dat's all it vas...'"
+end function
+hans.descInRoom = function
+	if self.isFree then return "Hans is here, keeping close to you."
+	return "A scraggly, portly man is chained to the wall."
+end function
+hans.canGet = function
+	if self.isFree then
+		printWrap "Hans is heavier than he looks, and he looks pretty heavy."
+	else
+		printWrap "Hans is chained to the wall.  Also, he's heavier than" +
+		" he looks, and he looks pretty heavy."
+	end if
+	return false
+end function
+
+// free Hans, using tool (or the key you're holding, if tool is null)
+hans.free = function(tool)
+	if self.isFree then
+		printWrap "Hans is already free."
+	else if tool != null and tool != key then
+		printWrap "That doesn't fit the shackles."
+	else if key.location != Player then
+		printWrap "You don't have a key for his shackles!"
+	else
+		if tool == null then printWrap "(with the key)"
+		self.isFree = true
+		printWrap "The skeleton key fits the shackles too; it must be a" +
+		" master key.  They fall open with a clank, and Hans rubs his" +
+		" wrists in disbelief.  Hans is now free!"
+	end if
+end function
+hans.useWith = function(tool)
+	if tool != key then return false
+	self.free tool
+	return true
+end function
+shackles.useWith = function(tool)
+	hans.free tool
+	return true
+end function
+
+// "free hans", "unlock hans", "unlock shackles with key", etc.
+freeHandler = function(cmd, pass)
+	for verb in ["free", "release", "unchain", "unlock", "open"]
+		objs = matchPrep(verb, "with", cmd)
+		if objs and self.isCalled(objs[0]) then
+			state.it = objs[0]
+			tool = Player.findObj(objs[1], true)
+			if tool then hans.free tool else printWrap "You don't have any " + objs[1] + "."
+			return true
+		end if
+		if verb == "open" and self == hans then continue
+		if self.matches(verb, cmd) then
+			hans.free null
+			return true
+		end if
+	end for
+	if self.matches("lock", cmd) or matchPrep("lock", "with", cmd) then
+		printWrap "Hans would never forgive you."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+hans.handleCommand = @freeHandler
+shackles.handleCommand = @freeHandler
+
+// Hans reacts when you speak
+hans.hear = function(said)
+	if not self.spoken then
+		self.spoken = true
+		printWrap "Hans' head snaps up to look at you, causing his hat to do" +
+		" a little flip in its surprise.  A startled expression fights with" +
+		" a look of fear for control of his face, and finally settles for a" +
+		" compromise.  'Yumpin Yehosophat!' he says intelligently."
+		return
+	end if
+	replies = [
+	  "'Ja, ja,' Hans mumbles, nodding vaguely.",
+	  "Hans scratches his beard.  'Vatever you shay.'",
+	  "'Und I vas only going sixty-two!' Hans protests to nobody in particular.",
+	  "Hans gives you a wobbly smile and edges a little farther away."]
+	printWrap replies[floor(rnd * replies.len)]
+end function
+
+// Once free, Hans follows you, except through the grate
+hans.tick = function
+	if not self.isFree or self.location == Player.location then return
+	if state.lastExit == null or state.lastExit.location != self.location then return
+	if state.lastExit.type == "grate" then
+		printWrap "Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'"
+	else
+		self.moveTo Player.location
+		printWrap "Hans follows faithfully."
+	end if
+end function
+addDaemon hans
 
 //----------------------------------------------------------------------
 // Exits
@@ -172,7 +314,6 @@ end for
 // The rat (a daemon: it acts after every turn)
 //----------------------------------------------------------------------
 
-rat = {}
 rat.turnsWatched = 0
 rat.tick = function
 	if Player.location != dungeon then return

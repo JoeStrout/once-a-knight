@@ -28,7 +28,7 @@ for name in "${names[@]}"; do
 	seed="$(sed -n 's/^# *seed: *//p' "$cmds" | head -n 1)"
 	grep -v '^#' "$cmds" > "$tmp/session.txt"
 	out="$here/tests/$name.out"
-	TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
+	TA_LOG=0 TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
 		"$here/play.sh" --transcript > "$out"
 	expected="$here/tests/$name.expected"
 	if [ $update -eq 1 ]; then
