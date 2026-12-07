@@ -1,0 +1,79 @@
+# game: game.ms
+# The whole map that you can walk: out through the grate, then every room
+# reachable by plain paths (the town, grasslands, hills, forest and
+# jungle), plus the hotel's front door (no vacancy), one-way paths, and
+# a path's answers to "open", "close" and "examine".
+
+w
+n
+n
+w
+e
+e
+w
+n
+e
+w
+n
+w
+e
+e
+w
+n
+e
+enter the hotel
+x front door
+n
+s
+s
+s
+w
+w
+w
+w
+w
+e
+e
+e
+e
+e
+s
+s
+e
+e
+u
+e
+w
+d
+w
+ne
+n
+ne
+n
+s
+w
+w
+w
+s
+s
+s
+sw
+s
+s
+se
+s
+sw
+nw
+se
+ne
+n
+e
+se
+x southeast
+w
+close northwest
+open northwest
+x northwest
+nw
+n
+n

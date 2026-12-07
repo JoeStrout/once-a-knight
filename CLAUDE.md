@@ -10,8 +10,9 @@ is wry and jokey, Infocom-style.
 - `oak-ms/textAdventure.ms` -- general text-adventure library (no game
   code in it).  Our own fork: change it freely; it is separate from the
   copy that ships with Mini Micro.
-- `oak-ms/game.ms` -- Once a Knight itself.  So far only the castle
-  (5 rooms); it doubles as a test bed for library features.
+- `oak-ms/game.ms` -- Once a Knight itself.  So far: all 55 rooms and
+  their plain paths, plus the castle's things and puzzles; it doubles as
+  a test bed for library features.
 - `oak-ms/strings.txt` -- the game's longer text (room and object
   descriptions, long messages), loaded as `strings`; see below.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
@@ -95,6 +96,10 @@ is wry and jokey, Infocom-style.
 - Exits are not listed in room descriptions by default (`salient =
   false`; the room text mentions them).  Walking through a closed,
   unlocked exit calls `openDoor` first (`autoOpen = false` to stop that).
+- `Exit.connect(room1, dir, room2)` makes a pair of doors (twins, kept
+  open/locked alike).  `Exit.oneWay(room, dir, dest)` makes a plain path
+  (`closeable = false`: nothing to open or close).  An exit with no
+  `dest` just prints its `failureMsg` (the hotel's "no vacancy").
 - Scenery the room text mentions (the rat, the shackles) should still
   be an object, with `salient = false`, so the player can refer to it.
 - Print messages with `printWrap` (wraps to 79 columns and honors
@@ -135,14 +140,26 @@ is wry and jokey, Infocom-style.
 
 ## Status and next steps
 
-Done: library cleanup and parser; castle rooms; locked doors and keys;
+Done: library cleanup and parser; the whole map (rooms and plain paths;
+`tests/map.cmds` walks it); locked doors and keys;
 containers; countables; lighting; daemons; tests; searching and hidden
 things; USE X ON Y; auto-opening doors; Hans (free, talk, follow).
 
 Next: wearing clothes (robe and gauntlets fool the gate guard); characters
 who move on their own (Nilrem), probably a Character class generalizing
 Hans' following; asking "which do you mean?" for ambiguous non-door
-names; then the rest of the map, per the design doc.
+names; then the rest of the game, per the design doc: puzzles,
+characters and things, region by region.
+
+Map notes: `game.ms` wires the exits exactly as `ROOM.INFO` has them
+(checked mechanically), except three left for their puzzles: 29 SE into
+the spike pit (30) and 33 E into the persontrap (34), which have no way
+out, and the transporter platform (53 N).  So for now the jungle beyond
+the pit (31-38, 55), the volcano (47-49), the mountain top (50) and the
+spaceship (51-53) exist but can't be reached, and the gale at 21 doesn't
+yet stop you reaching the wizard (22).  Room numbers are in comments in
+`game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the
-castle is east, so it now says east.
+castle is east, so it now says east.  The Dead End's "As you plunder
+into this tiny clearing" now says "blunder".

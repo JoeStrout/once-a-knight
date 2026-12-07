@@ -636,6 +636,7 @@ Exit.open = true
 Exit.dest = null	// destination: Room this exit leads to
 Exit.salient = false	// rooms usually describe their exits themselves
 Exit.autoOpen = true	// going through it when closed tries to open it first
+Exit.closeable = true	// false for a path or opening, with nothing to open or close
 
 Exit.fullName = function
 	if self.name == "up" or self.name == "down" then return self.type + " leading " + self.name
@@ -702,11 +703,11 @@ Exit.handleCommand = function(cmd, pass)
 		return true
 	end if
 	if self.matches("open", cmd) then
-		self.openDoor
+		if self.closeable then self.openDoor else printWrap "There's nothing there to open."
 		return true
 	end if
 	if self.matches(["close", "shut"], cmd) then
-		self.closeDoor
+		if self.closeable then self.closeDoor else printWrap "There's nothing there to close."
 		return true
 	end if
 	for verb in ["unlock", "lock"]
@@ -799,6 +800,19 @@ Exit.invoke = function
 	else
 		printIfNonEmpty self.failureMsg
 	end if
+end function
+
+// Make a plain, one-way exit (a path or opening; nothing to open or
+// close) from room in direction dir to dest.  dir may be abbreviated.
+Exit.oneWay = function(room, dir, dest)
+	ex = new self
+	ex.name = dirAbbrevs.get(dir, dir)
+	ex.type = "way"
+	ex.desc = "You'd have to go " + ex.name + " to see more."
+	ex.closeable = false
+	ex.dest = dest
+	ex.moveTo room
+	return ex
 end function
 
 // Make a pair of exits between two rooms.  name2 defaults to the

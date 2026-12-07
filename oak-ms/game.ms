@@ -3,9 +3,9 @@
 // An interactive fiction by Joe Strout, originally in Applesoft BASIC
 // (mid-1980s), now being finished in MiniScript.
 //
-// This first pass covers only the castle: the dungeon where you wake,
-// the guard room and bathroom above it, the yard west of the castle,
-// and the run-down shack.  It is mainly a test bed for the library.
+// So far: the whole map (all 55 rooms) with its plain paths, and the
+// castle's things, doors and puzzles.  The rest of the puzzles and
+// characters are still to come; see the design doc.
 
 import "textAdventure"
 textAdventure.useGlobals
@@ -66,6 +66,76 @@ guardRoom = makeRoom("Guard Room", strings.guardRoomDesc)
 bathroom = makeRoom("Bathroom", strings.bathroomDesc)
 westOfCastle = makeRoom("West of Castle", strings.westOfCastleDesc)
 shack = makeRoom("Run-Down Shack", strings.shackDesc)
+castleGate = makeRoom("Castle Gate", strings.castleGateDesc)
+
+//----------------------------------------------------------------------
+// The rest of the map.  The comment on each room gives its number in
+// the original game and the design doc.
+//----------------------------------------------------------------------
+
+// Town
+tavern = makeRoom("Tavern", strings.tavernDesc)                       // 7
+southEnd = makeRoom("South End of Town", strings.southEndDesc)        // 8
+ronCompany = makeRoom("Ron Company", strings.ronCompanyDesc)          // 9
+inTown = makeRoom("In Town", strings.inTownDesc)                      // 10
+umbrellaShop = makeRoom("Umbrella Shop", strings.umbrellaShopDesc)    // 11
+charmShop = makeRoom("Charmz-R-Us", strings.charmShopDesc)            // 12
+uptown = makeRoom("In Town", "")                                      // 13
+mcSlop = makeRoom("McSlop", strings.mcSlopDesc)                       // 14
+northEnd = makeRoom("North End of Town", strings.northEndDesc)        // 15
+hotelRoom = makeRoom("Happy Hotel", strings.hotelRoomDesc)            // 16
+edgeOfWorld = makeRoom("Edge of World", strings.edgeOfWorldDesc)      // 17
+
+// uptown names the charm shop, whose name will change as you come and go
+uptown.desc = function
+	return strings.uptownDesc.replace("{store}", charmShop.name)
+end function
+
+// Grasslands
+grasslandsNearTown = makeRoom("Grasslands Near Town", strings.grasslandsNearTownDesc)       // 18
+grasslandsBreeze = makeRoom("Grasslands", strings.grasslandsBreezeDesc)                     // 19
+grasslandsWind = makeRoom("Grasslands", strings.grasslandsWindDesc)                         // 20
+grasslandsNearPalace = makeRoom("Grasslands Near Palace", strings.grasslandsNearPalaceDesc) // 21
+wizardsShack = makeRoom("Wizard's Shack", strings.wizardsShackDesc)                         // 22
+
+// Forest and jungle
+edgeOfForest = makeRoom("Edge of Forest", strings.edgeOfForestDesc)   // 23
+forestPath = makeRoom("Forest Path", strings.forestPathDesc)          // 24
+forkInPath = makeRoom("Fork in Path", strings.forkInPathDesc)         // 25
+jungleVines = makeRoom("Jungle Path", strings.jungleVinesDesc)        // 26
+jungleNarrow = makeRoom("Jungle Path", strings.jungleNarrowDesc)      // 27
+deadEnd = makeRoom("Dead End", strings.deadEndDesc)                   // 28
+forestGloom = makeRoom("Forest Path", strings.forestGloomDesc)        // 29
+pit = makeRoom("In the Pit", strings.pitDesc)                         // 30
+anotherFork = makeRoom("Another Fork", strings.anotherForkDesc)       // 31
+village = makeRoom("Tribal Village", strings.villageDesc)             // 32
+thickJungle = makeRoom("Jungle Path", strings.thickJungleDesc)        // 33
+persontrap = makeRoom("Persontrap", strings.persontrapDesc)           // 34
+flowerPath = makeRoom("Jungle Path", strings.flowerPathDesc)          // 35
+treeBase = makeRoom("Base of Tree Cave", strings.treeBaseDesc)        // 36
+inTree = makeRoom("In the Tree", strings.inTreeDesc)                  // 37
+dragonsDen = makeRoom("Dragon's Den", strings.dragonsDenDesc)         // 38
+grassyPath = makeRoom("Jungle Path", strings.grassyPathDesc)          // 55
+
+// Hills and mountains
+foothills = makeRoom("Foothills", strings.foothillsDesc)              // 39
+hillsBelowCave = makeRoom("Hills", strings.hillsBelowCaveDesc)        // 40
+midHills = makeRoom("Hills", strings.midHillsDesc)                    // 41
+fissure = makeRoom("Hills", strings.fissureDesc)                      // 42
+cliffBase = makeRoom("Base of a Cliff", strings.cliffBaseDesc)        // 43
+hotelBack = makeRoom("Hills", strings.hotelBackDesc)                  // 44
+caveEntrance = makeRoom("Cave Entrance", strings.caveEntranceDesc)    // 45
+gnomeShaft = makeRoom("Gnome Shaft", strings.gnomeShaftDesc)          // 46
+volcano = makeRoom("Volcano", strings.volcanoDesc)                    // 47
+magma = makeRoom("In the Magma", strings.magmaDesc)                   // 48
+magmaWest = makeRoom("Still in the Magma", strings.magmaWestDesc)     // 49
+mountainTop = makeRoom("Mountain Top", strings.mountainTopDesc)       // 50
+cave = makeRoom("Cave", strings.caveDesc)                             // 54
+
+// The spaceship
+locker = makeRoom("Locker", strings.lockerDesc)                       // 51
+corridor = makeRoom("Corridor", strings.corridorDesc)                 // 52
+transporterRoom = makeRoom("Transporter Room", strings.transporterRoomDesc) // 53
 
 //----------------------------------------------------------------------
 // Things
@@ -248,6 +318,90 @@ for door in Exit.connect(westOfCastle, "west", shack)
 	door.type = "rickety door"
 	door.desc = "The shack's door hangs crookedly from one leather hinge."
 end for
+
+// The hotel's front door, where the clerk turns you away
+hotelDoor = new Exit
+hotelDoor.name = "east"
+hotelDoor.type = "front door"
+hotelDoor.altNames = ["hotel", "happy hotel"]
+hotelDoor.desc = "The front door of the Happy Hotel."
+hotelDoor.dest = null
+hotelDoor.failureMsg = strings.hotelNoVacancy
+hotelDoor.moveTo northEnd
+
+// Everything else is plain paths, one way each (the map has a few
+// paths you can't retrace).  addExits room, {dir: room, ...}
+addExits = function(room, exits)
+	for kv in exits
+		Exit.oneWay room, kv.key, kv.value
+	end for
+end function
+
+addExits westOfCastle, {"n":castleGate, "ne":castleGate, "s":edgeOfForest, "sw":edgeOfForest}
+addExits shack, {"s":edgeOfForest}
+addExits castleGate, {"n":southEnd, "e":foothills, "w":westOfCastle,
+  "ne":midHills, "sw":westOfCastle, "nw":grasslandsBreeze}
+
+// Town
+addExits tavern, {"e":southEnd}
+addExits southEnd, {"n":inTown, "e":ronCompany, "s":castleGate, "w":tavern, "sw":westOfCastle}
+addExits ronCompany, {"w":southEnd}
+addExits inTown, {"n":uptown, "e":umbrellaShop, "s":southEnd, "w":grasslandsNearTown}
+addExits umbrellaShop, {"w":inTown}
+addExits charmShop, {"e":uptown}
+addExits uptown, {"n":northEnd, "e":mcSlop, "s":inTown, "w":charmShop}
+addExits mcSlop, {"w":uptown}
+addExits northEnd, {"n":edgeOfWorld, "s":uptown}
+addExits hotelRoom, {"e":hotelBack, "w":northEnd}
+addExits edgeOfWorld, {"s":northEnd}
+
+// Grasslands (the gale at 21 should blow you back, until it's calmed)
+addExits grasslandsNearTown, {"e":inTown, "w":grasslandsBreeze}
+addExits grasslandsBreeze, {"e":grasslandsNearTown, "w":grasslandsWind}
+addExits grasslandsWind, {"e":grasslandsBreeze, "w":grasslandsNearPalace}
+addExits grasslandsNearPalace, {"e":grasslandsWind, "w":wizardsShack}
+addExits wizardsShack, {"e":grasslandsNearPalace}
+
+// Forest and jungle.  Not yet: 29 SE into the pit (30), and 33 E into
+// the persontrap (34), which have no way out without their puzzles;
+// 29 to 55 opens only after the pit.  So 31-38 and 55 are cut off.
+addExits edgeOfForest, {"n":shack, "s":forestPath, "ne":westOfCastle}
+addExits forestPath, {"n":edgeOfForest, "se":forkInPath}
+addExits forkInPath, {"e":forestGloom, "s":jungleVines, "nw":forestPath}
+addExits jungleVines, {"n":forkInPath, "sw":jungleNarrow}
+addExits jungleNarrow, {"ne":jungleVines, "nw":deadEnd}
+addExits deadEnd, {"se":jungleNarrow}
+addExits forestGloom, {"w":forkInPath}
+addExits grassyPath, {"e":anotherFork, "nw":forestGloom}
+addExits anotherFork, {"e":village, "w":grassyPath, "se":thickJungle}
+addExits village, {"w":anotherFork}
+addExits thickJungle, {"nw":anotherFork}
+addExits flowerPath, {"n":thickJungle, "w":treeBase}
+addExits treeBase, {"n":dragonsDen, "e":flowerPath, "u":inTree}
+addExits inTree, {"d":treeBase}
+addExits dragonsDen, {"s":treeBase}
+
+// Hills and mountains.  The volcano (47-49) and mountain top (50) have
+// no way in yet.
+addExits foothills, {"e":hillsBelowCave, "w":castleGate, "ne":midHills}
+addExits hillsBelowCave, {"w":foothills, "u":caveEntrance}
+addExits midHills, {"n":fissure, "sw":foothills}
+addExits fissure, {"s":midHills, "ne":cliffBase}
+addExits cliffBase, {"n":cave, "w":hotelBack, "sw":fissure}
+addExits hotelBack, {"e":cliffBase, "w":hotelRoom}
+addExits cave, {"s":cliffBase}
+addExits caveEntrance, {"e":gnomeShaft, "d":hillsBelowCave}
+addExits gnomeShaft, {"w":caveEntrance}
+addExits volcano, {"d":magma}
+addExits magma, {"w":magmaWest, "u":volcano}
+addExits magmaWest, {"e":magma, "w":fissure}
+addExits mountainTop, {"d":midHills}
+
+// The spaceship, reached only by transporter (its platform, north in
+// 53, should beam you back down)
+addExits locker, {"e":corridor}
+addExits corridor, {"e":transporterRoom, "w":locker}
+addExits transporterRoom, {"w":corridor}
 
 //----------------------------------------------------------------------
 // The rat (a daemon: it acts after every turn)

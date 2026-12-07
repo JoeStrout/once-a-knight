@@ -16,9 +16,13 @@ worst degree.  Even worse, as you happen to look down, you find you have
 a bony problem.  You're a skeleton.
 
 #----------------------------------------------------------------------
-# Rooms
+# Rooms: the castle
+#
+# A "# N" comment gives the room's number in the original game (and in
+# the design doc's map).
 #----------------------------------------------------------------------
 
+# 1
 dungeonDesc: The sound of dripping water pervades this dark and damp
 dungeon, as is often the case in dark and damp dungeons.  Dirty water
 runs in through a small grate in the east wall, across the filthy floor,
@@ -26,6 +30,7 @@ and out through a similar grate on the other side.  A rat watches the
 scene from one corner.  Chains hang from the walls, and despair hangs in
 the air.
 
+# 4
 guardRoomDesc: At the top of a short flight of steps from the dungeon is
 a small guard room.  Or rather, that's what it would be if not for the
 extreme (and very lucky for you) paucity of guards here.  It looks like
@@ -34,6 +39,7 @@ coffee) and an empty weapons rack.  A steel door to the north is locked
 for some unfathomable reason, but an average-looking door to the west is
 marked 'comfort station.'
 
+# 5
 bathroomDesc: For those of you who equate 'comfort station' with
 'bathroom', you're much more correct than those who equate it with, say,
 'hat rack.'  This is a rather unkempt lavatory: the mirror above the
@@ -42,19 +48,350 @@ water in the stool is murky enough to hide any beasts that lurk within,
 and, well, you get the picture.  This section of the castle has
 apparently been the victim of budget cutbacks.
 
+# 2
 westOfCastleDesc: The castle looms over you to the east, where a small
 stream of dirty water runs out of a grate from the dungeon.  It runs
 towards a small run-down shack west of here.  To the north, you can see
 the small town, and in the other direction appears to be a forest.
 
+# 3
 shackDesc: You're in a small run-down shack (or did I say that
 already?).  The wooden walls are held together mainly with spit and
 sweat, except for the north wall which is held up with chewed gum.  To
 the east is the castle, and south lies the forest.
 
 #----------------------------------------------------------------------
+# Castle Gate
+#----------------------------------------------------------------------
+
+# 6
+castleGateDesc: From this location in front of the castle gate you get
+quite a view in all directions.  To the north is the center (and indeed
+only) street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The gate
+here was apparently not subject to the aforementioned cutbacks.
+
+#----------------------------------------------------------------------
+# Town
+#----------------------------------------------------------------------
+
+# 7
+tavernDesc: Filled with smoke, raucous laughter, and the smell of beer,
+this tavern is everything a tavern is supposed to be.  Somewhere in the
+gloom, a band is playing some lively tunes.
+
+# 8
+southEndDesc: As main streets go, this one seems pretty small.  Even so,
+it does offer a tavern to the west, the castle gate area to the south, a
+shop marked 'Ron Company' to the east, and more shops to the north.
+
+# 9
+ronCompanyDesc: This store seems to be filled with all manner of
+miscellaneous merchandise and gobs of gaudy gadgets.  The shelves are
+lined with unrecognizable contraptions in all shapes and sizes.  Oddly,
+every one seems to be marked, 'Only $19.95!'
+
+# 10
+inTownDesc: I'm afraid there's not much to see here.  Except for the
+umbrella shop on the east side of the road, the street just runs north
+and south like any other north-south road.  Of course, you can see a
+magnificent palace far to the west, but you wouldn't be interested in
+that.
+
+# 11
+umbrellaShopDesc: This is a small store with racks of blue umbrellas,
+red umbrellas, green umbrellas, clear umbrellas, clearly blue umbrellas,
+and other items which appear to be mostly umbrellas.
+
+# 12
+charmShopDesc: As far as the shops in this town go, this is a pretty
+nice one.  The floor is covered with plush furs (doubtless from
+ferocious jungle beasts), a ceiling fan generates cooling currents, and
+light music is being piped in from somewhere.
+
+# 13
+uptownDesc: This is about as 'uptown' as it gets.  There's a McSlop
+restaurant to the east, and a '{store}' store to the west.  There is one more
+building to the north, which pretty much wraps it up for this town.
+
+# 14
+mcSlopDesc: You are currently in the favorite eatery in town (next to
+the tavern, of course).  Plastic tables and chairs adorn the room, many
+harboring paper cups, napkins, or boxes.  If you need to knock on wood,
+or metal for that matter, you are in the wrong place.
+
+# 15
+northEndDesc: The only building here, the 'Happy Hotel', is to the east.
+There is nothing interesting to the north; south lies the rest of this
+bustling metropolis.
+
+# 16
+hotelRoomDesc: Entering from the fire escape puts you in a small hotel
+room containing a large bed, a mirrored ceiling, and a bathroom with a
+shower.
+
+# 17
+edgeOfWorldDesc: Boy, if Christopher Columbus could only see this!
+After walking for a while you've stumbled across, well, the edge of the
+world!  No, really!  It just stops, and all is blackness underneath!
+You can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this part
+of the world.  The only way you can move is south.
+
+#----------------------------------------------------------------------
+# Grasslands
+#----------------------------------------------------------------------
+
+# 18
+grasslandsNearTownDesc: The terrain here is pretty flat and covered with
+short grasses.  There's really not much more that can be said for it,
+but I'm sure the grasses in question feel very strongly about the area.
+Anyway, you can either go back into town to the east, or head for the
+palace to the west.
+
+# 19
+grasslandsBreezeDesc: The terrain here is very identical to the terrain
+you just left, so there's really not much point in describing it, right?
+You do notice a slight breeze, though.
+
+# 20
+grasslandsWindDesc: The wind is stronger here, and seems to blow from
+the direction of the palace.  As you peer at it, the palace seems to
+waver a bit, and gives the impression that if you don't watch it like a
+hawk it will get up and go for a quick jaunt at the tavern or perhaps
+the Happy Hotel.
+
+# 21
+grasslandsNearPalaceDesc: A gale force wind whips at your body so hard
+you have to lean towards the palace to keep from being blown over like a
+beach umbrella.  The wind in your eyes makes the palace look almost
+transparent.
+
+# 22
+wizardsShackDesc: What you thought was a palace is actually, under
+closer inspection, a simple shack!  It is obviously a place of magic;
+besides that neat palace trick, you see rows of bottles, ingredients,
+and ancient books.  A glowing ball of light was in the middle of the
+room when you entered, but quickly ducked out of sight behind a
+bookcase.
+
+#----------------------------------------------------------------------
+# Forest and jungle
+#----------------------------------------------------------------------
+
+# 23
+edgeOfForestDesc: You could probably see the forest very well from here
+if all those darned trees weren't in the way.  There is a path through
+them to the south which may provide a better view.  North is ye olde
+run-down shack.
+
+# 24
+forestPathDesc: The trees rise tall and thick around you, blocking off
+both most of the sunlight and your view of that forest you keep hearing
+about.  The path curves from north to southeast.
+
+# 25
+forkInPathDesc: Sadly, it is a fact of life that you cannot avoid making
+decisions without locking yourself in a box for the majority of your
+life, which is in itself a rather major decision.  Currently, you must
+decide whether to go northwest, east, or south.
+
+# 26
+jungleVinesDesc: With vines hanging from and exotic plants growing under
+trees as big around as Dolly Parton's, er, hands, this section of the
+forest is more aptly described as 'jungle.'  The path, such as it is,
+heads north and southwest.
+
+# 27
+jungleNarrowDesc: The path seems to be growing smaller and less worn,
+while the sounds of jungle birds and other beasts grow louder and
+closer.  You can only go northeast or northwest.
+
+# 28
+deadEndDesc: The path comes to a dead end here, and it looks possible
+you will too.  As you blunder into this tiny clearing, the animals
+you've grown used to hearing freeze.  The only thing you hear is a
+dangerous hissing, and the only thing you see is the ten-foot-high
+serpent making it.
+
+# 29
+forestGloomDesc: The gloom deepens as you can no longer see the light at
+the end of the path.  You can still see well enough to know that the
+path bends from west to southeast.
+
+# 30
+pitDesc: You are in a six-foot deep pit lined with spikes, upon some of
+which you are rather uncomfortably impaled.  There seems to be no way
+out.
+
+# 31
+anotherForkDesc: The normal jungle sounds seem to be mixed with the
+booming of a drum, coming from the east.  The path also heads southeast,
+and back to the west.
+
+# 32
+villageDesc: In the middle of a large clearing is a bonfire, and around
+the perimeter is a circle of grass huts.  The trees between the huts are
+thick and tall, blocking off any movement but west.
+
+# 33
+thickJungleDesc: You're in the thickest part of the jungle now.  Ferns
+as big as trees surround trees that would give an Ewok vertigo.  There
+is a large pit of slowsand blocking your southern progress, but you can
+still go east or northwest.
+
+# 34
+persontrapDesc: Since 'mantrap' is a term used only by male chauvinist
+swine, we'd better call what you've fallen into a 'persontrap.'  More
+specifically, you're stuck (unhurt, though!) in a hole ten feet deep.
+
+# 35
+flowerPathDesc: There's a flower here bigger than Hans' beer gut;
+imagine what the bees must be like!  To the north is the pit of
+slowsand, bridged with the vine, and a small path runs west.
+
+# 36
+treeBaseDesc: Out of the gloom rises a gargantuan tree with a hollow,
+cave-like opening at the base.  You can't see far into the blackness of
+the tree cave, but the faint noises therein tell you you probably
+wouldn't want to anyway.  The bark is very rough and torn, as if a large
+beast had sharpened its claws there.  (Hint, hint.)  The cave is to the
+north, and the path goes off to the east.
+
+# 37
+inTreeDesc: After climbing up the rough bark, you come to rest on a limb
+as wide as a carriage seat.  There is another hole here, and through it
+you can see a green dragon snoozing lightly.  You can climb down the way
+you got up, or, if you so choose, jump through the hole into the
+dragon's den.
+
+# 38
+dragonsDenDesc: You find yourself lying on a soft bed of earth, leaves,
+and Posturpedic mattresses.  The cave is small but dark with smoke that
+hangs in the air like... well, like smoke.  Actually, you don't know
+this, but in a parallel dimension this area is industrial London and the
+air looks much the same.
+
+# 55
+grassyPathDesc: The ground here is very smooth and covered with soft
+green grass, as if a god had spaded the turf himself.  Probably some
+bungling fool fell in a trap and had to pray for help.  Anyway, you can
+now go northwest or east without fear of injury.
+
+#----------------------------------------------------------------------
+# Hills and mountains
+#----------------------------------------------------------------------
+
+# 39
+foothillsDesc: As you look out over the terrain, you see that it goes up
+and down and up and down and up and down, and you promptly fall over
+with dizziness.  Flatter ground can be found to the west, and paths
+between the hills also lead northeast and east.
+
+# 40
+hillsBelowCaveDesc: Standing among the hills at the base of a tall
+mountain range effectively blocks your view of the sun which, for some
+unknown reason, has slouched about in the eastern sky all day.  (Perhaps
+it has a hangover.)  Anyway, you can go back to the west or climb up a
+trail to a largish cave.
+
+# 41
+midHillsDesc: You're in the middle of the hills.  You can go north or
+southwest.
+
+# 42
+fissureDesc: You're in the hills, which are broken here by a steaming
+fissure at the base of a mountain.  You can't do anything with it,
+though, so don't get any ideas.  What you CAN do is go south or
+northeast.
+
+# 43
+cliffBaseDesc: A cliff face looms menacingly over you, as cliff faces
+often do when you stand too close.  Set into the cliff to the north is a
+small cave.  There's also a path to the west, heading towards town.
+
+# 44
+hotelBackDesc: As you round a heady knoll, you see to the west the back
+side of the Happy Hotel.  A fire escape would seem to provide easy
+access, unless of course it falls and crushes you like an eggshell.
+
+# 45
+caveEntranceDesc: The path leads to a large cave entrance, through which
+sounds of machinery and glimpses of odd contraptions and many little
+people reach your senses.  Looking up the mountain, you see a
+breathtaking peak tipped with ice like crystal.  You can go back down,
+or east into the cave (if the guards will let you!).
+
+# 46
+gnomeShaftDesc: You discover upon entering the gnomes' cave that it
+isn't really a cave at all, but more like a shaft twelve stories high,
+er, deep, I mean.  Sunlight slants in from the open top, lighting
+literally hundreds of little gnomes bustling about, running here or
+there, and working their contraptions.
+
+# 47
+volcanoDesc: Imagine... a pot of chili.  On a stove.  With you floating
+on, say, a meatball.  Make the pot out of blackened, rough volcanic
+rock.  Now turn the stove very high, so that the chili bubbles and
+hisses and steams like a demon with a hangover, and despite the mixed
+metaphor you have a very good likeness of your surroundings.
+
+# 48
+magmaDesc: You are swimming through magma.  You may have mistaken it for
+lava, but you see you can't call it lava until it actually spews out
+onto the surface.  Then it will be lava, but for now it is mere magma,
+and that is definitely what you are swimming through.  But, I digress.
+You can only swim to the west, or back up.
+
+# 49
+magmaWestDesc: The temperature seems to be growing cooler here, but not
+enough to keep you from growing warmer.  These environment suits are
+only good for so long, you know.  I suggest you swim west.
+
+# 50
+mountainTopDesc: From your vantage point on the icy top of the mountain,
+you feel that you are now the highest man in the world, and that nothing
+can reach you.  Until, of course, you notice in the distance a sort of
+metal ship sailing in a geosynchronous orbit.  You also notice an ice
+slide that will return you to the lower hills with ease.
+
+# 54
+caveDesc: Except for the crude paintings on the walls of stick figures
+engaged in exciting pursuit of wild beasts and other stick figures, the
+rough stone fireplace by the door, and the beer can pyramid in the back,
+this looks like a wholly unremarkable cave.  The aforementioned door is
+to the south, where you can see some (can you guess?) hills.
+
+#----------------------------------------------------------------------
+# Spaceship
+#----------------------------------------------------------------------
+
+# 51
+lockerDesc: As fate would have it, this is a sparsely equipped equipment
+locker.  As fate would also have it, there is just enough room for your
+whole body to fit inside, and still allow the door to close.  Appreciate
+it; you can't imagine how annoying it is when you have to leave an arm
+or leg outside!
+
+# 52
+corridorDesc: This is the north end of a short corridor.  From around
+the bend, you hear footsteps.  Luckily, there is a door to the west,
+opposite the transporter room.
+
+# 53
+transporterRoomDesc: This room is made of the same dull grey metal of
+which all movie spaceships are made.  For the sake of simplicity, let's
+call the direction towards the door west; this would put the quietly
+humming platform to the north.  A voice from nowhere is calling, 'Alert!
+Security to transporter room, el pronto!'
+
+#----------------------------------------------------------------------
 # Things
 #----------------------------------------------------------------------
+
+hotelNoVacancy: As you try to enter, the clerk informs you, 'Sorry, we
+have no vacancy.  Try again in an hour or two.'
 
 keyDesc: There's a skeleton key here - no pun intended.
 

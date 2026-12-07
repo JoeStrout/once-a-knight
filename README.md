@@ -18,7 +18,7 @@ I poured lots of time into programming this game, and writing all the descriptio
 
 This repository is that attempt.  The game is being rebuilt in [MiniScript](https://miniscript.org), keeping the original story, puzzles, and prose, on top of a small, general-purpose text adventure library.  The original Applesoft code never got as far as the ending; that part will be new.
 
-**Status:** early.  The library and parser are in place, and the game so far covers only the castle where you wake up.
+**Status:** early.  The library and parser are in place.  You can walk the whole map, but so far only the castle where you wake up has its things and puzzles.
 
 ## Playing
 
