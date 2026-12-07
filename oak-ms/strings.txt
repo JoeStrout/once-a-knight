@@ -465,6 +465,9 @@ skeletal form.
 guardSeesHands: The guard draws in his breath sharply when he sees your
 bony hands.
 
+guardSeesFlesh: The guard gasps in horror when he sees your zombielike
+flesh.
+
 guardKills: He curses at you.  "Say your prayers, you undead vermin!" he
 adds as he swings his polearm at your skull...
 
@@ -798,3 +801,87 @@ You finally roll to a stop in the grass near town.
 windDesc: You can't see the wind, of course, but you can see what it's
 doing: flattening the grass, whipping up dust, and threatening to carry
 off anything not nailed down.  Including you.
+
+#----------------------------------------------------------------------
+# The gnomes: the guards at the Cave Entrance (45), and Gnolan in the
+# Gnome Shaft (46)
+#----------------------------------------------------------------------
+
+# CHAR.DESC 19
+captainDesc: Standing rigidly in front of the cave mouth is a tall
+(three feet tall) gnome.  His bright red coat is adorned with shiny
+metal buttons, and a badge designating him a captain.  He wears a bulky
+gun.
+
+# CHAR.DESC 20
+gnomeGuardDesc: On the other side of the entrance is a gnome almost as
+tall as the first.  He doesn't wear the captain's insignia, but his coat
+is just as bright and his buttons as shiny.  He looks up at you, and
+puffs his chest out a bit more.
+
+# (new)
+guardsTalk: "Cave's closed to visitors," says the captain.  "Orders."
+The other guard nods vigorously.  Behind them, something in the cave
+goes whirr-clank-ding, and both their heads turn longingly toward the
+sound.
+
+# the original, with a hint (new) that the moment won't last
+guardsGetGadget: The guards' eyes light up at the device, and they begin
+babbling excitedly, turning it this way and that.  For the moment, they
+have eyes for nothing else.
+
+# (new)
+gnomesDesc: There must be hundreds of them, none taller than your belt,
+all in a tearing hurry: hauling buckets, turning cranks, shouting
+measurements up and down the shaft, and arguing over blueprints.
+
+# (new)
+gnomeContraptions: Contraptions line the walls of the shaft all the way
+up: wheels driving belts driving wheels, pipes that whistle, sparks that
+leap between copper balls, and a great many gauges whose needles are all
+in the red.  The gnomes seem pleased about that.
+
+# CHAR.DESC 21
+gnolanDesc: Gnolan is an average-looking gnome, which means he has
+reddish skin and sees eye to eye with your beltbuckle.  He is wearing
+practical working overalls and carries a staff topped with a shiny,
+whirling gizmo.  He smiles quickly and seems friendly, though perhaps
+somewhat busy today.
+
+# EFFECTS 11
+gnolanShoos: A gnome hustles up to you, wearing overalls and carrying a
+metal staff.  "I am sorry," he says, "but you'll have to leave.  Very
+busy today.  No time; come back tomorrow."  He turns to leave.
+
+# EFFECTS 12
+gnolanWizardSent: "Oh, the wizard sent you?" Gnolan asks.  "Well,
+that's different then!"  He listens attentively as you describe your
+plight.  "Regrow flesh!" he finally says.  "Unusual, but... yes, I think
+I can."
+
+# EFFECTS 13
+gnolanWorks: Gnolan signals an underling, who brings him a large bucket
+of thick paste.  This he applies generously to your bones.  Then he
+carefully hooks you up with two wires to an electrical device, and
+pulls a switch.  You feel prickly all over, and the pain becomes so
+great you pass out.  When you come to, some unknown amount of time
+later, your flesh and muscles are whole.
+
+# (new) sends you back to the wizard
+gnolanAfter: "Splendid, splendid!" says Gnolan, admiring his work.  "A
+bit raw, of course; you'll want some skin on that.  Off you go, now.
+The wizard will want to see how you turned out."
+
+# (new) leaving before Gnolan has helped you
+shaftWarning: You glance back toward the cave mouth.  Those guards won't
+play with their new gadget forever, and you doubt they'll let you in a
+second time.
+
+# EFFECTS 14: the wizard's note
+noteText: I've gone fission; but if you got your flesh and skin put on,
+you're now at zombie status.  The next step is resurrection; and
+there's a few little things I'll need for that.  Mainly, I need (1) 1
+pt. Healing Elixir, (2) 1 Heart of Ice, (3) 1 Flame 560 deg., (4) 1
+lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask Desire, (7) 3 drops Poison
+Saliva, and (8) Navel Lint from a Green Dragon.  Some substitution may
+be acceptabobble.

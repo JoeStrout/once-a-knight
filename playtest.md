@@ -49,9 +49,59 @@ when you speak; exits are unlisted by default (`salient = false`) and
 open themselves when you walk through them (`autoOpen`).  In the game:
 the trash, rat and shackles; Hans frees, talks and follows.
 
+From the second playtest:
+
+- [ ] `exit`, `leave` with no direction (Ron Company, Umbrella Shop,
+      Happy Hotel): "I don't understand that."  In a room with only
+      one obvious exit, take it; otherwise ask "Which way?"
+- [ ] `order fries` (McSlop): "I don't know the word "order"."  Make
+      ORDER a synonym for BUY.
+- [x] `speak to gnomes`: SPEAK TO already worked; the gnomes were
+      missing.  Now they're there (`tests/gnomes.cmds`).
+- [ ] `hide under bed` (Happy Hotel): no HIDE verb.  Worth having when
+      the hotel couple arrive; until then, "There's no room under there."
+- [ ] `give coin to evangelist`: "I don't know what coin you mean."
+      A singular "coin" or "gold piece" should mean 1 gold piece.
+      `give 2 coins to X` fails the same way.
+- [ ] `pay 1 gold to evangelist`, `donate 2 gold to evangelist`: "You
+      don't see any 1 gold here."  PAY and DONATE should take an amount
+      the way GIVE does.
+
+## Missing scenery
+
+Things a room's text mentions, which should be objects (`makeScenery`).
+
+- [ ] Guard Room: the locked steel door to the north (the Baroness is
+      behind it; the skeleton key doesn't fit), and the stools, coffee
+      tables and weapons rack.
+- [ ] Bathroom: the mirror, which should show your current state (bare
+      bones, skin and bones, and so on); also the sink, the missing
+      window and the stool.
+- [ ] North End of Town: "building" and "hotel" should find the hotel's
+      front door; "talk to clerk" there could repeat the no-vacancy line.
+- [ ] Happy Hotel: the bed, the mirrored ceiling, the bathroom and the
+      shower.
+- [ ] Cave (54): the paintings, the fireplace, the beer can pyramid.
+      Also its text calls the entrance a "door"; make it "entrance".
+
 ## Bugs
 
+- [ ] `x me`: "You see yourself.  The yourself contains:" and then
+      the inventory.  Describe the player instead (bones, flesh, what
+      you're wearing), the way the bathroom mirror should.
+- [ ] Base of a Cliff: the text names the cave (north) and the path
+      west, but not the way you came in (southwest, to the fissure).
+      Players tried `south` and `southeast`.  Mention it.
+
 ## Ideas
+
+- [ ] Nilrem's incantation should allow small typos ("footen on the
+      waza"): compare with `editDistance` from stringUtil.
+- [ ] Reveal Hans's name somehow (he says it when freed, or the guard
+      does), and from then on call him Hans in his room line.
+- [ ] Let the player tell Hans to wait, and to follow again.
+- [ ] Maybe hide the key in the robe's pocket, so you must look in the
+      robe to find it.  (Possibly too hard.)
 
 - [x] Hide the broach until you search for it.  The original hid it
       until you typed LOOK; instead, list a "pile of trash" in the

@@ -3,7 +3,8 @@
 # reachable by plain paths (the town, grasslands, hills, forest and
 # jungle), plus the hotel's front door (no vacancy), one-way paths, and
 # a path's answers to "open", "close" and "examine", and the gale near the
-# palace, which blows you back to town until you say the chant.
+# palace, which blows you back to town until you say the chant.  (The
+# gnome shaft, behind its guards, is in gnomes.cmds.)
 
 # first, the disguise the gate guard demands
 w
@@ -61,8 +62,8 @@ s
 e
 e
 u
+# the guards keep you out of the shaft (see gnomes.cmds)
 e
-w
 d
 w
 ne

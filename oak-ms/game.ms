@@ -4,7 +4,8 @@
 // (mid-1980s), now being finished in MiniScript.
 //
 // So far: the whole map (all 55 rooms) with its plain paths, the
-// castle's things, doors and puzzles, and the town's shops and people.
+// castle's things, doors and puzzles, the town's shops and people, the
+// wizard, and the gnomes.
 // The rest of the puzzles and characters are still to come; see the
 // design doc.
 
@@ -316,8 +317,13 @@ guard.addSpeech ["wizard", "magic"], """Wizard?""  The guard spits.  ""I don't h
 guard.tick = function
 	if Player.location != castleGate then return
 	if robe.worn and gauntlets.worn then return
-	// (TODO: once you have flesh, he gasps at that instead)
-	if not robe.worn then printWrap strings.guardSeesBones else printWrap strings.guardSeesHands
+	if gnolan.doneWorking then
+		printWrap strings.guardSeesFlesh
+	else if not robe.worn then
+		printWrap strings.guardSeesBones
+	else
+		printWrap strings.guardSeesHands
+	end if
 	die strings.guardKills
 end function
 addDaemon guard
@@ -593,18 +599,18 @@ wizard.addSpeech ["wind", "gale", "chant", "words", "magic words"], strings.wiza
 wizard.addSpeech ["ball", "light", "ball of light", "fred"],
   """Oh, that's Fred,"" says the wizard.  ""He's shy."""
 
-makeScenery "demon", ["little demon", "creature", "gruesome demon"],
-  strings.demonDesc, wizardsShack, "The demon hisses at you and clamps down harder on the beard.  The wizard doesn't seem to notice."
+demon = makeScenery("demon", ["little demon", "creature", "gruesome demon"],
+  strings.demonDesc, wizardsShack, "The demon hisses at you and clamps down harder on the beard.  The wizard doesn't seem to notice.")
 makeScenery "ball of light", ["ball", "light", "glowing ball", "fred"],
   "All you can see of it is a faint glow from behind a bookcase.", wizardsShack,
   "Every time you reach for it, it scoots farther behind the bookcase."
-makeScenery "bottles", ["bottle", "ingredients", "rows"],
-  strings.wizardBottles, wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those."""
-makeScenery "books", ["book", "ancient books"],
+bottles = makeScenery("bottles", ["bottle", "ingredients", "rows"],
+  strings.wizardBottles, wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those.""")
+books = makeScenery("books", ["book", "ancient books"],
   "Ancient books bound in leather, and in a few cases in something you'd rather not think about.  The titles are in no language you know.",
-  wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those."""
-makeScenery "bookcase", ["bookcases", "bookshelf", "bookshelves", "shelf", "shelves"],
-  strings.bookcaseDesc, wizardsShack, "It's full of books, and very heavy, and the wizard is watching."
+  wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those.""")
+bookcase = makeScenery("bookcase", ["bookcases", "bookshelf", "bookshelves", "shelf", "shelves"],
+  strings.bookcaseDesc, wizardsShack, "It's full of books, and very heavy, and the wizard is watching.")
 
 // The knight's token: the Baroness paid the wizard with it for her sleep
 // spell, and he uses it as a bookend.  Not listed; you spot it by
@@ -992,8 +998,7 @@ addExits fissure, {"s":midHills, "ne":cliffBase}
 addExits cliffBase, {"n":cave, "w":hotelBack, "sw":fissure}
 addExits hotelBack, {"e":cliffBase, "w":hotelRoom}
 addExits cave, {"s":cliffBase}
-addExits caveEntrance, {"e":gnomeShaft, "d":hillsBelowCave}
-addExits gnomeShaft, {"w":caveEntrance}
+addExits caveEntrance, {"d":hillsBelowCave}   // (E, past the guards, is below)
 addExits volcano, {"d":magma}
 addExits magma, {"w":magmaWest, "u":volcano}
 addExits magmaWest, {"e":magma, "w":fissure}
@@ -1004,6 +1009,261 @@ addExits mountainTop, {"d":midHills}
 addExits locker, {"e":corridor}
 addExits corridor, {"e":transporterRoom, "w":locker}
 addExits transporterRoom, {"w":corridor}
+
+//----------------------------------------------------------------------
+// The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but
+// can't resist a gadget: give them the Veg-O-Matic and they play with
+// it for two turns (the turn you give it and the next), then pocket it
+// and go back to their posts.  Inside, in the Gnome Shaft (46), Gnolan
+// is too busy for you until you mention the wizard; then he studies
+// your bones (once you take off the robe) and regrows your flesh.
+//----------------------------------------------------------------------
+
+captain = makePerson("captain", ["gnome captain", "guard captain",
+  "guards", "gnome guards", "gun", "badge"], strings.captainDesc, caveEntrance)
+captain.busy = 0   // turns into playing with the gadget (0: on guard)
+gnomeGuard = makePerson("gnome guard", ["gnome", "guard", "second gnome",
+  "second guard", "other guard", "other gnome"], strings.gnomeGuardDesc, caveEntrance)
+
+guardsContain = function(obj)
+	if not refEquals(obj, vegOMatic) then
+		printWrap "The guard looks at the " + obj.name + " with a very bored expression, and politely declines to accept."
+		return
+	end if
+	obj.moveTo captain
+	captain.busy = 1
+	printWrap strings.guardsGetGadget
+end function
+captain.contain = @guardsContain
+gnomeGuard.contain = @guardsContain
+
+guardsTalk = function(said=null)
+	if captain.busy then
+		printWrap "The guards don't even look up from the Veg-O-Matic."
+	else if vegOMatic.location == captain then
+		printWrap """Thanks again for the gadget,"" says the captain.  ""Still can't let you in, mind.  Orders."""
+	else
+		printWrap strings.guardsTalk
+	end if
+end function
+captain.talk = @guardsTalk
+gnomeGuard.talk = @guardsTalk
+
+for g in [captain, gnomeGuard]
+	g.addSpeech ["gnolan", "wizard", "flesh"],
+	  """Gnolan's busy,"" says the captain.  ""Gnolan's always busy.  Nobody goes in."""
+	g.addSpeech ["gadget", "gadgets", "contraption", "veg-o-matic", "vegomatic"],
+	  "The guards' eyes go a little misty.  ""We're not supposed to accept gifts,"" the captain says, in the tone of one who hopes very much to be offered one."
+	g.addSpeech ["gun", "guns"],
+	  """It's a disintegrator,"" says the captain proudly.  ""Or a can opener.  Depends which end."""
+end for
+
+captain.descInRoom = function
+	if not self.seen then
+		self.seen = true
+		return self.desc
+	end if
+	if self.busy then return "The gnome guards are huddled over the Veg-O-Matic, babbling excitedly."
+	return "The gnome captain stands guard at the cave mouth."
+end function
+gnomeGuard.descInRoom = function
+	if not self.seen then
+		self.seen = true
+		return self.desc
+	end if
+	if captain.busy then return null
+	return "The other gnome guard puffs out his chest at you."
+end function
+
+captain.tick = function
+	if not self.busy then return
+	self.busy += 1
+	if self.busy < 3 then return
+	self.busy = 0
+	if Player.location == caveEntrance then
+		printWrap "The gnomes pocket the device and they return to their posts."
+	end if
+end function
+addDaemon captain
+
+shaftWay = Exit.oneWay(caveEntrance, "e", gnomeShaft)
+shaftWay.altNames = ["cave", "shaft", "entrance", "cave mouth"]
+shaftWay.invoke = function
+	if not captain.busy then
+		printWrap "The gnome guards very politely beg you not to enter, lest they have to blow your head off."
+		return
+	end if
+	printWrap "The gnome guards are so interested in their new gadget that they fail to notice as you enter the cave."
+	print
+	scoring.awardOnce "gnomeGuards", 10, "getting past the gnome guards"
+	super.invoke
+end function
+
+// The gnomes of the shaft: a crowd, too busy to bother with you
+gnomes = makePerson("gnomes", ["gnome", "little gnomes", "workers",
+  "underlings"], strings.gnomesDesc, gnomeShaft)
+gnomes.a = ""
+gnomes.descInRoom = null
+gnomes.talk = function(said=null)
+	printWrap "The gnomes are far too busy to talk.  One hands you a wrench in passing, and another takes it back."
+end function
+gnomes.canGet = function
+	printWrap "They scatter out of reach like startled chickens, then go straight back to work."
+	return false
+end function
+makeScenery "contraptions", ["contraption", "machines", "machinery",
+  "devices", "gadgets"], strings.gnomeContraptions, gnomeShaft,
+  "A gnome slaps your hand away.  ""Don't touch!  That one's live."""
+
+// Gnolan, the inventor.  treatment counts his work on you, as the
+// original did: 0 not begun, 1-9 studying your bones (he waits while
+// you're wearing anything over them), 10 done.
+gnolan = makePerson("Gnolan", ["gnolan", "inventor", "staff", "gizmo"],
+  strings.gnolanDesc, null)
+gnolan.a = ""
+gnolan.seen = true      // he introduces himself when he hustles up
+gnolan.treatment = 0
+gnolan.shooed = 0       // how many times he's told you he's busy
+gnolan.doneWorking = function
+	return self.treatment >= 10
+end function
+
+gnolan.descInRoom = function
+	if self.treatment == 0 then return "Gnolan bustles about, looking very busy."
+	if self.doneWorking then return "Gnolan is admiring his handiwork (you)."
+	return "Gnolan is here, studying you."
+end function
+
+gnolan.talk = function(said=null)
+	if self.treatment == 0 then
+		printWrap """Very busy today,"" says Gnolan, without stopping.  ""Come back tomorrow."""
+	else if self.doneWorking then
+		printWrap strings.gnolanAfter
+	else
+		printWrap """Hold still,"" says Gnolan.  ""I'm thinking."""
+	end if
+end function
+
+gnolan.startTreatment = function
+	if self.doneWorking then
+		printWrap strings.gnolanAfter
+		return
+	else if self.treatment > 0 then
+		printWrap """Yes, yes, the wizard,"" says Gnolan.  ""Hold still."""
+		return
+	end if
+	self.treatment = 1
+	printWrap strings.gnolanWizardSent
+end function
+gnolan.addSpeech ["wizard", "wizards", "wizard sent me", "old man"], function
+	gnolan.startTreatment
+end function
+gnolan.addSpeech ["flesh", "body", "bones", "help"], function
+	if gnolan.treatment == 0 then return """Flesh?  No time, no time,"" says Gnolan.  ""Come back tomorrow."""
+	if gnolan.doneWorking then return strings.gnolanAfter
+	return """All in good time,"" says Gnolan, poking a rib."
+end function
+
+// Anything covering your bones gets in his way
+gnolan.inTheWay = function
+	for thing in [robe, skin, gauntlets]
+		if thing.worn then return thing
+	end for
+	return null
+end function
+
+gnolan.tick = function
+	if Player.location != gnomeShaft then return
+	if self.treatment == 0 then
+		if self.location != gnomeShaft then
+			self.moveTo gnomeShaft
+			printWrap strings.gnolanShoos
+		else
+			self.shooed += 1
+			if self.shooed % 3 == 0 then printWrap "Gnolan bustles past again.  ""Still here?  Very busy today.  Come back tomorrow."""
+		end if
+		return
+	end if
+	if self.doneWorking then return
+	cover = self.inTheWay
+	if cover == robe then
+		printWrap """Please disrobe, so I may study your bones for a moment."""
+		return
+	else if cover then
+		printWrap """Please take off the " + cover.name + ", so I may study your bones for a moment."""
+		return
+	end if
+	self.treatment += 1
+	if self.treatment == 2 then
+		printWrap "Gnolan asks that you permit him to study your bones for a moment."
+	else if self.treatment == 3 then
+		printWrap "Gnolan begins poking at your bones with a finger, and making notes on a pad."
+	else if self.treatment < 10 then
+		printWrap "Gnolan continues to make notes and poke at your bones."
+	else
+		printWrap "Finally, Gnolan sets to work.  " + strings.gnolanWorks
+		printWrap strings.gnolanAfter
+		scoring.awardOnce "flesh", 25, "getting your flesh back"
+		wizardLeaves
+	end if
+end function
+addDaemon gnolan
+
+// Leaving the shaft: the guards won't let you back in.  So once he's
+// begun, Gnolan won't let you go, and before that you're warned once.
+shaftExit = Exit.oneWay(gnomeShaft, "w", caveEntrance)
+shaftExit.altNames = ["out", "cave mouth", "entrance"]
+shaftExit.warned = false
+shaftExit.invoke = function
+	if gnolan.treatment > 0 and not gnolan.doneWorking then
+		printWrap "Gnolan catches you by the elbow.  ""Not yet, not yet!  I'm not finished with you."""
+		return
+	end if
+	if gnolan.treatment == 0 and not self.warned then
+		self.warned = true
+		printWrap strings.shaftWarning
+		return
+	end if
+	super.invoke
+end function
+
+// While Gnolan works, the wizard "goes fission" (and takes Nilrem and
+// the demon with him), leaving a note in the shack.
+wizardLeaves = function
+	for who in [wizard, nilrem, demon]
+		who.moveTo null
+	end for
+	note.moveTo wizardsShack
+	for thing in [bottles, books, statuette]
+		thing.noGetMsg = "You'd better not.  The wizard may be gone, but wizards have a way of noticing."
+	end for
+	bookcase.noGetMsg = "It's full of books, and very heavy."
+end function
+
+note = makeThing("note", ["paper", "list", "recipe"],
+  strings.noteText, null)
+note.handleCommand = function(cmd, pass)
+	if self.matches("read", cmd) then
+		self.describe
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+note.descInRoom = "A note lies in the middle of the floor, weighted down with a bottle."
+
+// The skin fits only once your flesh is back; then it's yours for good.
+skin.wearable = true
+skin.wear = function
+	if not gnolan.doneWorking then
+		printWrap "The skin just sort of hangs loosely on your frame, and doesn't fit well at all.  After all, you're just skin and bones!"
+		self.worn = true
+		return
+	end if
+	printWrap "The skin stretches over your flesh snugly, and closes permanently without a seam!"
+	self.moveTo null
+	Player.hasSkin = true
+end function
+Player.hasSkin = false
 
 //----------------------------------------------------------------------
 // The rat (a daemon: it acts after every turn)

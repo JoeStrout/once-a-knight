@@ -269,25 +269,25 @@ The game runs in three acts: escape as a skeleton, get rebuilt into a zombie, th
 - Clues: the cave entrance rings with machinery and odd contraptions. The guards turn down any other gift "with a very bored expression". Ron pitches the gadget.
 - Missing: why go to the cave at all. After the brain, the wizard should send you to his friend Gnolan, the gnome inventor in the mountain, and mention that the guards can't resist a gadget.
 - Trap: the guards play with the Veg-O-Matic for two turns, then pocket it, and Ron has only one. You can't get back into the shaft later either. Miss the window and the game is unwinnable.
-- Remake: the Veg-O-Matic is done, and the wizard now sends you to Gnolan and mentions the gadget-loving guards; no guards or cave block yet.
+- Remake: done. The captain and the second guard block the way east until you give either of them the Veg-O-Matic; anything else gets the bored refusal. The trap is kept (two turns, then they pocket it), but the gift's text now says "For the moment, they have eyes for nothing else." 10 points, once.
 
 **9. Regrow flesh (25 points).** In the Gnome Shaft, say anything with WIZARD in it (`SAY "THE WIZARD SENT ME"`). `REMOVE ROBE` when Gnolan asks, then wait about eight turns.
 
 - Clues: Gnolan's "Very busy today; come back tomorrow" repeats each turn until you name-drop. He asks plainly for the robe to come off.
 - Missing: the name to drop. The wizard should say "Tell Gnolan I sent you."
 - Side effects: the wizard and Nilrem leave the shack and the note appears there. Put the robe back on before the gate: the guard reacts to zombie flesh too.
-- Remake: not started.
+- Remake: done, with the original's text and turn count (about ten turns from the name-drop). Gnolan wants anything off your bones, robe, gauntlets or skin, and names it. Two traps softened: once he has begun, he won't let you leave until he's done; before that, your first try to leave warns you the guards won't let you back in. He finishes by sending you to the wizard. The wizard, Nilrem and the demon vanish, the note appears, and the shack's bottles, books and statuette are still not to be taken ("wizards have a way of noticing"). The gate guard now gasps at your flesh.
 
 **10. Put on skin.** At Skinz-R-Us, `BUY SKIN` (9), then `WEAR SKIN` once your flesh is back: "zombie status".
 
 - Clues: worn too early, the skin "hangs loosely on your frame... you're just skin and bones!"
 - Missing: a reason to buy it. This belongs in the wizard's plan too. (Done: he mentions skin after Gnolan.)
-- Remake: the skin can be bought; WEAR exists, but the skin isn't wearable yet.
+- Remake: done. Worn too early, it hangs loose (and Gnolan asks you to take it off); after your flesh is back it seals on for good and leaves your inventory.
 
 **11. Read the note.** Go back to the Wizard's Shack and `READ NOTE`: the wizard has "gone fission" and lists eight ingredients for the resurrection.
 
 - Missing: anything sending you back. Gnolan could finish with "Off you go; the wizard will want to see how you turned out."
-- Remake: not started.
+- Remake: done, with that line. READ NOTE (or examine it) gives the original's text.
 
 ### Act 3: the ingredients
 
@@ -394,8 +394,8 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **Nilrem's chant.** He walks to the palace only once; let him set out again when you return to the tavern.
 - [x] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
 - [x] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
-- [ ] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
-- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic; leaving the shaft before your flesh is done; the one prayer; a budget with 2 gold to spare.
+- [x] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
+- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins); the one prayer; a budget with 2 gold to spare.
 - [ ] **The ember as the flame.** Nothing says the ember can stand in for "Flame 560 deg."
 - [ ] **The umbrella flight.** Only the "beach umbrella" line in room 21 hints at it.
 - [ ] **The serpent.** No warning before entering the Dead End.

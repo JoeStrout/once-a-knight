@@ -211,7 +211,8 @@ buying, the -R-Us store's rotation, the bartender, Nilrem's walk to the
 palace and his chant, which calms the gale at 21 for one turn, Ron, Ian,
 the proprietor, the evangelist's hints, and Buff.  Score, with the
 original's awards so far: Hans out of the castle (5), the gate (15),
-the wizard (8, once, fixing the original's repeat).  Wearing; the gate
+the wizard (8, once, fixing the original's repeat), the brain (12),
+the gnome guards (10), your flesh (25).  Wearing; the gate
 guard (wear the robe and gauntlets or die); death; save, restore and
 restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
 `say` (`tests/talk.cmds`); the guard and the bartender have topics
@@ -219,19 +220,24 @@ restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
 The wizard (`tests/wizard.cmds`): lays out the plan a step at a time
 (brain, then Gnolan, then skin), takes the brain (12 points), and
 answers topics.  Nilrem's round trip: ten turns at the wizard's, then
-back to the tavern, and he sets out again next time you're there.  The map and town tests start by
-fetching the disguise.
+back to the tavern, and he sets out again next time you're there.
+The gnomes (`tests/gnomes.cmds`): the guards take the Veg-O-Matic and
+let you by for two turns; Gnolan, told the wizard sent you, regrows
+your flesh (the wizard and Nilrem then vanish and the note appears);
+the skin fits only after that; the gate guard reacts to flesh.  The
+map and town tests start by fetching the disguise.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
-townspeople need topics too; the gnome guards and Gnolan; the skin (fits only once
-your flesh is back); the hotel couple (Desire);
+townspeople need topics too; the open items in `playtest.md`; the
+hotel couple (Desire);
 asking "which do you mean?" for ambiguous non-door names; then the rest
 of the game, per the design doc: puzzles, characters and things, region
 by region.
 
 Map notes: `game.ms` wires the exits exactly as `ROOM.INFO` has them
-(checked mechanically), except three left for their puzzles: 29 SE into
+(checked mechanically), except the gnome shaft's (45 E is guarded;
+see `shaftWay`) and three left for their puzzles: 29 SE into
 the spike pit (30) and 33 E into the persontrap (34), which have no way
 out, and the transporter platform (53 N).  So for now the jungle beyond
 the pit (31-38, 55), the volcano (47-49), the mountain top (50) and the

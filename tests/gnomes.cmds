@@ -1,0 +1,114 @@
+# game: game.ms
+# The gnomes: the guards at the cave mouth, who take only a gadget and
+# play with it for just two turns; Gnolan, who is too busy until you
+# mention the wizard, then regrows your flesh once you take off what
+# covers your bones; the skin, which fits only after that; the gate
+# guard's horror at zombie flesh; and the wizard's note.
+
+search trash
+get broach
+# the disguise, and something to offer the guards
+w
+w
+wear robe
+get key
+get toothbrush
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+n
+w
+sell broach
+e
+e
+buy veg-o-matic
+w
+n
+n
+# Charmz, Brainz, then Skinz
+w
+e
+w
+e
+w
+buy skin
+# too early: it hangs loose
+wear skin
+e
+s
+s
+s
+e
+e
+u
+x captain
+x gnome
+talk to captain
+ask captain about gnolan
+e
+give toothbrush to captain
+# miss the window: the guards pocket the gadget
+save window
+give veg-o-matic to gnome
+look
+e
+restore window
+give veg-o-matic to captain
+e
+x gnolan
+talk to gnolan
+x gnomes
+talk to gnomes
+x contraptions
+# leaving before he helps you: warned once
+w
+say the wizard sent me
+w
+z
+remove robe
+z
+remove skin
+remove gauntlets
+z
+z
+z
+z
+z
+z
+z
+score
+wear skin
+i
+talk to gnolan
+ask gnolan about wizard
+# the gate guard and zombie flesh
+save flesh
+w
+d
+w
+w
+restore
+wear robe
+wear gauntlets
+w
+e
+d
+w
+w
+# through town to the wizard's
+n
+n
+w
+w
+w
+w
+say "Frippin on the jim jam. Footen on the wazza."
+w
+look
+read note
+get statuette
