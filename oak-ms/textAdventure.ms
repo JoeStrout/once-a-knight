@@ -1422,7 +1422,8 @@ Player.converse = function(said)
 	end for
 end function
 
-// "ask X about Y", "ask about Y" (with one character here), "ask X".
+// "ask X about Y", "ask about Y" (with one character here), "ask X",
+// "ask X Y" (when X names someone and "X Y" doesn't).
 Player.ask = function(rest)
 	rest = rest.trim
 	whoStr = rest
@@ -1438,6 +1439,17 @@ Player.ask = function(rest)
 		end if
 	end if
 	if topic != null then topic = topic.trim
+	if whoStr and topic == null and not self.findObj(whoStr) then
+		// "ask guard his name": the longest start that names someone
+		words = whoStr.split
+		for i in range(words.len - 1, 1, -1)
+			if words.len < 2 then break
+			if not self.findObj(words[:i].join) then continue
+			whoStr = words[:i].join
+			topic = words[i:].join
+			break
+		end for
+	end if
 	if whoStr then
 		who = self.findObj(whoStr)
 		if not who then

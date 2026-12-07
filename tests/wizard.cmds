@@ -1,0 +1,82 @@
+# game: game.ms
+# The wizard, who lays out the plan one step at a time (a brain, then
+# Gnolan, then skin), and Nilrem's round trip: ten turns at the
+# wizard's, then back to the tavern, where he sets out again.
+
+search trash
+get broach
+# the disguise the gate guard demands
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+n
+w
+sell broach to bartender
+# the -R-Us store: charms now; step out and back for brains
+e
+n
+n
+w
+e
+w
+buy brain
+# Nilrem left the tavern four turns after we came in; meet him at the gale
+e
+s
+w
+w
+w
+w
+wait
+wait
+wait
+say "Frippin on the jim jam"
+say "Footen on the wazza"
+w
+# the wizard
+hello
+talk to wizard
+x demon
+get demon
+ask wizard about gnolan
+ask wizard about the palace
+ask about wind
+ask about fred
+x bookcase
+x statuette
+get bookend
+ask wizard about the statuette
+give key to wizard
+give brain to wizard
+talk to wizard
+talk to wizard
+ask wizard about brain
+x horse
+score
+# Nilrem has gone home; follow him to the tavern, where he sets out again
+wait
+wait
+wait
+wait
+e
+e
+e
+e
+e
+s
+w
+wait
+wait
+wait
+wait
+wait
+wait

@@ -302,11 +302,14 @@ addDaemon hans
 // hood) and the gauntlets to get past.
 //----------------------------------------------------------------------
 
-guard = makeThing("guard", ["surly guard", "polearm"], strings.guardDesc, castleGate, Character)
+guard = makeThing("guard", ["surly guard", "polearm", "cliff"], strings.guardDesc, castleGate, Character)
 guard.talk = function(said=null)
 	printWrap strings.guardTalk
 end function
 guard.addSpeech ["castle", "dungeon"], strings.guardCastle
+guard.addSpeech ["pay", "back pay", "wages", "money", "job", "work"], strings.guardPay
+guard.addSpeech ["baron", "baroness", "orders"], strings.guardBaron
+guard.addSpeech ["name"], "'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'"
 guard.addSpeech ["skeleton", "skeletons", "bones", "bone", "undead"], strings.guardSkeletons
 guard.addSpeech ["town", "tavern"], "'Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you.'"
 guard.addSpeech ["wizard", "magic"], "'Wizard?'  The guard spits.  'I don't hold with magic.  Ask in the tavern.'"
@@ -382,6 +385,8 @@ bartender.addSpeech ["wizard", "wizards", "magic"], [strings.barWizard1, strings
 bartender.addSpeech ["palace"], strings.barPalace
 bartender.addSpeech ["wind", "gale"], strings.barWind
 bartender.addSpeech ["castle"], strings.barCastle
+bartender.addSpeech ["baron", "baroness", "daughter"], strings.barBaron
+bartender.addSpeech ["guard", "cliff"], "'Oh, that's Cliff,' says the bartender.  'He just keeps showing up for work.'"
 bartender.addSpeech ["beer", "ale", "drink"], "'Best beer in town,' says the bartender.  'Only beer in town, come to that.  One gold piece.'"
 bartender.addSpeech ["nilrem", "magician", "young man"], function
 	if nilrem.location == tavern then return strings.barNilremHere
@@ -425,11 +430,14 @@ end function
 
 // Nilrem, the young magician, sets off for the palace a few turns
 // after you first see him in the tavern.  Along the way, he stops at
-// the gale and chants the words that calm it.
+// the gale and chants the words that calm it.  He spends ten turns at
+// the wizard's, then walks back to the tavern, and the next time you
+// find him there he sets off again (so you can't miss the chant for
+// good).
 nilrem = makePerson("Nilrem", ["nilrem", "magician", "young man", "man",
   "show-off"], strings.nilremDescTavern, tavern)
 nilrem.a = ""
-nilrem.timer = 0   // turns since you first saw him; 0 until then
+nilrem.timer = 0   // turns into his trip (0: in the tavern, waiting for you)
 nilrem.desc = function
 	if self.location == tavern then return strings.nilremDescTavern
 	if self.location == wizardsShack then return strings.nilremDescShack
@@ -448,6 +456,8 @@ nilrem.talk = function(said=null)
 		printWrap strings.nilremTalkTavern
 	else if self.location == wizardsShack then
 		printWrap "Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'"
+	else if self.timer > self.homeward then
+		printWrap strings.nilremTalkReturning
 	else
 		printWrap strings.nilremTalkWalking
 	end if
@@ -463,7 +473,24 @@ nilrem.route = [
   [9, grasslandsWind, "Nilrem continues to head west."],
   [10, grasslandsNearPalace, "Nilrem continues to head west."],
   [14, wizardsShack, "Nilrem disappears into the palace.",
-    "Nilrem strolls in, looking pleased with himself."]]
+    "Nilrem strolls in, looking pleased with himself."],
+  // ten turns later, back to the tavern
+  [24, grasslandsNearPalace, "Nilrem stretches, says, 'Well, the ladies won't impress themselves,' and heads out the door.",
+    "Nilrem comes out of the palace and lets the wind blow him east, toward town."],
+  [25, grasslandsWind, "Nilrem lets the wind carry him east.",
+    "Nilrem comes along from the west, heading for town."],
+  [26, grasslandsBreeze, "Nilrem strolls off east, toward town.",
+    "Nilrem comes along from the west, heading for town."],
+  [27, grasslandsNearTown, "Nilrem strolls off east, toward town.",
+    "Nilrem comes along from the west, heading for town."],
+  [28, inTown, "Nilrem heads east, into town.",
+    "Nilrem comes in from the grasslands and heads south."],
+  [29, southEnd, "Nilrem saunters off to the south.",
+    "Nilrem saunters in from the north."],
+  [30, tavern, "Nilrem goes into the tavern.",
+    "Nilrem strolls in and makes straight for the ladies' table."]]
+nilrem.homeward = 23   // after this turn of his trip, he's heading home
+nilrem.tripLength = 30 // back in the tavern
 nilrem.chants = {
   11: "Nilrem pauses, as if thinking.",
   12: "He begins to chant: 'Frippin on the jim jam.'",
@@ -473,7 +500,7 @@ nilrem.tick = function
 	if self.timer == 0 then
 		if Player.location != tavern or self.location != tavern then return
 	end if
-	if self.timer > 15 then return
+	if self.location == null then return
 	self.timer += 1
 	for step in self.route
 		if step[0] != self.timer then continue
@@ -484,8 +511,113 @@ nilrem.tick = function
 	if self.chants.hasIndex(self.timer) and Player.location == self.location then
 		printWrap self.chants[self.timer]
 	end if
+	if self.timer >= self.tripLength then self.timer = 0
 end function
 addDaemon nilrem
+
+//----------------------------------------------------------------------
+// The wizard (22): absent-minded, with a demon on his beard.  He lays
+// out the plan one step at a time: a brain first, then Gnolan for
+// flesh, then skin.
+//----------------------------------------------------------------------
+
+wizard = makePerson("wizard", ["old man", "mage", "sorcerer"],
+  strings.wizardDesc, wizardsShack)
+wizard.buys = true
+wizard.noticed = false    // has he noticed you yet?
+wizard.brainDone = false  // has he given you your new brain?
+wizard.planStep = 0       // which part of the plan he tells you next
+
+// What he tells you to do next.
+wizard.plan = function
+	if not self.brainDone then return strings.wizardPlanBrain
+	steps = [strings.wizardPlanGnolan, strings.wizardPlanSkin]
+	s = steps[self.planStep % steps.len]
+	self.planStep += 1
+	return s
+end function
+
+wizard.talk = function(said=null)
+	if said != null then
+		words = plainWords(said).split
+		if words.indexOf("hello") != null or words.indexOf("hi") != null then
+			printWrap "The wizard replies, 'Yes, isn't it?'"
+			if self.noticed then return
+		end if
+	end if
+	if not self.noticed then
+		self.noticed = true
+		printWrap strings.wizardNotices
+	end if
+	printWrap self.plan
+end function
+
+wizard.contain = function(obj)
+	if not refEquals(obj, brain) then
+		printWrap "The wizard peers at the " + obj.name + ", murmurs 'Fascinating,' and hands it back."
+		return
+	end if
+	obj.moveTo null
+	self.brainDone = true
+	self.noticed = true
+	self.planStep = 0
+	printWrap strings.wizardTakesBrain
+	printWrap strings.wizardAfterBrain
+	printWrap self.plan
+	scoring.awardOnce "brain", 12, "getting a new brain"
+end function
+
+wizard.addSpeech ["brain", "brains"], function
+	if not wizard.brainDone then return strings.wizardPlanBrain
+	return "'How's the new brain?' asks the wizard.  'They take a little breaking in.  Don't think anything too heavy for a week or so.'"
+end function
+wizard.addSpeech ["gnolan", "gnome", "gnomes", "flesh", "cave", "caves",
+  "hills", "mountain", "guards", "gadget", "gadgets"], function
+	if not wizard.brainDone then return strings.wizardNotYet
+	return strings.wizardPlanGnolan
+end function
+wizard.addSpeech ["skin"], function
+	if not wizard.brainDone then return strings.wizardNotYet
+	return strings.wizardPlanSkin
+end function
+wizard.addSpeech ["body", "help", "plan", "resurrection", "alive", "life",
+  "skeleton", "bones"], function
+	return wizard.plan
+end function
+wizard.addSpeech ["demon", "creature", "beard"],
+  "'What demon?' asks the wizard, batting absently at the creature gnawing on his beard."
+wizard.addSpeech ["palace", "shack"], strings.wizardPalace
+wizard.addSpeech ["nilrem", "boy", "apprentice"],
+  "'Nilrem?  Promising boy,' says the wizard.  'Talks too much.  Comes out here to sweep up, and has never once swept.'"
+wizard.addSpeech ["wind", "gale", "chant", "words", "magic words"], strings.wizardWind
+wizard.addSpeech ["ball", "light", "ball of light", "fred"],
+  "'Oh, that's Fred,' says the wizard.  'He's shy.'"
+
+makeScenery "demon", ["little demon", "creature", "gruesome demon"],
+  strings.demonDesc, wizardsShack, "The demon hisses at you and clamps down harder on the beard.  The wizard doesn't seem to notice."
+makeScenery "ball of light", ["ball", "light", "glowing ball", "fred"],
+  "All you can see of it is a faint glow from behind a bookcase.", wizardsShack,
+  "Every time you reach for it, it scoots farther behind the bookcase."
+makeScenery "bottles", ["bottle", "ingredients", "rows"],
+  strings.wizardBottles, wizardsShack, "'Ah-ah,' says the wizard, without looking.  'Not those.'"
+makeScenery "books", ["book", "ancient books"],
+  "Ancient books bound in leather, and in a few cases in something you'd rather not think about.  The titles are in no language you know.",
+  wizardsShack, "'Ah-ah,' says the wizard, without looking.  'Not those.'"
+makeScenery "bookcase", ["bookcases", "bookshelf", "bookshelves", "shelf", "shelves"],
+  strings.bookcaseDesc, wizardsShack, "It's full of books, and very heavy, and the wizard is watching."
+
+// The knight's token: the Baroness paid the wizard with it for her sleep
+// spell, and he uses it as a bookend.  Not listed; you spot it by
+// examining the bookcase.
+statuette = makeScenery("statuette", ["bronze statuette", "horse", "warhorse",
+  "bookend", "bronze horse", "figurine", "token"], "", wizardsShack,
+  "'Ah-ah,' says the wizard, without looking.  'That's my bookend.'")
+statuette.desc = function
+	if wizard.brainDone then return strings.statuetteDesc + "  " + strings.statuetteRecall
+	return strings.statuetteDesc + "  " + strings.statuetteNoRecall
+end function
+wizard.addSpeech ["statuette", "bookend", "horse", "token"],
+  "'My bookend?  Lovely, isn't it?' says the wizard.  'Somebody gave it to me.  Or I gave it to somebody.  One of those.'"
 
 // Ron Company (9)
 

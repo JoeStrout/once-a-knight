@@ -132,8 +132,9 @@ What do you want to ask the guard about?
 
 >
 ask guard about the castle
-'Castle's closed,' says the guard.  'Has been for fifty years.  Nobody goes in,
-and nothing comes out.'  He squints past you at the gate.  'Nothing.'
+'Castle's closed,' says the guard.  'Has been since the old Baron passed on,
+thirty years back.  Nobody goes in, and nothing comes out.'  He squints past
+you at the gate.  'Nothing.'
 
 >
 ask about skeletons
@@ -154,6 +155,31 @@ you.'
 say "Guard, what's for lunch?"
 You say, "Guard, what's for lunch?"
 The guard grunts, and goes back to watching the road.
+
+>
+ask guard about the baron
+'The old Baron hired me,' says Cliff.  'Never fired me, either.  Then he died,
+and the young Baroness went off somewhere, and nobody's said a word to me
+since.'  He straightens up.  'So I keep the gate.'
+
+>
+ask cliff about his pay
+'Thirty years I've stood this gate,' says Cliff, 'and not one gold piece since
+the old Baron passed.  It's all written down, mind.'  He pats a pocket.  'When
+the Baroness comes back, I'll collect every penny.'
+
+>
+say "Cliff, how long have you worked here?"
+You say, "Cliff, how long have you worked here?"
+The guard grunts, and goes back to watching the road.
+
+>
+ask guard his name
+'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'
+
+>
+ask guard about his name
+'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'
 
 >
 say hello
@@ -235,6 +261,23 @@ ask barkeep about palace
 'That's the wizard's palace,' says the bartender proudly.  'Finest building for
 a hundred miles.  Never been inside, mind.  Nobody gets near it but his own
 people, on account of the wind.'
+
+>
+ask bartender about the guard
+'Oh, that's Cliff,' says the bartender.  'He just keeps showing up for work.'
+
+>
+ask bartender about the castle
+'Nobody's lived in that castle for thirty years,' says the bartender, 'not
+since the old Baron died and the young Baroness went missing.  Nobody sensible
+goes near it.'
+
+>
+ask bartender about the baroness
+'The old Baron was a hard man,' says the bartender.  'Died thirty years back,
+and his daughter, the young Baroness, vanished the same year.  Some say she ran
+off.  Some say she never left.'  He shrugs.  'Some say a lot of things, in
+here.'
 
 >
 say "I'd like a beer"

@@ -271,6 +271,11 @@ shack!  It is obviously a place of magic; besides that neat palace trick, you
 see rows of bottles, ingredients, and ancient books.  A glowing ball of light
 was in the middle of the room when you entered, but quickly ducked out of sight
 behind a bookcase.
+A white-bearded old man is batting at a gruesome little demon clinging to his
+blue robes.  The creature seems to be trying to eat the tip of his beard; you
+can understand how that could be distracting.  The wizard has an absent air
+about him, giving the impression that if you said 'Hello' his reply would be,
+'Yes, isn't it?'
 Nilrem is here.
 [Your score just went up by 8 points.]
 
@@ -291,22 +296,27 @@ getting past the gale to the wizard.
 >
 e
 Grasslands Near Palace
+Nilrem comes out of the palace and lets the wind blow him east, toward town.
 
 >
 e
 Grasslands
+Nilrem comes along from the west, heading for town.
 
 >
 e
 Grasslands
+Nilrem comes along from the west, heading for town.
 
 >
 e
 Grasslands Near Town
+Nilrem comes along from the west, heading for town.
 
 >
 e
 In Town
+Nilrem comes in from the grasslands and heads south.
 
 >
 e
@@ -569,6 +579,7 @@ Tavern
 The bartender is here.
 There are two shot glasses here, like the kind often found lying around
 taverns.
+The young magician is still showing off for the ladies.
 
 >
 buy beer from bartender
@@ -589,6 +600,8 @@ mug.
 >
 get glasses
 You get two shot glasses.
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.
 
 >
 get beer

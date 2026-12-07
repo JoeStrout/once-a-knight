@@ -21,8 +21,8 @@ is wry and jokey, Infocom-style.
 - `run_tests.sh`, `tests/*.cmds`, `tests/*.expected` -- walkthrough tests.
 - `reference/Once a Knight — Design Doc.md` -- map, characters, objects,
   puzzles with solutions, original engine notes, gaps.  Start here for
-  anything about game content.  (Also on claude.ai:
-  https://claude.ai/artifact/7pRPtrbP9QKMeDwSZ6MBHK)
+  anything about game content.  This file is the only copy: keep it
+  up to date in the same change as the code it describes.
 - `reference/Applesoft-source/` -- the original disk files.  `PARSER9.TXT`
   is the main program as text (CR line endings, some high-bit chars).
   `*.INFO` are the room/object/character tables; `*.DESC` and `EFFECTS`
@@ -173,6 +173,11 @@ is wry and jokey, Infocom-style.
   (exit descriptions, brief replies) can stay in `game.ms`.
 - Text that varies gets one entry per variant (`hansDescChained`,
   `hansDescFree`), chosen in code.
+- Keep new text consistent with the design doc's Backstory and The
+  ending sections: the old Baron, his daughter (the Baroness, asleep
+  behind the steel door), the castle empty for 30 years as far as the
+  town knows, Cliff the gate guard.  The townspeople believe the
+  palace is real and the wizard lives in it.
 
 ## MiniScript notes
 
@@ -207,12 +212,16 @@ the wizard (8, once, fixing the original's repeat).  Wearing; the gate
 guard (wear the robe and gauntlets or die); death; save, restore and
 restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
 `say` (`tests/talk.cmds`); the guard and the bartender have topics
-(the bartender's gossip about the wizard is the first goal clue).  The map and town tests start by
+(the bartender's gossip about the wizard is the first goal clue).
+The wizard (`tests/wizard.cmds`): lays out the plan a step at a time
+(brain, then Gnolan, then skin), takes the brain (12 points), and
+answers topics.  Nilrem's round trip: ten turns at the wizard's, then
+back to the tavern, and he sets out again next time you're there.  The map and town tests start by
 fetching the disguise.
 
-Next: the clue gaps in the design doc's "Missing clues" checklist
-(starting with the wizard as quest-giver), mostly as topics for the
-characters (`addSpeech`); the rest of the townspeople need topics too; the skin (fits only once
+Next: the rest of the design doc's "Missing clues" checklist, mostly
+as topics for the characters (`addSpeech`); the rest of the
+townspeople need topics too; the gnome guards and Gnolan; the skin (fits only once
 your flesh is back); the hotel couple (Desire);
 asking "which do you mean?" for ambiguous non-door names; then the rest
 of the game, per the design doc: puzzles, characters and things, region

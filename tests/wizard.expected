@@ -1,0 +1,474 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+search trash
+You find a broach!
+
+>
+get broach
+You get a broach.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked 'comfort station.'
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+[Your score just went up by 15 points.]
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked 'Ron
+Company' to the east, and more shops to the north.
+
+>
+w
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+'Bartender' by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
+
+>
+sell broach to bartender
+'Good deal,' says the bartender, handing you 45 gold pieces for it.
+
+>
+e
+South End of Town
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+n
+In Town
+This is about as 'uptown' as it gets.  There's a McSlop restaurant to the east,
+and a 'Charmz-R-Us' store to the west.  There is one more building to the
+north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  'ZEUS!' he cries.  'Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!'
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  'You, Brother!' he cries.  'You can spare a coin or two, to save my
+life!'
+
+>
+w
+Charmz-R-Us
+As far as the shops in this town go, this is a pretty nice one.  The floor is
+covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
+generates cooling currents, and light music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a mustache, and a few
+strands of hair combed over a bald spot.  He seems to be continually washing
+his hands in the air, as if there was something very bad on them, and the wide
+smile is apparently etched on his face.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, 'All charms backed by our Satisfaction Guarantee!'
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Brainz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of brains in all shapes and sizes.  A sign
+proudly states, 'All brains backed by our Satisfaction Guarantee!'
+
+>
+buy brain
+'Good deal,' the proprietor says, taking your money.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+w
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+
+>
+w
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Grasslands Near Palace
+A gale force wind whips at your body so hard you have to lean towards the
+palace to keep from being blown over like a beach umbrella.  The wind in your
+eyes makes the palace look almost transparent.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+say "Frippin on the jim jam"
+You say, "Frippin on the jim jam"
+You feel power bubbling forth as you form the words...
+
+>
+say "Footen on the wazza"
+You say, "Footen on the wazza"
+Suddenly, the air is calm!
+
+>
+w
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+A white-bearded old man is batting at a gruesome little demon clinging to his
+blue robes.  The creature seems to be trying to eat the tip of his beard; you
+can understand how that could be distracting.  The wizard has an absent air
+about him, giving the impression that if you said 'Hello' his reply would be,
+'Yes, isn't it?'
+Nilrem is here.
+[Your score just went up by 8 points.]
+
+>
+hello
+You say, "hello"
+The wizard replies, 'Yes, isn't it?'
+Then his eyes focus on you, and his eyebrows climb halfway up his forehead.
+'Oh!  A visitor.  A rather bony one.'
+'You'll be wanting your body back, I expect,' says the wizard, swatting at the
+demon.  'They always do.  Well, it can be done, but not all at once, and I
+can't do a thing with someone thinking through an empty skull.  How are you
+thinking, come to that?  Never mind.  Bring me a brain.  The -R-Us store in
+town has them, when it's in the mood.'
+Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'
+
+>
+talk to wizard
+'You'll be wanting your body back, I expect,' says the wizard, swatting at the
+demon.  'They always do.  Well, it can be done, but not all at once, and I
+can't do a thing with someone thinking through an empty skull.  How are you
+thinking, come to that?  Never mind.  Bring me a brain.  The -R-Us store in
+town has them, when it's in the mood.'
+
+>
+x demon
+The demon is about the size of a cat, and twice as ugly.  It clings to the
+wizard's robes with all four claws and gnaws steadily on the tip of his beard.
+It gives you a look that says, 'Get your own.'
+Nilrem stretches, says, 'Well, the ladies won't impress themselves,' and heads
+out the door.
+
+>
+get demon
+The demon hisses at you and clamps down harder on the beard.  The wizard
+doesn't seem to notice.
+
+>
+ask wizard about gnolan
+'One thing at a time,' says the wizard.  'Brain first.  I'd forget my own head
+if it weren't...'  He pats his head to make sure.  'Yes.  Brain first.'
+
+>
+ask wizard about the palace
+'Do you like it?  The palace, I mean,' says the wizard.  'Keeps the tax
+collectors off.  And the riffraff.'  He looks you over.  'Mostly.'
+
+>
+ask about wind
+'Frippin on the jim jam, footen on the wazza,' says the wizard.  'Everyone
+knows that.'  He frowns.  'Oh dear.  I suppose they don't, do they?  That's
+rather the point.'
+
+>
+ask about fred
+'Oh, that's Fred,' says the wizard.  'He's shy.'
+
+>
+x bookcase
+The bookcase sags under the weight of ancient books.  At one end, holding them
+upright, is a small bronze statuette of a horse.
+
+>
+x statuette
+It's a bronze warhorse, rearing, about a foot high, and heavy enough to hold up
+a shelf of spellbooks.  It's worn smooth in places, as if someone held it
+often.  Something about it tugs at you, but there's nothing in your skull to
+remember with.
+
+>
+get bookend
+'Ah-ah,' says the wizard, without looking.  'That's my bookend.'
+
+>
+ask wizard about the statuette
+'My bookend?  Lovely, isn't it?' says the wizard.  'Somebody gave it to me.  Or
+I gave it to somebody.  One of those.'
+
+>
+give key to wizard
+The wizard peers at the key, murmurs 'Fascinating,' and hands it back.
+
+>
+give brain to wizard
+The wizard takes the brain, examines it critically, and finally nods in
+satisfaction.  A word and gesture sends you into blackness, and when you wake
+up, you have a new brain!
+'There,' says the wizard, as you blink yourself awake.  'Much better.  Now you
+can worry properly.'
+'Now, flesh,' says the wizard, tugging his beard out of the demon's mouth.
+'Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+post.  He's a gnome, an inventor, in the caves up in the hills east of the
+castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does.'
+[Your score just went up by 12 points.]
+
+>
+talk to wizard
+'And skin!' the wizard adds, as though it has only just occurred to him.
+'Flesh on its own is a bit... raw.  You'll want skin over it.  The -R-Us store
+does skin too, some days.  Now, where was I?'
+
+>
+talk to wizard
+'Now, flesh,' says the wizard, tugging his beard out of the demon's mouth.
+'Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+post.  He's a gnome, an inventor, in the caves up in the hills east of the
+castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does.'
+
+>
+ask wizard about brain
+'How's the new brain?' asks the wizard.  'They take a little breaking in.
+Don't think anything too heavy for a week or so.'
+
+>
+x horse
+It's a bronze warhorse, rearing, about a foot high, and heavy enough to hold up
+a shelf of spellbooks.  It's worn smooth in places, as if someone held it
+often.  Your new brain stirs.  You've seen this horse before.  You had it made,
+a long time ago, for someone.  But for whom?
+
+>
+score
+You have 35 points, out of 400 possible.  Most recently, you got 12 points for
+getting a new brain.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+e
+Grasslands Near Palace
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+w
+Tavern
+The bartender is here.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+The young magician is still showing off for the ladies.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.
+
+>
+wait
+Time passes.
+
+>
+wait
+Time passes.
+
+>

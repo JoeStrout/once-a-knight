@@ -472,9 +472,20 @@ adds as he swings his polearm at your skull...
 guardTalk: The guard grunts, and goes back to watching the road.
 
 # (new) asked about things
-guardCastle: 'Castle's closed,' says the guard.  'Has been for fifty
-years.  Nobody goes in, and nothing comes out.'  He squints past you at
+guardCastle: 'Castle's closed,' says the guard.  'Has been since the old
+Baron passed on, thirty years back.  Nobody goes in, and nothing comes
+out.'  He squints past you at
 the gate.  'Nothing.'
+
+guardPay: 'Thirty years I've stood this gate,' says Cliff, 'and not one
+gold piece since the old Baron passed.  It's all written down, mind.'
+He pats a pocket.  'When the Baroness comes back, I'll collect every
+penny.'
+
+guardBaron: 'The old Baron hired me,' says Cliff.  'Never fired me,
+either.  Then he died, and the young Baroness went off somewhere, and
+nobody's said a word to me since.'  He straightens up.  'So I keep the
+gate.'
 
 guardSkeletons: 'Skeletons?'  The guard's knuckles whiten on his
 polearm.  'If I see so much as a finger bone come up that road, it's
@@ -517,8 +528,14 @@ barWind: 'That wind blows anybody who isn't the wizard's straight back
 to town,' says the bartender.  'Good for business.  They all come in
 here to recover.'
 
-barCastle: 'Nobody's come out of that castle in fifty years,' says the
-bartender, 'and nobody sensible has gone in.'
+barCastle: 'Nobody's lived in that castle for thirty years,' says the
+bartender, 'not since the old Baron died and the young Baroness went
+missing.  Nobody sensible goes near it.'
+
+barBaron: 'The old Baron was a hard man,' says the bartender.  'Died
+thirty years back, and his daughter, the young Baroness, vanished the same
+year.  Some say she ran off.  Some say she never left.'  He shrugs.
+'Some say a lot of things, in here.'
 
 barNilremHere: The bartender nods toward the young man.  'Nilrem there
 fancies himself a magician.  Runs errands for the wizard.  Every so
@@ -541,8 +558,84 @@ clothes and walking with a slight swagger.  He pushes brown locks out of
 his face and glances at you for a moment before going on.
 
 # (new)
+nilremTalkReturning: 'Can't stop,' says Nilrem, not stopping.  'The
+ladies will be missing me.'
+
+# (new)
 nilremDescShack: Nilrem is leaning against a bookcase, trying very hard
 to look as though he belongs here.
+
+# The wizard (CHAR.DESC 12)
+wizardDesc: A white-bearded old man is batting at a gruesome little demon
+clinging to his blue robes.  The creature seems to be trying to eat the
+tip of his beard; you can understand how that could be distracting.  The
+wizard has an absent air about him, giving the impression that if you
+said 'Hello' his reply would be, 'Yes, isn't it?'
+
+# (new)
+wizardNotices: Then his eyes focus on you, and his eyebrows climb halfway
+up his forehead.  'Oh!  A visitor.  A rather bony one.'
+
+# (new) the plan, one step at a time
+wizardPlanBrain: 'You'll be wanting your body back, I expect,' says the
+wizard, swatting at the demon.  'They always do.  Well, it can be done,
+but not all at once, and I can't do a thing with someone thinking
+through an empty skull.  How are you thinking, come to that?  Never
+mind.  Bring me a brain.  The -R-Us store in town has them, when it's in
+the mood.'
+
+wizardPlanGnolan: 'Now, flesh,' says the wizard, tugging his beard out
+of the demon's mouth.  'Not my line at all.  But my old friend Gnolan
+could grow flesh on a fence post.  He's a gnome, an inventor, in the
+caves up in the hills east of the castle.  His guards are a dreadful
+nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I sent
+you, or he'll swear he's too busy.  He always does.'
+
+wizardPlanSkin: 'And skin!' the wizard adds, as though it has only just
+occurred to him.  'Flesh on its own is a bit... raw.  You'll want skin
+over it.  The -R-Us store does skin too, some days.  Now, where was I?'
+
+wizardNotYet: 'One thing at a time,' says the wizard.  'Brain first.
+I'd forget my own head if it weren't...'  He pats his head to make sure.
+'Yes.  Brain first.'
+
+# Giving him the brain (EFFECTS 10)
+wizardTakesBrain: The wizard takes the brain, examines it critically,
+and finally nods in satisfaction.  A word and gesture sends you into
+blackness, and when you wake up, you have a new brain!
+
+# (new)
+wizardAfterBrain: 'There,' says the wizard, as you blink yourself awake.
+'Much better.  Now you can worry properly.'
+
+wizardPalace: 'Do you like it?  The palace, I mean,' says the wizard.
+'Keeps the tax collectors off.  And the riffraff.'  He looks you over.
+'Mostly.'
+
+wizardWind: 'Frippin on the jim jam, footen on the wazza,' says the
+wizard.  'Everyone knows that.'  He frowns.  'Oh dear.  I suppose they
+don't, do they?  That's rather the point.'
+
+demonDesc: The demon is about the size of a cat, and twice as ugly.  It
+clings to the wizard's robes with all four claws and gnaws steadily on
+the tip of his beard.  It gives you a look that says, 'Get your own.'
+
+# (new) The bookcase, and the knight's token on it
+bookcaseDesc: The bookcase sags under the weight of ancient books.  At
+one end, holding them upright, is a small bronze statuette of a horse.
+
+statuetteDesc: It's a bronze warhorse, rearing, about a foot high, and
+heavy enough to hold up a shelf of spellbooks.  It's worn smooth in
+places, as if someone held it often.
+
+statuetteNoRecall: Something about it tugs at you, but there's nothing in
+your skull to remember with.
+
+statuetteRecall: Your new brain stirs.  You've seen this horse before.
+You had it made, a long time ago, for someone.  But for whom?
+
+wizardBottles: Rows and rows of bottles, jars and flasks, holding
+powders, potions, and things that are definitely looking back at you.
 
 ronDesc: Decked out in corduroys, oxfords, and a button-collar shirt with
 pencils sticking out of the pocket, Ron is the epitome of fashion.  He

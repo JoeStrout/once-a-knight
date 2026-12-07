@@ -25,6 +25,11 @@ ask about skeletons
 ask guard about the weather
 say "Nice polearm.  Where's the tavern?"
 say "Guard, what's for lunch?"
+ask guard about the baron
+ask cliff about his pay
+say "Cliff, how long have you worked here?"
+ask guard his name
+ask guard about his name
 say hello
 n
 ask about wizard
@@ -38,6 +43,9 @@ say "Does the wind ever stop?"
 wait
 ask bartender about nilrem
 ask barkeep about palace
+ask bartender about the guard
+ask bartender about the castle
+ask bartender about the baroness
 say "I'd like a beer"
 # the wizard's two answers alternate; a restore puts them back in order
 ask bartender about wizards

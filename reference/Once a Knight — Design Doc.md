@@ -24,9 +24,65 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 The knight's path runs skeleton, then zombie, then living man. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order; four are coded.
 
-&#91;embedded content: main quest · 8 steps, 8 ingredients, 1 ending\]
+```mermaid
+flowchart TD
+  escape["Escape the dungeon<br/><small>key, grate, free Hans</small>"] --> guard["Pass the guard<br/><small>wear robe + gauntlets</small>"]
+  guard --> wind["Calm the wind<br/><small>Nilrem's chant</small>"]
+  wind --> brain["New brain<br/><small>Brainz-R-Us, wizard</small>"]
+  brain --> gnomes["Bribe the gnomes<br/><small>Veg-O-Matic</small>"]
+  gnomes --> flesh["Regrow flesh<br/><small>Gnolan</small>"]
+  flesh --> skin["Wear the skin<br/><small>zombie status</small>"]
+  skin --> note["Read the note<br/><small>8-item recipe</small>"]
+  note --> ingredients
+  subgraph ingredients["Resurrection ingredients (dashed = not yet written)"]
+    i1["Healing Elixir<br/><small>pray in the pit</small>"]
+    i2["Heart of Ice<br/><small>Mountain Top?</small>"]
+    i3["Ember, for the flame<br/><small>volcano, in the box</small>"]
+    i4["Bedrock<br/><small>source unknown</small>"]
+    i5["West Wind<br/><small>the palace gale?</small>"]
+    i6["Desire<br/><small>hide in the hotel</small>"]
+    i7["Poison Saliva<br/><small>serpent + glasses</small>"]
+    i8["Dragon navel lint<br/><small>Dragon's Den</small>"]
+  end
+  ingredients --> res["Resurrection: false ending<br/><small>at most 300 points</small>"]
+  res --> door["The steel door<br/><small>Hans and the contraption</small>"]
+  door --> baroness["Wake the Baroness<br/><small>+100, the real ending</small>"]
+  classDef todo stroke-dasharray: 4 4
+  class i2,i4,i5,i8,res,door,baroness todo
+```
 
 The note allows substitutions: the fiery ember stands in for "Flame 560 deg.", since the store's flame is only guaranteed past 200 degrees. Gathering the ember needs its own chain: the communicator, then the ship's suit and box, then the umbrella flight to the volcano.
+
+### Backstory (new in the remake)
+
+The original never said why the knight is in the dungeon. Decided:
+
+- Fifty years ago the knight fell in love with the old Baron's daughter, then 18, and the Baron threw him into the dungeon. She got the wizard, a young man then, to cast a spell that would wake the knight in 50 years, whatever state he was in.
+- The knight died in the dungeon long before the spell came due. Twenty years on, the Baron died of natural causes and his daughter became the Baroness. She asked the wizard to undo the spell, and he couldn't. So he put her into a deep, ageless sleep behind the castle's locked steel door, to wait for her knight.
+- The wizard has since forgotten all of it, and the townspeople never knew. To them the castle has stood empty for 30 years, since the old Baron died and the new Baroness disappeared.
+- The gate guard is Cliff. Asked about him, townsfolk say "Oh, that's Cliff. He just keeps showing up for work." With the right prompting, Cliff mentions the back pay he's going to collect someday.
+- Hans is in the dungeon by mistake. He was meant to report for punishment (the speeding ticket) to the next barony over, but showed up here instead, and Cliff, being an obliging sort, shrugged and tossed him in the dungeon.
+- The broach is a nod to *The Gift of the Magi*. It was her token of love to the knight, and his most treasured possession in the dungeon; he has to pawn it to be rebuilt. She, in turn, gave up a token of his to be reunited with him: a small bronze statuette of his warhorse. She paid the wizard with it for the sleep spell, and he decided it made a good bookend for his shelf. It's in the Wizard's Shack, not listed; you spot it by examining the bookcase. (Done, as scenery the wizard won't let you take; once you have your brain, examining it stirs a memory.) The moral: tokens of love matter less than deeds, and being together.
+
+Details already in the game that fit:
+
+- The guard kills any skeleton on sight. Suggestion: it's the old Baron's standing order (he learned of the spell), and nobody ever cancelled it.
+- The steel door in the Guard Room is "locked for some unfathomable reason". It leads to the Baroness.
+- The gold broach "looking very out of place" in the dungeon trash: her token, which the player has to sell for the brain money.
+- The dungeon's budget cutbacks: nobody has paid for anything in 30 years.
+
+### The ending (new in the remake)
+
+- **False ending.** When the resurrection makes you a living man, the game prints "Congratulations!" and your score (at most 300 by then), but doesn't end: you're still at the prompt. You can walk around, and the townspeople congratulate you and welcome you back. The player has to realize the game isn't really over.
+- **Real ending.** The locked steel door is the last puzzle. Get through it and wake the Baroness, now 38 (she was 18 when they met): 100 points and the real ending.
+- **Hans solves it.** Past the steel door is a horrendously complicated-looking contraption, a piece of German engineering with its instructions in German. Hans says "Oh ya, ve yust do zis" and solves it instantly. The German is the clue to go and fetch Hans if he isn't with you. So you need Hans at the end: either let him follow you the whole game, or leave him somewhere with WAIT and fetch him with FOLLOW.
+- **Hans can never be lost for good.** Where the player goes somewhere Hans can't follow, he's waiting afterwards:
+  - **The transporter:** Hans is left behind when you beam up to the ship, and is there when you beam back down.
+  - **The umbrella flight:** only you hold the open umbrella, so only you are blown into the volcano. Hans stays in the grasslands; find him there when you get back to town.
+  - **The spike pit:** Hans falls in too, but somehow avoids the spikes; he's trapped with you. When you pray, Mercury saves him as well.
+  - **The persontrap:** Hans senses it and lags behind.
+- **The broach pays off** with the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more.
+- So everything before the resurrection is worth at most 300 points, and the final puzzle the last 100.
 
 ## Map
 
@@ -102,7 +158,7 @@ There are 22 characters. Hostile ones (the serpent and the dragon) are flagged i
 
 | # | Name | Where | Role |
 | --- | --- | --- | --- |
-| 1 | Hans | Dungeon (chained) | Fellow prisoner in jail for a speeding ticket; German-accented comic sidekick who follows you once freed |
+| 1 | Hans | Dungeon (chained) | Fellow prisoner in jail for a speeding ticket (in the wrong barony); German-accented comic sidekick who follows you once freed, and solves the final puzzle |
 | 2 | Bartender | Tavern | Buys items |
 | 3 | Guard | Castle Gate | Kills you if he sees bone (wear robe and gauntlets) |
 | 4 | Nilrem | Tavern | Young show-off magician; walks to the palace and speaks the wind-calming chant |
@@ -200,20 +256,20 @@ The game runs in three acts: escape as a skeleton, get rebuilt into a zombie, th
 
 - Clues: the wind blows you back to town if you try without the chant. Nilrem's walk announces itself ("Nilrem is heading towards the palace to the west"). "The wind picks up again" shows that the calm is brief.
 - Missing: a second chance. Nilrem walks only once, the first time you see him; miss it and nothing teaches the chant. He could set out again whenever you come into the tavern, or the ladies could quote it.
-- Remake: done, except the second chance. The 8 points come once (the original repeated them).
+- Remake: done, with the second chance: Nilrem spends ten turns at the wizard's, walks back to the tavern, and sets out again the next time you find him there. The wizard also recites the chant if asked about the wind. The 8 points come once (the original repeated them).
 
 **7. Get a brain (12 points).** Leave and re-enter the -R-Us store until it is Brainz-R-Us. `BUY BRAIN` (19), then `GIVE BRAIN TO WIZARD`.
 
 - Clues: the store's name changes in the uptown description as you pass. In the remake, the proprietor says to step outside and come back for new stock.
 - Missing: any reason to buy a brain. The wizard's only reply in the original is "Yes, isn't it?" to `HELLO`. He should lay out the plan one step at a time, in keeping with his absent-mindedness: a brain first ("can't do a thing with someone thinking through an empty skull"), and where to get one.
-- Remake: the store and the brain are done. The wizard doesn't exist yet.
+- Remake: done. The wizard's "Yes, isn't it?" to HELLO is kept, but then he notices you and asks for a brain (and says where to get one). Giving it uses the original's text and 12 points.
 
 **8. Get past the gnome guards (10 points).** `BUY VEG-O-MATIC` from Ron (15). Go to the Cave Entrance (from the castle gate: `EAST`, `EAST`, `UP`). `GIVE VEG-O-MATIC TO CAPTAIN`, then go `EAST` on the very next turn.
 
 - Clues: the cave entrance rings with machinery and odd contraptions. The guards turn down any other gift "with a very bored expression". Ron pitches the gadget.
 - Missing: why go to the cave at all. After the brain, the wizard should send you to his friend Gnolan, the gnome inventor in the mountain, and mention that the guards can't resist a gadget.
 - Trap: the guards play with the Veg-O-Matic for two turns, then pocket it, and Ron has only one. You can't get back into the shaft later either. Miss the window and the game is unwinnable.
-- Remake: the Veg-O-Matic is done; no guards or cave block yet.
+- Remake: the Veg-O-Matic is done, and the wizard now sends you to Gnolan and mentions the gadget-loving guards; no guards or cave block yet.
 
 **9. Regrow flesh (25 points).** In the Gnome Shaft, say anything with WIZARD in it (`SAY "THE WIZARD SENT ME"`). `REMOVE ROBE` when Gnolan asks, then wait about eight turns.
 
@@ -225,7 +281,7 @@ The game runs in three acts: escape as a skeleton, get rebuilt into a zombie, th
 **10. Put on skin.** At Skinz-R-Us, `BUY SKIN` (9), then `WEAR SKIN` once your flesh is back: "zombie status".
 
 - Clues: worn too early, the skin "hangs loosely on your frame... you're just skin and bones!"
-- Missing: a reason to buy it. This belongs in the wizard's plan too.
+- Missing: a reason to buy it. This belongs in the wizard's plan too. (Done: he mentions skin after Gnolan.)
 - Remake: the skin can be bought; WEAR exists, but the skin isn't wearable yet.
 
 **11. Read the note.** Go back to the Wizard's Shack and `READ NOTE`: the wizard has "gone fission" and lists eight ingredients for the resurrection.
@@ -269,7 +325,7 @@ The note's list is the guide from here on. Four ingredients are coded; the elixi
 
 **Heart of Ice, Bedrock, West Wind, Navel Lint.** Never written. Candidate sources are under Unwritten content.
 
-**The ending.** Never written: who performs the resurrection, and what happens after.
+**The ending.** Never written in the original. The remake's plan (a false ending at the resurrection, then the steel door and the Baroness) is under Story and progression.
 
 ## Engine design
 
@@ -318,13 +374,15 @@ Finishing the game means writing about 274 more points of puzzles, the resurrect
 
 ### Unwritten content
 
-- [ ] **Resurrection ending.** Who performs it (Gnolan? the wizard on his return from fishing?) and what happens after you are alive again.
+- [ ] **Resurrection ending.** Who performs it (Gnolan? the wizard on his return from fishing?). What happens after is decided: the false ending, then the steel door and the Baroness (see Backstory and The ending).
+- [ ] **The steel door and the Baroness.** How to open the door, what the complicated-looking puzzle behind it is (Hans solves it), how to wake her (a kiss? something left over from the ingredient hunt?), and whether you get the statuette back (the wizard won't part with it yet).
 - [ ] **Heart of Ice** (ingredient 2). The icy Mountain Top (50) is the obvious source, but no exit leads into it.
 - [ ] **1 lb. Bedrock** (ingredient 4). Candidates: the Edge of World's exposed underside, or the steaming fissure in the hills (42).
 - [ ] **1 qt. West Wind** (ingredient 5). Presumably caught at the palace gale; no container or verb for it yet.
 - [ ] **Navel Lint from a Green Dragon** (ingredient 8). Dragon's Den exists, the dragon has no behaviour.
 - [ ] **Persontrap and vine.** Room 34 has no exits and room 33 has no south exit, so the slowsand bridge to the tree cave cannot be built yet.
-- [ ] **Hans' later role** (he follows you but does nothing past the castle), the caveman, Buff, the beer, sandwich, toothbrush and charm.
+- [ ] **Hans: WAIT and FOLLOW.** "Hans, wait" (or "tell Hans to wait") leaves him where he is; "Hans, follow me" brings him along again. He's needed for the final puzzle, so he must never be lost for good (see The ending for the transporter, umbrella, pit and persontrap).
+- [ ] **Hans' role along the way** (he follows you but does nothing past the castle until the end), the caveman, Buff, the beer, sandwich, toothbrush and charm.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
 
 ### Missing clues
@@ -333,9 +391,9 @@ Places where the player must guess or die to learn what to do next, from the Wal
 
 - [ ] **The goal.** Nothing says you want your body back, or that a wizard could help. Fix in the intro, and in bartender gossip about the wizard in the palace (gossip done; intro not).
 - [ ] **The gate guard.** No warning before the first fatal meeting.
-- [ ] **Nilrem's chant.** He walks to the palace only once; let him set out again when you return to the tavern.
-- [ ] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
-- [ ] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
+- [x] **Nilrem's chant.** He walks to the palace only once; let him set out again when you return to the tavern.
+- [x] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
+- [x] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
 - [ ] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
 - [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic; leaving the shaft before your flesh is done; the one prayer; a budget with 2 gold to spare.
 - [ ] **The ember as the flame.** Nothing says the ember can stand in for "Flame 560 deg."
@@ -357,4 +415,6 @@ Places where the player must guess or die to learn what to do next, from the Wal
 
 - Keep the hard-coded room and object numbers in the puzzle code, or move to named objects and per-room scripts when porting?
 - Decided: keep the instant deaths, and add `SAVE`, `RESTORE` and `RESTART`; after a death the game offers to restore the last save, restart, or quit. (Done.) The one-prayer limit is still open.
+- Decided: the Baroness was 18 during the courtship and is 38 now (20 years waiting, then the ageless sleep).
+- Decided: Hans reported to the wrong barony, and Cliff obligingly locked him up.
 - How much of the 1980s humour (the hotel scene, "male chauvinist swine") to keep as-is?
