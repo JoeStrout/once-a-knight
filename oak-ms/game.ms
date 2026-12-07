@@ -5,7 +5,7 @@
 //
 // So far: the whole map (all 55 rooms) with its plain paths, the
 // castle's things, doors and puzzles, the town's shops and people, the
-// wizard, and the gnomes.
+// wizard, the gnomes, and the spike pit (prayer and the elixir).
 // The rest of the puzzles and characters are still to come; see the
 // design doc.
 
@@ -13,7 +13,7 @@ import "textAdventure"
 textAdventure.useGlobals
 
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
-addVerbs ["pay"]
+addVerbs ["pay", "pray", "diagnose", "status"]
 
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
@@ -32,9 +32,24 @@ state.deathSummary = strings.deathSummary
 // Helpers
 //----------------------------------------------------------------------
 
+// The game's rooms: anywhere, you can pray or diagnose yourself.
+Place = new Room
+Place.handleCommand = function(cmd, pass)
+	words = cmd.split
+	if words[0] == "pray" then
+		prayer.pray cmd[4:].trim
+		return true
+	end if
+	if cmd == "diagnose" or cmd == "status" or cmd == "diagnose me" then
+		Player.diagnose
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
 // Make a room with the given name and description.
 makeRoom = function(name, desc)
-	room = new Room
+	room = new Place
 	room.name = name
 	room.desc = desc
 	return room
@@ -290,7 +305,12 @@ hans.dontKnow = function(topic)
 end function
 
 // Once free, Hans follows you, except through the grate
-hans.followMsg = "Hans follows faithfully."
+hans.followMsg = function
+	if refEquals(state.lastExit, pitWay) and self.location == pit then
+		return "Hans tumbles in after you, and by some miracle lands between the spikes."
+	end if
+	return "Hans follows faithfully."
+end function
 hans.canFollow = function(ex)
 	if ex.type != "grate" then return true
 	printWrap "Hans exclaims, ""Hey- dat graten's too shmall for mein boden!"""
@@ -987,9 +1007,9 @@ palaceWay.invoke = function
 	look
 end function
 
-// Forest and jungle.  Not yet: 29 SE into the pit (30), and 33 E into
-// the persontrap (34), which have no way out without their puzzles;
-// 29 to 55 opens only after the pit.  So 31-38 and 55 are cut off.
+// Forest and jungle.  29 SE leads into the spike pit (30), and only
+// prayer gets you out (see Prayer, below), onto 55.  Not yet: 33 E into
+// the persontrap (34), which has no way out without its puzzle.
 addExits edgeOfForest, {"n":shack, "s":forestPath, "ne":westOfCastle}
 addExits forestPath, {"n":edgeOfForest, "se":forkInPath}
 addExits forkInPath, {"e":forestGloom, "s":jungleVines, "nw":forestPath}
@@ -1005,6 +1025,109 @@ addExits flowerPath, {"n":thickJungle, "w":treeBase}
 addExits treeBase, {"n":dragonsDen, "e":flowerPath, "u":inTree}
 addExits inTree, {"d":treeBase}
 addExits dragonsDen, {"s":treeBase}
+
+//----------------------------------------------------------------------
+// The spike pit and prayer.  Walk SE from the gloomy forest path (29)
+// and you're impaled in a pit with no way out.  Pray, and Mercury heals
+// you, hands you the healing elixir (the note's first ingredient), and
+// sets you on a new path (55); 29 SE leads there from then on.  Praying
+// anywhere else first gets you a scolding, and after that only the pit
+// gets an answer.  (The original worked the same way: the "one prayer"
+// is not a trap, as the pit prayer is always answered.)
+//----------------------------------------------------------------------
+
+pitWay = Exit.oneWay(forestGloom, "se", pit)
+pitWay.invoke = function
+	if refEquals(self.dest, pit) then
+		printWrap "You get a sudden, painful sinking feeling..."
+		print
+	end if
+	super.invoke
+end function
+
+makeScenery "spikes", ["spike", "pit", "trap", "walls"],
+  "The spikes are long, sharp, and in several cases sticking through you.",
+  pit, "They're firmly planted, and so, for the moment, are you."
+
+// No way out but up, and you're in no shape to climb
+pit.handleCommand = function(cmd, pass)
+	words = cmd.split
+	if directions.indexOf(cmd) != null or ["go", "climb", "exit", "leave",
+	  "escape", "jump"].indexOf(words[0]) != null or cmd == "get out" then
+		printWrap "Impaled as you are, you aren't going anywhere.  There seems to be no way out."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+elixir = makeThing("flask of healing elixir", ["elixir", "elixer", "flask",
+  "healing elixir", "flask of elixir", "goop", "swill"], strings.elixirDesc, null)
+elixir.handleCommand = function(cmd, pass)
+	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
+		printWrap "Mercury said you might need it later.  Best to save it."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+prayer = {}
+prayer.used = 0   // 0: not yet; 1: wasted on a scolding; 2: answered in the pit
+
+prayer.pray = function(rest)
+	target = plainWords(rest).replace("to ", "")
+	if ["programmer", "joe", "joe strout", "strout", "the programmer"].indexOf(target) != null then
+		printWrap strings.prayProgrammer
+		return
+	end if
+	if target == "infocom" then
+		printWrap strings.prayInfocom
+		return
+	end if
+	inPit = Player.location == pit
+	if self.used == 2 or (self.used == 1 and not inPit) then
+		printWrap "Your prayers go unanswered."
+		return
+	end if
+	printWrap strings.mercuryArrives
+	print
+	printWrap strings.mercuryDesc
+	print
+	if not inPit then
+		self.used = 1
+		printWrap strings.mercuryScolds
+		return
+	end if
+	self.used = 2
+	self.healedTurn = state.turns
+	printWrap strings.mercuryHeals
+	elixir.moveTo Player
+	pitWay.dest = grassyPath
+	print
+	scoring.awardOnce "elixir", 15, "getting the healing elixir"
+	print
+	Player.moveTo grassyPath
+	look
+	if hans.location == pit then
+		hans.moveTo grassyPath
+		printWrap "Hans is here too, patting himself all over for holes and finding none."
+	end if
+end function
+prayer.healedTurn = -100
+
+// How you feel
+Player.diagnose = function
+	if self.location == pit then
+		printWrap "Well, with spikes sticking through your body, I'm afraid you're in pretty bad shape."
+	else if state.turns - prayer.healedTurn < 10 then
+		printWrap "You feel, well, pretty OK.  In fact, darn good.  Better than that, even, almost; but I won't go on."
+	else if self.hasSkin then
+		printWrap "You feel like a zombie in a nice new skin.  Better, but not yet alive."
+	else if gnolan.doneWorking then
+		printWrap "You feel like a zombie.  Your flesh is a little raw."
+	else
+		printWrap "You feel like an undead skeleton."
+	end if
+end function
 
 // Hills and mountains.  The volcano (47-49) and mountain top (50) have
 // no way in yet.
@@ -1347,7 +1470,7 @@ end function
 // The note's list: [what it says, the thing that satisfies it (null
 // until that ingredient exists in the game)]
 goals.ingredients = [
-  ["1 pt. Healing Elixir", null],
+  ["1 pt. Healing Elixir", elixir],
   ["1 Heart of Ice", null],
   ["1 Flame 560 deg.", null],
   ["1 lb. Bedrock", null],
@@ -1417,8 +1540,8 @@ Player.showGoals = function
 	if goals.knows("note") then
 		printWrap "Gather what the wizard's note asks for:"
 		for item in goals.ingredients
-			mark = "[ ]"
-			if item[1] != null and item[1].location == Player then mark = "[x]"
+			mark = char(9744)
+			if item[1] != null and item[1].location == Player then mark = char(9745)
 			print "   " + mark + " " + item[0]
 		end for
 		if not Player.hasSkin then printWrap "And get some skin to cover your flesh."

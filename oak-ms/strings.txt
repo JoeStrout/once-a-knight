@@ -885,3 +885,42 @@ pt. Healing Elixir, (2) 1 Heart of Ice, (3) 1 Flame 560 deg., (4) 1
 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask Desire, (7) 3 drops Poison
 Saliva, and (8) Navel Lint from a Green Dragon.  Some substitution may
 be acceptabobble.
+
+#----------------------------------------------------------------------
+# The spike pit and prayer
+#----------------------------------------------------------------------
+
+mercuryArrives: The heavens part... a shaft of heavenly light shines
+down at your feet.  A figure descends, sliding down that shaft...
+
+mercuryDesc: The being before you stands seven feet high, proportioned
+perfectly.  His skin is smooth and bronze-colored; beneath it, muscles
+ripple like the sea at night.  His eyes are dark and piercing, and seem
+to peer directly into your soul.  He looks like Conan crossed with Don
+Johnson and topped off with Tom Cruise, but wearing a toga.  He is
+Mercury, the messenger god.
+
+mercuryScolds: As you stare on in stunned awe, Mercury strolls over to
+you and gives you a sharp slap with the back of his pinkie.  "Shape up,"
+he tells you.  "We gods are busy!  We can't be bothered with petty
+problems!  So don't bug us any more."  With that, the heavens part
+again, and Mercury leaps into the sky and is gone.
+
+mercuryHeals: "Tsk tsk," chastises the deity.  "Walking right into a
+trap.  Well, I guess I'll help you this time."  He waves his hand, and
+you are not only completely healed, but standing on firm ground, the
+trap nowhere in sight.  "Oh, and here," Mercury adds, handing you a
+flask of healing elixir.  "You might need this later.  See you later,
+much."  The heavens part again and Mercury leaps up.  In a moment, he
+is gone and the heavens close with a clang.
+
+elixirDesc: The elixir is a golden, shimmering stuff, filled with
+speckles of magic and flecks of power.  ("This goop, this slop, this
+miracle swill; Cure you it can, and cure it will!" -- old folk tune.)
+
+# (new: the evangelist said they're not much help)
+prayProgrammer: A distant voice mutters, "Not now, I'm debugging."  As
+promised, not much help.
+
+prayInfocom: A faint voice from far away replies, "Hello, sailor!"
+That's all.  As promised, not much help.

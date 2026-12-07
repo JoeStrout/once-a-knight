@@ -1,0 +1,42 @@
+# game: game.ms
+# The spike pit and prayer: praying to the programmer or Infocom does
+# nothing; a first prayer anywhere else gets Mercury's scolding, and
+# then prayers go unanswered, except in the pit.  Hans falls in too.
+# Mercury heals you, gives you the elixir (the note's first ingredient)
+# and sets you on the path beyond, which 29 SE leads to from then on.
+
+pray to infocom
+pray to the programmer
+diagnose
+pray
+pray to mercury
+# Hans comes along, out through the bathroom window
+w
+w
+get key
+e
+e
+free hans
+unlock door
+n
+w
+w
+s
+s
+se
+e
+se
+diagnose
+look
+x spikes
+get spikes
+n
+climb out
+pray
+diagnose
+x elixir
+drink elixir
+i
+goals
+nw
+se

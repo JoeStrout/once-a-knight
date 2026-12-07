@@ -1,0 +1,270 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+pray to infocom
+A faint voice from far away replies, "Hello, sailor!"  That's all.  As
+promised, not much help.
+
+>
+pray to the programmer
+A distant voice mutters, "Not now, I'm debugging."  As promised, not much help.
+
+>
+diagnose
+You feel like an undead skeleton.
+The rat in the corner twitches its whiskers at you.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+As you stare on in stunned awe, Mercury strolls over to you and gives you a
+sharp slap with the back of his pinkie.  "Shape up," he tells you.  "We gods
+are busy!  We can't be bothered with petty problems!  So don't bug us any
+more."  With that, the heavens part again, and Mercury leaps into the sky and
+is gone.
+
+>
+pray to mercury
+Your prayers go unanswered.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+Hans follows faithfully.
+
+>
+w
+You climb out through the empty window frame and drop to the ground.
+West of Castle
+Hans follows faithfully.
+[Your score just went up by 5 points.]
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+Hans follows faithfully.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+Hans follows faithfully.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+Hans follows faithfully.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+Hans follows faithfully.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+Hans tumbles in after you, and by some miracle lands between the spikes.
+
+>
+diagnose
+Well, with spikes sticking through your body, I'm afraid you're in pretty bad
+shape.
+
+>
+look
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+Hans is here, keeping close to you.
+
+>
+x spikes
+The spikes are long, sharp, and in several cases sticking through you.
+
+>
+get spikes
+They're firmly planted, and so, for the moment, are you.
+
+>
+n
+Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+
+>
+climb out
+Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+Hans is here too, patting himself all over for holes and finding none.
+
+>
+diagnose
+You feel, well, pretty OK.  In fact, darn good.  Better than that, even,
+almost; but I won't go on.
+
+>
+x elixir
+The elixir is a golden, shimmering stuff, filled with speckles of magic and
+flecks of power.  ("This goop, this slop, this miracle swill; Cure you it can,
+and cure it will!" -- old folk tune.)
+
+>
+drink elixir
+Mercury said you might need it later.  Best to save it.
+
+>
+i
+You are carrying:
+   - a key
+   - a flask of healing elixir
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+
+>
+nw
+Forest Path
+Hans follows faithfully.
+
+>
+se
+Jungle Path
+Hans follows faithfully.
+
+>

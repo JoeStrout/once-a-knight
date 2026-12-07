@@ -296,8 +296,8 @@ The note's list is the guide from here on. Four ingredients are coded; the elixi
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
 - Clues: you're impaled with no way out, and `DIAGNOSE` says you're in pretty bad shape. The evangelist's first paid hint is "Only pray when you're very, very hurt."
-- Trap: you get one prayer. Praying anywhere else uses it up, and then the pit is a dead end. (See Open questions.)
-- Remake: the pit isn't wired up; no `PRAY` or Mercury.
+- Not a trap after all: praying anywhere else first gets Mercury's scolding ("don't bug us any more"), and after that only the pit gets an answer, but the pit prayer is always answered (`PARSER9.TXT` 18505).
+- Remake: done (`tests/pit.cmds`). `PRAY` works anywhere, as above; `DIAGNOSE` (or `STATUS`) gives the "pretty bad shape" clue in the pit and your state elsewhere. Hans tumbles in after you and Mercury saves him too. The elixir can't be drunk ("Best to save it"), and it's the first item checked off in `goals`. Praying to the programmer or Infocom gives its own not-much-help reply, fixing the original's fall-through.
 
 **Flame 560 deg., via the ember (12 + 10 points).** The longest chain:
 
@@ -395,7 +395,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
 - [x] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
 - [x] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
-- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins); the one prayer; a budget with 2 gold to spare.
+- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins); a budget with 2 gold to spare.
 - [ ] **The ember as the flame.** Nothing says the ember can stand in for "Flame 560 deg."
 - [ ] **The umbrella flight.** Only the "beach umbrella" line in room 21 hints at it.
 - [ ] **The serpent.** No warning before entering the Dead End.
@@ -414,7 +414,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 ### Open questions
 
 - Keep the hard-coded room and object numbers in the puzzle code, or move to named objects and per-room scripts when porting?
-- Decided: keep the instant deaths, and add `SAVE`, `RESTORE` and `RESTART`; after a death the game offers to restore the last save, restart, or quit. (Done.) The one-prayer limit is still open.
+- Decided: keep the instant deaths, and add `SAVE`, `RESTORE` and `RESTART`; after a death the game offers to restore the last save, restart, or quit. (Done.) The one-prayer limit turned out not to be a trap (see the Healing Elixir).
 - Decided: the Baroness was 18 during the courtship and is 38 now (20 years waiting, then the ageless sleep).
 - Decided: Hans reported to the wrong barony, and Cliff obligingly locked him up.
 - How much of the 1980s humour (the hotel scene, "male chauvinist swine") to keep as-is?

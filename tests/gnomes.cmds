@@ -3,7 +3,8 @@
 # play with it for just two turns; Gnolan, who is too busy until you
 # mention the wizard, then regrows your flesh once you take off what
 # covers your bones; the skin, which fits only after that; the gate
-# guard's horror at zombie flesh; and the wizard's note.
+# guard's horror at zombie flesh; the wizard's note; and its checklist,
+# with the elixir (from the pit) checked off.
 
 search trash
 get broach
@@ -122,3 +123,18 @@ look
 read note
 goals
 get statuette
+# off to the spike pit for the first ingredient, to check it off
+e
+e
+e
+e
+e
+s
+sw
+s
+s
+se
+e
+se
+pray
+goals

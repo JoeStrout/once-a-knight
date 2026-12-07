@@ -737,17 +737,122 @@ goals
 You're a zombie now, which is progress.  Your goal is still to be a real,
 living man again.
 Gather what the wizard's note asks for:
-   [ ] 1 pt. Healing Elixir
-   [ ] 1 Heart of Ice
-   [ ] 1 Flame 560 deg.
-   [ ] 1 lb. Bedrock
-   [ ] 1 qt. West Wind
-   [ ] 1 flask Desire
-   [ ] 3 drops Poison Saliva
-   [ ] Navel Lint from a Green Dragon
+   ☐ 1 pt. Healing Elixir
+   ☐ 1 Heart of Ice
+   ☐ 1 Flame 560 deg.
+   ☐ 1 lb. Bedrock
+   ☐ 1 qt. West Wind
+   ☐ 1 flask Desire
+   ☐ 3 drops Poison Saliva
+   ☐ Navel Lint from a Green Dragon
 
 >
 get statuette
 You'd better not.  The wizard may be gone, but wizards have a way of noticing.
+
+>
+e
+Grasslands Near Palace
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+sw
+West of Castle
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+
+>
+goals
+You're a zombie now, which is progress.  Your goal is still to be a real,
+living man again.
+Gather what the wizard's note asks for:
+   ☑ 1 pt. Healing Elixir
+   ☐ 1 Heart of Ice
+   ☐ 1 Flame 560 deg.
+   ☐ 1 lb. Bedrock
+   ☐ 1 qt. West Wind
+   ☐ 1 flask Desire
+   ☐ 3 drops Poison Saliva
+   ☐ Navel Lint from a Green Dragon
 
 >
