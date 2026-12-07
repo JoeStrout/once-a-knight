@@ -80,7 +80,7 @@ Or rather, that's what it would be if not for the extreme (and very lucky for
 you) paucity of guards here.  It looks like a largish closet furnished with
 wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
 door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked 'comfort station.'
+average-looking door to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -118,8 +118,8 @@ casual position.
 n
 South End of Town
 As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked 'Ron
-Company' to the east, and more shops to the north.
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
 
 >
 w
@@ -128,7 +128,7 @@ Filled with smoke, raucous laughter, and the smell of beer, this tavern is
 everything a tavern is supposed to be.  Somewhere in the gloom, a band is
 playing some lively tunes.
 Pushing little pools of beer around on the bar is a man affectionately called
-'Bartender' by his friends.  Judging by physical appearance alone, he is either
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
 an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
 There are two shot glasses here, like the kind often found lying around
 taverns.
@@ -151,7 +151,7 @@ and tells you kindly to stick a tree up your nose and light it.
 
 >
 sell broach
-'Good deal,' says the bartender, handing you 45 gold pieces for it.
+"Good deal," says the bartender, handing you 45 gold pieces for it.
 
 >
 i
@@ -222,12 +222,12 @@ x wind
 You can't see the wind, of course, but you can see what it's doing: flattening
 the grass, whipping up dust, and threatening to carry off anything not nailed
 down.  Including you.
-He begins to chant: 'Frippin on the jim jam.'
+He begins to chant: "Frippin on the jim jam."
 
 >
 wait
 Time passes.
-'Footen on the wazza.'
+"Footen on the wazza."
 
 >
 wait
@@ -274,8 +274,8 @@ behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
-about him, giving the impression that if you said 'Hello' his reply would be,
-'Yes, isn't it?'
+about him, giving the impression that if you said "Hello" his reply would be,
+"Yes, isn't it?"
 Nilrem is here.
 [Your score just went up by 8 points.]
 
@@ -286,7 +286,7 @@ belongs here.
 
 >
 talk to nilrem
-Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'
+Nilrem puts a finger to his lips.  "Shh!  The wizard's thinking."
 
 >
 score
@@ -324,12 +324,12 @@ Umbrella Shop
 This is a small store with racks of blue umbrellas, red umbrellas, green
 umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
 appear to be mostly umbrellas.
-The umbrella salesman wears a little nametag bearing the inscription, 'Hi!  My
-name's Ian!' and a little umbrella shielding the message from tiny raindrops.
+The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
+name's Ian!" and a little umbrella shielding the message from tiny raindrops.
 
 >
 get umbrella
-'You'll have to buy that,' Ian says.
+"You'll have to buy that," Ian says.
 
 >
 x umbrella
@@ -338,9 +338,9 @@ It looks like every other umbrella you've ever seen.
 
 >
 buy umbrella
-'No charge!' Ian beams, and hands it over.  'Every customer gets a free
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
 umbrella.  You're my first customer this year, so it hasn't been a big
-expense.'
+expense."
 
 >
 buy umbrella
@@ -383,16 +383,16 @@ In Town
 >
 n
 In Town
-This is about as 'uptown' as it gets.  There's a McSlop restaurant to the east,
-and a 'Charmz-R-Us' store to the west.  There is one more building to the
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
 north, which pretty much wraps it up for this town.
 Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  'ZEUS!' he cries.  'Zeus is the
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
 KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!'
+coins by winter, or he will STRIKE me DOWN!"
 As you walk onto the scene, the evangelist swings around to point a finger at
-you.  'You, Brother!' he cries.  'You can spare a coin or two, to save my
-life!'
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
 
 >
 give gold to evangelist
@@ -403,7 +403,7 @@ instance.)
 >
 give 1 gold to evangelist
 The evangelist accepts the money gratefully, bending toward your ear.
-'Listen,' he whispers, 'Only pray when you're very, very hurt.'  He then
+"Listen," he whispers, "Only pray when you're very, very hurt."  He then
 resumes calling to the townspeople.
 
 >
@@ -413,7 +413,7 @@ That's not quite how money works.
 >
 give umbrella to evangelist
 The evangelist politely refuses your offer.
-'FIFTY THOUSAND coins!' the evangelist reminds the street.  'By WINTER!'
+"FIFTY THOUSAND coins!" the evangelist reminds the street.  "By WINTER!"
 
 >
 wait
@@ -422,9 +422,9 @@ Time passes.
 >
 x evangelist
 Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  'ZEUS!' he cries.  'Zeus is the
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
 KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!'
+coins by winter, or he will STRIKE me DOWN!"
 
 >
 e
@@ -435,16 +435,16 @@ napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
 are in the wrong place.
 Behind the counter is a very cute teenage girl with dimples.  She smiles at you
 and blows a strand of blond hair out of her face.  Her nametag says she is
-'Buff'.
+"Buff".
 
 >
 talk to buff
-Buff blows the strand of hair out of her face again.  'Slow day,' she confides.
+Buff blows the strand of hair out of her face again.  "Slow day," she confides.
 
 >
 buy burger
 Buff looks you up and down, from your hollow eye sockets to your bony feet.
-'Um, no offense?  But I don't think it would, like, stay down.'
+"Um, no offense?  But I don't think it would, like, stay down."
 
 >
 x menu
@@ -459,7 +459,7 @@ Leave it for the busboy.  There isn't one, but leave it anyway.
 >
 hello, Buff
 You say, "hello buff"
-'Would you like fries with that?' Buff asks.  You haven't ordered anything.
+"Would you like fries with that?" Buff asks.  You haven't ordered anything.
 
 >
 w
@@ -477,12 +477,12 @@ strands of hair combed over a bald spot.  He seems to be continually washing
 his hands in the air, as if there was something very bad on them, and the wide
 smile is apparently etched on his face.
 The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, 'All charms backed by our Satisfaction Guarantee!'
+proudly states, "All charms backed by our Satisfaction Guarantee!"
 
 >
 x shelves
 The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, 'All charms backed by our Satisfaction Guarantee!'
+proudly states, "All charms backed by our Satisfaction Guarantee!"
 
 >
 x charm
@@ -503,12 +503,12 @@ w
 Brainz-R-Us
 The proprietor is here.
 The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, 'All brains backed by our Satisfaction Guarantee!'
+proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
 x shelves
 The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, 'All brains backed by our Satisfaction Guarantee!'
+proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
 buy charm
@@ -516,7 +516,7 @@ The proprietor doesn't seem to have any.
 
 >
 buy brain
-'Good deal,' the proprietor says, taking your money.
+"Good deal," the proprietor says, taking your money.
 
 >
 x brain
@@ -542,7 +542,7 @@ e
 Ron Company
 This store seems to be filled with all manner of miscellaneous merchandise and
 gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
-in all shapes and sizes.  Oddly, every one seems to be marked, 'Only $19.95!'
+in all shapes and sizes.  Oddly, every one seems to be marked, "Only $19.95!"
 Decked out in corduroys, oxfords, and a button-collar shirt with pencils
 sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
 grin at you.
@@ -550,24 +550,24 @@ grin at you.
 >
 x veg-o-matic
 It's a gleaming contraption of blades, cranks, springs and little plastic
-hoppers.  A decal on the side promises, 'It slices!  It dices!  It juliennes!
-It does things to carrots you wouldn't believe!'
+hoppers.  A decal on the side promises, "It slices!  It dices!  It juliennes!
+It does things to carrots you wouldn't believe!"
 (It's for sale, for 15 gold pieces.)
 
 >
 talk to ron
-'Have you seen the Veg-O-Matic?' asks Ron.  'It slices!  It dices!  Only
-fifteen gold pieces!'
+"Have you seen the Veg-O-Matic?" asks Ron.  "It slices!  It dices!  Only
+fifteen gold pieces!"
 
 >
 buy veg-o-matic
-'Good deal,' Ron says, taking your money.
+"Good deal," Ron says, taking your money.
 
 >
 x shelves
 Contraptions of every shape and size crowd the shelves: some whir, some click,
 and one of them seems to be peeling a potato all by itself.  Every one is
-marked, 'Only $19.95!'  Nobody in town knows what a dollar is.
+marked, "Only $19.95!"  Nobody in town knows what a dollar is.
 
 >
 w
@@ -583,7 +583,7 @@ The young magician is still showing off for the ladies.
 
 >
 buy beer from bartender
-'Good deal,' the bartender says, taking your money.
+"Good deal," the bartender says, taking your money.
 
 >
 drink beer
@@ -605,18 +605,18 @@ out of the tavern.
 
 >
 get beer
-'You'll have to buy that,' the bartender says.
+"You'll have to buy that," the bartender says.
 
 >
 talk to bartender
-'What'll it be?' asks the bartender, polishing a mug with a rag that has seen
+"What'll it be?" asks the bartender, polishing a mug with a rag that has seen
 cleaner days.
 
 >
 say hello, ladies
 You say, "hello ladies"
-'Beer's one gold piece,' says the bartender.  'Tab's zero gold pieces, so don't
-ask.'
+"Beer's one gold piece," says the bartender.  "Tab's zero gold pieces, so don't
+ask."
 The ladies giggle at your voice, which is understandable, as you have no vocal
 cords.
 
@@ -646,11 +646,11 @@ w
 Skinz-R-Us
 The proprietor is here.
 The shelves are lined with a variety of skins in all shapes and sizes.  A sign
-proudly states, 'All skins backed by our Satisfaction Guarantee!'
+proudly states, "All skins backed by our Satisfaction Guarantee!"
 
 >
 buy skin
-'Good deal,' the proprietor says, taking your money.
+"Good deal," the proprietor says, taking your money.
 
 >
 e
@@ -662,7 +662,7 @@ w
 Flamze-R-Us
 The proprietor is here.
 The shelves are lined with a variety of flames in all shapes and sizes.  A sign
-proudly states, 'All flames backed by our Satisfaction Guarantee!'
+proudly states, "All flames backed by our Satisfaction Guarantee!"
 
 >
 buy flame
@@ -687,7 +687,7 @@ w
 Charmz-R-Us
 The proprietor is here.
 The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, 'All charms backed by our Satisfaction Guarantee!'
+proudly states, "All charms backed by our Satisfaction Guarantee!"
 
 >
 e
@@ -700,12 +700,12 @@ w
 Brainz-R-Us
 The proprietor is here.
 The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, 'All brains backed by our Satisfaction Guarantee!'
+proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
 buy brain
-'Ah, sold out, I'm afraid!' says the proprietor, washing his hands.  'You
-bought the last one.  But do come again; we restock constantly!'
+"Ah, sold out, I'm afraid!" says the proprietor, washing his hands.  "You
+bought the last one.  But do come again; we restock constantly!"
 
 >
 buy brain from shelves
@@ -713,8 +713,8 @@ You can't buy anything from the shelves.
 
 >
 talk to proprietor
-The proprietor smiles his etched-on smile.  'A discerning customer!  I can
-always tell.'
+The proprietor smiles his etched-on smile.  "A discerning customer!  I can
+always tell."
 
 >
 e
@@ -750,7 +750,7 @@ a Veg-O-Matic: You drop a Veg-O-Matic.
 two shot glasses: You drop two shot glasses.
 a skin: You drop a skin.
 a brain: You drop a brain.
-'Zeus is WATCHING!' cries the evangelist.  'Mostly ME, but STILL!'
+"Zeus is WATCHING!" cries the evangelist.  "Mostly ME, but STILL!"
 
 >
 get all

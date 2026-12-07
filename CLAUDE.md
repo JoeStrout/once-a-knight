@@ -171,6 +171,9 @@ is wry and jokey, Infocom-style.
   `strings.someKey` (keys: `roomDesc`, `thingDesc`, `thingInRoom`,
   `thingNoGet`, or a short name for a message).  Short one-liners
   (exit descriptions, brief replies) can stay in `game.ms`.
+- Quote speech (and signs, labels, etc.) with double quotes, never
+  single.  In strings.txt just type `"`; in a MiniScript literal,
+  double it: `"Bob says, ""Hi."""`.
 - Text that varies gets one entry per variant (`hansDescChained`,
   `hansDescFree`), chosen in code.
 - Keep new text consistent with the design doc's Backstory and The

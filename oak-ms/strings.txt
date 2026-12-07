@@ -37,12 +37,12 @@ extreme (and very lucky for you) paucity of guards here.  It looks like
 a largish closet furnished with wooden stools, coffee tables (sans
 coffee) and an empty weapons rack.  A steel door to the north is locked
 for some unfathomable reason, but an average-looking door to the west is
-marked 'comfort station.'
+marked "comfort station."
 
 # 5
-bathroomDesc: For those of you who equate 'comfort station' with
-'bathroom', you're much more correct than those who equate it with, say,
-'hat rack.'  This is a rather unkempt lavatory: the mirror above the
+bathroomDesc: For those of you who equate "comfort station" with
+"bathroom", you're much more correct than those who equate it with, say,
+"hat rack."  This is a rather unkempt lavatory: the mirror above the
 porcelain sink is cracked, the window in the west wall is missing, the
 water in the stool is murky enough to hide any beasts that lurk within,
 and, well, you get the picture.  This section of the castle has
@@ -84,13 +84,13 @@ gloom, a band is playing some lively tunes.
 # 8
 southEndDesc: As main streets go, this one seems pretty small.  Even so,
 it does offer a tavern to the west, the castle gate area to the south, a
-shop marked 'Ron Company' to the east, and more shops to the north.
+shop marked "Ron Company" to the east, and more shops to the north.
 
 # 9
 ronCompanyDesc: This store seems to be filled with all manner of
 miscellaneous merchandise and gobs of gaudy gadgets.  The shelves are
 lined with unrecognizable contraptions in all shapes and sizes.  Oddly,
-every one seems to be marked, 'Only $19.95!'
+every one seems to be marked, "Only $19.95!"
 
 # 10
 inTownDesc: I'm afraid there's not much to see here.  Except for the
@@ -111,8 +111,8 @@ ferocious jungle beasts), a ceiling fan generates cooling currents, and
 light music is being piped in from somewhere.
 
 # 13
-uptownDesc: This is about as 'uptown' as it gets.  There's a McSlop
-restaurant to the east, and a '{store}' store to the west.  There is one more
+uptownDesc: This is about as "uptown" as it gets.  There's a McSlop
+restaurant to the east, and a "{store}" store to the west.  There is one more
 building to the north, which pretty much wraps it up for this town.
 
 # 14
@@ -122,7 +122,7 @@ harboring paper cups, napkins, or boxes.  If you need to knock on wood,
 or metal for that matter, you are in the wrong place.
 
 # 15
-northEndDesc: The only building here, the 'Happy Hotel', is to the east.
+northEndDesc: The only building here, the "Happy Hotel", is to the east.
 There is nothing interesting to the north; south lies the rest of this
 bustling metropolis.
 
@@ -200,7 +200,7 @@ decide whether to go northwest, east, or south.
 # 26
 jungleVinesDesc: With vines hanging from and exotic plants growing under
 trees as big around as Dolly Parton's, er, hands, this section of the
-forest is more aptly described as 'jungle.'  The path, such as it is,
+forest is more aptly described as "jungle."  The path, such as it is,
 heads north and southwest.
 
 # 27
@@ -242,8 +242,8 @@ is a large pit of slowsand blocking your southern progress, but you can
 still go east or northwest.
 
 # 34
-persontrapDesc: Since 'mantrap' is a term used only by male chauvinist
-swine, we'd better call what you've fallen into a 'persontrap.'  More
+persontrapDesc: Since "mantrap" is a term used only by male chauvinist
+swine, we'd better call what you've fallen into a "persontrap."  More
 specifically, you're stuck (unhurt, though!) in a hole ten feet deep.
 
 # 35
@@ -383,15 +383,15 @@ opposite the transporter room.
 transporterRoomDesc: This room is made of the same dull grey metal of
 which all movie spaceships are made.  For the sake of simplicity, let's
 call the direction towards the door west; this would put the quietly
-humming platform to the north.  A voice from nowhere is calling, 'Alert!
-Security to transporter room, el pronto!'
+humming platform to the north.  A voice from nowhere is calling, "Alert!
+Security to transporter room, el pronto!"
 
 #----------------------------------------------------------------------
 # Things
 #----------------------------------------------------------------------
 
-hotelNoVacancy: As you try to enter, the clerk informs you, 'Sorry, we
-have no vacancy.  Try again in an hour or two.'
+hotelNoVacancy: As you try to enter, the clerk informs you, "Sorry, we
+have no vacancy.  Try again in an hour or two."
 
 keyDesc: There's a skeleton key here - no pun intended.
 
@@ -431,11 +431,11 @@ you.  It has clearly done this before.
 #----------------------------------------------------------------------
 
 hansDescChained: A scraggly, portly man is chained to an adjacent wall.
-You can just barely make out the words he is mumbling: 'Yusta shtinkin
-shpeedentickit, dat's all it vas...'
+You can just barely make out the words he is mumbling: "Yusta shtinkin
+shpeedentickit, dat's all it vas..."
 
-hansDescFree: Hans is a short bearded man with a pronounced 'berus
-gutus,' as the Romans used to say.  He's very scraggly-looking, from his
+hansDescFree: Hans is a short bearded man with a pronounced "berus
+gutus," as the Romans used to say.  He's very scraggly-looking, from his
 ratty old hat and tangled beard down to his worn out shoes.
 
 hansNoGetChained: Hans is chained to the wall.  Also, he's heavier than
@@ -448,7 +448,7 @@ disbelief.  Hans is now free!
 hansFirstHears: Hans' head snaps up to look at you, causing his hat to
 do a little flip in its surprise.  A startled expression fights with a
 look of fear for control of his face, and finally settles for a
-compromise.  'Yumpin Yehosophat!' he says intelligently.
+compromise.  "Yumpin Yehosophat!" he says intelligently.
 
 #----------------------------------------------------------------------
 # The gate guard (CHAR.DESC 3; PARSER9 lines 1600-1640; EFFECTS 2)
@@ -465,31 +465,31 @@ skeletal form.
 guardSeesHands: The guard draws in his breath sharply when he sees your
 bony hands.
 
-guardKills: He curses at you.  'Say your prayers, you undead vermin!' he
+guardKills: He curses at you.  "Say your prayers, you undead vermin!" he
 adds as he swings his polearm at your skull...
 
 # (new)
 guardTalk: The guard grunts, and goes back to watching the road.
 
 # (new) asked about things
-guardCastle: 'Castle's closed,' says the guard.  'Has been since the old
+guardCastle: "Castle's closed," says the guard.  "Has been since the old
 Baron passed on, thirty years back.  Nobody goes in, and nothing comes
-out.'  He squints past you at
-the gate.  'Nothing.'
+out."  He squints past you at
+the gate.  "Nothing."
 
-guardPay: 'Thirty years I've stood this gate,' says Cliff, 'and not one
-gold piece since the old Baron passed.  It's all written down, mind.'
-He pats a pocket.  'When the Baroness comes back, I'll collect every
-penny.'
+guardPay: "Thirty years I've stood this gate," says Cliff, "and not one
+gold piece since the old Baron passed.  It's all written down, mind."
+He pats a pocket.  "When the Baroness comes back, I'll collect every
+penny."
 
-guardBaron: 'The old Baron hired me,' says Cliff.  'Never fired me,
+guardBaron: "The old Baron hired me," says Cliff.  "Never fired me,
 either.  Then he died, and the young Baroness went off somewhere, and
-nobody's said a word to me since.'  He straightens up.  'So I keep the
-gate.'
+nobody's said a word to me since."  He straightens up.  "So I keep the
+gate."
 
-guardSkeletons: 'Skeletons?'  The guard's knuckles whiten on his
-polearm.  'If I see so much as a finger bone come up that road, it's
-going back down in pieces.'
+guardSkeletons: "Skeletons?"  The guard's knuckles whiten on his
+polearm.  "If I see so much as a finger bone come up that road, it's
+going back down in pieces."
 
 #----------------------------------------------------------------------
 # Death (PARSER9 lines 40010-40020)
@@ -506,45 +506,45 @@ of, well, {score} out of a possible {max}, in {turns} turns.
 #----------------------------------------------------------------------
 
 bartenderDesc: Pushing little pools of beer around on the bar is a man
-affectionately called 'Bartender' by his friends.  Judging by physical
+affectionately called "Bartender" by his friends.  Judging by physical
 appearance alone, he is either an ex-football player, an ex-blacksmith,
 or an ex-model for the He-Man toys.
 
 # (new) The bartender's gossip
-barWizard1: 'The wizard?'  The bartender lowers his voice.  'Lives in
+barWizard1: "The wizard?"  The bartender lowers his voice.  "Lives in
 the palace, west of town.  They say he can fix anything.  Broken
-legs, broken hearts, broken...'  He looks you up and down.  'Well.
-Anything.'
+legs, broken hearts, broken..."  He looks you up and down.  "Well.
+Anything."
 
-barWizard2: 'Getting to the wizard's the hard part,' says the
-bartender.  'The wind out that way would blow the hair off a dog.  His
-people have some magic words for it.  Young Nilrem claims to know them.'
+barWizard2: "Getting to the wizard's the hard part," says the
+bartender.  "The wind out that way would blow the hair off a dog.  His
+people have some magic words for it.  Young Nilrem claims to know them."
 
-barPalace: 'That's the wizard's palace,' says the bartender proudly.
-'Finest building for a hundred miles.  Never been inside, mind.  Nobody
-gets near it but his own people, on account of the wind.'
+barPalace: "That's the wizard's palace," says the bartender proudly.
+"Finest building for a hundred miles.  Never been inside, mind.  Nobody
+gets near it but his own people, on account of the wind."
 
-barWind: 'That wind blows anybody who isn't the wizard's straight back
-to town,' says the bartender.  'Good for business.  They all come in
-here to recover.'
+barWind: "That wind blows anybody who isn't the wizard's straight back
+to town," says the bartender.  "Good for business.  They all come in
+here to recover."
 
-barCastle: 'Nobody's lived in that castle for thirty years,' says the
-bartender, 'not since the old Baron died and the young Baroness went
-missing.  Nobody sensible goes near it.'
+barCastle: "Nobody's lived in that castle for thirty years," says the
+bartender, "not since the old Baron died and the young Baroness went
+missing.  Nobody sensible goes near it."
 
-barBaron: 'The old Baron was a hard man,' says the bartender.  'Died
+barBaron: "The old Baron was a hard man," says the bartender.  "Died
 thirty years back, and his daughter, the young Baroness, vanished the same
-year.  Some say she ran off.  Some say she never left.'  He shrugs.
-'Some say a lot of things, in here.'
+year.  Some say she ran off.  Some say she never left."  He shrugs.
+"Some say a lot of things, in here."
 
-barNilremHere: The bartender nods toward the young man.  'Nilrem there
+barNilremHere: The bartender nods toward the young man.  "Nilrem there
 fancies himself a magician.  Runs errands for the wizard.  Every so
 often he heads out west to see the old man, if he can tear himself away
-from the ladies.'
+from the ladies."
 
-barNilremGone: 'Nilrem?  Off to see the wizard again, I expect,' says
-the bartender.  'Out west, at the palace.  Fancies himself a
-magician, that one.'
+barNilremGone: "Nilrem?  Off to see the wizard again, I expect," says
+the bartender.  "Out west, at the palace.  Fancies himself a
+magician, that one."
 
 # Nilrem in the tavern (CHAR.DESC), and on the road (EFFECTS 3)
 nilremDescTavern: A young man, perhaps eighteen, is trying to impress
@@ -558,8 +558,8 @@ clothes and walking with a slight swagger.  He pushes brown locks out of
 his face and glances at you for a moment before going on.
 
 # (new)
-nilremTalkReturning: 'Can't stop,' says Nilrem, not stopping.  'The
-ladies will be missing me.'
+nilremTalkReturning: "Can't stop," says Nilrem, not stopping.  "The
+ladies will be missing me."
 
 # (new)
 nilremDescShack: Nilrem is leaning against a bookcase, trying very hard
@@ -570,34 +570,33 @@ wizardDesc: A white-bearded old man is batting at a gruesome little demon
 clinging to his blue robes.  The creature seems to be trying to eat the
 tip of his beard; you can understand how that could be distracting.  The
 wizard has an absent air about him, giving the impression that if you
-said 'Hello' his reply would be, 'Yes, isn't it?'
+said "Hello" his reply would be, "Yes, isn't it?"
 
 # (new)
 wizardNotices: Then his eyes focus on you, and his eyebrows climb halfway
-up his forehead.  'Oh!  A visitor.  A rather bony one.'
+up his forehead.  "Oh!  A visitor.  A rather bony one."
 
 # (new) the plan, one step at a time
-wizardPlanBrain: 'You'll be wanting your body back, I expect,' says the
-wizard, swatting at the demon.  'They always do.  Well, it can be done,
+wizardPlanBrain: "You'll be wanting your body back, I expect," says the
+wizard, swatting at the demon.  "They always do.  Well, it can be done,
 but not all at once, and I can't do a thing with someone thinking
 through an empty skull.  How are you thinking, come to that?  Never
-mind.  Bring me a brain.  The -R-Us store in town has them, when it's in
-the mood.'
+mind.  Bring me a brain, we'll see what we can do."
 
-wizardPlanGnolan: 'Now, flesh,' says the wizard, tugging his beard out
-of the demon's mouth.  'Not my line at all.  But my old friend Gnolan
+wizardPlanGnolan: "Now, flesh," says the wizard, tugging his beard out
+of the demon's mouth.  "Not my line at all.  But my old friend Gnolan
 could grow flesh on a fence post.  He's a gnome, an inventor, in the
 caves up in the hills east of the castle.  His guards are a dreadful
 nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I sent
-you, or he'll swear he's too busy.  He always does.'
+you, or he'll swear he's too busy.  He always does."
 
-wizardPlanSkin: 'And skin!' the wizard adds, as though it has only just
-occurred to him.  'Flesh on its own is a bit... raw.  You'll want skin
-over it.  The -R-Us store does skin too, some days.  Now, where was I?'
+wizardPlanSkin: "And skin!" the wizard adds, as though it has only just
+occurred to him.  "Flesh on its own is a bit... raw.  You'll need some skin
+in game, eh?  Eh?"  The wizard finds himself quite witty.
 
-wizardNotYet: 'One thing at a time,' says the wizard.  'Brain first.
-I'd forget my own head if it weren't...'  He pats his head to make sure.
-'Yes.  Brain first.'
+wizardNotYet: "One thing at a time," says the wizard.  "Brain first.
+I'd forget my own head if it weren't..."  He pats his head to make sure.
+"Yes.  Brain first."
 
 # Giving him the brain (EFFECTS 10)
 wizardTakesBrain: The wizard takes the brain, examines it critically,
@@ -605,20 +604,20 @@ and finally nods in satisfaction.  A word and gesture sends you into
 blackness, and when you wake up, you have a new brain!
 
 # (new)
-wizardAfterBrain: 'There,' says the wizard, as you blink yourself awake.
-'Much better.  Now you can worry properly.'
+wizardAfterBrain: "There," says the wizard, as you blink yourself awake.
+"Much better.  Now you can worry properly."
 
-wizardPalace: 'Do you like it?  The palace, I mean,' says the wizard.
-'Keeps the tax collectors off.  And the riffraff.'  He looks you over.
-'Mostly.'
+wizardPalace: "Do you like it?  The palace, I mean," says the wizard.
+"Keeps the tax collectors off.  And the riffraff."  He looks you over.
+"Mostly."
 
-wizardWind: 'Frippin on the jim jam, footen on the wazza,' says the
-wizard.  'Everyone knows that.'  He frowns.  'Oh dear.  I suppose they
-don't, do they?  That's rather the point.'
+wizardWind: "Frippin on the jim jam, footen on the wazza," says the
+wizard.  "Everyone knows that."  He frowns.  "Oh dear.  I suppose they
+don't, do they?  That's rather the point."
 
 demonDesc: The demon is about the size of a cat, and twice as ugly.  It
 clings to the wizard's robes with all four claws and gnaws steadily on
-the tip of his beard.  It gives you a look that says, 'Get your own.'
+the tip of his beard.  It gives you a look that says, "Get your own."
 
 # (new) The bookcase, and the knight's token on it
 bookcaseDesc: The bookcase sags under the weight of ancient books.  At
@@ -642,7 +641,7 @@ pencils sticking out of the pocket, Ron is the epitome of fashion.  He
 grins a wide grin at you.
 
 ianDesc: The umbrella salesman wears a little nametag bearing the
-inscription, 'Hi!  My name's Ian!' and a little umbrella shielding the
+inscription, "Hi!  My name's Ian!" and a little umbrella shielding the
 message from tiny raindrops.
 
 proprietorDesc: The proprietor here sports the latest in clothing
@@ -653,13 +652,13 @@ on his face.
 
 evangelistDesc: Standing on a wooden crate in the street, a man with long
 grey robes and a long grey beard is calling to all who will listen.
-'ZEUS!' he cries.  'Zeus is the KING of gods and men!  And he SPOKE to
+"ZEUS!" he cries.  "Zeus is the KING of gods and men!  And he SPOKE to
 ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he will STRIKE
-me DOWN!'
+me DOWN!"
 
 buffDesc: Behind the counter is a very cute teenage girl with dimples.
 She smiles at you and blows a strand of blond hair out of her face.  Her
-nametag says she is 'Buff'.
+nametag says she is "Buff".
 
 #----------------------------------------------------------------------
 # The town: events and replies
@@ -667,17 +666,17 @@ nametag says she is 'Buff'.
 
 # EFFECTS 15: the first time you come uptown
 evangelistAccosts: As you walk onto the scene, the evangelist swings
-around to point a finger at you.  'You, Brother!' he cries.  'You can
-spare a coin or two, to save my life!'
+around to point a finger at you.  "You, Brother!" he cries.  "You can
+spare a coin or two, to save my life!"
 
 # EFFECTS 7, 8 and 9: what each gift of money buys
 evangelistHint1: The evangelist accepts the money gratefully, bending
-toward your ear.  'Listen,' he whispers, 'Only pray when you're very,
-very hurt.'  He then resumes calling to the townspeople.
+toward your ear.  "Listen," he whispers, "Only pray when you're very,
+very hurt."  He then resumes calling to the townspeople.
 
 evangelistHint2: The evangelist grins widely as you give him more money.
-'Actually,' he says, 'You can also pray to Infocom, or to the
-programmer.  But they're not much help.'
+"Actually," he says, "You can also pray to Infocom, or to the
+programmer.  But they're not much help."
 
 evangelistHint3: The bearded fellow smiles and nods, taking your money in
 silence.
@@ -688,30 +687,30 @@ purse, and you think better of handing him the whole thing.  (Say how
 much: GIVE 1 GOLD TO EVANGELIST, for instance.)
 
 # (new)
-nilremTalkTavern: Nilrem waves you away without looking.  'Not now, I'm
-working,' he says, and winks at the ladies.
+nilremTalkTavern: Nilrem waves you away without looking.  "Not now, I'm
+working," he says, and winks at the ladies.
 
 # (new)
-nilremTalkWalking: 'Can't stop,' says Nilrem, not stopping.  'Got a
-wizard to see about a job.  Lot of hot air out that way, though.'
+nilremTalkWalking: "Can't stop," says Nilrem, not stopping.  "Got a
+wizard to see about a job.  Lot of hot air out that way, though."
 
 # (new)
 buffNoFood: Buff looks you up and down, from your hollow eye sockets to
-your bony feet.  'Um, no offense?  But I don't think it would, like,
-stay down.'
+your bony feet.  "Um, no offense?  But I don't think it would, like,
+stay down."
 
 # (new)
-proprietorSoldOut: 'Ah, sold out, I'm afraid!' says the proprietor,
-washing his hands.  'You bought the last one.  But do come again; we
-restock constantly!'
+proprietorSoldOut: "Ah, sold out, I'm afraid!" says the proprietor,
+washing his hands.  "You bought the last one.  But do come again; we
+restock constantly!"
 
 # (new)
-ianGivesUmbrella: 'No charge!' Ian beams, and hands it over.  'Every
+ianGivesUmbrella: "No charge!" Ian beams, and hands it over.  "Every
 customer gets a free umbrella.  You're my first customer this year, so
-it hasn't been a big expense.'
+it hasn't been a big expense."
 
 # (new)
-ianOneOnly: 'One to a customer,' says Ian, a little less warmly than
+ianOneOnly: "One to a customer," says Ian, a little less warmly than
 before.
 
 # (new)
@@ -739,8 +738,8 @@ found lying around taverns.
 
 # (new)
 vegOMaticDesc: It's a gleaming contraption of blades, cranks, springs and
-little plastic hoppers.  A decal on the side promises, 'It slices!  It
-dices!  It juliennes!  It does things to carrots you wouldn't believe!'
+little plastic hoppers.  A decal on the side promises, "It slices!  It
+dices!  It juliennes!  It does things to carrots you wouldn't believe!"
 
 umbrellaDesc: It looks like every other umbrella you've ever seen.
 
@@ -754,21 +753,21 @@ brainDesc: The brain looks like a mass of gray matter consisting mostly
 of connections among a few billion neurons.  It also looks quite a bit
 like a moldy grapefruit.
 
-skinDesc: The skin is a light tan, large in size.  The tag reads, 'Hand
-wash warm, drip dry.  Do not shred.'
+skinDesc: The skin is a light tan, large in size.  The tag reads, "Hand
+wash warm, drip dry.  Do not shred."
 
 flameDesc: It looks like every other over-two-hundred-degrees-guaranteed
 flame you've ever seen.
 
 # the -R-Us shelves; {stock} is "charms", "brains" and so on
 rusShelves: The shelves are lined with a variety of {stock} in all
-shapes and sizes.  A sign proudly states, 'All {stock} backed by our
-Satisfaction Guarantee!'
+shapes and sizes.  A sign proudly states, "All {stock} backed by our
+Satisfaction Guarantee!"
 
 # (new)
 ronGadgets: Contraptions of every shape and size crowd the shelves: some
 whir, some click, and one of them seems to be peeling a potato all by
-itself.  Every one is marked, 'Only $19.95!'  Nobody in town knows what
+itself.  Every one is marked, "Only $19.95!"  Nobody in town knows what
 a dollar is.
 
 # (new)

@@ -1275,7 +1275,7 @@ end function
 // The player wants to take something we hold.
 Character.letGo = function(item)
 	if item.price != null then
-		printWrap "'You'll have to buy that,' " + self.fullName + " says."
+		printWrap """You'll have to buy that,"" " + self.fullName + " says."
 	else
 		printWrap self.capName + " won't let go of it."
 	end if
@@ -1295,7 +1295,7 @@ Character.sell = function(item)
 	end if
 end function
 Character.saleMsg = function(item)
-	return "'Good deal,' " + self.fullName + " says, taking your money."
+	return """Good deal,"" " + self.fullName + " says, taking your money."
 end function
 Character.cantAffordMsg = function(item)
 	return self.capName + " sees that you can't afford it, and frowns."
@@ -1316,7 +1316,7 @@ Character.buy = function(item)
 	else
 		item.moveTo null
 		Player.receive item.value
-		printWrap "'Good deal,' says " + self.fullName + ", handing you " +
+		printWrap """Good deal,"" says " + self.fullName + ", handing you " +
 		  moneyPhrase(item.value) + " for it."
 	end if
 end function

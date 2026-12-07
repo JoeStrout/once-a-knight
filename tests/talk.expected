@@ -26,7 +26,7 @@ What do you want to ask Hans about?
 ask about castle
 Hans' head snaps up to look at you, causing his hat to do a little flip in its
 surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  'Yumpin Yehosophat!' he says
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
 intelligently.
 
 >
@@ -92,7 +92,7 @@ Or rather, that's what it would be if not for the extreme (and very lucky for
 you) paucity of guards here.  It looks like a largish closet furnished with
 wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
 door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked 'comfort station.'
+average-looking door to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -132,14 +132,14 @@ What do you want to ask the guard about?
 
 >
 ask guard about the castle
-'Castle's closed,' says the guard.  'Has been since the old Baron passed on,
-thirty years back.  Nobody goes in, and nothing comes out.'  He squints past
-you at the gate.  'Nothing.'
+"Castle's closed," says the guard.  "Has been since the old Baron passed on,
+thirty years back.  Nobody goes in, and nothing comes out."  He squints past
+you at the gate.  "Nothing."
 
 >
 ask about skeletons
-'Skeletons?'  The guard's knuckles whiten on his polearm.  'If I see so much as
-a finger bone come up that road, it's going back down in pieces.'
+"Skeletons?"  The guard's knuckles whiten on his polearm.  "If I see so much as
+a finger bone come up that road, it's going back down in pieces."
 
 >
 ask guard about the weather
@@ -148,8 +148,8 @@ The guard has nothing to say about that.
 >
 say "Nice polearm.  Where's the tavern?"
 You say, "Nice polearm.  Where's the tavern?"
-'Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told
-you.'
+"Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told
+you."
 
 >
 say "Guard, what's for lunch?"
@@ -158,15 +158,15 @@ The guard grunts, and goes back to watching the road.
 
 >
 ask guard about the baron
-'The old Baron hired me,' says Cliff.  'Never fired me, either.  Then he died,
+"The old Baron hired me," says Cliff.  "Never fired me, either.  Then he died,
 and the young Baroness went off somewhere, and nobody's said a word to me
-since.'  He straightens up.  'So I keep the gate.'
+since."  He straightens up.  "So I keep the gate."
 
 >
 ask cliff about his pay
-'Thirty years I've stood this gate,' says Cliff, 'and not one gold piece since
-the old Baron passed.  It's all written down, mind.'  He pats a pocket.  'When
-the Baroness comes back, I'll collect every penny.'
+"Thirty years I've stood this gate," says Cliff, "and not one gold piece since
+the old Baron passed.  It's all written down, mind."  He pats a pocket.  "When
+the Baroness comes back, I'll collect every penny."
 
 >
 say "Cliff, how long have you worked here?"
@@ -175,11 +175,11 @@ The guard grunts, and goes back to watching the road.
 
 >
 ask guard his name
-'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'
+"Cliff," says the guard.  "Gate guard.  Thirty-one years, come spring."
 
 >
 ask guard about his name
-'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'
+"Cliff," says the guard.  "Gate guard.  Thirty-one years, come spring."
 
 >
 say hello
@@ -190,8 +190,8 @@ The guard grunts, and goes back to watching the road.
 n
 South End of Town
 As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked 'Ron
-Company' to the east, and more shops to the north.
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
 
 >
 ask about wizard
@@ -204,7 +204,7 @@ Filled with smoke, raucous laughter, and the smell of beer, this tavern is
 everything a tavern is supposed to be.  Somewhere in the gloom, a band is
 playing some lively tunes.
 Pushing little pools of beer around on the bar is a man affectionately called
-'Bartender' by his friends.  Judging by physical appearance alone, he is either
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
 an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
 There are two shot glasses here, like the kind often found lying around
 taverns.
@@ -216,14 +216,14 @@ for his audience, who clap appreciatively.
 >
 say "Hello, Nilrem.  How's the wizard?"
 You say, "Hello, Nilrem.  How's the wizard?"
-Nilrem waves you away without looking.  'Not now, I'm working,' he says, and
+Nilrem waves you away without looking.  "Not now, I'm working," he says, and
 winks at the ladies.
 
 >
 ask bartender about nilrem
-The bartender nods toward the young man.  'Nilrem there fancies himself a
+The bartender nods toward the young man.  "Nilrem there fancies himself a
 magician.  Runs errands for the wizard.  Every so often he heads out west to
-see the old man, if he can tear himself away from the ladies.'
+see the old man, if he can tear himself away from the ladies."
 
 >
 ask nilrem about the bartender
@@ -237,15 +237,15 @@ out of the tavern.
 
 >
 ask bartender about the old wizard
-'The wizard?'  The bartender lowers his voice.  'Lives in the palace, west of
-town.  They say he can fix anything.  Broken legs, broken hearts, broken...'
-He looks you up and down.  'Well.  Anything.'
+"The wizard?"  The bartender lowers his voice.  "Lives in the palace, west of
+town.  They say he can fix anything.  Broken legs, broken hearts, broken..."
+He looks you up and down.  "Well.  Anything."
 
 >
 say "Does the wind ever stop?"
 You say, "Does the wind ever stop?"
-'That wind blows anybody who isn't the wizard's straight back to town,' says
-the bartender.  'Good for business.  They all come in here to recover.'
+"That wind blows anybody who isn't the wizard's straight back to town," says
+the bartender.  "Good for business.  They all come in here to recover."
 
 >
 wait
@@ -253,43 +253,43 @@ Time passes.
 
 >
 ask bartender about nilrem
-'Nilrem?  Off to see the wizard again, I expect,' says the bartender.  'Out
-west, at the palace.  Fancies himself a magician, that one.'
+"Nilrem?  Off to see the wizard again, I expect," says the bartender.  "Out
+west, at the palace.  Fancies himself a magician, that one."
 
 >
 ask barkeep about palace
-'That's the wizard's palace,' says the bartender proudly.  'Finest building for
+"That's the wizard's palace," says the bartender proudly.  "Finest building for
 a hundred miles.  Never been inside, mind.  Nobody gets near it but his own
-people, on account of the wind.'
+people, on account of the wind."
 
 >
 ask bartender about the guard
-'Oh, that's Cliff,' says the bartender.  'He just keeps showing up for work.'
+"Oh, that's Cliff," says the bartender.  "He just keeps showing up for work."
 
 >
 ask bartender about the castle
-'Nobody's lived in that castle for thirty years,' says the bartender, 'not
+"Nobody's lived in that castle for thirty years," says the bartender, "not
 since the old Baron died and the young Baroness went missing.  Nobody sensible
-goes near it.'
+goes near it."
 
 >
 ask bartender about the baroness
-'The old Baron was a hard man,' says the bartender.  'Died thirty years back,
+"The old Baron was a hard man," says the bartender.  "Died thirty years back,
 and his daughter, the young Baroness, vanished the same year.  Some say she ran
-off.  Some say she never left.'  He shrugs.  'Some say a lot of things, in
-here.'
+off.  Some say she never left."  He shrugs.  "Some say a lot of things, in
+here."
 
 >
 say "I'd like a beer"
 You say, "I'd like a beer"
-'Best beer in town,' says the bartender.  'Only beer in town, come to that.
-One gold piece.'
+"Best beer in town," says the bartender.  "Only beer in town, come to that.
+One gold piece."
 
 >
 ask bartender about wizards
-'Getting to the wizard's the hard part,' says the bartender.  'The wind out
+"Getting to the wizard's the hard part," says the bartender.  "The wind out
 that way would blow the hair off a dog.  His people have some magic words for
-it.  Young Nilrem claims to know them.'
+it.  Young Nilrem claims to know them."
 
 >
 save
@@ -297,9 +297,9 @@ Game saved as "game".
 
 >
 ask bartender about magic
-'The wizard?'  The bartender lowers his voice.  'Lives in the palace, west of
-town.  They say he can fix anything.  Broken legs, broken hearts, broken...'
-He looks you up and down.  'Well.  Anything.'
+"The wizard?"  The bartender lowers his voice.  "Lives in the palace, west of
+town.  They say he can fix anything.  Broken legs, broken hearts, broken..."
+He looks you up and down.  "Well.  Anything."
 
 >
 restore
@@ -315,14 +315,14 @@ taverns.
 
 >
 ask bartender about magic
-'The wizard?'  The bartender lowers his voice.  'Lives in the palace, west of
-town.  They say he can fix anything.  Broken legs, broken hearts, broken...'
-He looks you up and down.  'Well.  Anything.'
+"The wizard?"  The bartender lowers his voice.  "Lives in the palace, west of
+town.  They say he can fix anything.  Broken legs, broken hearts, broken..."
+He looks you up and down.  "Well.  Anything."
 
 >
 ask bartender about magic
-'Getting to the wizard's the hard part,' says the bartender.  'The wind out
+"Getting to the wizard's the hard part," says the bartender.  "The wind out
 that way would blow the hair off a dog.  His people have some magic words for
-it.  Young Nilrem claims to know them.'
+it.  Young Nilrem claims to know them."
 
 >

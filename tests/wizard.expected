@@ -80,7 +80,7 @@ Or rather, that's what it would be if not for the extreme (and very lucky for
 you) paucity of guards here.  It looks like a largish closet furnished with
 wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
 door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked 'comfort station.'
+average-looking door to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -118,8 +118,8 @@ casual position.
 n
 South End of Town
 As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked 'Ron
-Company' to the east, and more shops to the north.
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
 
 >
 w
@@ -128,7 +128,7 @@ Filled with smoke, raucous laughter, and the smell of beer, this tavern is
 everything a tavern is supposed to be.  Somewhere in the gloom, a band is
 playing some lively tunes.
 Pushing little pools of beer around on the bar is a man affectionately called
-'Bartender' by his friends.  Judging by physical appearance alone, he is either
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
 an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
 There are two shot glasses here, like the kind often found lying around
 taverns.
@@ -139,7 +139,7 @@ for his audience, who clap appreciatively.
 
 >
 sell broach to bartender
-'Good deal,' says the bartender, handing you 45 gold pieces for it.
+"Good deal," says the bartender, handing you 45 gold pieces for it.
 
 >
 e
@@ -156,16 +156,16 @@ but you wouldn't be interested in that.
 >
 n
 In Town
-This is about as 'uptown' as it gets.  There's a McSlop restaurant to the east,
-and a 'Charmz-R-Us' store to the west.  There is one more building to the
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
 north, which pretty much wraps it up for this town.
 Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  'ZEUS!' he cries.  'Zeus is the
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
 KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!'
+coins by winter, or he will STRIKE me DOWN!"
 As you walk onto the scene, the evangelist swings around to point a finger at
-you.  'You, Brother!' he cries.  'You can spare a coin or two, to save my
-life!'
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
 
 >
 w
@@ -178,7 +178,7 @@ strands of hair combed over a bald spot.  He seems to be continually washing
 his hands in the air, as if there was something very bad on them, and the wide
 smile is apparently etched on his face.
 The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, 'All charms backed by our Satisfaction Guarantee!'
+proudly states, "All charms backed by our Satisfaction Guarantee!"
 
 >
 e
@@ -190,11 +190,11 @@ w
 Brainz-R-Us
 The proprietor is here.
 The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, 'All brains backed by our Satisfaction Guarantee!'
+proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
 buy brain
-'Good deal,' the proprietor says, taking your money.
+"Good deal," the proprietor says, taking your money.
 
 >
 e
@@ -268,38 +268,38 @@ behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
-about him, giving the impression that if you said 'Hello' his reply would be,
-'Yes, isn't it?'
+about him, giving the impression that if you said "Hello" his reply would be,
+"Yes, isn't it?"
 Nilrem is here.
 [Your score just went up by 8 points.]
 
 >
 hello
 You say, "hello"
-The wizard replies, 'Yes, isn't it?'
+The wizard replies, "Yes, isn't it?"
 Then his eyes focus on you, and his eyebrows climb halfway up his forehead.
-'Oh!  A visitor.  A rather bony one.'
-'You'll be wanting your body back, I expect,' says the wizard, swatting at the
-demon.  'They always do.  Well, it can be done, but not all at once, and I
+"Oh!  A visitor.  A rather bony one."
+"You'll be wanting your body back, I expect," says the wizard, swatting at the
+demon.  "They always do.  Well, it can be done, but not all at once, and I
 can't do a thing with someone thinking through an empty skull.  How are you
-thinking, come to that?  Never mind.  Bring me a brain.  The -R-Us store in
-town has them, when it's in the mood.'
-Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'
+thinking, come to that?  Never mind.  Bring me a brain, we'll see what we can
+do."
+Nilrem puts a finger to his lips.  "Shh!  The wizard's thinking."
 
 >
 talk to wizard
-'You'll be wanting your body back, I expect,' says the wizard, swatting at the
-demon.  'They always do.  Well, it can be done, but not all at once, and I
+"You'll be wanting your body back, I expect," says the wizard, swatting at the
+demon.  "They always do.  Well, it can be done, but not all at once, and I
 can't do a thing with someone thinking through an empty skull.  How are you
-thinking, come to that?  Never mind.  Bring me a brain.  The -R-Us store in
-town has them, when it's in the mood.'
+thinking, come to that?  Never mind.  Bring me a brain, we'll see what we can
+do."
 
 >
 x demon
 The demon is about the size of a cat, and twice as ugly.  It clings to the
 wizard's robes with all four claws and gnaws steadily on the tip of his beard.
-It gives you a look that says, 'Get your own.'
-Nilrem stretches, says, 'Well, the ladies won't impress themselves,' and heads
+It gives you a look that says, "Get your own."
+Nilrem stretches, says, "Well, the ladies won't impress themselves," and heads
 out the door.
 
 >
@@ -309,23 +309,23 @@ doesn't seem to notice.
 
 >
 ask wizard about gnolan
-'One thing at a time,' says the wizard.  'Brain first.  I'd forget my own head
-if it weren't...'  He pats his head to make sure.  'Yes.  Brain first.'
+"One thing at a time," says the wizard.  "Brain first.  I'd forget my own head
+if it weren't..."  He pats his head to make sure.  "Yes.  Brain first."
 
 >
 ask wizard about the palace
-'Do you like it?  The palace, I mean,' says the wizard.  'Keeps the tax
-collectors off.  And the riffraff.'  He looks you over.  'Mostly.'
+"Do you like it?  The palace, I mean," says the wizard.  "Keeps the tax
+collectors off.  And the riffraff."  He looks you over.  "Mostly."
 
 >
 ask about wind
-'Frippin on the jim jam, footen on the wazza,' says the wizard.  'Everyone
-knows that.'  He frowns.  'Oh dear.  I suppose they don't, do they?  That's
-rather the point.'
+"Frippin on the jim jam, footen on the wazza," says the wizard.  "Everyone
+knows that."  He frowns.  "Oh dear.  I suppose they don't, do they?  That's
+rather the point."
 
 >
 ask about fred
-'Oh, that's Fred,' says the wizard.  'He's shy.'
+"Oh, that's Fred," says the wizard.  "He's shy."
 
 >
 x bookcase
@@ -341,49 +341,49 @@ remember with.
 
 >
 get bookend
-'Ah-ah,' says the wizard, without looking.  'That's my bookend.'
+"Ah-ah," says the wizard, without looking.  "That's my bookend."
 
 >
 ask wizard about the statuette
-'My bookend?  Lovely, isn't it?' says the wizard.  'Somebody gave it to me.  Or
-I gave it to somebody.  One of those.'
+"My bookend?  Lovely, isn't it?" says the wizard.  "Somebody gave it to me.  Or
+I gave it to somebody.  One of those."
 
 >
 give key to wizard
-The wizard peers at the key, murmurs 'Fascinating,' and hands it back.
+The wizard peers at the key, murmurs "Fascinating," and hands it back.
 
 >
 give brain to wizard
 The wizard takes the brain, examines it critically, and finally nods in
 satisfaction.  A word and gesture sends you into blackness, and when you wake
 up, you have a new brain!
-'There,' says the wizard, as you blink yourself awake.  'Much better.  Now you
-can worry properly.'
-'Now, flesh,' says the wizard, tugging his beard out of the demon's mouth.
-'Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+"There," says the wizard, as you blink yourself awake.  "Much better.  Now you
+can worry properly."
+"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
+"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
 post.  He's a gnome, an inventor, in the caves up in the hills east of the
 castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does.'
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
 [Your score just went up by 12 points.]
 
 >
 talk to wizard
-'And skin!' the wizard adds, as though it has only just occurred to him.
-'Flesh on its own is a bit... raw.  You'll want skin over it.  The -R-Us store
-does skin too, some days.  Now, where was I?'
+"And skin!" the wizard adds, as though it has only just occurred to him.
+"Flesh on its own is a bit... raw.  You'll want skin over it.  The -R-Us store
+does skin too, some days.  Now, where was I?"
 
 >
 talk to wizard
-'Now, flesh,' says the wizard, tugging his beard out of the demon's mouth.
-'Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
+"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
 post.  He's a gnome, an inventor, in the caves up in the hills east of the
 castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does.'
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
 
 >
 ask wizard about brain
-'How's the new brain?' asks the wizard.  'They take a little breaking in.
-Don't think anything too heavy for a week or so.'
+"How's the new brain?" asks the wizard.  "They take a little breaking in.
+Don't think anything too heavy for a week or so."
 
 >
 x horse

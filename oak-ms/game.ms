@@ -275,9 +275,9 @@ hans.hear = function(said)
 		return
 	end if
 	replies = [
-	  "'Ja, ja,' Hans mumbles, nodding vaguely.",
-	  "Hans scratches his beard.  'Vatever you shay.'",
-	  "'Und I vas only going sixty-two!' Hans protests to nobody in particular.",
+	  """Ja, ja,"" Hans mumbles, nodding vaguely.",
+	  "Hans scratches his beard.  ""Vatever you shay.""",
+	  """Und I vas only going sixty-two!"" Hans protests to nobody in particular.",
 	  "Hans gives you a wobbly smile and edges a little farther away."]
 	printWrap replies[floor(rnd * replies.len)]
 end function
@@ -292,7 +292,7 @@ end function
 hans.followMsg = "Hans follows faithfully."
 hans.canFollow = function(ex)
 	if ex.type != "grate" then return true
-	printWrap "Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'"
+	printWrap "Hans exclaims, ""Hey- dat graten's too shmall for mein boden!"""
 	return false
 end function
 addDaemon hans
@@ -309,10 +309,10 @@ end function
 guard.addSpeech ["castle", "dungeon"], strings.guardCastle
 guard.addSpeech ["pay", "back pay", "wages", "money", "job", "work"], strings.guardPay
 guard.addSpeech ["baron", "baroness", "orders"], strings.guardBaron
-guard.addSpeech ["name"], "'Cliff,' says the guard.  'Gate guard.  Thirty-one years, come spring.'"
+guard.addSpeech ["name"], """Cliff,"" says the guard.  ""Gate guard.  Thirty-one years, come spring."""
 guard.addSpeech ["skeleton", "skeletons", "bones", "bone", "undead"], strings.guardSkeletons
-guard.addSpeech ["town", "tavern"], "'Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you.'"
-guard.addSpeech ["wizard", "magic"], "'Wizard?'  The guard spits.  'I don't hold with magic.  Ask in the tavern.'"
+guard.addSpeech ["town", "tavern"], """Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you."""
+guard.addSpeech ["wizard", "magic"], """Wizard?""  The guard spits.  ""I don't hold with magic.  Ask in the tavern."""
 guard.tick = function
 	if Player.location != castleGate then return
 	if robe.worn and gauntlets.worn then return
@@ -364,9 +364,9 @@ end function
 
 // The original's four ways of turning down something you try to sell
 Character.refuseMsg = function(item)
-	replies = ["'No thanks.'", self.capName + " isn't interested.",
+	replies = ["""No thanks.""", self.capName + " isn't interested.",
 	  self.capName + " doesn't seem to be in a buying mood.",
-	  "'Sorry,' admits " + self.fullName + ", 'I'm broke.'"]
+	  """Sorry,"" admits " + self.fullName + ", ""I'm broke."""]
 	return replies[floor(rnd * replies.len)]
 end function
 
@@ -376,9 +376,9 @@ bartender = makePerson("bartender", ["barkeep", "barman", "barkeeper"],
   strings.bartenderDesc, tavern)
 bartender.buys = true
 bartender.talkMsgs = [
-  "'What'll it be?' asks the bartender, polishing a mug with a rag that has seen cleaner days.",
-  "The bartender leans over the bar.  'You look like you could use a drink.  Or a sandwich.  Or several of each.'",
-  "'Beer's one gold piece,' says the bartender.  'Tab's zero gold pieces, so don't ask.'"]
+  """What'll it be?"" asks the bartender, polishing a mug with a rag that has seen cleaner days.",
+  "The bartender leans over the bar.  ""You look like you could use a drink.  Or a sandwich.  Or several of each.""",
+  """Beer's one gold piece,"" says the bartender.  ""Tab's zero gold pieces, so don't ask."""]
 
 // What the bartender knows (ask bartender about X, or say X here)
 bartender.addSpeech ["wizard", "wizards", "magic"], [strings.barWizard1, strings.barWizard2]
@@ -386,8 +386,8 @@ bartender.addSpeech ["palace"], strings.barPalace
 bartender.addSpeech ["wind", "gale"], strings.barWind
 bartender.addSpeech ["castle"], strings.barCastle
 bartender.addSpeech ["baron", "baroness", "daughter"], strings.barBaron
-bartender.addSpeech ["guard", "cliff"], "'Oh, that's Cliff,' says the bartender.  'He just keeps showing up for work.'"
-bartender.addSpeech ["beer", "ale", "drink"], "'Best beer in town,' says the bartender.  'Only beer in town, come to that.  One gold piece.'"
+bartender.addSpeech ["guard", "cliff"], """Oh, that's Cliff,"" says the bartender.  ""He just keeps showing up for work."""
+bartender.addSpeech ["beer", "ale", "drink"], """Best beer in town,"" says the bartender.  ""Only beer in town, come to that.  One gold piece."""
 bartender.addSpeech ["nilrem", "magician", "young man"], function
 	if nilrem.location == tavern then return strings.barNilremHere
 	return strings.barNilremGone
@@ -455,7 +455,7 @@ nilrem.talk = function(said=null)
 	if self.location == tavern then
 		printWrap strings.nilremTalkTavern
 	else if self.location == wizardsShack then
-		printWrap "Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'"
+		printWrap "Nilrem puts a finger to his lips.  ""Shh!  The wizard's thinking."""
 	else if self.timer > self.homeward then
 		printWrap strings.nilremTalkReturning
 	else
@@ -475,7 +475,7 @@ nilrem.route = [
   [14, wizardsShack, "Nilrem disappears into the palace.",
     "Nilrem strolls in, looking pleased with himself."],
   // ten turns later, back to the tavern
-  [24, grasslandsNearPalace, "Nilrem stretches, says, 'Well, the ladies won't impress themselves,' and heads out the door.",
+  [24, grasslandsNearPalace, "Nilrem stretches, says, ""Well, the ladies won't impress themselves,"" and heads out the door.",
     "Nilrem comes out of the palace and lets the wind blow him east, toward town."],
   [25, grasslandsWind, "Nilrem lets the wind carry him east.",
     "Nilrem comes along from the west, heading for town."],
@@ -493,8 +493,8 @@ nilrem.homeward = 23   // after this turn of his trip, he's heading home
 nilrem.tripLength = 30 // back in the tavern
 nilrem.chants = {
   11: "Nilrem pauses, as if thinking.",
-  12: "He begins to chant: 'Frippin on the jim jam.'",
-  13: "'Footen on the wazza.'"}
+  12: "He begins to chant: ""Frippin on the jim jam.""",
+  13: """Footen on the wazza."""}
 
 nilrem.tick = function
 	if self.timer == 0 then
@@ -541,7 +541,7 @@ wizard.talk = function(said=null)
 	if said != null then
 		words = plainWords(said).split
 		if words.indexOf("hello") != null or words.indexOf("hi") != null then
-			printWrap "The wizard replies, 'Yes, isn't it?'"
+			printWrap "The wizard replies, ""Yes, isn't it?"""
 			if self.noticed then return
 		end if
 	end if
@@ -554,7 +554,7 @@ end function
 
 wizard.contain = function(obj)
 	if not refEquals(obj, brain) then
-		printWrap "The wizard peers at the " + obj.name + ", murmurs 'Fascinating,' and hands it back."
+		printWrap "The wizard peers at the " + obj.name + ", murmurs ""Fascinating,"" and hands it back."
 		return
 	end if
 	obj.moveTo null
@@ -569,7 +569,7 @@ end function
 
 wizard.addSpeech ["brain", "brains"], function
 	if not wizard.brainDone then return strings.wizardPlanBrain
-	return "'How's the new brain?' asks the wizard.  'They take a little breaking in.  Don't think anything too heavy for a week or so.'"
+	return """How's the new brain?"" asks the wizard.  ""They take a little breaking in.  Don't think anything too heavy for a week or so."""
 end function
 wizard.addSpeech ["gnolan", "gnome", "gnomes", "flesh", "cave", "caves",
   "hills", "mountain", "guards", "gadget", "gadgets"], function
@@ -585,13 +585,13 @@ wizard.addSpeech ["body", "help", "plan", "resurrection", "alive", "life",
 	return wizard.plan
 end function
 wizard.addSpeech ["demon", "creature", "beard"],
-  "'What demon?' asks the wizard, batting absently at the creature gnawing on his beard."
+  """What demon?"" asks the wizard, batting absently at the creature gnawing on his beard."
 wizard.addSpeech ["palace", "shack"], strings.wizardPalace
 wizard.addSpeech ["nilrem", "boy", "apprentice"],
-  "'Nilrem?  Promising boy,' says the wizard.  'Talks too much.  Comes out here to sweep up, and has never once swept.'"
+  """Nilrem?  Promising boy,"" says the wizard.  ""Talks too much.  Comes out here to sweep up, and has never once swept."""
 wizard.addSpeech ["wind", "gale", "chant", "words", "magic words"], strings.wizardWind
 wizard.addSpeech ["ball", "light", "ball of light", "fred"],
-  "'Oh, that's Fred,' says the wizard.  'He's shy.'"
+  """Oh, that's Fred,"" says the wizard.  ""He's shy."""
 
 makeScenery "demon", ["little demon", "creature", "gruesome demon"],
   strings.demonDesc, wizardsShack, "The demon hisses at you and clamps down harder on the beard.  The wizard doesn't seem to notice."
@@ -599,10 +599,10 @@ makeScenery "ball of light", ["ball", "light", "glowing ball", "fred"],
   "All you can see of it is a faint glow from behind a bookcase.", wizardsShack,
   "Every time you reach for it, it scoots farther behind the bookcase."
 makeScenery "bottles", ["bottle", "ingredients", "rows"],
-  strings.wizardBottles, wizardsShack, "'Ah-ah,' says the wizard, without looking.  'Not those.'"
+  strings.wizardBottles, wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those."""
 makeScenery "books", ["book", "ancient books"],
   "Ancient books bound in leather, and in a few cases in something you'd rather not think about.  The titles are in no language you know.",
-  wizardsShack, "'Ah-ah,' says the wizard, without looking.  'Not those.'"
+  wizardsShack, """Ah-ah,"" says the wizard, without looking.  ""Not those."""
 makeScenery "bookcase", ["bookcases", "bookshelf", "bookshelves", "shelf", "shelves"],
   strings.bookcaseDesc, wizardsShack, "It's full of books, and very heavy, and the wizard is watching."
 
@@ -611,22 +611,22 @@ makeScenery "bookcase", ["bookcases", "bookshelf", "bookshelves", "shelf", "shel
 // examining the bookcase.
 statuette = makeScenery("statuette", ["bronze statuette", "horse", "warhorse",
   "bookend", "bronze horse", "figurine", "token"], "", wizardsShack,
-  "'Ah-ah,' says the wizard, without looking.  'That's my bookend.'")
+  """Ah-ah,"" says the wizard, without looking.  ""That's my bookend.""")
 statuette.desc = function
 	if wizard.brainDone then return strings.statuetteDesc + "  " + strings.statuetteRecall
 	return strings.statuetteDesc + "  " + strings.statuetteNoRecall
 end function
 wizard.addSpeech ["statuette", "bookend", "horse", "token"],
-  "'My bookend?  Lovely, isn't it?' says the wizard.  'Somebody gave it to me.  Or I gave it to somebody.  One of those.'"
+  """My bookend?  Lovely, isn't it?"" says the wizard.  ""Somebody gave it to me.  Or I gave it to somebody.  One of those."""
 
 // Ron Company (9)
 
 ron = makePerson("Ron", ["ron", "salesman", "clerk"], strings.ronDesc, ronCompany)
 ron.a = ""
 ron.talkMsgs = [
-  "'Have you seen the Veg-O-Matic?' asks Ron.  'It slices!  It dices!  Only fifteen gold pieces!'",
-  "'But wait, there's more!' says Ron, then seems to forget what more there was.",
-  "Ron grins wider, which you wouldn't have thought possible.  'Operators are standing by!'  You see no operators."]
+  """Have you seen the Veg-O-Matic?"" asks Ron.  ""It slices!  It dices!  Only fifteen gold pieces!""",
+  """But wait, there's more!"" says Ron, then seems to forget what more there was.",
+  "Ron grins wider, which you wouldn't have thought possible.  ""Operators are standing by!""  You see no operators."]
 
 vegOMatic = makeWares("Veg-O-Matic", ["veg-o-matic", "vegomatic", "veg",
   "gadget", "contraption", "device"], strings.vegOMaticDesc, ron, 15)
@@ -634,7 +634,7 @@ vegOMatic.size = 2
 
 makeScenery "shelves", ["shelf", "gadgets", "contraptions", "merchandise",
   "sign", "signs", "potato", "peeler"], strings.ronGadgets, ronCompany,
-  "'Ah ah ah,' says Ron, wagging a finger.  'Those are display models.'"
+  """Ah ah ah,"" says Ron, wagging a finger.  ""Those are display models."""
 
 // The umbrella shop (11)
 
@@ -643,8 +643,8 @@ ian = makePerson("Ian", ["ian", "salesman", "umbrella salesman", "nametag"],
 ian.a = ""
 ian.buys = true
 ian.talkMsgs = [
-  "'Lovely weather for an umbrella,' says Ian.  It's sunny out.",
-  "'Umbrellas keep off the rain, the sun, and the wind,' Ian says.  'Well, two out of three.'",
+  """Lovely weather for an umbrella,"" says Ian.  It's sunny out.",
+  """Umbrellas keep off the rain, the sun, and the wind,"" Ian says.  ""Well, two out of three.""",
   "Ian straightens a rack of umbrellas that didn't need straightening."]
 ian.saleMsg = function(item)
 	return strings.ianGivesUmbrella
@@ -685,7 +685,7 @@ end function
 
 makeScenery "racks", ["rack", "umbrellas"], "Racks and racks of " +
   "umbrellas: blue, red, green, clear, and clearly blue.", umbrellaShop,
-  "Ian clears his throat.  'If you'd like an umbrella, just ask!'"
+  "Ian clears his throat.  ""If you'd like an umbrella, just ask!"""
 
 // The -R-Us store (12).  Each time you leave, it changes its name and
 // what it sells: Charmz, then Brainz, Skinz and Flamze, and round again.
@@ -693,9 +693,9 @@ proprietor = makePerson("proprietor", ["owner", "shopkeeper", "storekeeper"],
   strings.proprietorDesc, rusShop)
 proprietor.buys = true
 proprietor.talkMsgs = [
-  "'Everything you see is backed by our Satisfaction Guarantee!' says the proprietor, washing his hands in the air.",
-  "'Don't see what you want?' the proprietor asks.  'Step outside and come back in!  We restock constantly!'",
-  "The proprietor smiles his etched-on smile.  'A discerning customer!  I can always tell.'"]
+  """Everything you see is backed by our Satisfaction Guarantee!"" says the proprietor, washing his hands in the air.",
+  """Don't see what you want?"" the proprietor asks.  ""Step outside and come back in!  We restock constantly!""",
+  "The proprietor smiles his etched-on smile.  ""A discerning customer!  I can always tell."""]
 proprietor.noStock = function(objStr)
 	for item in rusShop.stock
 		if item.isCalled(objStr) and item.bought then
@@ -745,7 +745,7 @@ shelves.descInRoom = function
 	return self.desc
 end function
 shelves.canGet = function
-	printWrap "The proprietor coughs politely.  'If you'd care to BUY something, sir?'"
+	printWrap "The proprietor coughs politely.  ""If you'd care to BUY something, sir?"""
 	return false
 end function
 
@@ -758,12 +758,12 @@ evangelist.accosted = false
 evangelist.gifts = 0
 evangelist.turnsHere = 0
 evangelist.shouts = [
-  "'FIFTY THOUSAND coins!' the evangelist reminds the street.  'By WINTER!'",
-  "'Zeus is WATCHING!' cries the evangelist.  'Mostly ME, but STILL!'",
-  "'Repent!' shouts the evangelist.  'Or at least DONATE!'"]
+  """FIFTY THOUSAND coins!"" the evangelist reminds the street.  ""By WINTER!""",
+  """Zeus is WATCHING!"" cries the evangelist.  ""Mostly ME, but STILL!""",
+  """Repent!"" shouts the evangelist.  ""Or at least DONATE!"""]
 evangelist.talkMsgs = [
-  "'Talk is cheap, Brother!' cries the evangelist.  'Coins are not!'",
-  "'Zeus SPOKE to me!' the evangelist tells you.  'He has a VERY loud voice!'"]
+  """Talk is cheap, Brother!"" cries the evangelist.  ""Coins are not!""",
+  """Zeus SPOKE to me!"" the evangelist tells you.  ""He has a VERY loud voice!"""]
 
 evangelist.tick = function
 	if Player.location != uptown then
@@ -821,9 +821,9 @@ buff = makePerson("Buff", ["buff", "girl", "counter girl", "teenager",
   "nametag"], strings.buffDesc, mcSlop)
 buff.a = ""
 buff.talkMsgs = [
-  "'Hi!  Welcome to McSlop!' says Buff brightly.  'Can I take your order?'",
-  "'Would you like fries with that?' Buff asks.  You haven't ordered anything.",
-  "Buff blows the strand of hair out of her face again.  'Slow day,' she confides."]
+  """Hi!  Welcome to McSlop!"" says Buff brightly.  ""Can I take your order?""",
+  """Would you like fries with that?"" Buff asks.  You haven't ordered anything.",
+  "Buff blows the strand of hair out of her face again.  ""Slow day,"" she confides."]
 buff.noStock = function(objStr)
 	printWrap strings.buffNoFood
 end function
@@ -845,7 +845,7 @@ makeDoor dungeon, "north", guardRoom, "heavy wooden door", ["door", "wooden door
   "It's a heavy wooden door, with iron bands and a stout lock.", key
 
 makeDoor guardRoom, "west", bathroom, "door", ["door"],
-  "An average-looking door marked 'comfort station.'"
+  "An average-looking door marked ""comfort station."""
 
 // the grate is too small for Hans, but just right for a skeleton
 grates = Exit.connect(dungeon, "west", westOfCastle, "east")
