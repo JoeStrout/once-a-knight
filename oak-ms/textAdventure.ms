@@ -272,7 +272,7 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
   "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits",
   "list", "show", "check", "view", "score", "wear", "don", "remove", "doff",
-  "save", "restore", "load", "restart", "ask"] + directions
+  "save", "restore", "load", "restart", "ask", "goals", "goal"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
@@ -1912,6 +1912,12 @@ Player.wearCommand = function(cmd)
 	return false
 end function
 
+// "goals": what the player is trying to do.  Takes no time.  A game
+// overrides this to say something useful.
+Player.showGoals = function
+	printWrap "That's for you to work out."
+end function
+
 Player.canGet = function
 	printWrap "You can't get yourself.  Except in a metaphorical sense."
 	return false
@@ -1938,6 +1944,7 @@ Player.printHelp = function
 	print "   look (or l) -- look around the room"
 	print "   exits -- list the obvious exits"
 	print "   score -- see how you're doing"
+	print "   goals -- remind yourself what you're trying to do"
 	print "   save, restore -- save the game, or go back to a save"
 	print "      (save NAME and restore NAME keep several)"
 	print "   restart -- start over from the beginning"
@@ -2450,6 +2457,10 @@ metaCommand = function(cmd)
 	if cmd == "restart" then
 		restartGame
 		return false
+	end if
+	if cmd == "goals" or cmd == "goal" then
+		Player.showGoals
+		return true
 	end if
 	return null
 end function

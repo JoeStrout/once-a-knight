@@ -207,6 +207,33 @@ The shelves are lined with a variety of charms in all shapes and sizes.  A sign
 proudly states, "All charms backed by our Satisfaction Guarantee!"
 
 >
+save budget
+Game saved as "budget".
+
+>
+buy charm
+"Good deal," the proprietor says, taking your money.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+You have a nagging feeling you've missed your chance somewhere.
+
+>
+restore budget
+Restored "budget".
+
+Charmz-R-Us
+As far as the shops in this town go, this is a pretty nice one.  The floor is
+covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
+generates cooling currents, and light music is being piped in from somewhere.
+The proprietor is here.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, "All charms backed by our Satisfaction Guarantee!"
+
+>
 e
 In Town
 The evangelist is here.
@@ -238,6 +265,12 @@ buy skin
 wear skin
 The skin just sort of hangs loosely on your frame, and doesn't fit well at all.
 After all, you're just skin and bones!
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
 
 >
 e
@@ -337,6 +370,13 @@ up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
 can go back down, or east into the cave (if the guards will let you!).
 The gnome guards are huddled over the Veg-O-Matic, babbling excitedly.
 The gnomes pocket the device and they return to their posts.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+You have a nagging feeling you've missed your chance somewhere.
 
 >
 e
@@ -453,6 +493,12 @@ Okay, you're no longer wearing the gauntlets.
 Gnolan asks that you permit him to study your bones for a moment.
 
 >
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Hold still and let Gnolan work.
+
+>
 z
 Time passes.
 Gnolan begins poking at your bones with a finger, and making notes on a pad.
@@ -506,6 +552,12 @@ how you turned out."
 wear skin
 The skin stretches over your flesh snugly, and closes permanently without a
 seam!
+
+>
+goals
+You're a zombie now, which is progress.  Your goal is still to be a real,
+living man again.
+Next: Go back to the wizard and show him how you turned out.
 
 >
 i
@@ -679,6 +731,20 @@ I'll need for that.  Mainly, I need (1) 1 pt. Healing Elixir, (2) 1 Heart of
 Ice, (3) 1 Flame 560 deg., (4) 1 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask
 Desire, (7) 3 drops Poison Saliva, and (8) Navel Lint from a Green Dragon.
 Some substitution may be acceptabobble.
+
+>
+goals
+You're a zombie now, which is progress.  Your goal is still to be a real,
+living man again.
+Gather what the wizard's note asks for:
+   [ ] 1 pt. Healing Elixir
+   [ ] 1 Heart of Ice
+   [ ] 1 Flame 560 deg.
+   [ ] 1 lb. Bedrock
+   [ ] 1 qt. West Wind
+   [ ] 1 flask Desire
+   [ ] 3 drops Poison Saliva
+   [ ] Navel Lint from a Green Dragon
 
 >
 get statuette

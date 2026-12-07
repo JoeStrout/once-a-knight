@@ -19,6 +19,12 @@ A scraggly, portly man is chained to the wall.
 
 >
 
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Get out of this dungeon.
+
+>
 x hans
 A scraggly, portly man is chained to an adjacent wall.  You can just barely
 make out the words he is mumbling: "Yusta shtinkin shpeedentickit, dat's all it
@@ -331,6 +337,7 @@ Common commands:
    look (or l) -- look around the room
    exits -- list the obvious exits
    score -- see how you're doing
+   goals -- remind yourself what you're trying to do
    save, restore -- save the game, or go back to a save
       (save NAME and restore NAME keep several)
    restart -- start over from the beginning

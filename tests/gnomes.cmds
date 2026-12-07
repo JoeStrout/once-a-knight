@@ -32,6 +32,11 @@ n
 n
 # Charmz, Brainz, then Skinz
 w
+# the charm would leave too little for the brain and skin
+save budget
+buy charm
+goals
+restore budget
 e
 w
 e
@@ -39,6 +44,7 @@ w
 buy skin
 # too early: it hangs loose
 wear skin
+goals
 e
 s
 s
@@ -56,6 +62,7 @@ give toothbrush to captain
 save window
 give veg-o-matic to gnome
 look
+goals
 e
 restore window
 give veg-o-matic to captain
@@ -74,6 +81,7 @@ remove robe
 z
 remove skin
 remove gauntlets
+goals
 z
 z
 z
@@ -83,6 +91,7 @@ z
 z
 score
 wear skin
+goals
 i
 talk to gnolan
 ask gnolan about wizard
@@ -111,4 +120,5 @@ say "Frippin on the jim jam. Footen on the wazza."
 w
 look
 read note
+goals
 get statuette

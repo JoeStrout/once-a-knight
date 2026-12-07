@@ -100,6 +100,16 @@ Things a room's text mentions, which should be objects (`makeScenery`).
 - [ ] Reveal Hans's name somehow (he says it when freed, or the guard
       does), and from then on call him Hans in his room line.
 - [ ] Let the player tell Hans to wait, and to follow again.
+- [x] A `goals` command: the big goal (be a living man again), plus
+      the next step, from what the player has learned so far (the
+      wizard asked for a brain), never from what they haven't found
+      yet.  Say what, not how.  During the ingredient hunt, list the
+      note's eight items, checked off as you get them.  After the false
+      ending, just "You are a living knight again.  What more could you
+      want?"  Done (the Goals section of `game.ms`; tests: castle,
+      wizard, gnomes, town); it also says when you've missed a chance
+      for good (the guards kept the gadget, or you can't afford what
+      you still need).
 - [ ] Maybe hide the key in the robe's pocket, so you must look in the
       robe to find it.  (Possibly too hard.)
 

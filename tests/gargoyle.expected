@@ -43,6 +43,7 @@ Common commands:
    look (or l) -- look around the room
    exits -- list the obvious exits
    score -- see how you're doing
+   goals -- remind yourself what you're trying to do
    save, restore -- save the game, or go back to a save
       (save NAME and restore NAME keep several)
    restart -- start over from the beginning

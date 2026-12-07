@@ -138,6 +138,24 @@ sticks and weeds lies on the table.  Finally, he manages to produce a flower
 for his audience, who clap appreciatively.
 
 >
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+
+>
+ask bartender about wizard
+"The wizard?"  The bartender lowers his voice.  "Lives in the palace, west of
+town.  They say he can fix anything.  Broken legs, broken hearts, broken..."
+He looks you up and down.  "Well.  Anything."
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find the wizard, who lives in the palace west of town.
+
+>
 sell broach to bartender
 "Good deal," says the bartender, handing you 45 gold pieces for it.
 
@@ -287,20 +305,32 @@ do."
 Nilrem puts a finger to his lips.  "Shh!  The wizard's thinking."
 
 >
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Bring the wizard a brain.
+
+>
 talk to wizard
 "You'll be wanting your body back, I expect," says the wizard, swatting at the
 demon.  "They always do.  Well, it can be done, but not all at once, and I
 can't do a thing with someone thinking through an empty skull.  How are you
 thinking, come to that?  Never mind.  Bring me a brain, we'll see what we can
 do."
+Nilrem stretches, says, "Well, the ladies won't impress themselves," and heads
+out the door.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Bring the wizard a brain.
 
 >
 x demon
 The demon is about the size of a cat, and twice as ugly.  It clings to the
 wizard's robes with all four claws and gnaws steadily on the tip of his beard.
 It gives you a look that says, "Get your own."
-Nilrem stretches, says, "Well, the ladies won't impress themselves," and heads
-out the door.
 
 >
 get demon
@@ -367,6 +397,13 @@ Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
 [Your score just went up by 12 points.]
 
 >
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find Gnolan, the gnome inventor in the hills east of the castle, and get
+him to regrow your flesh.
+
+>
 talk to wizard
 "And skin!" the wizard adds, as though it has only just occurred to him.
 "Flesh on its own is a bit... raw.  You'll need some skin in game, eh?  Eh?"
@@ -379,6 +416,14 @@ talk to wizard
 post.  He's a gnome, an inventor, in the caves up in the hills east of the
 castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
 Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find Gnolan, the gnome inventor in the hills east of the castle, and get
+him to regrow your flesh.
+Also: Get some skin to cover your flesh.
 
 >
 ask wizard about brain

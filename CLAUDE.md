@@ -137,6 +137,15 @@ is wry and jokey, Infocom-style.
   for finding Nilrem."), and prints "[Your score just went up by 5
   points.]".  It doesn't stop repeats; in the game, `scoring.awardOnce
   key, points, forWhat` does.  `state.maxScore` (400 here) is optional.
+- Goals: `goals` (or `goal`) takes no time and calls
+  `Player.showGoals`, which a game overrides.  In the game, a step
+  shows only once a character has told you about it
+  (`goals.learn "brain"` where they say it), never from state you
+  haven't discovered; it says what to do, not how.  After the false
+  ending (`goals.alive`) it only says "What more could you want?"
+  `goals.stuck` adds a "missed your chance" line when the game can no
+  longer be won; update it when you add a trap.  `goals.ingredients`
+  pairs each line of the note with its object, once that exists.
 - Wearing: `wearable = true` lets the player `wear`/`put on` a thing
   (`remove`/`take off`); `worn` says whether it's on, and it comes off
   when it leaves the player.  Hooks: `wear`, `takeOff`.

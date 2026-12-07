@@ -20,6 +20,9 @@ w
 n
 n
 w
+goals
+ask bartender about wizard
+goals
 sell broach to bartender
 # the -R-Us store: charms now; step out and back for brains
 e
@@ -44,7 +47,9 @@ say "Footen on the wazza"
 w
 # the wizard
 hello
+goals
 talk to wizard
+goals
 x demon
 get demon
 ask wizard about gnolan
@@ -57,8 +62,10 @@ get bookend
 ask wizard about the statuette
 give key to wizard
 give brain to wizard
+goals
 talk to wizard
 talk to wizard
+goals
 ask wizard about brain
 x horse
 score

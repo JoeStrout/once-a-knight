@@ -387,7 +387,14 @@ bartender.talkMsgs = [
   """Beer's one gold piece,"" says the bartender.  ""Tab's zero gold pieces, so don't ask."""]
 
 // What the bartender knows (ask bartender about X, or say X here)
-bartender.addSpeech ["wizard", "wizards", "magic"], [strings.barWizard1, strings.barWizard2]
+bartender.wizardTalks = 0
+bartender.addSpeech ["wizard", "wizards", "magic"], function
+	bartender.wizardTalks += 1
+	goals.learn "wizard"
+	if bartender.wizardTalks % 2 == 1 then return strings.barWizard1
+	goals.learn "gale"
+	return strings.barWizard2
+end function
 bartender.addSpeech ["palace"], strings.barPalace
 bartender.addSpeech ["wind", "gale"], strings.barWind
 bartender.addSpeech ["castle"], strings.barCastle
@@ -536,11 +543,15 @@ wizard.planStep = 0       // which part of the plan he tells you next
 
 // What he tells you to do next.
 wizard.plan = function
-	if not self.brainDone then return strings.wizardPlanBrain
+	if not self.brainDone then
+		goals.learn "brain"
+		return strings.wizardPlanBrain
+	end if
 	steps = [strings.wizardPlanGnolan, strings.wizardPlanSkin]
-	s = steps[self.planStep % steps.len]
+	i = self.planStep % steps.len
+	goals.learn ["gnolan", "skin"][i]
 	self.planStep += 1
-	return s
+	return steps[i]
 end function
 
 wizard.talk = function(said=null)
@@ -574,16 +585,21 @@ wizard.contain = function(obj)
 end function
 
 wizard.addSpeech ["brain", "brains"], function
-	if not wizard.brainDone then return strings.wizardPlanBrain
+	if not wizard.brainDone then
+		goals.learn "brain"
+		return strings.wizardPlanBrain
+	end if
 	return """How's the new brain?"" asks the wizard.  ""They take a little breaking in.  Don't think anything too heavy for a week or so."""
 end function
 wizard.addSpeech ["gnolan", "gnome", "gnomes", "flesh", "cave", "caves",
   "hills", "mountain", "guards", "gadget", "gadgets"], function
 	if not wizard.brainDone then return strings.wizardNotYet
+	goals.learn "gnolan"
 	return strings.wizardPlanGnolan
 end function
 wizard.addSpeech ["skin"], function
 	if not wizard.brainDone then return strings.wizardNotYet
+	goals.learn "skin"
 	return strings.wizardPlanSkin
 end function
 wizard.addSpeech ["body", "help", "plan", "resurrection", "alive", "life",
@@ -965,6 +981,7 @@ palaceWay.altNames = ["palace"]
 palaceWay.invoke = function
 	if gale.calm == 3 then return super.invoke
 	printWrap strings.galeBlowsBack
+	goals.learn "gale"
 	state.lastExit = self   // (Hans tumbles along with you)
 	Player.moveTo grasslandsNearTown
 	look
@@ -1249,6 +1266,10 @@ note.handleCommand = function(cmd, pass)
 	end if
 	return super.handleCommand(cmd, pass)
 end function
+note.describe = function
+	goals.learn "note"
+	super.describe
+end function
 note.descInRoom = "A note lies in the middle of the floor, weighted down with a bottle."
 
 // The skin fits only once your flesh is back; then it's yours for good.
@@ -1304,6 +1325,112 @@ scoring.tick = function
 	end if
 end function
 addDaemon scoring
+
+//----------------------------------------------------------------------
+// Goals: the big goal, plus the next step.  A step shows only once
+// someone has told you about it (goals.learn), never from game state
+// you haven't discovered.  It says what to do, not how.  After the
+// resurrection it stops helping: finding the Baroness is up to you.
+//----------------------------------------------------------------------
+
+goals = {}
+goals.learned = {}   // what you've been told: "wizard", "gale", "brain", ...
+goals.alive = false  // (set by the resurrection, once there is one)
+
+goals.learn = function(key)
+	self.learned[key] = true
+end function
+goals.knows = function(key)
+	return self.learned.hasIndex(key)
+end function
+
+// The note's list: [what it says, the thing that satisfies it (null
+// until that ingredient exists in the game)]
+goals.ingredients = [
+  ["1 pt. Healing Elixir", null],
+  ["1 Heart of Ice", null],
+  ["1 Flame 560 deg.", null],
+  ["1 lb. Bedrock", null],
+  ["1 qt. West Wind", null],
+  ["1 flask Desire", null],
+  ["3 drops Poison Saliva", null],
+  ["Navel Lint from a Green Dragon", null]]
+
+// The next steps, as a list of sentences.
+goals.nextSteps = function
+	castle = [dungeon, guardRoom, bathroom]
+	if castle.indexOf(Player.location) != null and not scoring.awarded.hasIndex("gate") then
+		return ["Get out of this dungeon."]
+	end if
+	steps = []
+	if gnolan.doneWorking then
+		if not self.knows("note") then steps.push "Go back to the wizard and show him how you turned out."
+	else if gnolan.treatment > 0 then
+		steps.push "Hold still and let Gnolan work."
+	else if self.knows("gnolan") then
+		steps.push "Find Gnolan, the gnome inventor in the hills east of the castle, and get him to regrow your flesh."
+	else if wizard.brainDone then
+		steps.push "Ask the wizard what comes next."
+	else if self.knows("brain") then
+		steps.push "Bring the wizard a brain."
+	else if scoring.awarded.hasIndex("wizard") then
+		steps.push "See what the wizard can do for you."
+	else if self.knows("gale") then
+		steps.push "Get past the gale to the wizard's palace, west of town."
+	else if self.knows("wizard") then
+		steps.push "Find the wizard, who lives in the palace west of town."
+	else
+		steps.push "Find someone who can help you."
+	end if
+	if self.knows("skin") and not Player.hasSkin then steps.push "Get some skin to cover your flesh."
+	return steps
+end function
+
+// Have you missed a chance you can't get back?  (The guards keep the
+// only Veg-O-Matic; or you can no longer afford what you still need.)
+goals.stuck = function
+	if gnolan.doneWorking then return false
+	if gnolan.treatment == 0 and vegOMatic.location == captain and
+	  not captain.busy and Player.location != gnomeShaft then return true
+	need = 0
+	if not wizard.brainDone and not brain.bought then need += brain.price
+	if not vegOMatic.bought then need += vegOMatic.price
+	if not skin.bought then need += skin.price
+	have = Player.cash
+	if broach.location != null then have += broach.value
+	for thing in trash.hiddenThings
+		if refEquals(thing, broach) then have += broach.value
+	end for
+	return have < need
+end function
+
+Player.showGoals = function
+	if goals.alive then
+		printWrap "You are a living knight again.  What more could you want?"
+		return
+	end if
+	if gnolan.doneWorking then
+		printWrap "You're a zombie now, which is progress.  Your goal is still to be a real, living man again."
+	else
+		printWrap "You're a skeleton, and you'd rather not be.  Your goal: to be a real, living man again."
+	end if
+	if goals.knows("note") then
+		printWrap "Gather what the wizard's note asks for:"
+		for item in goals.ingredients
+			mark = "[ ]"
+			if item[1] != null and item[1].location == Player then mark = "[x]"
+			print "   " + mark + " " + item[0]
+		end for
+		if not Player.hasSkin then printWrap "And get some skin to cover your flesh."
+	else
+		steps = goals.nextSteps
+		printWrap "Next: " + steps[0]
+		for step in steps[1:]
+			printWrap "Also: " + step
+		end for
+	end if
+	if goals.stuck then printWrap "You have a nagging feeling you've missed your chance somewhere."
+end function
 
 //----------------------------------------------------------------------
 // Main program
