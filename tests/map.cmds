@@ -2,7 +2,8 @@
 # The whole map that you can walk: out through the grate, then every room
 # reachable by plain paths (the town, grasslands, hills, forest and
 # jungle), plus the hotel's front door (no vacancy), one-way paths, and
-# a path's answers to "open", "close" and "examine".
+# a path's answers to "open", "close" and "examine", and the gale near the
+# palace, which blows you back to town until you say the chant.
 
 w
 n
@@ -23,6 +24,7 @@ n
 e
 enter the hotel
 x front door
+show exits
 n
 s
 s
@@ -31,6 +33,12 @@ w
 w
 w
 w
+w
+w
+w
+w
+say "Frippin on the jim jam!"
+say "Footen on the wazza!"
 w
 e
 e

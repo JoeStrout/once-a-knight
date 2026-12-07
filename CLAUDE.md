@@ -11,8 +11,8 @@ is wry and jokey, Infocom-style.
   code in it).  Our own fork: change it freely; it is separate from the
   copy that ships with Mini Micro.
 - `oak-ms/game.ms` -- Once a Knight itself.  So far: all 55 rooms and
-  their plain paths, plus the castle's things and puzzles; it doubles as
-  a test bed for library features.
+  their plain paths, the castle's things and puzzles, and the town's
+  shops and people; it doubles as a test bed for library features.
 - `oak-ms/strings.txt` -- the game's longer text (room and object
   descriptions, long messages), loaded as `strings`; see below.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
@@ -67,9 +67,10 @@ is wry and jokey, Infocom-style.
 
 ## Library design (textAdventure.ms)
 
-- Prototype classes: `Object` > `Room`, `Exit`, `Thing` > `CountableThing`,
-  `Liquid`, `Container`, `Player`.  Build objects with `new`, then set
-  `name`, `altNames`, `desc`, and `moveTo` a location.
+- Prototype classes: `Object` > `Room`, `Exit`, `Thing` > `CountableThing`
+  (> `Money`), `Liquid`, `Container`, `Character`, `Player`.  Build
+  objects with `new`, then set `name`, `altNames`, `desc`, and `moveTo`
+  a location.
 - `parseInput(line)` turns a line into a list of simple lowercase command
   strings ("put key in robe"): splits on . , ; and AND/THEN, lets a
   verbless command borrow the previous verb, drops articles, expands
@@ -94,7 +95,9 @@ is wry and jokey, Infocom-style.
   appear in the room when searched; bare `search` searches the room and
   everything in it).
 - Exits are not listed in room descriptions by default (`salient =
-  false`; the room text mentions them).  Walking through a closed,
+  false`; the room text mentions them).  The `exits` command (also
+  `list/show/examine exits`) lists them, with closed or locked doors
+  noted; an exit with `obvious = false` (a secret door) is left out.  Walking through a closed,
   unlocked exit calls `openDoor` first (`autoOpen = false` to stop that).
 - `Exit.connect(room1, dir, room2)` makes a pair of doors (twins, kept
   open/locked alike).  `Exit.oneWay(room, dir, dest)` makes a plain path
@@ -102,6 +105,26 @@ is wry and jokey, Infocom-style.
   `dest` just prints its `failureMsg` (the hotel's "no vacancy").
 - Scenery the room text mentions (the rat, the shackles) should still
   be an object, with `salient = false`, so the player can refer to it.
+  A listed thing you can't take (the -R-Us shelves) sets `fixed = true`
+  so "get all" skips it.
+- `Character`: a person.  Not listed in "all"; first sight shows `desc`
+  (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
+  `hear` calls it on "hello" or its name), `contain` (given something),
+  `sell`/`buy`/`noStock`, and messages `saleMsg`, `cantAffordMsg`,
+  `refuseMsg`.  Its contents are its stock: a thing with a `price` is
+  for sale (`buy X [from Y]`); a thing with a `value` sells to a
+  character with `buys = true` (`sell X [to Y]`).  `following = true`
+  plus `addDaemon` makes it follow the player (`canFollow(exit)`,
+  `followMsg`); `walkTo(room, leaveMsg, arriveMsg)` moves it, telling
+  the player what they see.
+- `Money` is a countable pile (the game names it "gold piece"); it also
+  answers to a bare number ("give 2 to X").  `Player.cash`, `pay n`,
+  `receive n`; `moneyPhrase(n)` reads "a gold piece", "12 gold pieces".
+- Score: `awardPoints(points, forWhat)` adds to `state.score`, remembers
+  the award for the `score` command ("Most recently, you got 5 points
+  for finding Nilrem."), and prints "[Your score just went up by 5
+  points.]".  It doesn't stop repeats; in the game, `scoring.awardOnce
+  key, points, forWhat` does.  `state.maxScore` (400 here) is optional.
 - Print messages with `printWrap` (wraps to 79 columns and honors
   `state.prefix`), not `print`.  Use `pause` instead of `wait`.
 - `descInRoom` must return a string (or null), not print.
@@ -144,21 +167,26 @@ Done: library cleanup and parser; the whole map (rooms and plain paths;
 `tests/map.cmds` walks it); locked doors and keys;
 containers; countables; lighting; daemons; tests; searching and hidden
 things; USE X ON Y; auto-opening doors; Hans (free, talk, follow).
+Characters and money; the town (`tests/town.cmds`): selling the broach,
+buying, the -R-Us store's rotation, the bartender, Nilrem's walk to the
+palace and his chant, which calms the gale at 21 for one turn, Ron, Ian,
+the proprietor, the evangelist's hints, and Buff.  Score, with the
+original's awards so far: Hans out of the castle (5), the gate (15),
+the wizard (8, once, fixing the original's repeat).
 
-Next: wearing clothes (robe and gauntlets fool the gate guard); characters
-who move on their own (Nilrem), probably a Character class generalizing
-Hans' following; asking "which do you mean?" for ambiguous non-door
-names; then the rest of the game, per the design doc: puzzles,
-characters and things, region by region.
+Next: wearing clothes (robe and gauntlets fool the gate guard; the skin
+fits only once your flesh is back); the hotel couple (Desire);
+asking "which do you mean?" for ambiguous non-door names; then the rest
+of the game, per the design doc: puzzles, characters and things, region
+by region.
 
 Map notes: `game.ms` wires the exits exactly as `ROOM.INFO` has them
 (checked mechanically), except three left for their puzzles: 29 SE into
 the spike pit (30) and 33 E into the persontrap (34), which have no way
 out, and the transporter platform (53 N).  So for now the jungle beyond
 the pit (31-38, 55), the volcano (47-49), the mountain top (50) and the
-spaceship (51-53) exist but can't be reached, and the gale at 21 doesn't
-yet stop you reaching the wizard (22).  Room numbers are in comments in
-`game.ms` and `strings.txt`.
+spaceship (51-53) exist but can't be reached.  Room numbers are in
+comments in `game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the
 castle is east, so it now says east.  The Dead End's "As you plunder

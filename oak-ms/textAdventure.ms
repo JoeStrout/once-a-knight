@@ -35,6 +35,10 @@ state.prompt = ">"
 state.prefix = ""         // text printWrap puts before its next message
 state.logPath = null      // playtest log file, if enabled (see enableLog)
 state.lastExit = null     // exit the player went through this turn, if any
+state.score = 0           // points scored so far (see awardPoints)
+state.maxScore = null     // points possible, if the game sets it
+state.lastAward = 0       // the most recent award: how many points...
+state.lastAwardFor = ""   // ...and what for, e.g. "finding Nilrem"
 
 // Objects with a .tick method, called once after every turn.
 daemons = []
@@ -261,17 +265,19 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "examine", "read", "inventory", "inv", "go", "walk", "run", "head",
   "exit", "leave", "enter", "open", "close", "shut", "say", "help", "quit",
   "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
-  "hello", "hi"] + directions
+  "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits", "list", "show", "check", "view", "score"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
-  "examine", "read", "open", "close", "shut", "unlock", "lock", "use"]
+  "examine", "read", "open", "close", "shut", "unlock", "lock", "use",
+  "buy", "purchase", "sell"]
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
   "look inside", "look under", "look through", "turn on", "turn off",
   "put out", "dig in", "dig through", "rummage in", "rummage through",
-  "search through"]
+  "search through", "talk to", "talk with", "speak to", "speak with",
+  "chat with"]
 
 prepositions = ["in", "into", "inside", "on", "onto", "to", "from", "with",
   "at", "under", "behind"]
@@ -413,6 +419,7 @@ Object.name = "Object"
 Object.altNames = []
 Object.desc = "You see a nondescript object."
 Object.salient = true     // whether it's listed in room descriptions
+Object.fixed = false      // fixed in place: "get all" leaves it alone
 
 Object.isCalled = function(s)
 	if self.name == s then return true
@@ -615,7 +622,63 @@ Room.handleCommand = function(cmd, pass)
 		if not self.search then printWrap "You find nothing of interest."
 		return true
 	end if
+	if isExitsCommand(cmd) then
+		self.listExits
+		return true
+	end if
 	return false
+end function
+
+// "exits", "list exits", "show exits", "examine exits", "look at exits"...
+isExitsCommand = function(cmd)
+	words = cmd.split
+	if words[-1] != "exits" then return false
+	rest = words[:-1]
+	if rest and rest[-1] == "obvious" then rest = rest[:-1]
+	if not rest then return true
+	return ["list", "show", "check", "view", "examine", "look", "look at",
+	  "look for", "show me", "what are"].indexOf(rest.join) != null
+end function
+
+// The obvious exits here, in the usual order of directions.
+Room.obviousExits = function
+	pairs = []   // [sort order, exit]
+	for item in self.contents
+		if not (item isa Exit) or not item.obvious then continue
+		i = directions.indexOf(item.name)
+		if i == null then i = directions.len
+		pairs.push [i * 1000 + pairs.len, item]   // (keeps ties in order)
+	end for
+	pairs.sort 0
+	result = []
+	for p in pairs
+		result.push p[1]
+	end for
+	return result
+end function
+
+// Print the obvious exits here.
+Room.listExits = function
+	if not self.isLit then
+		printWrap "It's too dark to make out any exits."
+		return
+	end if
+	exits = self.obviousExits
+	if not exits then
+		printWrap "There are no obvious exits."
+		return
+	end if
+	names = []
+	for ex in exits
+		s = ex.name
+		if ex.closeable and ex.locked then
+			s += " (" + ex.type + ", locked)"
+		else if ex.closeable and not ex.open then
+			s += " (" + ex.type + ", closed)"
+		end if
+		names.push s
+	end for
+	printWrap "Obvious exits: " + names.join(", ") + "."
 end function
 
 // Searching a room searches everything in it, too.
@@ -637,6 +700,7 @@ Exit.dest = null	// destination: Room this exit leads to
 Exit.salient = false	// rooms usually describe their exits themselves
 Exit.autoOpen = true	// going through it when closed tries to open it first
 Exit.closeable = true	// false for a path or opening, with nothing to open or close
+Exit.obvious = true	// listed by the "exits" command (false for a secret door)
 
 Exit.fullName = function
 	if self.name == "up" or self.name == "down" then return self.type + " leading " + self.name
@@ -844,9 +908,20 @@ Thing.a = function
 	return "a"
 end function
 Thing.fullName = function
+	if not self.a then return self.name   // e.g. a person's name
 	return self.a + " " + self.name
 end function
 Thing.size = 1
+Thing.describe = function
+	super.describe
+	if self.location isa Character and self.price != null then
+		if self.price == 0 then
+			printWrap "(It's free for the asking.)"
+		else
+			printWrap "(It's for sale, for " + moneyPhrase(self.price) + ".)"
+		end if
+	end if
+end function
 Thing.canGet = function
 	if self.size > 10 then
 		printWrap "The "+ self.name + " is much too large to pick up."
@@ -990,6 +1065,194 @@ Container.contain = function(obj)
 end function
 
 //----------------------------------------------------------------------
+// Money: a pile of coins (or gold pieces, or whatever the game calls
+// them; set Money.name and Money.altNames).  Piles merge like any
+// countable thing.  See also Player.cash, Player.pay and Player.receive.
+Money = new CountableThing
+Money.name = "coin"
+Money.altNames = ["money", "cash"]
+
+// Money also answers to a bare number ("give 2 to the beggar").
+Money.isCalled = function(s)
+	if super.isCalled(s) then return true
+	n = val(s)
+	return str(n) == s and n >= 1 and n <= self.count
+end function
+
+// Return how a sum of money reads: "a coin", "12 coins".
+moneyPhrase = function(amount)
+	m = new Money
+	m.count = amount
+	return m.fullName
+end function
+
+//----------------------------------------------------------------------
+// Character: a person (or creature) you can talk to, give things to,
+// and buy from or sell to.  Things a character holds (its contents) are
+// not listed; give one a price to make it for sale.
+//
+// Hooks to override: talk, hear, contain (given something), sell (to
+// the player), buy (from the player), noStock (asked for something it
+// doesn't have), canFollow (whether a follower goes through an exit),
+// and the messages saleMsg, cantAffordMsg and refuseMsg.
+Character = new Thing
+Character.name = "character"
+Character.a = "the"
+Character.size = 100
+Character.introDesc = null  // descInRoom the first time we're seen (default: desc)
+Character.seen = false
+Character.buys = false      // pays for things that have a value
+Character.following = false // follows the player from room to room
+Character.talkMsgs = []     // replies to "talk to" (one chosen at random)
+
+// fullName with a capital letter, to start a sentence
+Character.capName = function
+	s = self.fullName
+	return s[0].upper + s[1:]
+end function
+
+Character.descInRoom = function
+	if not self.seen then
+		self.seen = true
+		if self.introDesc then return self.introDesc
+		return self.desc
+	end if
+	return self.capName + " is here."
+end function
+
+Character.describe = function
+	printWrap self.desc
+end function
+
+Character.canGet = function
+	printWrap "Get " + self.fullName + "???  Please try to keep absurdity to a minimum!"
+	return false
+end function
+
+// Given something by the player ("give X to us").
+Character.contain = function(obj)
+	printWrap self.capName + " politely refuses your offer."
+end function
+
+Character.talk = function
+	if self.talkMsgs then
+		printWrap self.talkMsgs[floor(rnd * self.talkMsgs.len)]
+	else
+		printWrap self.capName + " doesn't seem interested in conversation."
+	end if
+end function
+
+// When the player says hello, or says our name, we answer as to "talk".
+Character.hear = function(said)
+	words = said.lower.replace("""", "").split
+	for w in ["hello", "hi"] + self.altNames + [self.name.lower]
+		if words.indexOf(w) != null then
+			self.talk
+			return
+		end if
+	end for
+end function
+
+Character.handleCommand = function(cmd, pass)
+	if self.matches(["talk to", "talk with", "speak to", "speak with", "chat with", "talk"], cmd) then
+		self.talk
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// The player wants to take something we hold.
+Character.letGo = function(item)
+	if item.price != null then
+		printWrap "'You'll have to buy that,' " + self.fullName + " says."
+	else
+		printWrap self.capName + " won't let go of it."
+	end if
+end function
+
+// Sell item (which we hold) to the player.
+Character.sell = function(item)
+	if item.price == null then
+		printWrap self.capName + " won't part with " + item.fullName + "."
+	else if Player.cash < item.price then
+		printWrap self.cantAffordMsg(item)
+	else
+		Player.pay item.price
+		item.moveTo Player
+		item.bought = true
+		printWrap self.saleMsg(item)
+	end if
+end function
+Character.saleMsg = function(item)
+	return "'Good deal,' " + self.fullName + " says, taking your money."
+end function
+Character.cantAffordMsg = function(item)
+	return self.capName + " sees that you can't afford it, and frowns."
+end function
+
+// The player asked to buy something (described by objStr) that we
+// don't have.
+Character.noStock = function(objStr)
+	printWrap self.capName + " doesn't seem to have any."
+end function
+
+// Buy item from the player.
+Character.buy = function(item)
+	if not item.value then
+		printWrap self.capName + " is not interested."
+	else if not self.buys then
+		printWrap self.refuseMsg(item)
+	else
+		item.moveTo null
+		Player.receive item.value
+		printWrap "'Good deal,' says " + self.fullName + ", handing you " +
+		  moneyPhrase(item.value) + " for it."
+	end if
+end function
+
+// What we say when offered something of value we won't buy.
+Character.refuseMsg = function(item)
+	return self.capName + " doesn't seem to be in a buying mood."
+end function
+
+// Move to dest, printing leaveMsg if the player sees us go, and
+// arriveMsg if the player sees us come.
+Character.walkTo = function(dest, leaveMsg, arriveMsg)
+	if self.location == Player.location and leaveMsg then printWrap leaveMsg
+	self.moveTo dest
+	if dest == Player.location and arriveMsg then printWrap arriveMsg
+end function
+
+// A follower goes where the player went (call from tick; addDaemon it).
+Character.tick = function
+	if self.following then self.followPlayer
+end function
+
+Character.followPlayer = function
+	if self.location == Player.location then return
+	ex = state.lastExit
+	if ex == null or ex.location != self.location then return
+	if not self.canFollow(ex) then return
+	self.moveTo Player.location
+	printIfNonEmpty self.followMsg
+end function
+
+// Whether we can go through ex after the player (print why not, if not).
+Character.canFollow = function(ex)
+	return true
+end function
+
+Character.followMsg = function
+	return self.capName + " follows you."
+end function
+
+// Prices and values: a Thing with a price can be bought from the
+// Character holding it; one with a value can be sold to one who buys.
+Thing.price = null
+Thing.value = 0
+Thing.bought = false
+
+//----------------------------------------------------------------------
 Player = new Thing
 Player.name = "yourself"
 Player.altNames = ["me", "myself"]
@@ -1037,7 +1300,7 @@ Player.findAll = function(objStr, scope)
 		result = []
 		for place in scope
 			for item in place.contents
-				if item.salient and item != Player and not (item isa Exit) then result.push item
+				if item.salient and item != Player and not (item isa Exit) and not (item isa Character) and not item.fixed then result.push item
 			end for
 		end for
 		return result
@@ -1089,6 +1352,11 @@ Player.handleCommand = function(cmd, pass)
 	if cmd == "quit" then
 		printWrap "Quitting game."
 		state.done = true
+		return true
+	end if
+
+	if cmd == "score" then
+		showScore
 		return true
 	end if
 
@@ -1178,6 +1446,8 @@ Player.handleCommand = function(cmd, pass)
 		return self.put(obj, container)
 	end for
 
+	if self.buyCommand(cmd) or self.sellCommand(cmd) then return true
+
 	objStr = match(["drop", "put down", "toss"], cmd)
 	if objStr != null then
 		items = self.findAll(objStr, [self])
@@ -1195,6 +1465,10 @@ end function
 Player.get = function(obj)
 	if obj.location == Player then
 		printWrap "You're already holding the " + obj.name + "."
+		return true
+	end if
+	if obj.location isa Character then
+		obj.location.letGo obj
 		return true
 	end if
 	if not obj.canGet then return true
@@ -1223,6 +1497,155 @@ Player.put = function(obj, container)
 	return true
 end function
 
+// Whether we hold obj (in hand, or in something in hand).
+Player.has = function(obj)
+	loc = obj.location
+	return loc == self or (loc != null and loc.location == self)
+end function
+
+// Our money piles: in hand, or in something in hand.
+Player.moneyPiles = function
+	result = []
+	for item in self.contents
+		if item isa Money then result.push item
+		for sub in item.contents
+			if sub isa Money then result.push sub
+		end for
+	end for
+	return result
+end function
+
+// How much money we're carrying.
+Player.cash = function
+	total = 0
+	for pile in self.moneyPiles
+		total += pile.count
+	end for
+	return total
+end function
+
+// Spend amount (assumed to be no more than our cash).
+Player.pay = function(amount)
+	for pile in self.moneyPiles
+		if amount <= 0 then break
+		take = amount
+		if pile.count < take then take = pile.count
+		pile.count -= take
+		amount -= take
+		if pile.count == 0 then pile.moveTo null
+	end for
+end function
+
+// Get amount of money.
+Player.receive = function(amount)
+	if amount <= 0 then return
+	m = new Money
+	m.count = amount
+	m.moveTo self
+end function
+
+// The Characters here.
+Player.charactersHere = function
+	result = []
+	for item in self.location.contents
+		if item isa Character then result.push item
+	end for
+	return result
+end function
+
+// "buy X" or "buy X from Y".  Return true if cmd is a buy command.
+Player.buyCommand = function(cmd)
+	verbs = ["buy", "purchase"]
+	seller = null
+	objStrs = matchPrep(verbs, "from", cmd)
+	if objStrs then
+		objStr = objStrs[0]
+		seller = self.findObj(objStrs[1])
+		if not seller then
+			printWrap "You don't see any " + objStrs[1] + " here."
+			return true
+		end if
+		if not (seller isa Character) then
+			printWrap "You can't buy anything from " + seller.fullName + "."
+			return true
+		end if
+	else
+		objStr = match(verbs, cmd)
+		if objStr == null then return false
+	end if
+	item = self.findObj(objStr, true)
+	if item and self.has(item) then
+		printWrap "You've already got that!"
+		return true
+	end if
+	if item then state.it = objStr
+	if seller == null then
+		if item and item.location isa Character then
+			seller = item.location
+		else
+			sellers = self.charactersHere
+			if not sellers then
+				printWrap "There's nobody here to buy it from."
+				return true
+			end if
+			seller = sellers[0]
+		end if
+	end if
+	if item == null or item.location != seller then
+		seller.noStock objStr
+	else
+		seller.sell item
+	end if
+	return true
+end function
+
+// "sell X" or "sell X to Y".  Return true if cmd is a sell command.
+Player.sellCommand = function(cmd)
+	buyer = null
+	objStrs = matchPrep("sell", "to", cmd)
+	if objStrs then
+		objStr = objStrs[0]
+		buyer = self.findObj(objStrs[1])
+		if not buyer then
+			printWrap "You don't see any " + objStrs[1] + " here."
+			return true
+		end if
+		if not (buyer isa Character) then
+			printWrap "You can't sell anything to " + buyer.fullName + "."
+			return true
+		end if
+	else
+		objStr = match("sell", cmd)
+		if objStr == null then return false
+	end if
+	item = self.findObj(objStr, true)
+	if not item or not self.has(item) then
+		printWrap "You don't have any " + objStr + "."
+		return true
+	end if
+	state.it = objStr
+	if item isa Money then
+		printWrap "That's not quite how money works."
+		return true
+	end if
+	if buyer == null then
+		chars = self.charactersHere
+		for c in chars
+			if c.buys then
+				buyer = c
+				break
+			end if
+		end for
+		if buyer == null and chars then buyer = chars[0]
+		if buyer == null then
+			printWrap "There's nobody here to sell it to."
+			return true
+		end if
+	end if
+	buyer.buy item
+	return true
+end function
+
 Player.canGet = function
 	printWrap "You can't get yourself.  Except in a metaphorical sense."
 	return false
@@ -1247,6 +1670,8 @@ Player.printHelp = function
 	print "   inventory (or inv or i) -- view inventory"
 	print "   n, s, e, w, ne, nw, se, sw, u, d -- move in that direction"
 	print "   look (or l) -- look around the room"
+	print "   exits -- list the obvious exits"
+	print "   score -- see how you're doing"
 	print "   look widget (or x widget) -- examine an object called ""widget"""
 	print "   get all, drop all -- take or drop everything you can"
 	print "   again (or g) -- repeat your last command"
@@ -1271,6 +1696,34 @@ look = function(verbose=false)
 		end for
 	end if
 	room.visited = true
+end function
+
+// Return "1 point" or "n points".
+pointsPhrase = function(n)
+	if n == 1 then return "1 point"
+	return n + " points"
+end function
+
+awardPoints = function(points, forWhat)
+	"Add points to the score, for forWhat (e.g. ""finding Nilrem""), " +
+	"and tell the player."
+	state.score += points
+	state.lastAward = points
+	state.lastAwardFor = forWhat
+	printWrap "[Your score just went up by " + pointsPhrase(points) + ".]"
+end function
+
+// Print the score, and the most recent award.
+showScore = function
+	s = "You have " + pointsPhrase(state.score)
+	if state.maxScore != null then s += ", out of " + state.maxScore + " possible"
+	s += "."
+	if state.lastAward then
+		s += "  Most recently, you got " + pointsPhrase(state.lastAward)
+		if state.lastAwardFor then s += " for " + state.lastAwardFor
+		s += "."
+	end if
+	printWrap s
 end function
 
 addDaemon = function(obj)

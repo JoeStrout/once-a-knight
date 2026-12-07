@@ -36,6 +36,7 @@ west lie some fields and perhaps a run-down shack or two; east you see a
 mountain range overlooking rolling foothills; and south the stone castle
 overshadows the town.  The gate here was apparently not subject to the
 aforementioned cutbacks.
+[Your score just went up by 15 points.]
 
 >
 n
@@ -50,6 +51,15 @@ Tavern
 Filled with smoke, raucous laughter, and the smell of beer, this tavern is
 everything a tavern is supposed to be.  Somewhere in the gloom, a band is
 playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+'Bartender' by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
 
 >
 e
@@ -61,6 +71,9 @@ Ron Company
 This store seems to be filled with all manner of miscellaneous merchandise and
 gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
 in all shapes and sizes.  Oddly, every one seems to be marked, 'Only $19.95!'
+Decked out in corduroys, oxfords, and a button-collar shirt with pencils
+sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
+grin at you.
 
 >
 w
@@ -80,10 +93,14 @@ Umbrella Shop
 This is a small store with racks of blue umbrellas, red umbrellas, green
 umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
 appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the inscription, 'Hi!  My
+name's Ian!' and a little umbrella shielding the message from tiny raindrops.
 
 >
 w
 In Town
+Nilrem is here.
+Nilrem is heading towards the palace to the west.
 
 >
 n
@@ -91,6 +108,13 @@ In Town
 This is about as 'uptown' as it gets.  There's a McSlop restaurant to the east,
 and a 'Charmz-R-Us' store to the west.  There is one more building to the
 north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  'ZEUS!' he cries.  'Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!'
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  'You, Brother!' he cries.  'You can spare a coin or two, to save my
+life!'
 
 >
 w
@@ -98,10 +122,17 @@ Charmz-R-Us
 As far as the shops in this town go, this is a pretty nice one.  The floor is
 covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
 generates cooling currents, and light music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a mustache, and a few
+strands of hair combed over a bald spot.  He seems to be continually washing
+his hands in the air, as if there was something very bad on them, and the wide
+smile is apparently etched on his face.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, 'All charms backed by our Satisfaction Guarantee!'
 
 >
 e
 In Town
+The evangelist is here.
 
 >
 e
@@ -110,10 +141,14 @@ You are currently in the favorite eatery in town (next to the tavern, of
 course).  Plastic tables and chairs adorn the room, many harboring paper cups,
 napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
 are in the wrong place.
+Behind the counter is a very cute teenage girl with dimples.  She smiles at you
+and blows a strand of blond hair out of her face.  Her nametag says she is
+'Buff'.
 
 >
 w
 In Town
+The evangelist is here.
 
 >
 n
@@ -136,6 +171,10 @@ x front door
 The front door of the Happy Hotel.
 
 >
+show exits
+Obvious exits: north, south, east.
+
+>
 n
 Edge of World
 Boy, if Christopher Columbus could only see this!  After walking for a while
@@ -152,6 +191,7 @@ North End of Town
 >
 s
 In Town
+The evangelist is here.
 
 >
 s
@@ -189,12 +229,43 @@ eyes makes the palace look almost transparent.
 
 >
 w
+As you approach the palace, the wind becomes so strong that you lose your
+footing and tumble head over heels towards the town.  You finally roll to a
+stop in the grass near town.
+Grasslands Near Town
+
+>
+w
+Grasslands
+
+>
+w
+Grasslands
+
+>
+w
+Grasslands Near Palace
+
+>
+say "Frippin on the jim jam!"
+You say, "Frippin on the jim jam!"
+You feel power bubbling forth as you form the words...
+
+>
+say "Footen on the wazza!"
+You say, "Footen on the wazza!"
+Suddenly, the air is calm!
+
+>
+w
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
 see rows of bottles, ingredients, and ancient books.  A glowing ball of light
 was in the middle of the room when you entered, but quickly ducked out of sight
 behind a bookcase.
+Nilrem is here.
+[Your score just went up by 8 points.]
 
 >
 e
@@ -320,6 +391,7 @@ North End of Town
 >
 s
 In Town
+The evangelist is here.
 
 >
 s

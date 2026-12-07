@@ -105,7 +105,7 @@ red umbrellas, green umbrellas, clear umbrellas, clearly blue umbrellas,
 and other items which appear to be mostly umbrellas.
 
 # 12
-charmShopDesc: As far as the shops in this town go, this is a pretty
+rusShopDesc: As far as the shops in this town go, this is a pretty
 nice one.  The floor is covered with plush furs (doubtless from
 ferocious jungle beasts), a ceiling fan generates cooling currents, and
 light music is being piped in from somewhere.
@@ -449,3 +449,193 @@ hansFirstHears: Hans' head snaps up to look at you, causing his hat to
 do a little flip in its surprise.  A startled expression fights with a
 look of fear for control of his face, and finally settles for a
 compromise.  'Yumpin Yehosophat!' he says intelligently.
+
+#----------------------------------------------------------------------
+# The town: characters
+#
+# Original text is from CHAR.DESC, OBJ.DESC and EFFECTS, with typos
+# fixed.  Entries marked "(new)" had no text in the original.
+#----------------------------------------------------------------------
+
+bartenderDesc: Pushing little pools of beer around on the bar is a man
+affectionately called 'Bartender' by his friends.  Judging by physical
+appearance alone, he is either an ex-football player, an ex-blacksmith,
+or an ex-model for the He-Man toys.
+
+# Nilrem in the tavern (CHAR.DESC), and on the road (EFFECTS 3)
+nilremDescTavern: A young man, perhaps eighteen, is trying to impress
+some young ladies with his minor magical spells.  You see little flashes
+of light, and a great variety of sticks and weeds lies on the table.
+Finally, he manages to produce a flower for his audience, who clap
+appreciatively.
+
+nilremDescWalking: Nilrem is a man of about eighteen, wearing neat
+clothes and walking with a slight swagger.  He pushes brown locks out of
+his face and glances at you for a moment before going on.
+
+# (new)
+nilremDescShack: Nilrem is leaning against a bookcase, trying very hard
+to look as though he belongs here.
+
+ronDesc: Decked out in corduroys, oxfords, and a button-collar shirt with
+pencils sticking out of the pocket, Ron is the epitome of fashion.  He
+grins a wide grin at you.
+
+ianDesc: The umbrella salesman wears a little nametag bearing the
+inscription, 'Hi!  My name's Ian!' and a little umbrella shielding the
+message from tiny raindrops.
+
+proprietorDesc: The proprietor here sports the latest in clothing
+styles, a mustache, and a few strands of hair combed over a bald spot.
+He seems to be continually washing his hands in the air, as if there
+was something very bad on them, and the wide smile is apparently etched
+on his face.
+
+evangelistDesc: Standing on a wooden crate in the street, a man with long
+grey robes and a long grey beard is calling to all who will listen.
+'ZEUS!' he cries.  'Zeus is the KING of gods and men!  And he SPOKE to
+ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he will STRIKE
+me DOWN!'
+
+buffDesc: Behind the counter is a very cute teenage girl with dimples.
+She smiles at you and blows a strand of blond hair out of her face.  Her
+nametag says she is 'Buff'.
+
+#----------------------------------------------------------------------
+# The town: events and replies
+#----------------------------------------------------------------------
+
+# EFFECTS 15: the first time you come uptown
+evangelistAccosts: As you walk onto the scene, the evangelist swings
+around to point a finger at you.  'You, Brother!' he cries.  'You can
+spare a coin or two, to save my life!'
+
+# EFFECTS 7, 8 and 9: what each gift of money buys
+evangelistHint1: The evangelist accepts the money gratefully, bending
+toward your ear.  'Listen,' he whispers, 'Only pray when you're very,
+very hurt.'  He then resumes calling to the townspeople.
+
+evangelistHint2: The evangelist grins widely as you give him more money.
+'Actually,' he says, 'You can also pray to Infocom, or to the
+programmer.  But they're not much help.'
+
+evangelistHint3: The bearded fellow smiles and nods, taking your money in
+silence.
+
+# (new)
+evangelistHowMuch: The evangelist's eyes light up at the sight of your
+purse, and you think better of handing him the whole thing.  (Say how
+much: GIVE 1 GOLD TO EVANGELIST, for instance.)
+
+# (new)
+nilremTalkTavern: Nilrem waves you away without looking.  'Not now, I'm
+working,' he says, and winks at the ladies.
+
+# (new)
+nilremTalkWalking: 'Can't stop,' says Nilrem, not stopping.  'Got a
+wizard to see about a job.  Lot of hot air out that way, though.'
+
+# (new)
+buffNoFood: Buff looks you up and down, from your hollow eye sockets to
+your bony feet.  'Um, no offense?  But I don't think it would, like,
+stay down.'
+
+# (new)
+proprietorSoldOut: 'Ah, sold out, I'm afraid!' says the proprietor,
+washing his hands.  'You bought the last one.  But do come again; we
+restock constantly!'
+
+# (new)
+ianGivesUmbrella: 'No charge!' Ian beams, and hands it over.  'Every
+customer gets a free umbrella.  You're my first customer this year, so
+it hasn't been a big expense.'
+
+# (new)
+ianOneOnly: 'One to a customer,' says Ian, a little less warmly than
+before.
+
+# (new)
+cantAfford: When {name} sees that you don't have enough money, he
+becomes very angry and tells you kindly to stick a tree up your nose and
+light it.
+
+#----------------------------------------------------------------------
+# The town: things
+#----------------------------------------------------------------------
+
+beerDesc: It's a rich, dark beer with a strong flavor, and not bad for
+one gold piece a mug.
+
+# (new)
+beerDrunk: You raise the mug and take a long, satisfying pull.  The beer
+runs straight down through your ribcage and splashes over your feet.
+Long, yes; satisfying, not so much.
+
+glassesDesc: They're two shot glasses, like the kind often found lying
+around taverns.
+
+glassesInRoom: There are two shot glasses here, like the kind often
+found lying around taverns.
+
+# (new)
+vegOMaticDesc: It's a gleaming contraption of blades, cranks, springs and
+little plastic hoppers.  A decal on the side promises, 'It slices!  It
+dices!  It juliennes!  It does things to carrots you wouldn't believe!'
+
+umbrellaDesc: It looks like every other umbrella you've ever seen.
+
+umbrellaOpened: As you open the umbrella, the storm clouds which were
+building on the horizon suddenly vanish.
+
+charmDesc: The charm looks just like every other good luck token you've
+ever seen.
+
+brainDesc: The brain looks like a mass of gray matter consisting mostly
+of connections among a few billion neurons.  It also looks quite a bit
+like a moldy grapefruit.
+
+skinDesc: The skin is a light tan, large in size.  The tag reads, 'Hand
+wash warm, drip dry.  Do not shred.'
+
+flameDesc: It looks like every other over-two-hundred-degrees-guaranteed
+flame you've ever seen.
+
+# the -R-Us shelves; {stock} is "charms", "brains" and so on
+rusShelves: The shelves are lined with a variety of {stock} in all
+shapes and sizes.  A sign proudly states, 'All {stock} backed by our
+Satisfaction Guarantee!'
+
+# (new)
+ronGadgets: Contraptions of every shape and size crowd the shelves: some
+whir, some click, and one of them seems to be peeling a potato all by
+itself.  Every one is marked, 'Only $19.95!'  Nobody in town knows what
+a dollar is.
+
+# (new)
+mcSlopMenu: The menu board behind the counter offers the McSlop Burger,
+the Double McSlop, the Slop-o-Fish, Fries of Unusual Size, and a Mystery
+Shake.  The prices have been covered over with masking tape.
+
+# (new)
+mcSlopTables: The tables are bolted to the floor, the chairs are bolted
+to the tables, and the cups, napkins and boxes are bolted to nothing at
+all, which is why they're everywhere.
+
+# (new)
+tavernBand: A trio of musicians in the corner saws away at a fiddle, a
+lute and something with a great many strings, none of them in tune.
+They seem to be enjoying themselves immensely.
+
+#----------------------------------------------------------------------
+# The gale near the palace
+#----------------------------------------------------------------------
+
+# EFFECTS 5
+galeBlowsBack: As you approach the palace, the wind becomes so strong
+that you lose your footing and tumble head over heels towards the town.
+You finally roll to a stop in the grass near town.
+
+# (new)
+windDesc: You can't see the wind, of course, but you can see what it's
+doing: flattening the grass, whipping up dust, and threatening to carry
+off anything not nailed down.  Including you.

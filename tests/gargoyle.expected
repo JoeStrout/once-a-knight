@@ -41,6 +41,8 @@ Common commands:
    inventory (or inv or i) -- view inventory
    n, s, e, w, ne, nw, se, sw, u, d -- move in that direction
    look (or l) -- look around the room
+   exits -- list the obvious exits
+   score -- see how you're doing
    look widget (or x widget) -- examine an object called "widget"
    get all, drop all -- take or drop everything you can
    again (or g) -- repeat your last command

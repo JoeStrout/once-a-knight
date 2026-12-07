@@ -25,6 +25,15 @@ make out the words he is mumbling: 'Yusta shtinkin shpeedentickit, dat's all it
 vas...'
 
 >
+score
+You have 0 points, out of 400 possible.
+
+>
+exits
+Obvious exits: north (heavy wooden door, locked), west.
+The rat in the corner twitches its whiskers at you.
+
+>
 get hans
 Hans is chained to the wall.  Also, he's heavier than he looks, and he looks
 pretty heavy.
@@ -36,12 +45,12 @@ Hans' head snaps up to look at you, causing his hat to do a little flip in its
 surprise.  A startled expression fights with a look of fear for control of his
 face, and finally settles for a compromise.  'Yumpin Yehosophat!' he says
 intelligently.
-The rat in the corner twitches its whiskers at you.
 
 >
 hello, Hans
 You say, "hello hans"
 Hans gives you a wobbly smile and edges a little farther away.
+The rat in the corner twitches its whiskers at you.
 
 >
 get rat
@@ -52,11 +61,11 @@ clearly done this before.
 x rat
 It's a fat grey rat with beady eyes and a twitchy nose.  It seems to be eyeing
 your bones with professional interest.
-The rat in the corner twitches its whiskers at you.
 
 >
 x shackles
 Rusty iron shackles hold Hans to the wall.  Each has a keyhole.
+The rat in the corner twitches its whiskers at you.
 
 >
 get the broach
@@ -69,12 +78,12 @@ You find a broach!
 >
 get it
 You get a broach.
-The rat in the corner twitches its whiskers at you.
 
 >
 get trash
 You'd need a shovel and a strong stomach.  You don't have a shovel, and come to
 think of it, you don't have a stomach either.
+The rat in the corner twitches its whiskers at you.
 
 >
 search
@@ -83,11 +92,11 @@ You find nothing of interest.
 >
 open door
 The heavy wooden door to the north is locked.
-The rat in the corner twitches its whiskers at you.
 
 >
 unlock door
 You don't have the key.
+The rat in the corner twitches its whiskers at you.
 
 >
 free hans
@@ -174,11 +183,11 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-The rat in the corner twitches its whiskers at you.
 
 >
 unlock door with toothbrush
 You don't have any toothbrush.
+The rat in the corner twitches its whiskers at you.
 
 >
 use key
@@ -193,11 +202,11 @@ unlock hans
 (with the key)
 The skeleton key fits the shackles too; it must be a master key.  They fall
 open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
-The rat in the corner twitches its whiskers at you.
 
 >
 free hans
 Hans is already free.
+The rat in the corner twitches its whiskers at you.
 
 >
 x shackles
@@ -207,7 +216,6 @@ The empty shackles dangle from the wall.
 say "Guten Tag"
 You say, "Guten Tag"
 'Ja, ja,' Hans mumbles, nodding vaguely.
-The rat in the corner twitches its whiskers at you.
 
 >
 north
@@ -248,10 +256,15 @@ x window
 The window is missing.  Not broken; missing.
 
 >
+list obvious exits
+Obvious exits: east, west.
+
+>
 w
 You climb out through the empty window frame and drop to the ground.
 West of Castle
 Hans follows faithfully.
+[Your score just went up by 5 points.]
 
 >
 look
@@ -268,6 +281,7 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'
+The rat in the corner twitches its whiskers at you.
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -284,11 +298,16 @@ I don't know the word "xyzzy".
 >
 wait
 Time passes.
-The rat in the corner twitches its whiskers at you.
 
 >
 g
 Time passes.
+The rat in the corner twitches its whiskers at you.
+
+>
+score
+You have 5 points, out of 400 possible.  Most recently, you got 5 points for
+getting Hans out of the castle.
 
 >
 help
@@ -310,6 +329,8 @@ Common commands:
    inventory (or inv or i) -- view inventory
    n, s, e, w, ne, nw, se, sw, u, d -- move in that direction
    look (or l) -- look around the room
+   exits -- list the obvious exits
+   score -- see how you're doing
    look widget (or x widget) -- examine an object called "widget"
    get all, drop all -- take or drop everything you can
    again (or g) -- repeat your last command

@@ -3,14 +3,16 @@
 // An interactive fiction by Joe Strout, originally in Applesoft BASIC
 // (mid-1980s), now being finished in MiniScript.
 //
-// So far: the whole map (all 55 rooms) with its plain paths, and the
-// castle's things, doors and puzzles.  The rest of the puzzles and
-// characters are still to come; see the design doc.
+// So far: the whole map (all 55 rooms) with its plain paths, the
+// castle's things, doors and puzzles, and the town's shops and people.
+// The rest of the puzzles and characters are still to come; see the
+// design doc.
 
 import "textAdventure"
 textAdventure.useGlobals
 
-addVerbs ["free", "release", "unchain"], true
+addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
+addVerbs ["pay"]
 
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
@@ -79,16 +81,16 @@ southEnd = makeRoom("South End of Town", strings.southEndDesc)        // 8
 ronCompany = makeRoom("Ron Company", strings.ronCompanyDesc)          // 9
 inTown = makeRoom("In Town", strings.inTownDesc)                      // 10
 umbrellaShop = makeRoom("Umbrella Shop", strings.umbrellaShopDesc)    // 11
-charmShop = makeRoom("Charmz-R-Us", strings.charmShopDesc)            // 12
+rusShop = makeRoom("Charmz-R-Us", strings.rusShopDesc)               // 12
 uptown = makeRoom("In Town", "")                                      // 13
 mcSlop = makeRoom("McSlop", strings.mcSlopDesc)                       // 14
 northEnd = makeRoom("North End of Town", strings.northEndDesc)        // 15
 hotelRoom = makeRoom("Happy Hotel", strings.hotelRoomDesc)            // 16
 edgeOfWorld = makeRoom("Edge of World", strings.edgeOfWorldDesc)      // 17
 
-// uptown names the charm shop, whose name will change as you come and go
+// uptown names the -R-Us store, whose name changes as you come and go
 uptown.desc = function
-	return strings.uptownDesc.replace("{store}", charmShop.name)
+	return strings.uptownDesc.replace("{store}", rusShop.name)
 end function
 
 // Grasslands
@@ -185,9 +187,8 @@ shackles.canGet = function
 	return false
 end function
 
-hans = makeThing("Hans", ["hans", "man", "prisoner"], "", dungeon)
+hans = makeThing("Hans", ["hans", "man", "prisoner"], "", dungeon, Character)
 hans.a = ""
-hans.fullName = "Hans"
 hans.isFree = false
 hans.spoken = false   // has the player said anything to him yet?
 hans.desc = function
@@ -218,6 +219,7 @@ hans.free = function(tool)
 	else
 		if tool == null then printWrap "(with the key)"
 		self.isFree = true
+		self.following = true
 		printWrap strings.hansFreed
 	end if
 end function
@@ -270,19 +272,393 @@ hans.hear = function(said)
 	  "Hans gives you a wobbly smile and edges a little farther away."]
 	printWrap replies[floor(rnd * replies.len)]
 end function
+hans.talk = function
+	self.hear ""
+end function
 
 // Once free, Hans follows you, except through the grate
-hans.tick = function
-	if not self.isFree or self.location == Player.location then return
-	if state.lastExit == null or state.lastExit.location != self.location then return
-	if state.lastExit.type == "grate" then
-		printWrap "Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'"
-	else
-		self.moveTo Player.location
-		printWrap "Hans follows faithfully."
-	end if
+hans.followMsg = "Hans follows faithfully."
+hans.canFollow = function(ex)
+	if ex.type != "grate" then return true
+	printWrap "Hans exclaims, 'Hey- dat graten's too shmall for mein boden!'"
+	return false
 end function
 addDaemon hans
+
+//----------------------------------------------------------------------
+// The town: money, shops and townspeople
+//----------------------------------------------------------------------
+
+// Money is gold pieces (the original's "G.P.")
+Money.name = "gold piece"
+Money.altNames = ["gold", "gold pieces", "piece", "coin", "money", "cash", "gp"]
+
+broach.value = 45   // the only thing you can sell; it pays for the rest
+
+// Make a townsperson.
+makePerson = function(name, altNames, desc, location)
+	return makeThing(name, altNames, desc, location, Character)
+end function
+
+// Make a thing that seller sells for price gold pieces.
+makeWares = function(name, altNames, desc, seller, price)
+	thing = makeThing(name, altNames, desc, seller)
+	thing.price = price
+	return thing
+end function
+
+// Make a piece of scenery: mentioned in the room text, so not listed,
+// and not something you can pick up.
+makeScenery = function(name, altNames, desc, location, noGetMsg)
+	thing = makeThing(name, altNames, desc, location)
+	thing.salient = false
+	thing.noGetMsg = noGetMsg
+	thing.canGet = function
+		printWrap self.noGetMsg
+		return false
+	end function
+	return thing
+end function
+
+// What a shopkeeper says when you can't pay
+Character.cantAffordMsg = function(item)
+	return strings.cantAfford.replace("{name}", self.fullName)
+end function
+
+// The original's four ways of turning down something you try to sell
+Character.refuseMsg = function(item)
+	replies = ["'No thanks.'", self.capName + " isn't interested.",
+	  self.capName + " doesn't seem to be in a buying mood.",
+	  "'Sorry,' admits " + self.fullName + ", 'I'm broke.'"]
+	return replies[floor(rnd * replies.len)]
+end function
+
+// The tavern (7)
+
+bartender = makePerson("bartender", ["barkeep", "barman", "barkeeper"],
+  strings.bartenderDesc, tavern)
+bartender.buys = true
+bartender.talkMsgs = [
+  "'What'll it be?' asks the bartender, polishing a mug with a rag that has seen cleaner days.",
+  "The bartender leans over the bar.  'You look like you could use a drink.  Or a sandwich.  Or several of each.'",
+  "'Beer's one gold piece,' says the bartender.  'Tab's zero gold pieces, so don't ask.'"]
+
+beer = makeWares("beer", ["mug", "mug of beer", "ale"], strings.beerDesc, bartender, 1)
+beer.a = "a mug of"
+beer.handleCommand = function(cmd, pass)
+	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
+		if self.location != Player then
+			printWrap "You'll have to buy it first."
+		else
+			printWrap strings.beerDrunk
+			// the bartender has plenty more where that came from
+			self.moveTo bartender
+			self.bought = false
+		end if
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+glasses = makeThing("shot glasses", ["glasses", "shot glass", "glass"],
+  strings.glassesDesc, tavern)
+glasses.a = "two"
+glasses.descInRoom = strings.glassesInRoom
+
+makeScenery "band", ["musicians", "music", "trio", "fiddle", "lute"],
+  strings.tavernBand, tavern, "The band would object.  Loudly, and off-key."
+makeScenery "bar", ["counter"], "It's a long wooden bar, sticky with " +
+  "decades of spilled beer.", tavern, "It's attached to the floor, and the floor is attached to the tavern."
+ladies = makeScenery("ladies", ["lady", "young ladies", "audience", "girls"],
+  "A pair of young ladies sit at a table, giggling over their drinks.",
+  tavern, "They would scream, and the bartender is very large.")
+ladies.hear = function(said)
+	words = said.lower.split
+	if words.indexOf("ladies") == null and words.indexOf("lady") == null and words.indexOf("girls") == null then return
+	printWrap "The ladies giggle at your voice, which is understandable, as you have no vocal cords."
+end function
+
+// Nilrem, the young magician, sets off for the palace a few turns
+// after you first see him in the tavern.  Along the way, he stops at
+// the gale and chants the words that calm it.
+nilrem = makePerson("Nilrem", ["nilrem", "magician", "young man", "man",
+  "show-off"], strings.nilremDescTavern, tavern)
+nilrem.a = ""
+nilrem.timer = 0   // turns since you first saw him; 0 until then
+nilrem.desc = function
+	if self.location == tavern then return strings.nilremDescTavern
+	if self.location == wizardsShack then return strings.nilremDescShack
+	return strings.nilremDescWalking
+end function
+nilrem.descInRoom = function
+	if not self.seen then
+		self.seen = true
+		return self.desc
+	end if
+	if self.location == tavern then return "The young magician is still showing off for the ladies."
+	return "Nilrem is here."
+end function
+nilrem.talk = function
+	if self.location == tavern then
+		printWrap strings.nilremTalkTavern
+	else if self.location == wizardsShack then
+		printWrap "Nilrem puts a finger to his lips.  'Shh!  The wizard's thinking.'"
+	else
+		printWrap strings.nilremTalkWalking
+	end if
+end function
+
+// His walk, one step per turn: [turn, room to go to, what you see if
+// you're where he leaves, what you see if you're where he arrives].
+nilrem.route = [
+  [5, southEnd, "The young magician (Nilrem, one of the ladies calls him) gets up and saunters out of the tavern."],
+  [6, inTown, "Nilrem saunters off to the north."],
+  [7, grasslandsNearTown, "Nilrem is heading towards the palace to the west."],
+  [8, grasslandsBreeze, "Nilrem continues to head west."],
+  [9, grasslandsWind, "Nilrem continues to head west."],
+  [10, grasslandsNearPalace, "Nilrem continues to head west."],
+  [14, wizardsShack, "Nilrem disappears into the palace.",
+    "Nilrem strolls in, looking pleased with himself."]]
+nilrem.chants = {
+  11: "Nilrem pauses, as if thinking.",
+  12: "He begins to chant: 'Frippin on the jim jam.'",
+  13: "'Footen on the wazza.'"}
+
+nilrem.tick = function
+	if self.timer == 0 then
+		if Player.location != tavern or self.location != tavern then return
+	end if
+	if self.timer > 15 then return
+	self.timer += 1
+	for step in self.route
+		if step[0] != self.timer then continue
+		arriveMsg = "Nilrem wanders onto the scene."
+		if step.len > 3 then arriveMsg = step[3]
+		self.walkTo step[1], step[2], arriveMsg
+	end for
+	if self.chants.hasIndex(self.timer) and Player.location == self.location then
+		printWrap self.chants[self.timer]
+	end if
+end function
+addDaemon nilrem
+
+// Ron Company (9)
+
+ron = makePerson("Ron", ["ron", "salesman", "clerk"], strings.ronDesc, ronCompany)
+ron.a = ""
+ron.talkMsgs = [
+  "'Have you seen the Veg-O-Matic?' asks Ron.  'It slices!  It dices!  Only fifteen gold pieces!'",
+  "'But wait, there's more!' says Ron, then seems to forget what more there was.",
+  "Ron grins wider, which you wouldn't have thought possible.  'Operators are standing by!'  You see no operators."]
+
+vegOMatic = makeWares("Veg-O-Matic", ["veg-o-matic", "vegomatic", "veg",
+  "gadget", "contraption", "device"], strings.vegOMaticDesc, ron, 15)
+vegOMatic.size = 2
+
+makeScenery "shelves", ["shelf", "gadgets", "contraptions", "merchandise",
+  "sign", "signs", "potato", "peeler"], strings.ronGadgets, ronCompany,
+  "'Ah ah ah,' says Ron, wagging a finger.  'Those are display models.'"
+
+// The umbrella shop (11)
+
+ian = makePerson("Ian", ["ian", "salesman", "umbrella salesman", "nametag"],
+  strings.ianDesc, umbrellaShop)
+ian.a = ""
+ian.buys = true
+ian.talkMsgs = [
+  "'Lovely weather for an umbrella,' says Ian.  It's sunny out.",
+  "'Umbrellas keep off the rain, the sun, and the wind,' Ian says.  'Well, two out of three.'",
+  "Ian straightens a rack of umbrellas that didn't need straightening."]
+ian.saleMsg = function(item)
+	return strings.ianGivesUmbrella
+end function
+ian.noStock = function(objStr)
+	if objStr.indexOf("umbrella") != null and umbrella.bought then
+		printWrap strings.ianOneOnly
+	else
+		super.noStock objStr
+	end if
+end function
+
+umbrella = makeWares("umbrella", ["brolly", "parasol"], strings.umbrellaDesc, ian, 0)
+umbrella.size = 2
+umbrella.isOpen = false
+umbrella.fullName = function
+	if self.isOpen then return "an open umbrella"
+	return "an umbrella"
+end function
+umbrella.handleCommand = function(cmd, pass)
+	for verb in ["open", "close", "shut"]
+		if not self.matches(verb, cmd) then continue
+		if self.location != Player then
+			printWrap "You aren't holding the umbrella."
+		else if self.isOpen == (verb == "open") then
+			printWrap "It's already " + "closed open".split[verb == "open"] + "."
+		else if verb == "open" then
+			self.isOpen = true
+			printWrap strings.umbrellaOpened
+		else
+			self.isOpen = false
+			printWrap "Okay, the umbrella is now closed."
+		end if
+		return true
+	end for
+	return super.handleCommand(cmd, pass)
+end function
+
+makeScenery "racks", ["rack", "umbrellas"], "Racks and racks of " +
+  "umbrellas: blue, red, green, clear, and clearly blue.", umbrellaShop,
+  "Ian clears his throat.  'If you'd like an umbrella, just ask!'"
+
+// The -R-Us store (12).  Each time you leave, it changes its name and
+// what it sells: Charmz, then Brainz, Skinz and Flamze, and round again.
+proprietor = makePerson("proprietor", ["owner", "shopkeeper", "storekeeper"],
+  strings.proprietorDesc, rusShop)
+proprietor.buys = true
+proprietor.talkMsgs = [
+  "'Everything you see is backed by our Satisfaction Guarantee!' says the proprietor, washing his hands in the air.",
+  "'Don't see what you want?' the proprietor asks.  'Step outside and come back in!  We restock constantly!'",
+  "The proprietor smiles his etched-on smile.  'A discerning customer!  I can always tell.'"]
+proprietor.noStock = function(objStr)
+	for item in rusShop.stock
+		if item.isCalled(objStr) and item.bought then
+			printWrap strings.proprietorSoldOut
+			return
+		end if
+	end for
+	super.noStock objStr
+end function
+
+charm = makeWares("charm", ["good luck charm", "token", "lucky charm"],
+  strings.charmDesc, proprietor, 10)
+brain = makeWares("brain", ["gray matter", "grey matter", "grapefruit"],
+  strings.brainDesc, null, 19)
+skin = makeWares("skin", ["tan skin"], strings.skinDesc, null, 9)
+skin.size = 2
+flame = makeWares("flame", ["fire"], strings.flameDesc, null, 7)
+
+rusShop.stock = [charm, brain, skin, flame]
+rusShop.names = ["Charmz-R-Us", "Brainz-R-Us", "Skinz-R-Us", "Flamze-R-Us"]
+rusShop.plurals = ["charms", "brains", "skins", "flames"]
+rusShop.current = 0          // index into the lists above
+rusShop.playerInside = false
+
+rusShop.rotate = function
+	old = self.stock[self.current]
+	if old.location == proprietor then old.moveTo null
+	self.current = (self.current + 1) % self.stock.len
+	self.name = self.names[self.current]
+	next = self.stock[self.current]
+	if not next.bought then next.moveTo proprietor
+end function
+
+rusShop.tick = function
+	if self.playerInside and Player.location != self then self.rotate
+	self.playerInside = (Player.location == self)
+end function
+addDaemon rusShop
+
+shelves = makeThing("shelves", ["shelf", "sign", "stock"], "", rusShop)
+shelves.a = "the"
+shelves.fixed = true   // listed (so you see the stock), but not for "get all"
+shelves.desc = function
+	return strings.rusShelves.replace("{stock}", rusShop.plurals[rusShop.current])
+end function
+shelves.descInRoom = function
+	return self.desc
+end function
+shelves.canGet = function
+	printWrap "The proprietor coughs politely.  'If you'd care to BUY something, sir?'"
+	return false
+end function
+
+// Uptown (13): the evangelist
+
+evangelist = makePerson("evangelist", ["preacher", "prophet", "man",
+  "bearded man", "crate"], strings.evangelistDesc, uptown)
+evangelist.introDesc = strings.evangelistDesc
+evangelist.accosted = false
+evangelist.gifts = 0
+evangelist.turnsHere = 0
+evangelist.shouts = [
+  "'FIFTY THOUSAND coins!' the evangelist reminds the street.  'By WINTER!'",
+  "'Zeus is WATCHING!' cries the evangelist.  'Mostly ME, but STILL!'",
+  "'Repent!' shouts the evangelist.  'Or at least DONATE!'"]
+evangelist.talkMsgs = [
+  "'Talk is cheap, Brother!' cries the evangelist.  'Coins are not!'",
+  "'Zeus SPOKE to me!' the evangelist tells you.  'He has a VERY loud voice!'"]
+
+evangelist.tick = function
+	if Player.location != uptown then
+		self.turnsHere = 0
+		return
+	end if
+	if not self.accosted then
+		self.accosted = true
+		printWrap strings.evangelistAccosts
+		return
+	end if
+	self.turnsHere += 1
+	if self.turnsHere % 4 == 0 then printWrap self.shouts[floor(rnd * self.shouts.len)]
+end function
+addDaemon evangelist
+
+// Given money, he whispers a hint (two of them, then just thanks).
+evangelist.contain = function(obj)
+	if not (obj isa Money) then return super.contain(obj)
+	obj.moveTo null
+	self.gifts += 1
+	if self.gifts == 1 then
+		printWrap strings.evangelistHint1
+	else if self.gifts == 2 then
+		printWrap strings.evangelistHint2
+	else
+		printWrap strings.evangelistHint3
+	end if
+end function
+
+// "give gold to evangelist", with no amount, would hand him the lot
+evangelist.handleCommand = function(cmd, pass)
+	for verb in ["give", "pay", "donate"]
+		objs = matchPrep(verb, "to", cmd)
+		if objs and self.isCalled(objs[1]) and leadingCount(objs[0]) == null then
+			obj = Player.findObj(objs[0], true)
+			if obj isa Money and obj.count > 1 then
+				printWrap strings.evangelistHowMuch
+				return true
+			end if
+		end if
+	end for
+	if self.matches(["pay", "donate to", "tip"], cmd) then
+		printWrap strings.evangelistHowMuch
+		return true
+	end if
+	objs = matchPrep(["pay", "donate"], "to", cmd)
+	if objs and self.isCalled(objs[1]) then return Player.handleCommand("give " + objs[0] + " to " + objs[1], pass)
+	return super.handleCommand(cmd, pass)
+end function
+
+// McSlop (14): Buff
+
+buff = makePerson("Buff", ["buff", "girl", "counter girl", "teenager",
+  "nametag"], strings.buffDesc, mcSlop)
+buff.a = ""
+buff.talkMsgs = [
+  "'Hi!  Welcome to McSlop!' says Buff brightly.  'Can I take your order?'",
+  "'Would you like fries with that?' Buff asks.  You haven't ordered anything.",
+  "Buff blows the strand of hair out of her face again.  'Slow day,' she confides."]
+buff.noStock = function(objStr)
+	printWrap strings.buffNoFood
+end function
+
+makeScenery "menu", ["menu board", "board", "prices"], strings.mcSlopMenu,
+  mcSlop, "It's nailed to the wall, high up, out of reach of disgruntled customers."
+makeScenery "tables", ["table", "chairs", "chair", "cups", "cup", "napkins",
+  "napkin", "boxes", "box"], strings.mcSlopTables, mcSlop,
+  "Leave it for the busboy.  There isn't one, but leave it anyway."
+makeScenery "counter", [], "A long plastic counter, wiped to a " +
+  "shine that it has clearly never had.", mcSlop,
+  "It's bolted down, like everything else that matters here."
 
 //----------------------------------------------------------------------
 // Exits
@@ -348,19 +724,81 @@ addExits southEnd, {"n":inTown, "e":ronCompany, "s":castleGate, "w":tavern, "sw"
 addExits ronCompany, {"w":southEnd}
 addExits inTown, {"n":uptown, "e":umbrellaShop, "s":southEnd, "w":grasslandsNearTown}
 addExits umbrellaShop, {"w":inTown}
-addExits charmShop, {"e":uptown}
-addExits uptown, {"n":northEnd, "e":mcSlop, "s":inTown, "w":charmShop}
+addExits rusShop, {"e":uptown}
+addExits uptown, {"n":northEnd, "e":mcSlop, "s":inTown, "w":rusShop}
 addExits mcSlop, {"w":uptown}
 addExits northEnd, {"n":edgeOfWorld, "s":uptown}
 addExits hotelRoom, {"e":hotelBack, "w":northEnd}
 addExits edgeOfWorld, {"s":northEnd}
 
-// Grasslands (the gale at 21 should blow you back, until it's calmed)
+// Grasslands
 addExits grasslandsNearTown, {"e":inTown, "w":grasslandsBreeze}
 addExits grasslandsBreeze, {"e":grasslandsNearTown, "w":grasslandsWind}
 addExits grasslandsWind, {"e":grasslandsBreeze, "w":grasslandsNearPalace}
-addExits grasslandsNearPalace, {"e":grasslandsWind, "w":wizardsShack}
+addExits grasslandsNearPalace, {"e":grasslandsWind}
 addExits wizardsShack, {"e":grasslandsNearPalace}
+
+// The gale near the palace (21) blows you back to town, unless you've
+// calmed it by saying Nilrem's chant.  The calm lasts just long enough
+// to walk west.
+gale = makeThing("wind", ["gale", "air", "breeze"], strings.windDesc, grasslandsNearPalace)
+gale.salient = false
+gale.calm = 0   // 0 blowing; 1 half-chanted; 2 just calmed; 3 calm (this turn only)
+gale.canGet = function
+	printWrap "You'd need a very large jar, and a lid with a very good seal."
+	return false
+end function
+gale.desc = function
+	if self.calm >= 2 then return "The air is strangely, eerily still."
+	return strings.windDesc
+end function
+
+// Lowercase words only, without punctuation or articles
+plainWords = function(s)
+	result = []
+	for w in s.lower.replace("'", "").split
+		w2 = ""
+		for c in w
+			if "abcdefghijklmnopqrstuvwxyz0123456789".indexOf(c) != null then w2 += c
+		end for
+		if w2 and articles.indexOf(w2) == null then result.push w2
+	end for
+	return result.join
+end function
+
+gale.hear = function(said)
+	said = plainWords(said)
+	if self.calm == 0 and said.indexOf("frippin on jim jam") != null then
+		printWrap "You feel power bubbling forth as you form the words..."
+		self.calm = 1
+	end if
+	if self.calm == 1 and said.indexOf("footen on wazza") != null then
+		printWrap "Suddenly, the air is calm!"
+		self.calm = 2
+	end if
+end function
+
+gale.tick = function
+	if self.calm == 3 then
+		self.calm = 0
+		if Player.location == grasslandsNearPalace then
+			printWrap "The wind picks up again, as suddenly as it had stopped."
+		end if
+	else if self.calm == 2 then
+		self.calm = 3
+	end if
+end function
+addDaemon gale
+
+palaceWay = Exit.oneWay(grasslandsNearPalace, "w", wizardsShack)
+palaceWay.altNames = ["palace"]
+palaceWay.invoke = function
+	if gale.calm == 3 then return super.invoke
+	printWrap strings.galeBlowsBack
+	state.lastExit = self   // (Hans tumbles along with you)
+	Player.moveTo grasslandsNearTown
+	look
+end function
 
 // Forest and jungle.  Not yet: 29 SE into the pit (30), and 33 E into
 // the persontrap (34), which have no way out without their puzzles;
@@ -416,6 +854,32 @@ rat.tick = function
 	end if
 end function
 addDaemon rat
+
+//----------------------------------------------------------------------
+// Scoring (points as in the original, which awards them for these)
+//----------------------------------------------------------------------
+
+state.maxScore = 400
+
+scoring = {}
+scoring.awarded = {}   // what's been scored already
+scoring.awardOnce = function(key, points, forWhat)
+	if self.awarded.hasIndex(key) then return
+	self.awarded[key] = true
+	awardPoints points, forWhat
+end function
+scoring.tick = function
+	if hans.location == westOfCastle then
+		self.awardOnce "hans", 5, "getting Hans out of the castle"
+	end if
+	if Player.location == castleGate then
+		self.awardOnce "gate", 15, "making it to the castle gate"
+	end if
+	if Player.location == wizardsShack then
+		self.awardOnce "wizard", 8, "getting past the gale to the wizard"
+	end if
+end function
+addDaemon scoring
 
 //----------------------------------------------------------------------
 // Main program

@@ -1,0 +1,116 @@
+# game: game.ms
+# The town: money, buying and selling, the townspeople, and the -R-Us
+# store, whose name and stock change each time you leave.  Also Nilrem's
+# walk to the palace, where his chant calms the gale.
+
+search trash
+get broach
+w
+n
+n
+w
+x nilrem
+buy beer
+sell broach
+i
+e
+n
+w
+w
+w
+w
+x wind
+wait
+wait
+talk to nilrem
+w
+w
+w
+w
+say "Frippin on the jim jam. Footen on the wazza."
+w
+x nilrem
+talk to nilrem
+score
+e
+e
+e
+e
+e
+e
+get umbrella
+x umbrella
+buy umbrella
+buy umbrella
+open umbrella
+open umbrella
+close umbrella
+i
+talk to ian
+sell umbrella to ian
+w
+n
+give gold to evangelist
+give 1 gold to evangelist
+sell gold
+give umbrella to evangelist
+wait
+x evangelist
+e
+talk to buff
+buy burger
+x menu
+get napkins
+hello, Buff
+w
+w
+x shelves
+x charm
+buy brain
+e
+w
+x shelves
+buy charm
+buy brain
+x brain
+e
+s
+s
+e
+x veg-o-matic
+talk to ron
+buy veg-o-matic
+x shelves
+w
+w
+buy beer from bartender
+drink beer
+x beer
+get glasses
+get beer
+talk to bartender
+say hello, ladies
+sell glasses
+get bartender
+e
+n
+n
+w
+buy skin
+e
+w
+buy flame
+sell brain to proprietor
+e
+drop brain
+w
+e
+w
+buy brain
+buy brain from shelves
+talk to proprietor
+e
+get brain
+i
+drop all
+get all

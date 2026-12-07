@@ -59,3 +59,9 @@ the trash, rat and shackles; Hans frees, talks and follows.
 - [x] Don't list exits in room descriptions by default (the grate,
       doors): the room text already mentions them.  A game can still
       make a particular exit listed.
+- [ ] Selling the broach barely provides enough money to win the game;
+      there should be a second (probably smaller) source of coins.
+- [ ] Freeing Hans first says the "key fits the shackles too"; we
+      should switch that based on which you do first (unlock door or
+      free Hans).
+      
