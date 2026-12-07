@@ -117,6 +117,18 @@ is wry and jokey, Infocom-style.
   plus `addDaemon` makes it follow the player (`canFollow(exit)`,
   `followMsg`); `walkTo(room, leaveMsg, arriveMsg)` moves it, telling
   the player what they see.
+- Conversation: `char.addSpeech(topics, responses)`; topics is a word
+  or phrase or a list of them, responses a string, a list (said in
+  turn, cycling; topics added together share it), or a no-argument
+  function returning the string.  `ask X about Y` (or `ask about Y`
+  with one character here) calls `respondTo(topic)`: exact topic, else
+  the longest known topic found in Y as whole words, else `dontKnow`.
+  `say ...` (`Player.converse`): if it names characters here, only they
+  may answer, else anyone; the first with a topic in it answers it;
+  failing that, the ones named (all, for "hello") get `talk(said)`.
+  Then everything else in the room `hear`s it.  `talk` takes an
+  optional `said` (null for "talk to X").  `plainWords(s)` normalizes
+  text for matching (lowercase, no punctuation or articles).
 - `Money` is a countable pile (the game names it "gold piece"); it also
   answers to a bare number ("give 2 to X").  `Player.cash`, `pay n`,
   `receive n`; `moneyPhrase(n)` reads "a gold piece", "12 gold pieces".
@@ -125,6 +137,25 @@ is wry and jokey, Infocom-style.
   for finding Nilrem."), and prints "[Your score just went up by 5
   points.]".  It doesn't stop repeats; in the game, `scoring.awardOnce
   key, points, forWhat` does.  `state.maxScore` (400 here) is optional.
+- Wearing: `wearable = true` lets the player `wear`/`put on` a thing
+  (`remove`/`take off`); `worn` says whether it's on, and it comes off
+  when it leaves the player.  Hooks: `wear`, `takeOff`.
+- Death: `die(msg)` prints msg and ends the turn (no more daemons tick);
+  the main loop then prints `state.deathBanner` and
+  `state.deathSummary` and asks: restore the last save, restart, or
+  quit.
+- Saving: `save [NAME]`, `restore [NAME]` (or `load`), `restart`; these
+  take no turn.  `run(@intro)` snapshots the whole game (every map
+  reachable from the globals, numbered in a fixed order) before
+  starting; a save file lists the maps that changed since, plus maps
+  made during play, and restoring rewrites every numbered map in place.
+  Restart = restore with nothing changed (then intro and look again).
+  Functions aren't saved, so don't assign new functions during play;
+  run-specific state keys (`logPath`, `saveDir`, ...) go in
+  `saveIgnoreKeys`.  Any change to the game's objects invalidates old
+  saves (the signature check says so).  Saves go in `saves/`
+  (git-ignored; `setSaveDir`, or `TA_SAVEDIR`); play.sh gives each run
+  an empty folder, so a replay never sees saves from a later turn.
 - Print messages with `printWrap` (wraps to 79 columns and honors
   `state.prefix`), not `print`.  Use `pause` instead of `wait`.
 - `descInRoom` must return a string (or null), not print.
@@ -172,10 +203,17 @@ buying, the -R-Us store's rotation, the bartender, Nilrem's walk to the
 palace and his chant, which calms the gale at 21 for one turn, Ron, Ian,
 the proprietor, the evangelist's hints, and Buff.  Score, with the
 original's awards so far: Hans out of the castle (5), the gate (15),
-the wizard (8, once, fixing the original's repeat).
+the wizard (8, once, fixing the original's repeat).  Wearing; the gate
+guard (wear the robe and gauntlets or die); death; save, restore and
+restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
+`say` (`tests/talk.cmds`); the guard and the bartender have topics
+(the bartender's gossip about the wizard is the first goal clue).  The map and town tests start by
+fetching the disguise.
 
-Next: wearing clothes (robe and gauntlets fool the gate guard; the skin
-fits only once your flesh is back); the hotel couple (Desire);
+Next: the clue gaps in the design doc's "Missing clues" checklist
+(starting with the wizard as quest-giver), mostly as topics for the
+characters (`addSpeech`); the rest of the townspeople need topics too; the skin (fits only once
+your flesh is back); the hotel couple (Desire);
 asking "which do you mean?" for ambiguous non-door names; then the rest
 of the game, per the design doc: puzzles, characters and things, region
 by region.

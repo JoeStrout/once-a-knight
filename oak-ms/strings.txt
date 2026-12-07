@@ -451,6 +451,43 @@ look of fear for control of his face, and finally settles for a
 compromise.  'Yumpin Yehosophat!' he says intelligently.
 
 #----------------------------------------------------------------------
+# The gate guard (CHAR.DESC 3; PARSER9 lines 1600-1640; EFFECTS 2)
+#----------------------------------------------------------------------
+
+guardDesc: A surly guard watches you from his post by the gate.  His
+eyes rove about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold his
+nasty-looking polearm in a casual position.
+
+guardSeesBones: The guard's eyes bug out of their sockets at your
+skeletal form.
+
+guardSeesHands: The guard draws in his breath sharply when he sees your
+bony hands.
+
+guardKills: He curses at you.  'Say your prayers, you undead vermin!' he
+adds as he swings his polearm at your skull...
+
+# (new)
+guardTalk: The guard grunts, and goes back to watching the road.
+
+# (new) asked about things
+guardCastle: 'Castle's closed,' says the guard.  'Has been for fifty
+years.  Nobody goes in, and nothing comes out.'  He squints past you at
+the gate.  'Nothing.'
+
+guardSkeletons: 'Skeletons?'  The guard's knuckles whiten on his
+polearm.  'If I see so much as a finger bone come up that road, it's
+going back down in pieces.'
+
+#----------------------------------------------------------------------
+# Death (PARSER9 lines 40010-40020)
+#----------------------------------------------------------------------
+
+deathSummary: Before your untimely demise, you managed to achieve a score
+of, well, {score} out of a possible {max}, in {turns} turns.
+
+#----------------------------------------------------------------------
 # The town: characters
 #
 # Original text is from CHAR.DESC, OBJ.DESC and EFFECTS, with typos
@@ -461,6 +498,36 @@ bartenderDesc: Pushing little pools of beer around on the bar is a man
 affectionately called 'Bartender' by his friends.  Judging by physical
 appearance alone, he is either an ex-football player, an ex-blacksmith,
 or an ex-model for the He-Man toys.
+
+# (new) The bartender's gossip
+barWizard1: 'The wizard?'  The bartender lowers his voice.  'Lives in
+the palace, west of town.  They say he can fix anything.  Broken
+legs, broken hearts, broken...'  He looks you up and down.  'Well.
+Anything.'
+
+barWizard2: 'Getting to the wizard's the hard part,' says the
+bartender.  'The wind out that way would blow the hair off a dog.  His
+people have some magic words for it.  Young Nilrem claims to know them.'
+
+barPalace: 'That's the wizard's palace,' says the bartender proudly.
+'Finest building for a hundred miles.  Never been inside, mind.  Nobody
+gets near it but his own people, on account of the wind.'
+
+barWind: 'That wind blows anybody who isn't the wizard's straight back
+to town,' says the bartender.  'Good for business.  They all come in
+here to recover.'
+
+barCastle: 'Nobody's come out of that castle in fifty years,' says the
+bartender, 'and nobody sensible has gone in.'
+
+barNilremHere: The bartender nods toward the young man.  'Nilrem there
+fancies himself a magician.  Runs errands for the wizard.  Every so
+often he heads out west to see the old man, if he can tear himself away
+from the ladies.'
+
+barNilremGone: 'Nilrem?  Off to see the wizard again, I expect,' says
+the bartender.  'Out west, at the palace.  Fancies himself a
+magician, that one.'
 
 # Nilrem in the tavern (CHAR.DESC), and on the road (EFFECTS 3)
 nilremDescTavern: A young man, perhaps eighteen, is trying to impress

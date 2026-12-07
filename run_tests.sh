@@ -9,7 +9,8 @@
 #
 # A .cmds file holds one command per line.  Lines starting with # are
 # comments, except "# game: FILE", which names the game script in oak-ms/,
-# and "# seed: N", which sets the random seed (default 1).
+# and "# seed: N", which sets the random seed (default 1).  (play.sh
+# gives each run an empty folder for saved games.)
 
 here="$(cd "$(dirname "$0")" && pwd)"
 update=0

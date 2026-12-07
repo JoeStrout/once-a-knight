@@ -5,6 +5,17 @@
 
 search trash
 get broach
+# the disguise the gate guard demands
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
 w
 n
 n

@@ -36,6 +36,70 @@ of here.  To the north, you can see the small town, and in the other direction
 appears to be a forest.
 
 >
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked 'comfort station.'
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
 n
 Castle Gate
 From this location in front of the castle gate you get quite a view in all
@@ -44,6 +108,10 @@ west lie some fields and perhaps a run-down shack or two; east you see a
 mountain range overlooking rolling foothills; and south the stone castle
 overshadows the town.  The gate here was apparently not subject to the
 aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
 [Your score just went up by 15 points.]
 
 >
@@ -88,6 +156,9 @@ sell broach
 >
 i
 You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
    - 45 gold pieces
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
 out of the tavern.
@@ -281,6 +352,9 @@ Okay, the umbrella is now closed.
 >
 i
 You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
    - 45 gold pieces
    - an umbrella
 
@@ -642,6 +716,9 @@ You get a brain.
 >
 i
 You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
    - an umbrella
    - a Veg-O-Matic
    - two shot glasses
@@ -650,6 +727,11 @@ You are carrying:
 
 >
 drop all
+a robe: (taking it off first)
+You drop a robe.
+a key: You drop a key.
+a pair of gauntlets: (taking it off first)
+You drop a pair of gauntlets.
 an umbrella: You drop an umbrella.
 a Veg-O-Matic: You drop a Veg-O-Matic.
 two shot glasses: You drop two shot glasses.
@@ -659,6 +741,9 @@ a brain: You drop a brain.
 
 >
 get all
+a robe: You get a robe.
+a key: You get a key.
+a pair of gauntlets: You get a pair of gauntlets.
 an umbrella: You get an umbrella.
 a Veg-O-Matic: You get a Veg-O-Matic.
 two shot glasses: You get two shot glasses.

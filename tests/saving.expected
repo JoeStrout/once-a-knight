@@ -1,0 +1,507 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+score
+You have 0 points, out of 400 possible.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+The guard's eyes bug out of their sockets at your skeletal form.
+He curses at you.  'Say your prayers, you undead vermin!' he adds as he swings
+his polearm at your skull...
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 0 out of
+a possible 400, in 3 turns.
+
+Would you like to RESTART from the beginning, or QUIT?
+>
+restore
+There's no saved game to restore.
+
+Would you like to RESTART from the beginning, or QUIT?
+>
+restart
+
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+
+search trash
+You find a broach!
+
+>
+get broach
+You get a broach.
+
+>
+save
+Game saved as "game".
+
+>
+restore nothing
+There's no saved game called "nothing".
+
+>
+save "bad name!"
+Please use only letters and numbers in the name of a saved game.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+wear robe
+You're already wearing that.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+
+>
+save robed
+Game saved as "robed".
+
+>
+x robe
+The robe here has obviously seen better days.  It is as worn and weathered as
+the shack where you found it, with patches and thin spots everywhere.  It does
+sport a hood and some pockets, though.
+
+>
+remove robe
+Okay, you're no longer wearing the robe.
+
+>
+remove robe
+You're not wearing that.
+
+>
+wear key
+You can't wear that.
+
+>
+take off robe
+You're not wearing that.
+
+>
+put on robe
+Okay, you're now wearing the robe.
+
+>
+drop robe
+(taking it off first)
+You drop a robe.
+
+>
+i
+You are carrying:
+   - a broach
+
+>
+restore game
+Restored "game".
+
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+i
+You are carrying:
+   - a broach
+The rat in the corner twitches its whiskers at you.
+
+>
+look
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+restore robed
+Restored "robed".
+
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+
+>
+e
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+The guard draws in his breath sharply when he sees your bony hands.
+He curses at you.  'Say your prayers, you undead vermin!' he adds as he swings
+his polearm at your skull...
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 0 out of
+a possible 400, in 10 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "robed".
+
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked 'comfort station.'
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+[Your score just went up by 15 points.]
+
+>
+score
+You have 15 points, out of 400 possible.  Most recently, you got 15 points for
+making it to the castle gate.
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked 'Ron
+Company' to the east, and more shops to the north.
+
+>
+w
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+'Bartender' by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
+
+>
+sell broach
+'Good deal,' says the bartender, handing you 45 gold pieces for it.
+
+>
+save town
+Game saved as "town".
+
+>
+buy beer
+'Good deal,' the bartender says, taking your money.
+
+>
+drink beer
+You raise the mug and take a long, satisfying pull.  The beer runs straight
+down through your ribcage and splashes over your feet.  Long, yes; satisfying,
+not so much.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - 44 gold pieces
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.
+
+>
+score
+You have 15 points, out of 400 possible.  Most recently, you got 15 points for
+making it to the castle gate.
+
+>
+restore
+Restored "town".
+
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+The bartender is here.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+The young magician is still showing off for the ladies.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - 45 gold pieces
+
+>
+score
+You have 15 points, out of 400 possible.  Most recently, you got 15 points for
+making it to the castle gate.
+
+>
+save
+Game saved as "town".
+
+>
+restart
+
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+
+look
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+i
+You are empty-handed.
+
+>
+score
+You have 0 points, out of 400 possible.
+The rat in the corner twitches its whiskers at you.
+
+>
+load town
+Restored "town".
+
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+The bartender is here.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+The young magician is still showing off for the ladies.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - 45 gold pieces
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.
+
+>
+score
+You have 15 points, out of 400 possible.  Most recently, you got 15 points for
+making it to the castle gate.
+
+>
+quit
+Quitting game.

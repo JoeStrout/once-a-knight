@@ -20,6 +20,13 @@ enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
 // the longer text (descriptions and such) lives in strings.txt
 strings = loadStrings(file.child(env.MS_SCRIPT_DIR, "strings.txt"))
 
+// saved games go in saves/ in the project
+setSaveDir file.child(env.MS_SCRIPT_DIR, "../saves")
+
+state.deathBanner = ["      *** YOU HAVE DIED ***", "",
+  "    (And this time you're not waking up in 50 years!)"]
+state.deathSummary = strings.deathSummary
+
 //----------------------------------------------------------------------
 // Helpers
 //----------------------------------------------------------------------
@@ -149,9 +156,11 @@ toothbrush = makeThing("toothbrush", ["brush"], strings.toothbrushDesc, shack)
 robe = makeThing("robe", ["pocket", "pockets"], strings.robeDesc, shack, Container)
 robe.capacity = 2   // the pockets hold small things only
 robe.size = 3
+robe.wearable = true   // and its hood hides your skull from the guard
 
 gauntlets = makeThing("gauntlets", ["gloves", "gauntlet"], strings.gauntletsDesc, guardRoom)
 gauntlets.a = "a pair of"
+gauntlets.wearable = true
 
 sandwich = makeThing("sandwich", [], strings.sandwichDesc, guardRoom)
 
@@ -272,8 +281,11 @@ hans.hear = function(said)
 	  "Hans gives you a wobbly smile and edges a little farther away."]
 	printWrap replies[floor(rnd * replies.len)]
 end function
-hans.talk = function
-	self.hear ""
+hans.talk = function(said=null)
+	self.hear said
+end function
+hans.dontKnow = function(topic)
+	self.hear topic
 end function
 
 // Once free, Hans follows you, except through the grate
@@ -284,6 +296,28 @@ hans.canFollow = function(ex)
 	return false
 end function
 addDaemon hans
+
+//----------------------------------------------------------------------
+// The gate guard: kills you if he sees bone.  Wear the robe (with its
+// hood) and the gauntlets to get past.
+//----------------------------------------------------------------------
+
+guard = makeThing("guard", ["surly guard", "polearm"], strings.guardDesc, castleGate, Character)
+guard.talk = function(said=null)
+	printWrap strings.guardTalk
+end function
+guard.addSpeech ["castle", "dungeon"], strings.guardCastle
+guard.addSpeech ["skeleton", "skeletons", "bones", "bone", "undead"], strings.guardSkeletons
+guard.addSpeech ["town", "tavern"], "'Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you.'"
+guard.addSpeech ["wizard", "magic"], "'Wizard?'  The guard spits.  'I don't hold with magic.  Ask in the tavern.'"
+guard.tick = function
+	if Player.location != castleGate then return
+	if robe.worn and gauntlets.worn then return
+	// (TODO: once you have flesh, he gasps at that instead)
+	if not robe.worn then printWrap strings.guardSeesBones else printWrap strings.guardSeesHands
+	die strings.guardKills
+end function
+addDaemon guard
 
 //----------------------------------------------------------------------
 // The town: money, shops and townspeople
@@ -343,6 +377,17 @@ bartender.talkMsgs = [
   "The bartender leans over the bar.  'You look like you could use a drink.  Or a sandwich.  Or several of each.'",
   "'Beer's one gold piece,' says the bartender.  'Tab's zero gold pieces, so don't ask.'"]
 
+// What the bartender knows (ask bartender about X, or say X here)
+bartender.addSpeech ["wizard", "wizards", "magic"], [strings.barWizard1, strings.barWizard2]
+bartender.addSpeech ["palace"], strings.barPalace
+bartender.addSpeech ["wind", "gale"], strings.barWind
+bartender.addSpeech ["castle"], strings.barCastle
+bartender.addSpeech ["beer", "ale", "drink"], "'Best beer in town,' says the bartender.  'Only beer in town, come to that.  One gold piece.'"
+bartender.addSpeech ["nilrem", "magician", "young man"], function
+	if nilrem.location == tavern then return strings.barNilremHere
+	return strings.barNilremGone
+end function
+
 beer = makeWares("beer", ["mug", "mug of beer", "ale"], strings.beerDesc, bartender, 1)
 beer.a = "a mug of"
 beer.handleCommand = function(cmd, pass)
@@ -398,7 +443,7 @@ nilrem.descInRoom = function
 	if self.location == tavern then return "The young magician is still showing off for the ladies."
 	return "Nilrem is here."
 end function
-nilrem.talk = function
+nilrem.talk = function(said=null)
 	if self.location == tavern then
 		printWrap strings.nilremTalkTavern
 	else if self.location == wizardsShack then
@@ -753,19 +798,6 @@ gale.desc = function
 	return strings.windDesc
 end function
 
-// Lowercase words only, without punctuation or articles
-plainWords = function(s)
-	result = []
-	for w in s.lower.replace("'", "").split
-		w2 = ""
-		for c in w
-			if "abcdefghijklmnopqrstuvwxyz0123456789".indexOf(c) != null then w2 += c
-		end for
-		if w2 and articles.indexOf(w2) == null then result.push w2
-	end for
-	return result.join
-end function
-
 gale.hear = function(said)
 	said = plainWords(said)
 	if self.calm == 0 and said.indexOf("frippin on jim jam") != null then
@@ -885,14 +917,16 @@ addDaemon scoring
 // Main program
 //----------------------------------------------------------------------
 
-print
-print "                            ONCE A KNIGHT"
-print "                         An Interactive Fable"
-print
-printWrap strings.intro
-print
-waitForReturn
-print
+showIntro = function
+	print
+	print "                            ONCE A KNIGHT"
+	print "                         An Interactive Fable"
+	print
+	printWrap strings.intro
+	print
+	waitForReturn
+	print
+end function
 
 Player.moveTo dungeon
-run
+run @showIntro

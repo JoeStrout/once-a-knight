@@ -5,6 +5,17 @@
 # a path's answers to "open", "close" and "examine", and the gale near the
 # palace, which blows you back to town until you say the chant.
 
+# first, the disguise the gate guard demands
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
 w
 n
 n

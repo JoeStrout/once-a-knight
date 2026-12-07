@@ -22,7 +22,9 @@
 #   TA_SEED   random seed; overrides the session's seed (see below)
 #
 # The game runs with TA_FAST=1 (no pauses) and TA_SEED set to the session's
-# seed, so random events come out the same on every replay.  The seed is
+# seed, so random events come out the same on every replay, and with
+# TA_SAVEDIR set to a new, empty folder, so saved games last only as long
+# as one replay (which replays the saves too).  The seed is
 # kept beside the session file (session.seed) and defaults to 1.
 
 set -u
@@ -50,10 +52,15 @@ set_seed() {
 }
 
 # run_game N: run the game with the first N session commands as stdin.
+# Each run gets an empty folder for saved games, so a replay can't see
+# games saved by a later turn of an earlier replay.
 run_game() {
 	local n="$1"
+	local saves
+	saves="$(mktemp -d "${TMPDIR:-/tmp}/saves.XXXXXX")"
 	{ [ "$n" -gt 0 ] && head -n "$n" "$SESSION"; } | (cd "$(dirname "$GAME")" &&
-		TA_FAST=1 TA_SEED="$(get_seed)" perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" miniscript "$(basename "$GAME")" 2>&1)
+		TA_FAST=1 TA_SAVEDIR="$saves" TA_SEED="$(get_seed)" perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" miniscript "$(basename "$GAME")" 2>&1)
+	rm -rf "$saves"
 }
 
 # Show what changed between two runs: the text after their common prefix.

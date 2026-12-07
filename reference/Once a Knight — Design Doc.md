@@ -159,30 +159,117 @@ There are 26 objects. Prices are in gold pieces (G.P.); the broach is the main s
 
 Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance, 6 key, 7 a person as object. A type of 10 or more means "sellable for that many G.P."
 
-## Puzzles and scripted events
+## Walkthrough
 
-Ten scoring events are coded, worth 126 of the 400 points. Spoilers follow: each row gives the solution as the code implements it.
+The game runs in three acts: escape as a skeleton, get rebuilt into a zombie, then gather the ingredients for resurrection. Each step gives the commands and points (126 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
-| Puzzle | Solution | Points | Code |
-| --- | --- | --- | --- |
-| Escape the dungeon | `LOOK` finds the secret grate west and the broach. Go west, take the key from the shack, return, `UNLOCK DOOR` |  | 6200, 9000 |
-| Free Hans | `FREE HANS` with the key; he follows you but won't fit through the grate | 5 for bringing him to West of Castle | 10000, 4300 |
-| Pass the gate guard | Wear the robe **and** the gauntlets, or he kills you on sight | 15 on first reaching the gate | 1610, 4610 |
-| Money | Sell the broach to a buyer (bartender, Ian, proprietor, wizard, captain or Gnolan) |  | 11000 |
-| Calm the wind | Visit the tavern while Nilrem is there; he walks to the palace and chants. At Grasslands Near Palace say `"FRIPPIN ON THE JIM JAM"` then `"FOOTEN ON THE WAZZA"`, then go west at once (it lasts about one turn) | 8 on reaching the wizard | 14110, 1660, 4650 |
-| New brain | Buy the brain while the shop is Brainz-R-Us (leave and re-enter to rotate it), `GIVE BRAIN TO WIZARD` | 12 | 41000, 15110 |
-| Get past the gnome guards | Buy the Veg-O-Matic from Ron, give it to a guard. They play with it for 2 turns | 10 on entering | 15130, 4410 |
-| Regrow flesh | In the Gnome Shaft, say anything containing `WIZARD`. Take off the robe so Gnolan can study your bones; wait about 8 turns | 25 | 14130, 1780 |
-| Skin | Buy the skin at Skinz-R-Us and wear it after your flesh is back: "zombie status". Then read the note left in the Wizard's Shack |  | 7120, 20000 |
-| Prayer | Pray only when badly hurt: in the spike pit. Mercury heals you, gives the elixir and opens a path. Praying anywhere else uses up your one prayer | 15 | 18500 |
-| Communicator | In the village say `"E = MC^2"`; while the tribe argues, take the ornament (it becomes the communicator) and leave within about 9 turns or be adopted for life |  | 14140, 2110, 1810 |
-| Reach the ship | `OPEN COMMUNICATOR`, `SAY "BEAM ME UP SCOTTY"`. Take the suit and box from the locker; north on the platform beams you back | 12 on first beam-up | 14180, 4440 |
-| Ride the wind | Wear the suit, open the umbrella, walk into the gale toward the palace: you are carried to the volcano. Without the suit you burn | 10 | 4630 |
-| Ember | Carry it in the box. Held bare without the suit worn, it kills you; it burns your other items each turn |  | 1820 |
-| Serpent's saliva | `COVER EYES WITH GLASSES` before entering the Dead End; the saliva lands in the glasses. Leave next turn or the serpent bites | 14 | 24000, 1840 |
-| Desire | Enter the hotel room from the fire escape, `HIDE` under the bed before the couple arrives. Desire appears on the floor on turns 5–6 of the scene |  | 25000, 1850 |
+### Act 1: the skeleton
 
-Other scripted moments: the evangelist accosts you on your first visit uptown and gives two hints for coins; saying `HELLO` to Hans or the wizard has special replies; the hotel clerk turns you away at the front door.
+**1. Get out of the dungeon.** `SEARCH TRASH` finds the broach. Go `WEST` through the grate, then `WEST` to the shack for the key, robe and toothbrush. Come back and `UNLOCK DOOR`.
+
+- Clues: the dungeon text points out the grate and the filthy floor. The door is plainly locked, and the shack's key is a "skeleton key". In the original, `LOOK` found the grate as a secret door; in the remake it's in plain sight.
+- Remake: done.
+
+**2. Free Hans (5 points, when he reaches West of Castle with you).** `FREE HANS` with the key, then `NORTH`, `WEST` into the bathroom and `WEST` out of the missing window. Hans follows.
+
+- Clues: the shackles have keyholes. Hans complains that the grate is too small for him, which sends you looking for another way out, and the guard room's door says "comfort station".
+- Missing: a reason to bother. Hans does nothing useful later.
+- Remake: done.
+
+**3. Get past the gate guard (15 points on first reaching the gate).** `WEAR ROBE` and `WEAR GAUNTLETS` before going north from West of Castle.
+
+- Clues: you learn by dying. The death message names what gave you away: your skeletal form without the robe, your bony hands without the gauntlets. The robe has a hood.
+- Missing: any warning before the first death. From West of Castle you could see the guard eyeing everything that comes up the road, or the first meeting could just send you fleeing.
+- Remake: done: WEAR and REMOVE, and the guard, who kills you with the original's text (no zombie-flesh case yet).
+
+**4. Raise money.** `SELL BROACH` to the bartender, Ian, the proprietor (or later the wizard, captain or Gnolan) for 45 gold pieces.
+
+- Clues: the broach is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
+- Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) or the store flame (7) makes the game unwinnable.
+- Remake: done.
+
+### Act 2: rebuilding
+
+**5. Decide to see the wizard.** Nothing to type: this is the player realizing where to go.
+
+- Clues: In Town says there's a magnificent palace to the west "but you wouldn't be interested in that". The grasslands get windier toward it. In the remake, Nilrem says he's off to see a wizard.
+- Missing: a goal. Nothing says you want to be alive again, or that anyone could help. The intro could end with a wish to get your body back, and the bartender could gossip about a wizard in the palace who can fix anything, if you can get through the wind.
+- Remake: Nilrem's line, and the bartender's gossip (`ASK BARTENDER ABOUT WIZARD`, or about the wind, the palace or Nilrem): the wizard in the palace can fix anything (the townspeople all believe in the palace), his people have magic words for the wind, and Nilrem claims to know them. The intro still states no goal.
+
+**6. Calm the gale (8 points on reaching the wizard).** Go into the tavern while Nilrem is there; about four turns later he walks off west. Follow him to Grasslands Near Palace and watch him chant. Then `SAY "FRIPPIN ON THE JIM JAM"`, `SAY "FOOTEN ON THE WAZZA"`, and go `WEST` at once.
+
+- Clues: the wind blows you back to town if you try without the chant. Nilrem's walk announces itself ("Nilrem is heading towards the palace to the west"). "The wind picks up again" shows that the calm is brief.
+- Missing: a second chance. Nilrem walks only once, the first time you see him; miss it and nothing teaches the chant. He could set out again whenever you come into the tavern, or the ladies could quote it.
+- Remake: done, except the second chance. The 8 points come once (the original repeated them).
+
+**7. Get a brain (12 points).** Leave and re-enter the -R-Us store until it is Brainz-R-Us. `BUY BRAIN` (19), then `GIVE BRAIN TO WIZARD`.
+
+- Clues: the store's name changes in the uptown description as you pass. In the remake, the proprietor says to step outside and come back for new stock.
+- Missing: any reason to buy a brain. The wizard's only reply in the original is "Yes, isn't it?" to `HELLO`. He should lay out the plan one step at a time, in keeping with his absent-mindedness: a brain first ("can't do a thing with someone thinking through an empty skull"), and where to get one.
+- Remake: the store and the brain are done. The wizard doesn't exist yet.
+
+**8. Get past the gnome guards (10 points).** `BUY VEG-O-MATIC` from Ron (15). Go to the Cave Entrance (from the castle gate: `EAST`, `EAST`, `UP`). `GIVE VEG-O-MATIC TO CAPTAIN`, then go `EAST` on the very next turn.
+
+- Clues: the cave entrance rings with machinery and odd contraptions. The guards turn down any other gift "with a very bored expression". Ron pitches the gadget.
+- Missing: why go to the cave at all. After the brain, the wizard should send you to his friend Gnolan, the gnome inventor in the mountain, and mention that the guards can't resist a gadget.
+- Trap: the guards play with the Veg-O-Matic for two turns, then pocket it, and Ron has only one. You can't get back into the shaft later either. Miss the window and the game is unwinnable.
+- Remake: the Veg-O-Matic is done; no guards or cave block yet.
+
+**9. Regrow flesh (25 points).** In the Gnome Shaft, say anything with WIZARD in it (`SAY "THE WIZARD SENT ME"`). `REMOVE ROBE` when Gnolan asks, then wait about eight turns.
+
+- Clues: Gnolan's "Very busy today; come back tomorrow" repeats each turn until you name-drop. He asks plainly for the robe to come off.
+- Missing: the name to drop. The wizard should say "Tell Gnolan I sent you."
+- Side effects: the wizard and Nilrem leave the shack and the note appears there. Put the robe back on before the gate: the guard reacts to zombie flesh too.
+- Remake: not started.
+
+**10. Put on skin.** At Skinz-R-Us, `BUY SKIN` (9), then `WEAR SKIN` once your flesh is back: "zombie status".
+
+- Clues: worn too early, the skin "hangs loosely on your frame... you're just skin and bones!"
+- Missing: a reason to buy it. This belongs in the wizard's plan too.
+- Remake: the skin can be bought; WEAR exists, but the skin isn't wearable yet.
+
+**11. Read the note.** Go back to the Wizard's Shack and `READ NOTE`: the wizard has "gone fission" and lists eight ingredients for the resurrection.
+
+- Missing: anything sending you back. Gnolan could finish with "Off you go; the wizard will want to see how you turned out."
+- Remake: not started.
+
+### Act 3: the ingredients
+
+The note's list is the guide from here on. Four ingredients are coded; the elixir comes first in practice, because the path it opens leads to the communicator.
+
+**Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
+
+- Clues: you're impaled with no way out, and `DIAGNOSE` says you're in pretty bad shape. The evangelist's first paid hint is "Only pray when you're very, very hurt."
+- Trap: you get one prayer. Praying anywhere else uses it up, and then the pit is a dead end. (See Open questions.)
+- Remake: the pit isn't wired up; no `PRAY` or Mercury.
+
+**Flame 560 deg., via the ember (12 + 10 points).** The longest chain:
+
+1. In the Tribal Village (east of Another Fork), `READ TREE` shows equations ending in "E = ?". `SAY "E = MC^2"`. While the tribe argues, `GET ORNAMENT` (it becomes the communicator), then leave within about nine turns or be adopted for life.
+2. `OPEN COMMUNICATOR` (a Scottish voice says "Aye, sir"), then `SAY "BEAM ME UP SCOTTY"`: 12 points the first time. In the ship's locker, `GET SUIT` and `GET BOX`. `NORTH` on the transporter platform beams you back to where you left from.
+3. `WEAR SUIT`, `OPEN UMBRELLA`, and walk west from the windy grasslands (20) into the gale: it carries you to the volcano (10 points). Without the suit, you burn.
+4. `PUT EMBER IN BOX`. Held bare without the suit, it kills you; with the suit, it burns your other belongings one by one.
+5. `DOWN` into the magma, `WEST`, `WEST` to the steaming fissure in the hills.
+
+- Clues: the chief speaks in equations, the warriors chant "Y = mx + b", and the tree asks "E = ?". Taking the ornament too early is fatal, which teaches the order. The voice from Scotland suggests Scotty. Grasslands Near Palace warns of being "blown over like a beach umbrella". The ember is "HOT"; the box is an inch-thick metal box.
+- Missing: why the ember and not the store's flame. The store's is guaranteed only past 200 degrees, and the note allows "some substitution", but nothing says the ember counts. The umbrella flight is a long leap too. And buying the store flame costs money you can't spare.
+- Remake: only the umbrella (it opens and closes).
+
+**Poison Saliva (14 points).** `COVER EYES WITH GLASSES` (the tavern's shot glasses) before entering the Dead End (from Fork in Path: `SOUTH`, `SOUTHWEST`, `NORTHWEST`). The serpent spits into the glasses. Leave the next turn.
+
+- Clues: covering your eyes with the robe or suit says "You're on the right track, though." Without cover, the serpent blinds you, and you can't move blind, so it bites you next turn: death teaches the spitting.
+- Missing: a warning before the first visit, such as hissing heard from the narrow path, or a blinded animal stumbling past.
+- Remake: the glasses exist; no serpent or `COVER`.
+
+**Desire.** From the hills behind the hotel (44), go `WEST` up the fire escape into the hotel room, and `HIDE` on the very next turn. The couple come in, and Desire appears on the floor four or five turns after you arrived: `GET DESIRE` before it fades. Leave once they're snoring.
+
+- Clues: the clerk's "no vacancy; try again in an hour or two" and the large bed. Not hiding is fatal.
+- Missing: a warning before the couple arrives (footsteps and giggling in the hall), and the "flask" the note asks for.
+- Remake: the room is reachable; no `HIDE` or scene.
+
+**Heart of Ice, Bedrock, West Wind, Navel Lint.** Never written. Candidate sources are under Unwritten content.
+
+**The ending.** Never written: who performs the resurrection, and what happens after.
 
 ## Engine design
 
@@ -240,6 +327,22 @@ Finishing the game means writing about 274 more points of puzzles, the resurrect
 - [ ] **Hans' later role** (he follows you but does nothing past the castle), the caveman, Buff, the beer, sandwich, toothbrush and charm.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
 
+### Missing clues
+
+Places where the player must guess or die to learn what to do next, from the Walkthrough.
+
+- [ ] **The goal.** Nothing says you want your body back, or that a wizard could help. Fix in the intro, and in bartender gossip about the wizard in the palace (gossip done; intro not).
+- [ ] **The gate guard.** No warning before the first fatal meeting.
+- [ ] **Nilrem's chant.** He walks to the palace only once; let him set out again when you return to the tavern.
+- [ ] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
+- [ ] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
+- [ ] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
+- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic; leaving the shaft before your flesh is done; the one prayer; a budget with 2 gold to spare.
+- [ ] **The ember as the flame.** Nothing says the ember can stand in for "Flame 560 deg."
+- [ ] **The umbrella flight.** Only the "beach umbrella" line in room 21 hints at it.
+- [ ] **The serpent.** No warning before entering the Dead End.
+- [ ] **The hotel couple.** No warning before they arrive, and no flask for the Desire.
+
 ### Bugs in `PARSER9.TXT`
 
 - **Test start left on** (30583–30588): you begin in the Hills (44) with the robe, gauntlets, glasses, umbrella, suit, box, communicator and 40 G.P. The real start is the Dungeon with nothing.
@@ -253,5 +356,5 @@ Finishing the game means writing about 274 more points of puzzles, the resurrect
 ### Open questions
 
 - Keep the hard-coded room and object numbers in the puzzle code, or move to named objects and per-room scripts when porting?
-- Keep the one-prayer limit and the instant deaths, or add `UNDO`?
+- Decided: keep the instant deaths, and add `SAVE`, `RESTORE` and `RESTART`; after a death the game offers to restore the last save, restart, or quit. (Done.) The one-prayer limit is still open.
 - How much of the 1980s humour (the hotel scene, "male chauvinist swine") to keep as-is?

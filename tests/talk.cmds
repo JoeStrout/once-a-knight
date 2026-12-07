@@ -1,0 +1,48 @@
+# game: game.ms
+# Conversation: ASK X ABOUT Y, topics found in SAY, addressing someone
+# by name, and greetings.
+
+ask
+ask about castle
+ask rat about cheese
+ask shackles about hans
+# the disguise the gate guard demands
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+ask guard
+ask guard about the castle
+ask about skeletons
+ask guard about the weather
+say "Nice polearm.  Where's the tavern?"
+say "Guard, what's for lunch?"
+say hello
+n
+ask about wizard
+w
+say "Hello, Nilrem.  How's the wizard?"
+ask bartender about nilrem
+ask nilrem about the bartender
+ask about wizard
+ask bartender about the old wizard
+say "Does the wind ever stop?"
+wait
+ask bartender about nilrem
+ask barkeep about palace
+say "I'd like a beer"
+# the wizard's two answers alternate; a restore puts them back in order
+ask bartender about wizards
+save
+ask bartender about magic
+restore
+ask bartender about magic
+ask bartender about magic

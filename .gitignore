@@ -7,6 +7,9 @@
 # playtest log (failed commands and "*" comments; triage into playtest.md)
 playtest-log.txt
 
+# saved games
+saves/
+
 # test output (compare against tests/*.expected)
 tests/*.out
 

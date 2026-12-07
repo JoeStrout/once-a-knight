@@ -331,7 +331,12 @@ Common commands:
    look (or l) -- look around the room
    exits -- list the obvious exits
    score -- see how you're doing
+   save, restore -- save the game, or go back to a save
+      (save NAME and restore NAME keep several)
+   restart -- start over from the beginning
    look widget (or x widget) -- examine an object called "widget"
+   talk to Bob, ask Bob about widget -- chat with people
+   say "hello" -- say something to anyone listening
    get all, drop all -- take or drop everything you can
    again (or g) -- repeat your last command
    quit -- quit the game

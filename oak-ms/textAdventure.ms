@@ -39,6 +39,11 @@ state.score = 0           // points scored so far (see awardPoints)
 state.maxScore = null     // points possible, if the game sets it
 state.lastAward = 0       // the most recent award: how many points...
 state.lastAwardFor = ""   // ...and what for, e.g. "finding Nilrem"
+state.dead = false        // set by die; the main loop then offers restore etc.
+state.deathBanner = ["      *** You have died ***"]   // printed on death
+state.deathSummary = "You scored {score} out of {max} points, in {turns} turns."
+state.saveDir = env.get("TA_SAVEDIR", ".")   // where saved games go (see setSaveDir)
+state.lastSave = null     // name of the game last saved or restored
 
 // Objects with a .tick method, called once after every turn.
 daemons = []
@@ -265,24 +270,40 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "examine", "read", "inventory", "inv", "go", "walk", "run", "head",
   "exit", "leave", "enter", "open", "close", "shut", "say", "help", "quit",
   "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
-  "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits", "list", "show", "check", "view", "score"] + directions
+  "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits",
+  "list", "show", "check", "view", "score", "wear", "don", "remove", "doff",
+  "save", "restore", "load", "restart", "ask"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
   "examine", "read", "open", "close", "shut", "unlock", "lock", "use",
-  "buy", "purchase", "sell"]
+  "buy", "purchase", "sell", "wear", "don", "remove", "doff"]
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
   "look inside", "look under", "look through", "turn on", "turn off",
   "put out", "dig in", "dig through", "rummage in", "rummage through",
   "search through", "talk to", "talk with", "speak to", "speak with",
-  "chat with"]
+  "chat with", "put on", "take off"]
 
 prepositions = ["in", "into", "inside", "on", "onto", "to", "from", "with",
   "at", "under", "behind"]
 
 articles = ["the", "a", "an"]
+
+// Lowercase words of s with punctuation and articles dropped, joined
+// by single spaces: "Frippin on the jim-jam!" -> "frippin on jimjam".
+plainWords = function(s)
+	result = []
+	for w in s.lower.replace("'", "").split
+		w2 = ""
+		for c in w
+			if "abcdefghijklmnopqrstuvwxyz0123456789".indexOf(c) != null then w2 += c
+		end for
+		if w2 and articles.indexOf(w2) == null then result.push w2
+	end for
+	return result.join
+end function
 
 // verbs whose command takes in following verbless segments, so that
 // "hello, Hans" stays one thing to say
@@ -456,6 +477,11 @@ Object.contentNamed = function(s)
 	return null
 end function
 
+// The name to show in a list of contents (e.g. the inventory).
+Object.listName = function
+	return self.fullName
+end function
+
 Object.descInRoom = function
 	// Return the sentence describing this object in a room (or null).
 	return "You see " + self.fullName + " here."
@@ -484,7 +510,7 @@ Object.listContents = function(headerMsg, emptyMsg)
 			printWrap headerMsg
 			headerMsg = ""
 		end if
-		printWrap "   - " + item.fullName
+		printWrap "   - " + item.listName
 		shown = true
 	end for
 	if not shown then printIfNonEmpty emptyMsg
@@ -580,7 +606,8 @@ Object.search = function
 	return true
 end function
 
-// Called on everything in the room when the player says something.
+// Called on everything in the room when the player says something
+// (except a character who answered it; see Player.converse).
 Object.hear = function(said)
 end function
 
@@ -912,6 +939,27 @@ Thing.fullName = function
 	return self.a + " " + self.name
 end function
 Thing.size = 1
+Thing.wearable = false   // can the player wear it?
+Thing.worn = false       // is the player wearing it?
+Thing.listName = function
+	if self.worn then return self.fullName + " (being worn)"
+	return self.fullName
+end function
+Thing.moveTo = function(location)
+	if self.worn and location != Player then self.worn = false
+	super.moveTo location
+end function
+// Put this on (the player holds it, and it's wearable).  Override for
+// special effects, or to refuse (print why and return).
+Thing.wear = function
+	self.worn = true
+	printWrap "Okay, you're now wearing the " + self.name + "."
+end function
+// Take this off.
+Thing.takeOff = function
+	self.worn = false
+	printWrap "Okay, you're no longer wearing the " + self.name + "."
+end function
 Thing.describe = function
 	super.describe
 	if self.location isa Character and self.price != null then
@@ -1091,10 +1139,15 @@ end function
 // and buy from or sell to.  Things a character holds (its contents) are
 // not listed; give one a price to make it for sale.
 //
-// Hooks to override: talk, hear, contain (given something), sell (to
-// the player), buy (from the player), noStock (asked for something it
-// doesn't have), canFollow (whether a follower goes through an exit),
-// and the messages saleMsg, cantAffordMsg and refuseMsg.
+// Hooks to override: talk (talked to, or addressed by name with no
+// topic it knows), hear, contain (given something), sell (to the
+// player), buy (from the player), noStock (asked for something it
+// doesn't have), dontKnow (asked about a topic it has no answer for),
+// canFollow (whether a follower goes through an exit), and the
+// messages saleMsg, cantAffordMsg and refuseMsg.
+//
+// Conversation: addSpeech(topics, responses) gives the character
+// things to say; see respondTo.
 Character = new Thing
 Character.name = "character"
 Character.a = "the"
@@ -1104,6 +1157,7 @@ Character.seen = false
 Character.buys = false      // pays for things that have a value
 Character.following = false // follows the player from room to room
 Character.talkMsgs = []     // replies to "talk to" (one chosen at random)
+Character.speech = null     // topic -> responses (see addSpeech)
 
 // fullName with a capital letter, to start a sentence
 Character.capName = function
@@ -1134,7 +1188,10 @@ Character.contain = function(obj)
 	printWrap self.capName + " politely refuses your offer."
 end function
 
-Character.talk = function
+// Talked to ("talk to X"; said is null), or spoken to ("say hello",
+// "say 'X, ...'") with nothing in what was said that we have a topic
+// for (said is what the player said).
+Character.talk = function(said=null)
 	if self.talkMsgs then
 		printWrap self.talkMsgs[floor(rnd * self.talkMsgs.len)]
 	else
@@ -1142,15 +1199,69 @@ Character.talk = function
 	end if
 end function
 
-// When the player says hello, or says our name, we answer as to "talk".
-Character.hear = function(said)
-	words = said.lower.replace("""", "").split
-	for w in ["hello", "hi"] + self.altNames + [self.name.lower]
-		if words.indexOf(w) != null then
-			self.talk
-			return
-		end if
+// Add things to say about a topic.  topics: a string or a list of
+// strings ("castle", or ["wizard", "old man"]); each is a word or
+// phrase, matched as whole words.  responses: a string; a list of
+// strings, said in turn, one per asking, cycling back to the first; or
+// a function, called with no arguments, that returns the string (or
+// prints something itself and returns null).  A list may hold
+// functions too.  Topics given together share one list, so they cycle
+// together.
+Character.addSpeech = function(topics, responses)
+	if not self.hasIndex("speech") or self.speech == null then self.speech = {}
+	if not (topics isa list) then topics = [topics]
+	for t in topics
+		self.speech[plainWords(t)] = @responses
 	end for
+end function
+
+// The topic we know that occurs in some text (whole words, ignoring
+// case, punctuation and articles), or null.  The longest one wins.
+Character.topicIn = function(text)
+	if not self.speech then return null
+	words = " " + plainWords(text) + " "
+	best = null
+	for topic in self.speech.indexes
+		if words.indexOf(" " + topic + " ") == null then continue
+		if best == null or topic.len > best.len or (topic.len == best.len and topic < best) then best = topic
+	end for
+	return best
+end function
+
+// Say our piece about a topic ("ask X about topic", or a topic found
+// in something the player said).  Returns true if we knew the topic;
+// if not, calls dontKnow and returns false.
+Character.respondTo = function(topic)
+	key = plainWords(topic)
+	if not self.speech or not self.speech.hasIndex(key) then key = self.topicIn(topic)
+	if key == null then
+		self.dontKnow topic
+		return false
+	end if
+	resp = @self.speech[key]
+	if @resp isa list then
+		item = resp.pull
+		resp.push @item
+		resp = @item
+	end if
+	if @resp isa funcRef then resp = resp()
+	if resp != null then printWrap resp
+	return true
+end function
+
+// Asked about a topic we have nothing to say about.
+Character.dontKnow = function(topic)
+	printWrap self.capName + " has nothing to say about that."
+end function
+
+// Whether some text names us (our name or one of our altNames, as
+// whole words).
+Character.namedIn = function(text)
+	words = " " + plainWords(text) + " "
+	for n in [self.name] + self.altNames
+		if words.indexOf(" " + plainWords(n) + " ") != null then return true
+	end for
+	return false
 end function
 
 Character.handleCommand = function(cmd, pass)
@@ -1259,6 +1370,102 @@ Player.altNames = ["me", "myself"]
 Player.desc = "You see yourself."
 Player.descInRoom = null
 Player.salient = false
+
+// The characters in the room with us.
+Player.charactersHere = function
+	result = []
+	for item in self.location.contents
+		if item isa Character and not refEquals(item, self) then result.push item
+	end for
+	return result
+end function
+
+// The player said something.  If it names characters here, only they
+// may answer; if not, any of them may.  The first one that knows a
+// topic in it answers about that topic.  If none does, the characters
+// named (or, for a greeting like "hello", everyone here) are talked to.
+// Then everything else in the room hears it, for special effects (the
+// wind chant).
+Player.converse = function(said)
+	chars = self.charactersHere
+	addressed = []
+	for c in chars
+		if c.namedIn(said) then addressed.push c
+	end for
+	responders = []
+	listeners = addressed
+	if not listeners then listeners = chars
+	for c in listeners
+		topic = c.topicIn(said)
+		if topic == null then continue
+		c.respondTo topic
+		responders.push c
+		break
+	end for
+	if not responders then
+		words = plainWords(said).split
+		if not addressed and (words.indexOf("hello") != null or words.indexOf("hi") != null) then
+			addressed = chars
+		end if
+		for c in addressed
+			c.talk said
+			responders.push c
+		end for
+	end if
+	for item in self.location.contents[:]
+		if refEquals(item, self) then continue
+		heard = true
+		for c in responders
+			if refEquals(c, item) then heard = false
+		end for
+		if heard then item.hear said
+	end for
+end function
+
+// "ask X about Y", "ask about Y" (with one character here), "ask X".
+Player.ask = function(rest)
+	rest = rest.trim
+	whoStr = rest
+	topic = null
+	if rest == "about" or rest.indexOf("about ") == 0 then
+		whoStr = ""
+		topic = rest[6:]
+	else
+		i = rest.indexOf(" about ")
+		if i != null then
+			whoStr = rest[:i]
+			topic = rest[i+7:]
+		end if
+	end if
+	if topic != null then topic = topic.trim
+	if whoStr then
+		who = self.findObj(whoStr)
+		if not who then
+			printWrap "You don't see any " + whoStr + " here."
+			return
+		end if
+		if not (who isa Character) then
+			printWrap "You get no answer from the " + who.name + "."
+			return
+		end if
+		state.it = who.name
+	else
+		chars = self.charactersHere
+		if not chars then
+			printWrap "There's nobody here to ask."
+			return
+		else if chars.len > 1 then
+			printWrap "Ask whom?"
+			return
+		end if
+		who = chars[0]
+	end if
+	if not topic then
+		printWrap "What do you want to ask " + who.fullName + " about?"
+		return
+	end if
+	who.respondTo topic
+end function
 
 Player.findObj = function(objStr, inventoryFirst=false)
 	if objStr == null then return null
@@ -1371,9 +1578,12 @@ Player.handleCommand = function(cmd, pass)
 		if isQuoted(said) then said = said[1:]
 		if said and said[-1] == """" then said = said[:-1]
 		printWrap "You say, """ + said + """"
-		for item in self.location.contents[:]
-			if item != self then item.hear said
-		end for
+		self.converse said
+		return true
+	end if
+
+	if cmd == "ask" or cmd.indexOf("ask ") == 0 then
+		self.ask cmd[4:]
 		return true
 	end if
 
@@ -1447,6 +1657,7 @@ Player.handleCommand = function(cmd, pass)
 	end for
 
 	if self.buyCommand(cmd) or self.sellCommand(cmd) then return true
+	if self.wearCommand(cmd) then return true
 
 	objStr = match(["drop", "put down", "toss"], cmd)
 	if objStr != null then
@@ -1482,6 +1693,7 @@ Player.drop = function(obj)
 		printWrap "You're not holding the " + obj.name + "."
 		return true
 	end if
+	if obj.worn then printWrap "(taking it off first)"
 	obj.moveTo Player.location
 	printWrap "You drop " + obj.fullName + "."
 	return true
@@ -1646,6 +1858,48 @@ Player.sellCommand = function(cmd)
 	return true
 end function
 
+// Handle "wear X", "put on X", "remove X", "take off X".  Return true
+// if the command was one of those.
+Player.wearCommand = function(cmd)
+	objStr = match(["wear", "don", "put on"], cmd)
+	if objStr then
+		obj = self.findObj(objStr, true)
+		if not obj then
+			printWrap "You don't see any " + objStr + " here."
+			return true
+		end if
+		state.it = obj.name
+		if obj.worn then
+			printWrap "You're already wearing that."
+		else if not obj.wearable then
+			printWrap "You can't wear that."
+		else
+			if obj.location != self then
+				if obj.location isa Character then
+					obj.location.letGo obj
+					return true
+				end if
+				if not obj.canGet then return true
+				obj.moveTo self
+			end if
+			obj.wear
+		end if
+		return true
+	end if
+	objStr = match(["remove", "doff", "take off"], cmd)
+	if objStr then
+		obj = self.findObj(objStr, true)
+		if not obj or not obj.worn then
+			printWrap "You're not wearing that."
+		else
+			state.it = obj.name
+			obj.takeOff
+		end if
+		return true
+	end if
+	return false
+end function
+
 Player.canGet = function
 	printWrap "You can't get yourself.  Except in a metaphorical sense."
 	return false
@@ -1672,7 +1926,12 @@ Player.printHelp = function
 	print "   look (or l) -- look around the room"
 	print "   exits -- list the obvious exits"
 	print "   score -- see how you're doing"
+	print "   save, restore -- save the game, or go back to a save"
+	print "      (save NAME and restore NAME keep several)"
+	print "   restart -- start over from the beginning"
 	print "   look widget (or x widget) -- examine an object called ""widget"""
+	print "   talk to Bob, ask Bob about widget -- chat with people"
+	print "   say ""hello"" -- say something to anyone listening"
 	print "   get all, drop all -- take or drop everything you can"
 	print "   again (or g) -- repeat your last command"
 	print "   quit -- quit the game"
@@ -1734,6 +1993,453 @@ end function
 removeDaemon = function(obj)
 	idx = daemons.indexOf(obj)
 	if idx != null then daemons.remove idx
+end function
+
+//----------------------------------------------------------------------
+// Death
+//----------------------------------------------------------------------
+
+die = function(msg)
+	"Kill the player: print msg (if any) and end the turn.  The main " +
+	"loop then offers to restore a saved game, restart, or quit."
+	if msg then printWrap msg
+	state.dead = true
+end function
+
+// After a death: show the banner and score, then ask what next.
+afterDeath = function
+	print
+	for line in state.deathBanner
+		print line
+	end for
+	print
+	max = state.maxScore
+	if max == null then max = "?"
+	printWrap state.deathSummary.replace("{score}", str(state.score)).replace("{max}", str(max)).replace("{turns}", str(state.turns))
+	while true
+		print
+		slot = latestSave
+		if slot then
+			printWrap "Would you like to RESTORE your last saved game, RESTART from the beginning, or QUIT?"
+		else
+			printWrap "Would you like to RESTART from the beginning, or QUIT?"
+		end if
+		line = input(state.prompt)
+		if line == null then
+			state.done = true
+			return
+		end if
+		words = line.trim.lower.split
+		if not words then continue
+		w = words[0]
+		if ["restore", "load", "r"].indexOf(w) != null then
+			if not slot then
+				printWrap "There's no saved game to restore."
+			else if restoreGame(slot) then
+				return
+			end if
+		else if ["restart", "start", "begin"].indexOf(w) != null then
+			restartGame
+			return
+		else if ["quit", "q", "exit"].indexOf(w) != null then
+			state.done = true
+			return
+		end if
+	end while
+end function
+
+//----------------------------------------------------------------------
+// Saving and restoring
+//
+// The game's state is everything reachable from the globals: every
+// object, and the state map.  When the game starts (in run), we number
+// every map we can reach, in a fixed order, and record what each one
+// holds.  A saved game lists, by number, each map whose contents have
+// changed since then, plus any maps made during play (such as a pile of
+// coins split off from another).  Restoring puts every numbered map back
+// as it was saved (or as it began, if it wasn't in the file), in place,
+// so all references to it stay good.  Restarting is the same thing with
+// nothing in the file.
+//
+// Functions are code, not state, so they're never saved; a map key that
+// holds a function is left alone.  Neither are the keys in
+// saveIgnoreKeys, which describe this run rather than the game (and
+// the snapshot itself).
+// Numbers keep about six significant digits.
+//
+// A save file only fits the game that wrote it: change the game, and old
+// saves won't load (we check, and say so).
+//----------------------------------------------------------------------
+
+saveIgnoreKeys = {"__id":1, "logPath":1, "saveDir":1, "lastSave":1,
+  "fastMode":1, "snapshot":1}
+
+snapshot = {}
+snapshot.nodes = []     // the maps that existed at the start, by number
+snapshot.initial = []   // what each held then, encoded
+snapshot.signature = ""
+
+setSaveDir = function(path)
+	"Put saved games in the folder at path.  The TA_SAVEDIR environment " +
+	"variable, if set, overrides it."
+	state.saveDir = env.get("TA_SAVEDIR", path)
+end function
+
+// Escaping for strings, so they never contain the characters we use to
+// separate things.  (% must come first in, and last out.)
+saveEscapes = [["%", "%25"], [";", "%3B"], ["=", "%3D"], [",", "%2C"],
+  ["[", "%5B"], ["]", "%5D"], [char(10), "%0A"], [char(13), "%0D"],
+  [char(9), "%09"]]
+
+saveEscape = function(s)
+	for pair in saveEscapes
+		if s.indexOf(pair[0]) != null then s = s.replace(pair[0], pair[1])
+	end for
+	return s
+end function
+
+saveUnescape = function(s)
+	if s.indexOf("%") == null then return s
+	for i in range(saveEscapes.len - 1)
+		pair = saveEscapes[i]
+		s = s.replace(pair[1], pair[0])
+	end for
+	return s
+end function
+
+// Return the number of map m within ctx (a map with nodes, the list of
+// maps numbered so far), numbering it now if need be.  We remember a
+// map's number in its __id; a copy of a map (self + {}) copies that too,
+// so check that the number really leads back to this map.
+saveIdOf = function(m, ctx)
+	if m.hasIndex("__id") then
+		id = m["__id"]
+		if id isa number and id < ctx.nodes.len and refEquals(ctx.nodes[id], m) then return id
+	end if
+	id = ctx.nodes.len
+	m["__id"] = id
+	ctx.nodes.push m
+	return id
+end function
+
+// Encode one value: ~ null, #number, $string, @map, [list,...], F function.
+saveEncodeValue = function(v, ctx)
+	if @v isa funcRef then return "F"
+	if v == null then return "~"
+	if v isa number then return "#" + str(v)
+	if v isa string then return "$" + saveEscape(v)
+	if v isa map then return "@" + saveIdOf(v, ctx)
+	if v isa list then
+		parts = []
+		for item in v
+			parts.push saveEncodeValue(@item, ctx)
+		end for
+		return "[" + parts.join(",") + "]"
+	end if
+	return "~"
+end function
+
+// Encode a map's contents (not functions, nor ignored keys): key=value;...
+saveEncodeNode = function(m, ctx)
+	parts = []
+	for k in m.indexes
+		if k isa string and saveIgnoreKeys.hasIndex(k) then continue
+		v = @m[@k]
+		if @v isa funcRef then continue
+		parts.push saveEncodeValue(@k, ctx) + "=" + saveEncodeValue(@v, ctx)
+	end for
+	return parts.join(";")
+end function
+
+// Decode a value; nodes is the list of maps by number.
+saveDecodeValue = function(s, nodes)
+	if s == "~" or s == "F" or s == "" then return null
+	c = s[0]
+	if c == "#" then return val(s[1:])
+	if c == "$" then return saveUnescape(s[1:])
+	if c == "@" then return nodes[val(s[1:])]
+	if c == "[" then
+		inner = s[1:-1]
+		result = []
+		if inner == "" then return result
+		if inner.indexOf("[") == null then
+			for part in inner.split(",")
+				result.push saveDecodeValue(part, nodes)
+			end for
+			return result
+		end if
+		// nested lists: split at the commas that aren't inside brackets
+		depth = 0
+		start = 0
+		for i in range(0, inner.len - 1)
+			ch = inner[i]
+			if ch == "[" then
+				depth += 1
+			else if ch == "]" then
+				depth -= 1
+			else if ch == "," and depth == 0 then
+				result.push saveDecodeValue(inner[start:i], nodes)
+				start = i + 1
+			end if
+		end for
+		result.push saveDecodeValue(inner[start:], nodes)
+		return result
+	end if
+	return null
+end function
+
+// Make map m hold what enc (from saveEncodeNode) describes.
+saveApplyNode = function(m, enc, nodes)
+	keys = []
+	vals = []
+	if enc != "" then
+		for entry in enc.split(";")
+			eq = entry.indexOf("=")
+			keys.push saveDecodeValue(entry[:eq], nodes)
+			vals.push saveDecodeValue(entry[eq+1:], nodes)
+		end for
+	end if
+	// remove keys that weren't there (leaving functions and ignored keys)
+	for k in m.indexes
+		if k isa string and saveIgnoreKeys.hasIndex(k) then continue
+		if @m[@k] isa funcRef then continue
+		found = false
+		for k2 in keys
+			if refEquals(@k, @k2) or (not (@k isa map) and @k == @k2) then
+				found = true
+				break
+			end if
+		end for
+		if not found then m.remove @k
+	end for
+	for i in keys.indexes
+		k = @keys[i]
+		v = @vals[i]
+		// refill a list in place, as something else may share it
+		if v isa list and m.hasIndex(@k) and @m[@k] isa list then
+			cur = m[@k]
+			while cur.len > 0
+				cur.pop
+			end while
+			for item in v
+				cur.push @item
+			end for
+		else
+			m[@k] = @v
+		end if
+	end for
+end function
+
+// Number every map reachable from the globals, in a fixed order, and
+// record what each holds.  Called once, when the game starts.
+takeSnapshot = function
+	ctx = {"nodes":[]}
+	stack = [globals]
+	while stack
+		m = stack.pop
+		if m.hasIndex("__id") then
+			id = m["__id"]
+			if id isa number and id < ctx.nodes.len and refEquals(ctx.nodes[id], m) then continue
+		end if
+		saveIdOf m, ctx
+		// find the maps it leads to (in its keys, values, and lists)
+		keys = m.indexes
+		strKeys = []
+		otherKeys = []
+		for k in keys
+			if k isa string then strKeys.push k else otherKeys.push @k
+		end for
+		strKeys.sort
+		found = []
+		for k in strKeys + otherKeys
+			if k isa string and saveIgnoreKeys.hasIndex(k) then continue
+			v = @m[@k]
+			if @v isa funcRef then continue
+			saveFindMaps @k, found
+			saveFindMaps @v, found
+		end for
+		// push in reverse, so we visit them in order
+		if found then
+			for i in range(found.len - 1, 0)
+				stack.push found[i]
+			end for
+		end if
+	end while
+	snapshot.nodes = ctx.nodes
+	snapshot.initial = []
+	keyCount = 0
+	for m in ctx.nodes
+		snapshot.initial.push saveEncodeNode(m, ctx)
+		keyCount += m.len
+	end for
+	snapshot.signature = ctx.nodes.len + "/" + keyCount
+end function
+
+saveFindMaps = function(v, found)
+	if @v isa funcRef then return
+	if v isa map then
+		found.push v
+	else if v isa list then
+		for item in v
+			saveFindMaps @item, found
+		end for
+	end if
+end function
+
+// Encode the game as it is now: the lines of a save file.
+saveEncodeGame = function
+	ctx = {"nodes": snapshot.nodes[:]}
+	lines = ["SAVE 1 " + snapshot.signature]
+	i = 0
+	// (new maps get numbers as we go, so ctx.nodes may grow as we loop)
+	while i < ctx.nodes.len
+		enc = saveEncodeNode(ctx.nodes[i], ctx)
+		if i >= snapshot.nodes.len then
+			lines.push i + char(9) + enc
+		else if enc != snapshot.initial[i] then
+			lines.push i + char(9) + enc
+		end if
+		i += 1
+	end while
+	return lines
+end function
+
+// Put the game in the state the lines of a save file describe.  Return
+// true on success, or false (after printing why) if it doesn't fit.
+saveDecodeGame = function(lines)
+	if not lines or lines[0] != "SAVE 1 " + snapshot.signature then
+		printWrap "That saved game is from a different version of this game, so it can't be restored."
+		return false
+	end if
+	encs = {}
+	nodes = snapshot.nodes[:]
+	for line in lines[1:]
+		tab = line.indexOf(char(9))
+		if tab == null then continue
+		id = val(line[:tab])
+		encs[id] = line[tab+1:]
+		// a map made during play: make a fresh one to fill in
+		while nodes.len <= id
+			nodes.push {}
+		end while
+	end for
+	for id in range(0, nodes.len - 1)
+		if encs.hasIndex(id) then
+			saveApplyNode nodes[id], encs[id], nodes
+		else if id < snapshot.initial.len then
+			saveApplyNode nodes[id], snapshot.initial[id], nodes
+		end if
+	end for
+	return true
+end function
+
+savePath = function(slot)
+	return file.child(state.saveDir, slot + ".sav")
+end function
+
+// Return a save name typed by the player, cleaned up, or null (after
+// saying why) if it won't do.
+saveSlotName = function(name)
+	name = name.trim
+	if name and name[0] == """" then name = name[1:]
+	if name and name[-1] == """" then name = name[:-1]
+	name = name.trim.lower
+	if not name then return "game"
+	for c in name
+		if "abcdefghijklmnopqrstuvwxyz0123456789-_".indexOf(c) == null then
+			printWrap "Please use only letters and numbers in the name of a saved game."
+			return null
+		end if
+	end for
+	return name
+end function
+
+// The save to go back to: the last one saved or restored in this
+// session, or failing that, the newest in the save folder (or null).
+latestSave = function
+	if state.lastSave and file.exists(savePath(state.lastSave)) then return state.lastSave
+	names = file.children(state.saveDir)
+	if names == null then return null
+	best = null
+	bestDate = ""
+	for name in names
+		if name.len < 5 or name[-4:] != ".sav" then continue
+		info = file.info(file.child(state.saveDir, name))
+		if info and info.date > bestDate then
+			best = name[:-4]
+			bestDate = info.date
+		end if
+	end for
+	return best
+end function
+
+saveGame = function(slot)
+	if not file.exists(state.saveDir) then file.makedir state.saveDir
+	f = file.open(savePath(slot), "w")
+	if f == null then
+		printWrap "Sorry, the game couldn't be saved."
+		return
+	end if
+	for line in saveEncodeGame
+		f.writeLine line
+	end for
+	f.close
+	state.lastSave = slot
+	printWrap "Game saved as """ + slot + """."
+end function
+
+restoreGame = function(slot)
+	"Restore the saved game called slot.  Return true on success."
+	path = savePath(slot)
+	if not file.exists(path) then
+		printWrap "There's no saved game called """ + slot + """."
+		return false
+	end if
+	if not saveDecodeGame(file.readLines(path)) then return false
+	state.lastSave = slot
+	printWrap "Restored """ + slot + """."
+	print
+	look true
+	return true
+end function
+
+restartGame = function
+	saveDecodeGame ["SAVE 1 " + snapshot.signature]
+	print
+	if @introFunc != null then introFunc
+	look
+end function
+
+introFunc = null
+
+// Handle the commands that work outside the game: saving and such.
+// Return null if cmd isn't one of them, else whether to go on with the
+// rest of the line.
+metaCommand = function(cmd)
+	words = cmd.split
+	verb = words[0]
+	rest = words[1:].join
+	if verb == "save" then
+		if not rest and state.lastSave then rest = state.lastSave
+		slot = saveSlotName(rest)
+		if slot then saveGame slot
+		return true
+	end if
+	if verb == "restore" or verb == "load" then
+		if rest then
+			slot = saveSlotName(rest)
+		else
+			slot = latestSave
+			if not slot then printWrap "There's no saved game to restore."
+		end if
+		if slot then restoreGame slot
+		return false
+	end if
+	if cmd == "restart" then
+		restartGame
+		return false
+	end if
+	return null
 end function
 
 //----------------------------------------------------------------------
@@ -1827,17 +2533,22 @@ execute = function(cmd)
 		cmd = words.join
 	end if
 
+	meta = metaCommand(cmd)
+	if meta != null then return meta
+
 	state.lastExit = null
 	if not dispatch(cmd) then
 		reportFailure cmd
 		return false
 	end if
+	if state.dead then return false
 
 	// end of turn
 	Player.location.tidy
 	state.turns += 1
 	for d in daemons[:]
 		d.tick
+		if state.dead then return false
 	end for
 	return true
 end function
@@ -1863,9 +2574,18 @@ end function
 // Main loop
 //----------------------------------------------------------------------
 
-run = function
+run = function(intro=null)
+	"Play the game: call intro (if given; again on a restart), look " +
+	"around, and take commands until the game is done."
+	outer.introFunc = @intro
+	takeSnapshot
+	if @intro != null then intro
 	look
 	while not state.done
+		if state.dead then
+			afterDeath
+			continue
+		end if
 		print
 		line = input(state.prompt)
 		if line == null then break

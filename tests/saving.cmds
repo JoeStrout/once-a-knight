@@ -1,0 +1,72 @@
+# game: game.ms
+# Saving, restoring and restarting; wearing things; and dying (at the
+# gate guard), with the menu that follows a death.
+
+score
+w
+n
+# dead, with no saves yet: only restart or quit
+restore
+restart
+
+search trash
+get broach
+save
+restore nothing
+save "bad name!"
+w
+w
+wear robe
+wear robe
+i
+save robed
+x robe
+remove robe
+remove robe
+wear key
+take off robe
+put on robe
+drop robe
+i
+restore game
+i
+look
+restore robed
+i
+# the robe but no gauntlets: the guard spots your hands
+e
+n
+# dead again: back to the last save
+restore
+i
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+score
+n
+w
+sell broach
+save town
+buy beer
+drink beer
+i
+score
+restore
+i
+score
+save
+restart
+
+look
+i
+score
+load town
+i
+score
+quit
