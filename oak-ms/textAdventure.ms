@@ -119,6 +119,71 @@ logEntry = function(kind, cmd, detail)
 	f.close
 end function
 
+//----------------------------------------------------------------------
+// Strings files
+//
+// A game can keep its long text (room descriptions and the like) in a
+// plain text file instead of in string literals.  Each entry is a key,
+// a colon, and the text, which may go on for any number of lines and
+// ends at a blank line (or the end of the file):
+//
+//     dungeonDesc: The sound of dripping water pervades this dark and
+//     damp dungeon, as is often the case in dark and damp dungeons.
+//
+// The lines are joined with one space, or two after a line ending in
+// . ! or ? (perhaps followed by a quote or parenthesis), so sentences
+// keep their two spaces however the text is wrapped.  Lines starting
+// with # between entries are comments.  loadStrings returns a map from
+// key to text, so a game can say strings.dungeonDesc; a misspelled key
+// is then an error rather than missing text.
+//----------------------------------------------------------------------
+
+loadStrings = function(path)
+	"Read a strings file (see above) and return a map from key to text.  " +
+	"Stops the program with a message if the file is missing or malformed."
+	if not file.exists(path) then
+		print "Can't find strings file: " + path
+		exit
+	end if
+	lines = file.readLines(path)
+	result = {}
+	key = null
+	lineNum = 0
+	for line in lines + [""]
+		lineNum += 1
+		line = line.trim
+		if not line then
+			key = null
+			continue
+		end if
+		if key == null then
+			if line[0] == "#" then continue
+			colon = line.indexOf(":")
+			if colon == null or colon == 0 or line[:colon].indexOf(" ") != null then
+				print path + ", line " + lineNum + ": expected ""key: text"""
+				exit
+			end if
+			key = line[:colon]
+			if result.hasIndex(key) then
+				print path + ", line " + lineNum + ": duplicate key """ + key + """"
+				exit
+			end if
+			result[key] = line[colon+1:].trim
+			continue
+		end if
+		text = result[key]
+		if text then
+			tail = text
+			while tail and "'"")".indexOf(tail[-1]) != null
+				tail = tail[:-1]
+			end while
+			if tail and ".!?".indexOf(tail[-1]) != null then text += "  " else text += " "
+		end if
+		result[key] = text + line
+	end for
+	return result
+end function
+
 aOrAn = function(s)
 	if "aeiou".indexOf(s[0]) != null then return "an " + s
 	return "a " + s

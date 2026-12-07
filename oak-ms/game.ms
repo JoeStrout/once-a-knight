@@ -15,6 +15,9 @@ addVerbs ["free", "release", "unchain"], true
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
 
+// the longer text (descriptions and such) lives in strings.txt
+strings = loadStrings(file.child(env.MS_SCRIPT_DIR, "strings.txt"))
+
 //----------------------------------------------------------------------
 // Helpers
 //----------------------------------------------------------------------
@@ -58,96 +61,44 @@ end function
 // The castle
 //----------------------------------------------------------------------
 
-dungeon = makeRoom("Dungeon", "The sound of dripping water pervades" +
-" this dark and damp dungeon, as is often the case in dark and damp" +
-" dungeons.  Dirty water runs in through a small grate in the east" +
-" wall, across the filthy floor, and out through a similar grate on" +
-" the other side.  A rat watches the scene from one corner.  Chains" +
-" hang from the walls, and despair hangs in the air.")
-
-guardRoom = makeRoom("Guard Room", "At the top of a short flight of" +
-" steps from the dungeon is a small guard room.  Or rather, that's" +
-" what it would be if not for the extreme (and very lucky for you)" +
-" paucity of guards here.  It looks like a largish closet furnished" +
-" with wooden stools, coffee tables (sans coffee) and an empty weapons" +
-" rack.  A steel door to the north is locked for some unfathomable" +
-" reason, but an average-looking door to the west is marked 'comfort" +
-" station.'")
-
-bathroom = makeRoom("Bathroom", "For those of you who equate 'comfort" +
-" station' with 'bathroom', you're much more correct than those who" +
-" equate it with, say, 'hat rack.'  This is a rather unkempt lavatory:" +
-" the mirror above the porcelain sink is cracked, the window in the" +
-" west wall is missing, the water in the stool is murky enough to hide" +
-" any beasts that lurk within, and, well, you get the picture.  This" +
-" section of the castle has apparently been the victim of budget" +
-" cutbacks.")
-
-westOfCastle = makeRoom("West of Castle", "The castle looms over you" +
-" to the east, where a small stream of dirty water runs out of a grate" +
-" from the dungeon.  It runs towards a small run-down shack west of" +
-" here.  To the north, you can see the small town, and in the other" +
-" direction appears to be a forest.")
-
-shack = makeRoom("Run-Down Shack", "You're in a small run-down shack" +
-" (or did I say that already?).  The wooden walls are held together" +
-" mainly with spit and sweat, except for the north wall which is held" +
-" up with chewed gum.  To the east is the castle, and south lies the" +
-" forest.")
+dungeon = makeRoom("Dungeon", strings.dungeonDesc)
+guardRoom = makeRoom("Guard Room", strings.guardRoomDesc)
+bathroom = makeRoom("Bathroom", strings.bathroomDesc)
+westOfCastle = makeRoom("West of Castle", strings.westOfCastleDesc)
+shack = makeRoom("Run-Down Shack", strings.shackDesc)
 
 //----------------------------------------------------------------------
 // Things
 //----------------------------------------------------------------------
 
-key = makeThing("key", ["skeleton key"],
-  "There's a skeleton key here - no pun intended.", shack)
+key = makeThing("key", ["skeleton key"], strings.keyDesc, shack)
+toothbrush = makeThing("toothbrush", ["brush"], strings.toothbrushDesc, shack)
 
-toothbrush = makeThing("toothbrush", ["brush"],
-  "You see a bright red toothbrush, hardly used.", shack)
-
-robe = makeThing("robe", ["pocket", "pockets"],
-  "The robe here has obviously seen better days.  It is as worn and" +
-  " weathered as the shack where you found it, with patches and thin" +
-  " spots everywhere.  It does sport a hood and some pockets, though.",
-  shack, Container)
+robe = makeThing("robe", ["pocket", "pockets"], strings.robeDesc, shack, Container)
 robe.capacity = 2   // the pockets hold small things only
 robe.size = 3
 
-gauntlets = makeThing("gauntlets", ["gloves", "gauntlet"],
-  "It's a very old pair of cracked leather gauntlets.", guardRoom)
+gauntlets = makeThing("gauntlets", ["gloves", "gauntlet"], strings.gauntletsDesc, guardRoom)
 gauntlets.a = "a pair of"
 
-sandwich = makeThing("sandwich", [],
-  "It's an object which is trying valiantly to maintain its identity" +
-  " as a sandwich.  It's not faring very well.", guardRoom)
+sandwich = makeThing("sandwich", [], strings.sandwichDesc, guardRoom)
 
 // the broach starts out hidden in the trash, until you search it
 trash = makeThing("pile of trash", ["trash", "pile", "filth", "garbage",
-  "refuse", "straw"],
-  "It's a soggy heap of straw, gnawed bones (not yours, you hope) and" +
-  " things best left unidentified.  The water trickles around it on its" +
-  " way across the floor.", dungeon)
+  "refuse", "straw"], strings.trashDesc, dungeon)
 trash.canGet = function
-	printWrap "You'd need a shovel and a strong stomach.  You don't have a" +
-	" shovel, and come to think of it, you don't have a stomach either."
+	printWrap strings.trashNoGet
 	return false
 end function
 
-broach = makeThing("broach", ["brooch", "sun", "gold broach"],
-  "It's a gold broach in the shape of a sun, with a magnificent gold" +
-  " corona and a red ruby at the center.", null)
-broach.descInRoom = "Looking very out of place here, a gold broach lies" +
-  " forlornly in the filth.  It is in the shape of a sun, with a" +
-  " magnificent gold corona and a red ruby at the center."
+broach = makeThing("broach", ["brooch", "sun", "gold broach"], strings.broachDesc, null)
+broach.descInRoom = strings.broachInRoom
 trash.hide broach
 
-rat = makeThing("rat", ["rodent"],
-  "It's a fat grey rat with beady eyes and a twitchy nose.  It seems to" +
-  " be eyeing your bones with professional interest.", dungeon)
+rat = makeThing("rat", ["rodent"], strings.ratDesc, dungeon)
 rat.salient = false   // the room description mentions it
 rat.canGet = function
-	printWrap "The rat scurries out of reach, then settles back down to" +
-	" watch you.  It has clearly done this before."
+	printWrap strings.ratNoGet
 	return false
 end function
 
@@ -170,14 +121,8 @@ hans.fullName = "Hans"
 hans.isFree = false
 hans.spoken = false   // has the player said anything to him yet?
 hans.desc = function
-	if self.isFree then
-		return "Hans is a short bearded man with a pronounced 'berus" +
-		" gutus,' as the Romans used to say.  He's very scraggly-looking," +
-		" from his ratty old hat and tangled beard down to his worn out shoes."
-	end if
-	return "A scraggly, portly man is chained to an adjacent wall.  You" +
-	" can just barely make out the words he is mumbling: 'Yusta shtinkin" +
-	" shpeedentickit, dat's all it vas...'"
+	if self.isFree then return strings.hansDescFree
+	return strings.hansDescChained
 end function
 hans.descInRoom = function
 	if self.isFree then return "Hans is here, keeping close to you."
@@ -187,8 +132,7 @@ hans.canGet = function
 	if self.isFree then
 		printWrap "Hans is heavier than he looks, and he looks pretty heavy."
 	else
-		printWrap "Hans is chained to the wall.  Also, he's heavier than" +
-		" he looks, and he looks pretty heavy."
+		printWrap strings.hansNoGetChained
 	end if
 	return false
 end function
@@ -204,9 +148,7 @@ hans.free = function(tool)
 	else
 		if tool == null then printWrap "(with the key)"
 		self.isFree = true
-		printWrap "The skeleton key fits the shackles too; it must be a" +
-		" master key.  They fall open with a clank, and Hans rubs his" +
-		" wrists in disbelief.  Hans is now free!"
+		printWrap strings.hansFreed
 	end if
 end function
 hans.useWith = function(tool)
@@ -248,10 +190,7 @@ shackles.handleCommand = @freeHandler
 hans.hear = function(said)
 	if not self.spoken then
 		self.spoken = true
-		printWrap "Hans' head snaps up to look at you, causing his hat to do" +
-		" a little flip in its surprise.  A startled expression fights with" +
-		" a look of fear for control of his face, and finally settles for a" +
-		" compromise.  'Yumpin Yehosophat!' he says intelligently."
+		printWrap strings.hansFirstHears
 		return
 	end if
 	replies = [
@@ -332,10 +271,7 @@ print
 print "                            ONCE A KNIGHT"
 print "                         An Interactive Fable"
 print
-printWrap "The first thing you are aware of is the sound of dripping" +
-" water.  As your awareness increases, you see that you are in a" +
-" dungeon of the worst degree.  Even worse, as you happen to look" +
-" down, you find you have a bony problem.  You're a skeleton."
+printWrap strings.intro
 print
 waitForReturn
 print

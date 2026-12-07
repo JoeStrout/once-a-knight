@@ -12,6 +12,8 @@ is wry and jokey, Infocom-style.
   copy that ships with Mini Micro.
 - `oak-ms/game.ms` -- Once a Knight itself.  So far only the castle
   (5 rooms); it doubles as a test bed for library features.
+- `oak-ms/strings.txt` -- the game's longer text (room and object
+  descriptions, long messages), loaded as `strings`; see below.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
   demo puzzle; kept as a regression test.
 - `play.sh` -- play a game one turn at a time (see below).
@@ -98,6 +100,20 @@ is wry and jokey, Infocom-style.
 - Print messages with `printWrap` (wraps to 79 columns and honors
   `state.prefix`), not `print`.  Use `pause` instead of `wait`.
 - `descInRoom` must return a string (or null), not print.
+- `loadStrings(path)` reads a strings file: `key: text`, wrapped over
+  any number of lines, ending at a blank line; `#` comments between
+  entries.  Lines are joined with one space, or two after . ! ? (so
+  never end a line with an abbreviation).  Returns a map, so a typo'd
+  key is an error.
+
+## Writing game text
+
+- Put any text longer than a line in `oak-ms/strings.txt` and use it as
+  `strings.someKey` (keys: `roomDesc`, `thingDesc`, `thingInRoom`,
+  `thingNoGet`, or a short name for a message).  Short one-liners
+  (exit descriptions, brief replies) can stay in `game.ms`.
+- Text that varies gets one entry per variant (`hansDescChained`,
+  `hansDescFree`), chosen in code.
 
 ## MiniScript notes
 
