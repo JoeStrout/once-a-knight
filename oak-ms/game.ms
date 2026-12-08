@@ -13,7 +13,8 @@ import "textAdventure"
 textAdventure.useGlobals
 
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
-addVerbs ["pay", "pray", "diagnose", "status"]
+addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
+  "rub", "wipe"]
 
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
@@ -44,8 +45,12 @@ Place.handleCommand = function(cmd, pass)
 		Player.diagnose
 		return true
 	end if
+	if words[0] == "cover" then return coverEyes(cmd)
+	if words[0] == "uncover" or isUncovering(cmd) then return uncoverEyes("uncover")
 	return super.handleCommand(cmd, pass)
 end function
+
+Thing.coversEyes = false   // can you cover your eyes with it (and not see)?
 
 // Make a room with the given name and description.
 makeRoom = function(name, desc)
@@ -173,10 +178,13 @@ robe = makeThing("robe", ["pocket", "pockets"], strings.robeDesc, shack, Contain
 robe.capacity = 2   // the pockets hold small things only
 robe.size = 3
 robe.wearable = true   // and its hood hides your skull from the guard
+robe.coversEyes = true
 
 gauntlets = makeThing("gauntlets", ["gloves", "gauntlet"], strings.gauntletsDesc, guardRoom)
 gauntlets.a = "a pair of"
+gauntlets.plural = true
 gauntlets.wearable = true
+gauntlets.coversEyes = true
 
 sandwich = makeThing("sandwich", [], strings.sandwichDesc, guardRoom)
 
@@ -221,8 +229,9 @@ hans.desc = function
 	return strings.hansDescChained
 end function
 hans.descInRoom = function
-	if self.isFree then return "Hans is here, keeping close to you."
-	return "A scraggly, portly man is chained to the wall."
+	if not self.isFree then return "A scraggly, portly man is chained to the wall."
+	if self.following then return "Hans is here, keeping close to you."
+	return "Hans is sitting here, waiting for you."
 end function
 hans.canGet = function
 	if self.isFree then
@@ -299,6 +308,35 @@ hans.hear = function(said)
 end function
 hans.talk = function(said=null)
 	self.hear said
+end function
+
+// "Hans, wait" leaves him where he is; "Hans, follow me" brings him
+// along again.  (Also "tell Hans to wait", or say "wait" near him.)
+hans.stay = function
+	if not self.isFree then return """Vait?  Vat else can I do?"" Hans rattles his chains."
+	if not self.following then return """I am vaiting, I am vaiting,"" Hans says."
+	self.following = false
+	return """Ja, I vait here,"" Hans says, and plops himself down where he stands."
+end function
+hans.come = function
+	if not self.isFree then return "Hans rattles his chains meaningfully."
+	if self.following then return """I am right behind you!"" Hans says."
+	self.following = true
+	return """Ja, I come!"" Hans says, heaving himself to his feet."
+end function
+hans.addSpeech ["wait", "stay", "sit"], function
+	return hans.stay
+end function
+hans.addSpeech ["follow", "come", "come on", "come along", "lets go"], function
+	return hans.come
+end function
+hans.order = function(order)
+	if not self.spoken then self.hear order   // (startled, the first time)
+	if self.topicIn(order) then
+		self.respondTo order
+	else
+		printWrap """Ach, I am not your butler,"" Hans grumbles."
+	end if
 end function
 hans.dontKnow = function(topic)
 	self.hear topic
@@ -443,10 +481,56 @@ beer.handleCommand = function(cmd, pass)
 	return super.handleCommand(cmd, pass)
 end function
 
-glasses = makeThing("shot glasses", ["glasses", "shot glass", "glass"],
-  strings.glassesDesc, tavern)
+// The shot glasses: hold them over your eyes ("cover eyes with
+// glasses", or wear them) to catch the serpent's saliva (see The
+// serpent).  They hold only the saliva.
+glasses = makeThing("shot glasses", ["glasses", "shot glass", "glass",
+  "shotglasses"], strings.glassesDesc, tavern, Container)
 glasses.a = "two"
-glasses.descInRoom = strings.glassesInRoom
+glasses.plural = true
+glasses.descInRoom = function
+	if saliva.location == self then return "There are two shot glasses here, full of a noxious red-black saliva."
+	return strings.glassesInRoom
+end function
+glasses.wearable = true
+glasses.contain = function(obj)
+	printWrap "That won't fit in a shot glass."
+end function
+glasses.wear = function
+	if Player.eyeCover then
+		printWrap "Your eyes are already covered."
+		return
+	end if
+	if saliva.location == self then
+		printWrap "Not with saliva in them.  You'd get an eyeful."
+		return
+	end if
+	self.worn = true
+	printWrap strings.glassesWorn
+end function
+glasses.takeOff = function
+	self.worn = false
+	if saliva.location == self then
+		printWrap "You lower the glasses carefully, keeping the saliva from slopping out."
+	else
+		printWrap "Okay, the glasses no longer cover your eyes."
+	end if
+end function
+glasses.handleCommand = function(cmd, pass)
+	// "put glasses on eyes", "hold glasses over eyes", ...
+	words = cmd.split
+	if ["put", "hold", "place", "raise", "lift"].indexOf(words[0]) != null and words.indexOf("eyes") != null then
+		k = 1
+		while k < words.len and ["on", "over", "to", "onto", "against", "up", "in"].indexOf(words[k]) == null
+			k += 1
+		end while
+		if not self.isCalled(words[1:k].join) then return super.handleCommand(cmd, pass)
+		state.it = self.name
+		Player.wearCommand "wear shot glasses"
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 
 makeScenery "band", ["musicians", "music", "trio", "fiddle", "lute"],
   strings.tavernBand, tavern, "The band would object.  Loudly, and off-key."
@@ -1129,6 +1213,171 @@ Player.diagnose = function
 	end if
 end function
 
+//----------------------------------------------------------------------
+// The serpent, in the Dead End (28).  The turn you arrive it spits at
+// your eyes; the next turn, if you're still there, it bites, and you
+// die.  If it blinds you, you can't find your way out in time.  Hold
+// the shot glasses over your eyes and it spits into them instead: that
+// is the Poison Saliva (14 points).  Then leave at once.  Warnings: the
+// hissing heard from the narrow path (27), and a blinded monkey the
+// first time you're there.
+//----------------------------------------------------------------------
+
+serpent = makePerson("serpent", ["sserpent", "snake", "creature", "tail",
+  "head", "tongue"], strings.serpentDesc, deadEnd)
+serpent.salient = false   // the room description has it
+serpent.turnsHere = 0     // turns the player has been in the Dead End
+serpent.blinded = false   // it spat in the player's eyes
+serpent.monkeyGone = false
+serpent.canGet = function
+	printWrap "It's ten feet tall, and you're not."
+	return false
+end function
+serpent.talk = function(said=null)
+	printWrap "The serpent hisses.  It's not much of a conversationalist."
+end function
+serpent.dontKnow = function(topic)
+	self.talk
+end function
+serpent.contain = function(obj)
+	printWrap "The serpent isn't interested in the " + obj.name + ".  It's interested in you."
+end function
+serpent.handleCommand = function(cmd, pass)
+	if not self.blinded then return super.handleCommand(cmd, pass)
+	if ["rub", "wipe", "uncover"].indexOf(cmd.split[0]) != null then
+		printWrap "Rubbing only works the venom in deeper."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+serpent.tick = function
+	if Player.location == jungleNarrow and not self.monkeyGone then
+		self.monkeyGone = true
+		printWrap strings.blindMonkey
+	end if
+	if Player.location != deadEnd then
+		self.turnsHere = 0
+		if self.blinded then
+			self.blinded = false
+			printWrap "Blinking furiously, you find your sight slowly coming back."
+			look
+		end if
+		return
+	end if
+	self.turnsHere += 1
+	if self.turnsHere == 1 and Player.eyeCover then
+		die "You never see what hit you, but it feels like fangs..."
+	else if self.turnsHere > 1 then
+		if self.blinded then
+			die "You never see what hit you, but it feels like fangs..."
+		else
+			die strings.serpentBites
+		end if
+	else if not glasses.worn then
+		printWrap strings.serpentBlinds
+		self.blinded = true
+	else if saliva.location == glasses then
+		printWrap strings.serpentSpitsAgain
+	else
+		printWrap strings.serpentSpitsInGlasses
+		saliva.moveTo glasses
+		scoring.awardOnce "saliva", 14, "catching the serpent's saliva"
+	end if
+end function
+addDaemon serpent
+
+saliva = makeThing("poison saliva", ["saliva", "venom", "spit", "drops",
+  "poison"], strings.salivaDesc, null, Liquid)
+saliva.handleCommand = function(cmd, pass)
+	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
+		printWrap "That would be a very bad idea, even for someone who's already dead."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// "cover eyes with glasses" (or with something else, which is the
+// right idea but won't do)
+coverEyes = function(cmd)
+	objs = matchPrep("cover", "with", cmd)
+	what = cmd[5:].trim
+	if objs then what = objs[0]
+	if ["eyes", "my eyes", "eye", "face", "my face", "eye sockets", "sockets"].indexOf(what) == null then
+		if what then printWrap "You can't cover that." else printWrap "Cover what?"
+		if not what then state.pendingVerb = "cover"
+		return true
+	end if
+	if not objs then
+		printWrap "What do you want to cover your eyes with?"
+		state.pendingVerb = "cover eyes with"
+		return true
+	end if
+	if Player.eyeCover or glasses.worn then
+		printWrap "Your eyes are already covered."
+		return true
+	end if
+	if ["hand", "hands", "my hands", "fingers"].indexOf(objs[1]) != null then
+		if gauntlets.worn then
+			Player.eyeCover = gauntlets
+			printWrap "You clap your gauntleted hands over your eyes.  You can't see a thing."
+		else
+			printWrap "Your fingers are mostly gaps.  You can see right through them."
+		end if
+		return true
+	end if
+	tool = Player.findObj(objs[1], true)
+	if not tool or not Player.has(tool) then
+		printWrap "You don't have any " + objs[1] + "."
+	else if refEquals(tool, glasses) then
+		state.it = glasses.name
+		Player.wearCommand "wear shot glasses"
+	else if tool.coversEyes then
+		state.it = tool.name
+		Player.eyeCover = tool
+		if refEquals(tool, robe) and robe.worn then
+			printWrap "You pull the robe's hood down over your eyes.  You can't see a thing."
+		else
+			printWrap "Okay, the " + tool.name + " now completely cover" + tool.verbS("") + " your eyes.  You can't see a thing."
+		end if
+	else
+		state.it = tool.name
+		printWrap "You can't cover your eyes with that."
+	end if
+	return true
+end function
+
+// Your eyes are covered by Player.eyeCover (the robe or gauntlets; not
+// the glasses, which you can see through), or the serpent blinded you.
+Player.eyeCover = null
+Player.canSee = function
+	if serpent.blinded then return false
+	if self.eyeCover and not self.has(self.eyeCover) then self.eyeCover = null
+	return self.eyeCover == null
+end function
+// Taking off (or lowering) what covers your eyes uncovers them.
+isUncovering = function(cmd)
+	if not Player.eyeCover then return false
+	words = cmd.split
+	if ["remove", "lower", "doff", "take"].indexOf(words[0]) == null then return false
+	return Player.eyeCover.isCalled(words[1:].join.replace("off ", "").replace(" off", ""))
+end function
+
+uncoverEyes = function(cmd)
+	what = cmd[7:].trim
+	if what and ["eyes", "my eyes", "eye", "face", "my face"].indexOf(what) == null then
+		printWrap "There's nothing covering that!"
+	else if Player.eyeCover then
+		Player.eyeCover = null
+		printWrap "You can see once again."
+		look
+	else if glasses.worn then
+		glasses.takeOff
+	else
+		printWrap "There's nothing covering your eyes!"
+	end if
+	return true
+end function
+
 // Hills and mountains.  The volcano (47-49) and mountain top (50) have
 // no way in yet.
 addExits foothills, {"e":hillsBelowCave, "w":castleGate, "ne":midHills}
@@ -1476,7 +1725,7 @@ goals.ingredients = [
   ["1 lb. Bedrock", null],
   ["1 qt. West Wind", null],
   ["1 flask Desire", null],
-  ["3 drops Poison Saliva", null],
+  ["3 drops Poison Saliva", saliva],
   ["Navel Lint from a Green Dragon", null]]
 
 // The next steps, as a list of sentences.
@@ -1541,7 +1790,7 @@ Player.showGoals = function
 		printWrap "Gather what the wizard's note asks for:"
 		for item in goals.ingredients
 			mark = char(9744)
-			if item[1] != null and item[1].location == Player then mark = char(9745)
+			if item[1] != null and Player.has(item[1]) then mark = char(9745)
 			print "   " + mark + " " + item[0]
 		end for
 		if not Player.hasSkin then printWrap "And get some skin to cover your flesh."

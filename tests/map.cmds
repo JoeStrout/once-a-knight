@@ -21,6 +21,7 @@ w
 n
 n
 w
+get glasses
 e
 e
 w
@@ -83,6 +84,8 @@ s
 se
 s
 sw
+# the serpent: the glasses catch its spit (see serpent.cmds)
+wear glasses
 nw
 se
 ne

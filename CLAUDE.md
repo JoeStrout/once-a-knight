@@ -74,9 +74,10 @@ is wry and jokey, Infocom-style.
 - `parseInput(line)` turns a line into a list of simple lowercase command
   strings ("put key in robe"): splits on . , ; and AND/THEN, lets a
   verbless command borrow the previous verb, drops articles, expands
-  abbreviations, keeps "quoted text" intact.  A new verb must be
-  registered with `addVerbs` or the parser treats it as an object and
-  glues the previous verb onto it.
+  abbreviations, keeps "quoted text" intact, and turns "Hans, wait"
+  (a first segment that isn't a verb) into "tell hans to wait".  A
+  new verb must be registered with `addVerbs` or the parser treats it
+  as an object and glues the previous verb onto it.
 - `dispatch(cmd)` offers the command to each object (room contents, then
   inventory, then the room, then `Player`) via `handleCommand(cmd, pass)`,
   in two passes; first to return true wins.  Game-specific behavior =
@@ -129,6 +130,16 @@ is wry and jokey, Infocom-style.
   Then everything else in the room `hear`s it.  `talk` takes an
   optional `said` (null for "talk to X").  `plainWords(s)` normalizes
   text for matching (lowercase, no punctuation or articles).
+- Orders: `tell X to Y`, `ask X to Y`, "X, Y" and "X Y" call
+  `X.order(Y)`; by default it answers a topic it knows in Y, or "pays
+  no attention".  (`tell X about Y` is `ask`.)  A bare name asks "What
+  do you want to tell X?"
+- Blindness: a game overrides `Player.canSee`; while it's false,
+  `look` prints only `Player.blindMsg`, and `Player.blindRefusal(cmd)`
+  turns away looking and walking (still taking a turn).  `flee` (or
+  `run away`) goes out a random obvious, unlocked exit, blind or not.
+- `plural = true` on a thing with a plural name ("shot glasses") makes
+  container messages say "contain" and "are"; `obj.verbS("contain")`.
 - `Money` is a countable pile (the game names it "gold piece"); it also
   answers to a bare number ("give 2 to X").  `Player.cash`, `pay n`,
   `receive n`; `moneyPhrase(n)` reads "a gold piece", "12 gold pieces".
@@ -186,10 +197,12 @@ is wry and jokey, Infocom-style.
 - Text that varies gets one entry per variant (`hansDescChained`,
   `hansDescFree`), chosen in code.
 - Keep new text consistent with the design doc's Backstory and The
-  ending sections: the old Baron, his daughter (the Baroness, asleep
-  behind the steel door), the castle empty for 30 years as far as the
-  town knows, Cliff the gate guard.  The townspeople believe the
-  palace is real and the wizard lives in it.
+  ending sections: the old Baron, his daughter (the Baroness Constance,
+  asleep behind the steel door), the castle empty for 30 years as far
+  as the town knows, Cliff the gate guard.  The townspeople believe the
+  palace is real and the wizard lives in it.  The knight is Sir Ossian
+  and his horse was Biscuit, but the game never names the knight until
+  Cliff's quiz in Act 4.
 
 ## MiniScript notes
 
@@ -237,7 +250,14 @@ the skin fits only after that; the gate guard reacts to flesh.  The
 map and town tests start by fetching the disguise.  The spike pit
 (`tests/pit.cmds`): PRAY there and Mercury heals you, gives you the
 healing elixir (the first ingredient on the note's checklist) and
-opens the jungle path (55); DIAGNOSE.
+opens the jungle path (55); DIAGNOSE.  Orders and the serpent
+(`tests/serpent.cmds`): "Hans, wait" and "Hans, follow me" (also
+TELL/ASK HANS TO ..., or saying "wait" near him); the serpent spits
+into the shot glasses held over your eyes (COVER EYES WITH GLASSES or
+WEAR GLASSES) for the Poison Saliva (14), and blinds, then bites, if
+you come without them or linger (FLEE saves you); covering your eyes
+with the robe or gauntlets leaves you blind (`Player.eyeCover`); the hissing and the blinded monkey on
+the narrow path (27) warn you.  The map test wears the glasses there.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

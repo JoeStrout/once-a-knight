@@ -1,0 +1,85 @@
+# game: game.ms
+# Orders to Hans ("Hans, wait", "tell Hans to follow me", "ask Hans to
+# ...", say "come on"), and the serpent in the Dead End: the warnings on
+# the narrow path, covering your eyes (the glasses work; the robe and
+# gauntlets leave you blind), the saliva caught in the glasses, being
+# blinded when you come back without them, and fleeing blind.
+
+hans, wait
+w
+w
+wear robe
+get key
+e
+e
+free hans
+hans, dance
+tell hans to wait
+x hans
+n
+look
+s
+hans
+tell hans to follow me
+ask hans to stay
+say "come on, Hans"
+unlock door
+n
+wear gauntlets
+w
+w
+n
+n
+w
+get glasses
+look in glasses
+put key in glasses
+wear glasses
+take off glasses
+e
+s
+sw
+s
+s
+se
+s
+sw
+tell hans wait
+cover eyes
+glasses
+uncover eyes
+cover face with robe
+look
+x hans
+n
+exits
+i
+wear glasses
+cover eyes with gauntlets
+remove robe
+cover eyes with hands
+uncover eyes
+remove gauntlets
+cover eyes with hands
+cover eyes with key
+wear gauntlets
+put the glasses over my eyes
+nw
+se
+look in glasses
+get saliva
+drink saliva
+remove glasses
+wear glasses
+x glasses
+score
+hans, come along
+nw
+flee
+look
+cover eyes with robe
+flee
+flee
+uncover eyes
+flee
+quit

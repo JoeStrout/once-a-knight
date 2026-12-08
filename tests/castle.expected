@@ -344,7 +344,9 @@ Common commands:
    look widget (or x widget) -- examine an object called "widget"
    talk to Bob, ask Bob about widget -- chat with people
    say "hello" -- say something to anyone listening
+   tell Bob to wait (or Bob, wait) -- ask someone to do something
    get all, drop all -- take or drop everything you can
+   flee -- run away (in no particular direction)
    again (or g) -- repeat your last command
    quit -- quit the game
 

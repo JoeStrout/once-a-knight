@@ -130,6 +130,10 @@ sticks and weeds lies on the table.  Finally, he manages to produce a flower
 for his audience, who clap appreciatively.
 
 >
+get glasses
+You get two shot glasses.
+
+>
 e
 South End of Town
 
@@ -146,6 +150,7 @@ grin at you.
 >
 w
 South End of Town
+Nilrem wanders onto the scene.
 
 >
 n
@@ -154,6 +159,7 @@ I'm afraid there's not much to see here.  Except for the umbrella shop on the
 east side of the road, the street just runs north and south like any other
 north-south road.  Of course, you can see a magnificent palace far to the west,
 but you wouldn't be interested in that.
+Nilrem wanders onto the scene.
 
 >
 e
@@ -167,8 +173,6 @@ name's Ian!" and a little umbrella shielding the message from tiny raindrops.
 >
 w
 In Town
-Nilrem is here.
-Nilrem is heading towards the palace to the west.
 
 >
 n
@@ -287,6 +291,7 @@ The wind is stronger here, and seems to blow from the direction of the palace.
 As you peer at it, the palace seems to waver a bit, and gives the impression
 that if you don't watch it like a hawk it will get up and go for a quick jaunt
 at the tavern or perhaps the Happy Hotel.
+Nilrem comes along from the west, heading for town.
 
 >
 w
@@ -294,8 +299,6 @@ Grasslands Near Palace
 A gale force wind whips at your body so hard you have to lean towards the
 palace to keep from being blown over like a beach umbrella.  The wind in your
 eyes makes the palace look almost transparent.
-Nilrem is here.
-Nilrem lets the wind carry him east.
 
 >
 w
@@ -303,12 +306,11 @@ As you approach the palace, the wind becomes so strong that you lose your
 footing and tumble head over heels towards the town.  You finally roll to a
 stop in the grass near town.
 Grasslands Near Town
+Nilrem comes along from the west, heading for town.
 
 >
 w
 Grasslands
-Nilrem is here.
-Nilrem strolls off east, toward town.
 
 >
 w
@@ -514,8 +516,15 @@ as "jungle."  The path, such as it is, heads north and southwest.
 sw
 Jungle Path
 The path seems to be growing smaller and less worn, while the sounds of jungle
-birds and other beasts grow louder and closer.  You can only go northeast or
-northwest.
+birds and other beasts grow louder and closer.  From somewhere to the northwest
+comes a low, dangerous hissing.  You can only go northeast or northwest.
+A small monkey comes crashing out of the undergrowth to the northwest,
+squealing and rubbing furiously at its eyes.  It runs smack into a tree, picks
+itself up, and staggers off to the northeast, still rubbing.
+
+>
+wear glasses
+Okay, you now look very silly, peering through two shot glasses.
 
 >
 nw
@@ -524,6 +533,10 @@ The path comes to a dead end here, and it looks possible you will too.  As you
 blunder into this tiny clearing, the animals you've grown used to hearing
 freeze.  The only thing you hear is a dangerous hissing, and the only thing you
 see is the ten-foot-high serpent making it.
+SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva sstraight
+into the glasssess sshielding your eyess.  SSaid sserpent is sstruck
+sspeechless, ass it sseess you sstill sstanding.
+[Your score just went up by 14 points.]
 
 >
 se

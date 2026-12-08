@@ -264,6 +264,8 @@ oppositeDir = {"north":"south", "south":"north", "east":"west", "west":"east",
 //     x (examine), l (look), i (inventory), z (wait), g (again), q (quit)
 //   - keeps "quoted text" exactly as typed, as a single word
 //   - keeps unquoted speech together: "hello, Hans" -> "hello hans"
+//   - turns an order to someone into "tell":
+//         "Hans, wait here" -> "tell hans to wait here"
 //----------------------------------------------------------------------
 
 knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
@@ -272,7 +274,7 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
   "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits",
   "list", "show", "check", "view", "score", "wear", "don", "remove", "doff",
-  "save", "restore", "load", "restart", "ask", "goals", "goal"] + directions
+  "save", "restore", "load", "restart", "ask", "tell", "goals", "goal", "flee"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
@@ -396,7 +398,19 @@ parseInput = function(line)
 	cmds = []
 	verb = null    // verb phrase (list of words) of the current group
 	group = []     // indexes into cmds of the current group
-	for seg in splitSegments(line)
+	segs = splitSegments(line)
+	// "Hans, wait": a first segment that isn't a command names someone,
+	// and the next one is an order to them
+	first = segs[0][0]
+	if segs.len > 1 and not state.pendingVerb and not isVerb(first) and
+	  not isQuoted(first) and not verbAbbrevs.hasIndex(first) and
+	  not dirAbbrevs.hasIndex(first) then
+		order = segs[1]
+		if verbAbbrevs.hasIndex(order[0]) then order[0] = verbAbbrevs[order[0]]
+		segs[1] = ["tell"] + segs[0] + ["to"] + order
+		segs = segs[1:]
+	end if
+	for seg in segs
 		// expand abbreviations
 		if verbAbbrevs.hasIndex(seg[0]) then seg[0] = verbAbbrevs[seg[0]]
 		for i in seg.indexes
@@ -441,6 +455,7 @@ Object.altNames = []
 Object.desc = "You see a nondescript object."
 Object.salient = true     // whether it's listed in room descriptions
 Object.fixed = false      // fixed in place: "get all" leaves it alone
+Object.plural = false     // a plural name ("shot glasses"): "they contain"
 
 Object.isCalled = function(s)
 	if self.name == s then return true
@@ -489,7 +504,13 @@ end function
 
 Object.describe = function
 	printWrap self.desc
-	self.listContents("The " + self.name + " contains:")
+	self.listContents("The " + self.name + " " + self.verbS("contain") + ":")
+end function
+
+// verb agreeing with our name: "contains", or "contain" if plural
+Object.verbS = function(verb)
+	if self.plural then return verb
+	return verb + "s"
 end function
 
 Object.moveTo = function(location)
@@ -1078,12 +1099,12 @@ Container.capacity = 100   // largest total size of things it can hold
 Container.handleCommand = function(cmd, pass)
 	if self.matches(["look in", "look inside"], cmd) then
 		if self.contents then
-			printWrap "It looks like the " + self.name + " contains:"
+			printWrap "It looks like the " + self.name + " " + self.verbS("contain") + ":"
 			for item in self.contents
 				printWrap "   - " + item.fullName
 			end for
 		else
-			printWrap "The " + self.name + " is empty."
+			if self.plural then printWrap "The " + self.name + " are empty." else printWrap "The " + self.name + " is empty."
 		end if
 		state.it = self.name
 		return true
@@ -1143,6 +1164,7 @@ end function
 // topic it knows), hear, contain (given something), sell (to the
 // player), buy (from the player), noStock (asked for something it
 // doesn't have), dontKnow (asked about a topic it has no answer for),
+// order (told to do something: "tell X to wait", "X, wait"),
 // canFollow (whether a follower goes through an exit), and the
 // messages saleMsg, cantAffordMsg and refuseMsg.
 //
@@ -1269,7 +1291,34 @@ Character.handleCommand = function(cmd, pass)
 		self.talk
 		return true
 	end if
+	// "hans": just our name (perhaps from "Hans, ..." with nothing after)
+	if self.isCalled(cmd) then
+		state.it = self.name
+		printWrap "What do you want to tell " + self.fullName + "?"
+		return true
+	end if
+	// "hans wait": our name, then an order
+	words = cmd.split
+	if not isVerb(words[0]) then
+		for i in range(1, words.len - 1)
+			if i >= words.len then break
+			if not self.isCalled(words[:i].join) then continue
+			state.it = self.name
+			self.order words[i:].join
+			return true
+		end for
+	end if
 	return super.handleCommand(cmd, pass)
+end function
+
+// Told to do something ("tell X to wait": order is "wait").  By default
+// we answer if it has a topic we know, and otherwise take no notice.
+Character.order = function(order)
+	if self.topicIn(order) then
+		self.respondTo order
+	else
+		printWrap self.capName + " pays no attention."
+	end if
 end function
 
 // The player wants to take something we hold.
@@ -1423,9 +1472,14 @@ Player.converse = function(said)
 end function
 
 // "ask X about Y", "ask about Y" (with one character here), "ask X",
-// "ask X Y" (when X names someone and "X Y" doesn't).
+// "ask X Y" (when X names someone and "X Y" doesn't), "ask X to Y"
+// (an order, as "tell X to Y").
 Player.ask = function(rest)
 	rest = rest.trim
+	if rest.indexOf(" about ") == null and rest.indexOf(" to ") != null then
+		self.tell rest
+		return
+	end if
 	whoStr = rest
 	topic = null
 	if rest == "about" or rest.indexOf("about ") == 0 then
@@ -1477,6 +1531,96 @@ Player.ask = function(rest)
 		return
 	end if
 	who.respondTo topic
+end function
+
+// Whether we can see.  A game overrides this for blindness (eyes
+// covered, say); then look shows only blindMsg, and blindRefusal keeps
+// us from looking at things or walking anywhere (but not from fleeing).
+Player.canSee = function
+	return true
+end function
+Player.blindMsg = "You can't see anything."
+
+// What to say, instead of doing cmd, when we can't see (or null to let
+// cmd go ahead).  It still takes a turn.
+Player.blindRefusal = function(cmd)
+	words = cmd.split
+	if isExitsCommand(cmd) or ["look", "examine", "read", "search", "list",
+	  "show", "check", "view"].indexOf(words[0]) != null then return self.blindMsg
+	if cmd == "run away" then return null
+	if directions.indexOf(words[0]) != null or ["go", "walk", "run", "head",
+	  "enter", "exit", "leave"].indexOf(words[0]) != null then
+		return "You can't see where you're going."
+	end if
+	return null
+end function
+
+// "flee": out a random obvious exit (one not locked), even blind.
+Player.flee = function
+	choices = []
+	for ex in self.location.obviousExits
+		if ex.dest != null and not ex.locked then choices.push ex
+	end for
+	if not choices then
+		printWrap "There's nowhere to flee to!"
+		return
+	end if
+	ex = choices[floor(rnd * choices.len)]
+	if not self.canSee then
+		printWrap "You turn and flee blindly!"
+	else if directions.indexOf(ex.name) != null then
+		printWrap "You flee " + ex.name + "!"
+	else
+		printWrap "You flee through the " + ex.fullName + "!"
+	end if
+	ex.invoke
+end function
+
+// "tell X to Y" (an order: X.order(Y)), "tell X about Y" (as "ask X
+// about Y"), "tell X Y" (an order, when X names someone).
+Player.tell = function(rest)
+	rest = rest.trim
+	whoStr = rest
+	order = null
+	i = rest.indexOf(" to ")
+	j = rest.indexOf(" about ")
+	if j != null and (i == null or j < i) then
+		self.ask rest
+		return
+	end if
+	if i != null then
+		whoStr = rest[:i]
+		order = rest[i+4:].trim
+	else
+		// "tell hans wait": the longest start that names something
+		words = rest.split
+		for k in range(words.len - 1, 1, -1)
+			if words.len < 2 then break
+			if not self.findObj(words[:k].join) then continue
+			whoStr = words[:k].join
+			order = words[k:].join
+			break
+		end for
+	end if
+	if not whoStr then
+		printWrap "Tell whom?"
+		return
+	end if
+	who = self.findObj(whoStr)
+	if not who then
+		printWrap "You don't see any " + whoStr + " here."
+		return
+	end if
+	if not (who isa Character) then
+		printWrap "You get no answer from the " + who.name + "."
+		return
+	end if
+	state.it = who.name
+	if not order then
+		printWrap "What do you want to tell " + who.fullName + "?"
+		return
+	end if
+	who.order order
 end function
 
 Player.findObj = function(objStr, inventoryFirst=false)
@@ -1596,6 +1740,16 @@ Player.handleCommand = function(cmd, pass)
 
 	if cmd == "ask" or cmd.indexOf("ask ") == 0 then
 		self.ask cmd[4:]
+		return true
+	end if
+
+	if cmd == "flee" or cmd == "run away" or cmd.indexOf("flee ") == 0 then
+		self.flee
+		return true
+	end if
+
+	if cmd == "tell" or cmd.indexOf("tell ") == 0 then
+		self.tell cmd[5:]
 		return true
 	end if
 
@@ -1951,7 +2105,9 @@ Player.printHelp = function
 	print "   look widget (or x widget) -- examine an object called ""widget"""
 	print "   talk to Bob, ask Bob about widget -- chat with people"
 	print "   say ""hello"" -- say something to anyone listening"
+	print "   tell Bob to wait (or Bob, wait) -- ask someone to do something"
 	print "   get all, drop all -- take or drop everything you can"
+	print "   flee -- run away (in no particular direction)"
 	print "   again (or g) -- repeat your last command"
 	print "   quit -- quit the game"
 end function
@@ -1962,6 +2118,10 @@ end function
 
 look = function(verbose=false)
 	room = Player.location
+	if not Player.canSee then
+		printWrap Player.blindMsg
+		return
+	end if
 	print room.name
 	lit = room.isLit
 	if verbose or not room.visited or not lit then
@@ -2560,7 +2720,11 @@ execute = function(cmd)
 	if meta != null then return meta
 
 	state.lastExit = null
-	if not dispatch(cmd) then
+	blindMsg = null
+	if not Player.canSee then blindMsg = Player.blindRefusal(cmd)
+	if blindMsg then
+		printWrap blindMsg
+	else if not dispatch(cmd) then
 		reportFailure cmd
 		return false
 	end if

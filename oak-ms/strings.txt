@@ -203,10 +203,11 @@ trees as big around as Dolly Parton's, er, hands, this section of the
 forest is more aptly described as "jungle."  The path, such as it is,
 heads north and southwest.
 
-# 27
+# 27 (the hissing is new: a warning about the serpent)
 jungleNarrowDesc: The path seems to be growing smaller and less worn,
 while the sounds of jungle birds and other beasts grow louder and
-closer.  You can only go northeast or northwest.
+closer.  From somewhere to the northwest comes a low, dangerous
+hissing.  You can only go northeast or northwest.
 
 # 28
 deadEndDesc: The path comes to a dead end here, and it looks possible
@@ -924,3 +925,44 @@ promised, not much help.
 
 prayInfocom: A faint voice from far away replies, "Hello, sailor!"
 That's all.  As promised, not much help.
+
+#----------------------------------------------------------------------
+# The serpent (CHAR.DESC 13; EFFECTS 24-26; PARSER9 lines 1840-1844
+# and 24000-24530)
+#----------------------------------------------------------------------
+
+serpentDesc: Facing you is a creature from Indiana Jones's worst
+nightmares.  Its head hovers far over yours, supported by a massive tail
+coiled as if to strike.  It flicks its tongue out to taste your odor,
+and decides that despite your apparent scrawniness you might make a
+good meal.
+
+serpentBlinds: The sserpent sslitherss closser, hisssing all the way.
+SSuddenly, it sstrikes, ssucceeding in sspurting ssaliva which ssinkss
+in like a sstiletto.  You've losst your ssight, I'm ssorry to ssay.
+
+serpentSpitsInGlasses: SSuddenly, the sserpent sstrikess, ssucceeding in
+sspurting ssaliva sstraight into the glasssess sshielding your eyess.
+SSaid sserpent is sstruck sspeechless, ass it sseess you sstill
+sstanding.
+
+# (new: back again, still wearing the full glasses)
+serpentSpitsAgain: SSuddenly, the sserpent sstrikess again, sstraight
+into glassess that are already full.  SSaliva sslopss everywhere.  The
+sserpent sseemss to take thiss perssonally.
+
+serpentBites: The sserpent sseemss to decide that ssomebody too sscared
+(or sstupid) to ssplit when ssurviving one sstrike desservess to be
+sseverely sstruck again, which it doess (with itss fangss thiss time).
+
+# (new: a warning, the first time you're on the narrow path)
+blindMonkey: A small monkey comes crashing out of the undergrowth to the
+northwest, squealing and rubbing furiously at its eyes.  It runs smack
+into a tree, picks itself up, and staggers off to the northeast, still
+rubbing.
+
+salivaDesc: The saliva is a noxious red-black stuff which oozes and
+glops around.
+
+glassesWorn: Okay, you now look very silly, peering through two shot
+glasses.
