@@ -1,0 +1,827 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+search trash
+You find a broach!
+
+>
+get broach
+You get a broach.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+get toothbrush
+You get a toothbrush.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+get sandwich
+You get a sandwich.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+[Your score just went up by 15 points.]
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+e
+Umbrella Shop
+This is a small store with racks of blue umbrellas, red umbrellas, green
+umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
+appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
+name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+
+>
+buy umbrella
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
+umbrella.  You're my first customer this year, so it hasn't been a big
+expense."
+
+>
+w
+In Town
+
+>
+n
+In Town
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
+north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
+
+>
+w
+Charmz-R-Us
+As far as the shops in this town go, this is a pretty nice one.  The floor is
+covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
+generates cooling currents, and light music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a mustache, and a few
+strands of hair combed over a bald spot.  He seems to be continually washing
+his hands in the air, as if there was something very bad on them, and the wide
+smile is apparently etched on his face.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, "All charms backed by our Satisfaction Guarantee!"
+
+>
+cheat
+[Cheat: you now have 20 gold pieces.]
+
+>
+cheat 3
+[Cheat: you now have 23 gold pieces.]
+
+>
+buy charm
+"Good deal," the proprietor says, taking your money.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+s
+South End of Town
+
+>
+sw
+West of Castle
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+
+>
+e
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+One man sits in a tree which through persuasion of axes and saws has been
+shaped into a simple throne, much to the tree's chagrin.  He wears colored
+beads around his neck, leaf rings on his ankles and wrists, and shades on his
+head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
+(1))," and quite feelingly, too.  Besides the chief, there are six or seven
+armed warriors dancing around a bonfire, and numerous other tribespeople
+lounging about the clearing.  They watch you with various states of interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+
+>
+say "E = mc^2"
+You say, "E = mc^2"
+The tribespeople all stop what they're doing and stare at you.  Then, just as
+suddenly, they all begin to talk at once.
+[Your score just went up by 10 points.]
+
+>
+get ornament
+The tribe is so busy arguing about the new formula that they fail to even
+notice you've taken it.  (I wouldn't press my luck too long, though!)  Up
+close, the ornament turns out to be no trinket at all, but some sort of
+communications device.
+The tribespeople's discussion is becoming quite heated.
+
+>
+w
+Another Fork
+
+>
+open communicator
+The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
+sir."
+
+>
+say beam me up
+You say, "beam me up"
+Your stomach does flip-flops as the scenery fades around you...
+
+Transporter Room
+This room is made of the same dull grey metal of which all movie spaceships are
+made.  For the sake of simplicity, let's call the direction towards the door
+west; this would put the quietly humming platform to the north.  A voice from
+nowhere is calling, "Alert!  Security to transporter room, el pronto!"
+[Your score just went up by 12 points.]
+
+>
+w
+Corridor
+This is the north end of a short corridor.  From around the bend, you hear
+footsteps.  Luckily, there is a door to the west, opposite the transporter
+room.  Beside it, a small round viewport looks down on the world.
+
+>
+w
+Locker
+As fate would have it, this is a sparsely equipped equipment locker.  As fate
+would also have it, there is just enough room for your whole body to fit
+inside, and still allow the door to close.  Appreciate it; you can't imagine
+how annoying it is when you have to leave an arm or leg outside!
+There's a metallic suit here which would cover a body from head to toe.  And if
+that's not astonishing enough, it looks just the right size to fit you.  You
+figure it out.
+You see a box here.
+
+>
+get suit
+You get a suit.
+
+>
+get box
+You get a box.
+
+>
+wear suit
+Okay, you're now wearing the suit.
+
+>
+e
+Corridor
+
+>
+e
+Transporter Room
+
+>
+say beam me to the mountain
+You say, "beam me to mountain"
+"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
+flip-flops as the room fades around you...
+
+Mountain Top
+From your vantage point on the icy top of the mountain, you feel that you are
+now the highest man in the world, and that nothing can reach you.  Until, of
+course, you notice in the distance a sort of metal ship sailing in a
+geosynchronous orbit.  You also notice an ice slide that will return you to the
+lower hills with ease.
+Sitting in a snowdrift, his chin in his enormous hands, is an Abominable
+Snowman: eight feet of shaggy white fur, fangs and claws.  He is sighing fit to
+start an avalanche.
+[Your score just went up by 5 points.]
+
+>
+x snowman
+The Abominable Snowman is eight feet of shaggy white fur, fangs and claws, and
+the very picture of misery.  Through a gap in the fur on his chest you can see
+his heart: a lump of solid ice.
+
+>
+talk to snowman
+"Nobody loves a snowman," the snowman says.  "Not after the first thaw."
+
+>
+x heart
+Through a gap in the snowman's fur, you can see his heart: a lump of solid ice,
+which clinks when he sighs.
+
+>
+ask snowman about heart
+"Frozen," the snowman sighs, and taps his chest; it clinks.  "Yvette said I had
+all the charm of a glacier.  Then she went off with a polar bear."
+
+>
+ask snowman about yvette
+"Yvette," he sighs.  "The loveliest snowwoman on the whole range.  She lives on
+the next peak over.  But what's the use?  I've got no charm.  None at all."
+
+>
+ask snowman about charm
+"Charm?"  The snowman laughs hollowly.  "I haven't got an ounce of it.  If I
+had, she'd never have left."
+
+>
+get heart
+It's inside an eight-foot Abominable Snowman, behind his ribs and his fangs.
+Perhaps if you asked him nicely.  Or gave him something.
+
+>
+get snowman
+He's eight feet tall and mostly muscle.  He'd get you first.
+
+>
+give box to snowman
+The snowman looks at the box and sighs.  "That's nice," he says, and hands it
+back.  "But it won't make her love me."
+
+>
+give charm to snowman
+The snowman turns the charm over in his huge paw.  Then something happens.  He
+sits up straighter, smooths down his fur, and flashes you a smile with every
+one of his fangs in it.  He is, all at once, utterly charming.  "Do you know,"
+he says, "I think I'll go and see Yvette."  He reaches into his chest, pulls
+out his heart of ice, and presses it into your hands.  "Here.  Where I'm going,
+I'll want a warmer one."  Then he leaps onto the ice slide and whizzes off down
+the mountain, whistling.
+[Your score just went up by 15 points.]
+
+>
+look
+Mountain Top
+From your vantage point on the icy top of the mountain, you feel that you are
+now the highest man in the world, and that nothing can reach you.  Until, of
+course, you notice in the distance a sort of metal ship sailing in a
+geosynchronous orbit.  You also notice an ice slide that will return you to the
+lower hills with ease.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+   - a key
+   - a toothbrush
+   - a pair of gauntlets (being worn)
+   - a sandwich
+   - an umbrella
+   - 13 gold pieces
+   - a flask of healing elixir
+   - a communicator
+   - a suit (being worn)
+   - a box
+   - the Heart of Ice
+
+>
+x heart
+The Heart of Ice is a lump of clear blue ice the size of your fist, so cold
+that it smokes.  It will never melt; ask anyone who's been dumped.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+
+>
+d
+Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap
+at the bottom.
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+
+>
+sw
+Foothills
+As you look out over the terrain, you see that it goes up and down and up and
+down and up and down, and you promptly fall over with dizziness.  Flatter
+ground can be found to the west, and paths between the hills also lead
+northeast and east.
+
+>
+w
+Castle Gate
+The guard is here.
+
+>
+n
+South End of Town
+
+>
+n
+In Town
+
+>
+w
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+
+>
+w
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+x umbrella
+It looks like every other umbrella you've ever seen.
+
+>
+open umbrella
+As you open the umbrella, the storm clouds which were building on the horizon
+suddenly vanish.
+
+>
+save flight
+Game saved as "flight".
+
+>
+remove suit
+Okay, you're no longer wearing the suit.
+
+>
+w
+Suddenly, the wind catches your umbrella and lifts you high into the sky!  You
+are thrown into the air as if you weighed no more than a feather, and the
+ground lurches sickeningly away.  As you drift towards the mountains in the
+east, you seem to be approaching one mountain in particular.  It seems very
+angry about it, too - smoking and spitting fire and all that.  You rise up over
+the cone, then slowly sink down, gently supported by the heated air...
+
+A rather unpleasant sensation.  Happy as a clam you are not, unless perhaps
+it's a clam that's being fried alive, and overdone besides, for this is
+approximately what you are feeling.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 72 out of
+a possible 400, in 75 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "flight".
+
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Suddenly, the wind catches your umbrella and lifts you high into the sky!  You
+are thrown into the air as if you weighed no more than a feather, and the
+ground lurches sickeningly away.  As you drift towards the mountains in the
+east, you seem to be approaching one mountain in particular.  It seems very
+angry about it, too - smoking and spitting fire and all that.  You rise up over
+the cone, then slowly sink down, gently supported by the heated air...
+
+You touch down on a crust of black rock in the middle of the crater.  The suit
+creaks and pings in the heat, but it holds.  The umbrella, singed and a little
+battered, folds itself shut.
+
+Volcano
+Imagine... a pot of chili.  On a stove.  With you floating on, say, a meatball.
+Make the pot out of blackened, rough volcanic rock.  Now turn the stove very
+high, so that the chili bubbles and hisses and steams like a demon with a
+hangover, and despite the mixed metaphor you have a very good likeness of your
+surroundings.  The only way out, if you can call it that, is down into the
+magma.
+Among the spatters of molten rock at your feet, one ember glows brighter than
+all the rest.
+[Your score just went up by 10 points.]
+
+>
+look
+Volcano
+Imagine... a pot of chili.  On a stove.  With you floating on, say, a meatball.
+Make the pot out of blackened, rough volcanic rock.  Now turn the stove very
+high, so that the chili bubbles and hisses and steams like a demon with a
+hangover, and despite the mixed metaphor you have a very good likeness of your
+surroundings.  The only way out, if you can call it that, is down into the
+magma.
+Among the spatters of molten rock at your feet, one ember glows brighter than
+all the rest.
+
+>
+x umbrella
+It's an umbrella, a little battered and singed around the edges from its trip
+to the volcano, but still in working order.
+
+>
+x ember
+You see a fiery ember from deep within the heart of the earth.  It glows with
+an intensity greater than any other you've ever seen.  ("This babe is HOT!" -
+old folk saying.)
+
+>
+remove suit
+Okay, you're no longer wearing the suit.
+Without the suit, you last about as long as a snowflake on a griddle.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 82 out of
+a possible 400, in 79 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "flight".
+
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Suddenly, the wind catches your umbrella and lifts you high into the sky!  You
+are thrown into the air as if you weighed no more than a feather, and the
+ground lurches sickeningly away.  As you drift towards the mountains in the
+east, you seem to be approaching one mountain in particular.  It seems very
+angry about it, too - smoking and spitting fire and all that.  You rise up over
+the cone, then slowly sink down, gently supported by the heated air...
+
+You touch down on a crust of black rock in the middle of the crater.  The suit
+creaks and pings in the heat, but it holds.  The umbrella, singed and a little
+battered, folds itself shut.
+
+Volcano
+Imagine... a pot of chili.  On a stove.  With you floating on, say, a meatball.
+Make the pot out of blackened, rough volcanic rock.  Now turn the stove very
+high, so that the chili bubbles and hisses and steams like a demon with a
+hangover, and despite the mixed metaphor you have a very good likeness of your
+surroundings.  The only way out, if you can call it that, is down into the
+magma.
+Among the spatters of molten rock at your feet, one ember glows brighter than
+all the rest.
+[Your score just went up by 10 points.]
+
+>
+put umbrella in box
+You put an umbrella into a box.
+
+>
+get ember
+You pick up the ember in your gloved hand.  Even through the suit, you can feel
+the heat.  Whatever else you're carrying isn't so well protected.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+   - a key
+   - a toothbrush
+   - a pair of gauntlets (being worn)
+   - a sandwich
+   - 13 gold pieces
+   - a flask of healing elixir
+   - a communicator
+   - a suit (being worn)
+   - a box
+   - the Heart of Ice
+   - an ember
+
+>
+z
+Time passes.
+You notice your toothbrush burning to a crisp.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+
+>
+put ember in robe
+Put a live ember in the pocket of an old robe?  No.
+You notice your sandwich burning to a crisp.
+
+>
+put ember in box
+Not with the umbrella in there.  It would go up in flames.
+
+>
+drop ember
+You drop an ember.
+
+>
+get umbrella
+You get an umbrella.
+
+>
+get ember
+You pick up the ember in your gloved hand.  Even through the suit, you can feel
+the heat.  Whatever else you're carrying isn't so well protected.
+
+>
+put ember in box
+You drop the ember into the box.  Its thick walls tick and ping as they warm,
+but they hold.
+
+>
+put umbrella in box
+In there with the ember?  The umbrella would go up in flames.
+
+>
+i
+You are carrying:
+   - a broach
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - 13 gold pieces
+   - a flask of healing elixir
+   - a communicator
+   - a suit (being worn)
+   - a box
+   - the Heart of Ice
+   - an umbrella
+
+>
+z
+Time passes.
+
+>
+look in box
+It looks like the box contains:
+   - an ember
+
+>
+d
+In the Magma
+You are swimming through magma.  You may have mistaken it for lava, but you see
+you can't call it lava until it actually spews out onto the surface.  Then it
+will be lava, but for now it is mere magma, and that is definitely what you are
+swimming through.  But, I digress.  You can only swim to the west, or back up.
+
+>
+w
+Still in the Magma
+The temperature seems to be growing cooler here, but not enough to keep you
+from growing warmer.  These environment suits are only good for so long, you
+know.  I suggest you swim west.
+
+>
+w
+You haul yourself up through the steaming fissure and out into the cool air of
+the hills, smoking gently.
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+look
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+x fissure
+A long crack in the hills, at the base of the mountain, breathing out steam
+that smells of rotten eggs.  It's much too narrow, and much too hot, to climb
+down into.
+
+>
+d
+You can't go that way.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+
+>
+score
+You have 82 points, out of 400 possible.  Most recently, you got 10 points for
+riding the gale to the volcano.
+
+>

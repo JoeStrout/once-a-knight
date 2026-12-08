@@ -338,7 +338,8 @@ volcanoDesc: Imagine... a pot of chili.  On a stove.  With you floating
 on, say, a meatball.  Make the pot out of blackened, rough volcanic
 rock.  Now turn the stove very high, so that the chili bubbles and
 hisses and steams like a demon with a hangover, and despite the mixed
-metaphor you have a very good likeness of your surroundings.
+metaphor you have a very good likeness of your surroundings.  The
+only way out, if you can call it that, is down into the magma.
 
 # 48
 magmaDesc: You are swimming through magma.  You may have mistaken it for
@@ -1135,3 +1136,113 @@ with a visored helmet and heavy gloves.  The label on the collar reads,
 boxDesc: You see a box made from the same grey metal as the ship it
 came from.  What's more, the walls of the box are about an inch thick.
 It looks like a lunch box, but it's built like a tank.
+
+#----------------------------------------------------------------------
+# The umbrella flight, the volcano and the ember
+#----------------------------------------------------------------------
+
+# EFFECTS 22
+umbrellaFlight: Suddenly, the wind catches your umbrella and lifts you
+high into the sky!  You are thrown into the air as if you weighed no
+more than a feather, and the ground lurches sickeningly away.  As you
+drift towards the mountains in the east, you seem to be approaching one
+mountain in particular.  It seems very angry about it, too - smoking and
+spitting fire and all that.  You rise up over the cone, then slowly sink
+down, gently supported by the heated air...
+
+# (new)
+flightHansWaves: (Somewhere far behind you, Hans is still waving his
+arms and shouting something the wind snatches away.)
+
+# EFFECTS 23
+volcanoNoSuit: A rather unpleasant sensation.  Happy as a clam you are
+not, unless perhaps it's a clam that's being fried alive, and overdone
+besides, for this is approximately what you are feeling.
+
+# (new)
+volcanoLanding: You touch down on a crust of black rock in the middle
+of the crater.  The suit creaks and pings in the heat, but it holds.
+The umbrella, singed and a little battered, folds itself shut.
+
+umbrellaBattered: It's an umbrella, a little battered and singed around
+the edges from its trip to the volcano, but still in working order.
+
+flightTooHeavy: The gale catches your umbrella and tugs hard, but with
+the ROCK in your arms, you stay firmly on the ground.
+
+craterDesc: The crater walls are sheer, black, and much too hot to
+climb.  Below you, the magma bubbles away.  If you were fireproof, you
+might even swim in it.
+
+# OBJ.DESC 23
+emberDesc: You see a fiery ember from deep within the heart of the
+earth.  It glows with an intensity greater than any other you've ever
+seen.  ("This babe is HOT!" - old folk saying.)
+
+# (new)
+emberInRoom: Among the spatters of molten rock at your feet, one ember
+glows brighter than all the rest.
+
+emberGet: You pick up the ember in your gloved hand.  Even through the
+suit, you can feel the heat.  Whatever else you're carrying isn't so
+well protected.
+
+emberTooHot: You reach for the ember, and the heat drives your hand
+back.  Not without something fireproof on, you don't.
+
+emberInBox: You drop the ember into the box.  Its thick walls tick and
+ping as they warm, but they hold.
+
+# PARSER9 1820
+emberBurnsYou: You are suddenly burnt to a crisp, ignited by the ember
+you're carrying.
+
+# (new)
+heatKillsYou: Without the suit, you last about as long as a snowflake
+on a griddle.
+
+fissureClimb: You haul yourself up through the steaming fissure and out
+into the cool air of the hills, smoking gently.
+
+fissureScenery: A long crack in the hills, at the base of the mountain,
+breathing out steam that smells of rotten eggs.  It's much too narrow,
+and much too hot, to climb down into.
+
+#----------------------------------------------------------------------
+# The snowman and the Heart of Ice (all new)
+#----------------------------------------------------------------------
+
+snowmanIntro: Sitting in a snowdrift, his chin in his enormous hands,
+is an Abominable Snowman: eight feet of shaggy white fur, fangs and
+claws.  He is sighing fit to start an avalanche.
+
+snowmanDesc: The Abominable Snowman is eight feet of shaggy white fur,
+fangs and claws, and the very picture of misery.  Through a gap in the
+fur on his chest you can see his heart: a lump of solid ice.
+
+snowmanInRoom: The Abominable Snowman sits in his snowdrift, sighing.
+
+snowmanHeart: "Frozen," the snowman sighs, and taps his chest; it
+clinks.  "Yvette said I had all the charm of a glacier.  Then she went
+off with a polar bear."
+
+snowmanYvette: "Yvette," he sighs.  "The loveliest snowwoman on the
+whole range.  She lives on the next peak over.  But what's the use?
+I've got no charm.  None at all."
+
+snowmanGetsCharm: The snowman turns the charm over in his huge paw.
+Then something happens.  He sits up straighter, smooths down his fur,
+and flashes you a smile with every one of his fangs in it.  He is, all
+at once, utterly charming.  "Do you know," he says, "I think I'll go and
+see Yvette."  He reaches into his chest, pulls out his heart of ice,
+and presses it into your hands.  "Here.  Where I'm going, I'll want a
+warmer one."  Then he leaps onto the ice slide and whizzes off down the
+mountain, whistling.
+
+heartInChest: It's inside an eight-foot Abominable Snowman, behind his
+ribs and his fangs.  Perhaps if you asked him nicely.  Or gave him
+something.
+
+heartDesc: The Heart of Ice is a lump of clear blue ice the size of your
+fist, so cold that it smokes.  It will never melt; ask anyone who's been
+dumped.

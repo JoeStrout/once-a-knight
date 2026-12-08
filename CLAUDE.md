@@ -273,6 +273,17 @@ long and they adopt you); open it and say "beam me up" (12); Scotty
 in the transporter room (53) beams you back (the platform, N) or to
 the Mountain Top (5); the locker's suit and box; no beaming from
 `underground` rooms or with a rock.  Hans stays where you left him.
+The volcano and the snowman (`tests/ember.cmds`): walk into the gale
+(21) with the open umbrella, or open it there, and fly to the volcano
+(10; fatal without the suit; not with a rock; Hans stays behind); the
+ember (`heat` daemon: held bare it burns a carried `burns` thing now
+and then, or kills you without the suit; so does losing the suit in
+the volcano or magma); the box carries it, but not with anything that
+burns; out through the magma to the fissure (42).  On the Mountain
+Top, give the charm to the snowman for the Heart of Ice (15), which
+never melts.  `CHEAT [N]` gives N gold pieces (default 20) for
+testing, until the McSlop mini-game exists; `cheatsEnabled = false`
+in `game.ms` turns it off.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
@@ -288,7 +299,8 @@ see `shaftWay`; 29 SE, into the spike pit, leads to 55 once Mercury
 has been, see `pitWay`; the transporter platform, 53 N, beams you
 back down, see `platform`) and one left for its puzzle: 33 E into the
 persontrap (34), which has no way out.  So for now the persontrap and
-beyond (34-38) and the volcano (47-49) exist but can't be reached.  Room numbers are in
+beyond (34-38) exist but can't be reached.  The volcano (47) is reached
+only by the umbrella flight (see `umbrellaFlight`).  Room numbers are in
 comments in `game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the

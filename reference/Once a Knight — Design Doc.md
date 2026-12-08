@@ -22,7 +22,7 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 ## Story and progression
 
-The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the saliva and the bed rock so far.
+The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the saliva and the bed rock so far.
 
 ```mermaid
 flowchart TD
@@ -247,7 +247,7 @@ Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance,
 
 ## Walkthrough
 
-The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (126 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
+The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (166 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
 ### Act 1: the skeleton
 
@@ -272,7 +272,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 - Clues: the broach is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
 - Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) or the store flame (7) makes the game unwinnable without playing the mini-game.
-- Missing: a McSlop cooking mini-game, with which you can earn up to 15 extra G.P. It's now needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the broach brings.
+- Missing: a McSlop cooking mini-game, with which you can earn up to 15 extra G.P. It's now needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the broach brings. (It will come with the move to Mini Micro; meanwhile the testing command `CHEAT` gives money.)
 - Whoever buys the broach keeps it. Asked about it later, they show it to you briefly (for the inscription), but never sell it back. So Gnolan and the captain, who can't both be revisited, won't buy it: "We deal in gadgets, not jewelry." That leaves the bartender, Ian, the proprietor and the wizard (who is back by Act 4).
 - Remake: done.
 
@@ -323,7 +323,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 3: the ingredients
 
-The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the saliva and the bed rock so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
+The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the saliva and the bed rock so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
@@ -335,14 +335,21 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 1. In the Tribal Village (east of Another Fork), `READ TREE` shows equations ending in "E = ?". `SAY "E = MC^2"`. While the tribe argues, `GET ORNAMENT` (it becomes the communicator), then leave within about nine turns or be adopted for life.
 2. `OPEN COMMUNICATOR` (a Scottish voice says "Aye, sir"), then `SAY "BEAM ME UP SCOTTY"`: 12 points the first time. In the ship's locker, `GET SUIT` and `GET BOX`. `NORTH` on the transporter platform beams you back to where you left from.
-3. `WEAR SUIT`, `OPEN UMBRELLA`, and walk west from the windy grasslands (20) into the gale: it carries you to the volcano (10 points). Without the suit, you burn.
-4. `PUT EMBER IN BOX`. Held bare without the suit, it kills you; with the suit, it burns your other belongings one by one.
+3. `WEAR SUIT`, `OPEN UMBRELLA`, and walk west from the windy grasslands (20) into the gale (or open it there): it carries you to the volcano (10 points). Without the suit, you burn.
+4. `PUT EMBER IN BOX`. Held bare without the suit, it kills you; with the suit, it burns what else you carry (not what you wear), one thing at a time.
 5. `DOWN` into the magma, `WEST`, `WEST` to the steaming fissure in the hills.
 
 - Clues: the chief speaks in equations, the warriors chant "Y = mx + b", and the tree asks "E = ?". Taking the ornament too early is fatal, which teaches the order. The voice from Scotland suggests Scotty. Grasslands Near Palace warns of being "blown over like a beach umbrella". The ember is "HOT"; the box is an inch-thick metal box.
-- Missing: why the ember and not the store's flame. The store's is guaranteed only past 200 degrees, and the note allows "some substitution", but nothing says the ember counts. The umbrella flight is a long leap too. And buying the store flame costs money you can't spare.
+- Decided: no further clue that the ember is the flame. The store's is guaranteed only past 200 degrees, the note allows "some substitution", and `goals` checks the line off once you hold the ember. Buying the store flame costs money you can't spare.
+- Missing: a better clue for the umbrella flight, a long leap from the "beach umbrella" line (see Missing clues).
 - Decided: the umbrella survives the flight (battered but usable), since it's needed again for the bottle at the Edge of World.
-- Remake: steps 1 and 2 are done (`tests/tribe.cmds`), and the umbrella opens and closes; not yet the flight, the volcano, the ember or the magma.
+- Remake: steps 1 and 2 are done (`tests/tribe.cmds`), and steps 3 to 5 (`tests/ember.cmds`):
+  - The flight: walking into the gale (from 20, or out of the wizard's shack) with the open umbrella, or opening it in the gale, unless Nilrem's chant has calmed it. Without the suit you die on landing. With one of Ugo's rocks you stay on the ground. Hans stays where he was. The umbrella lands closed, "a little battered and singed".
+  - The volcano's text now says the only way out is down. Taking off the suit in the volcano or the magma is fatal.
+  - The ember: too hot to pick up without the suit on. Once you hold it bare, after one safe turn, each turn has an even chance of burning one thing you carry that burns (the robe, gauntlets, sandwich, beer, umbrella, charm, brain, skin, Veg-O-Matic, note or toothbrush; never what you wear). Taking the suit off while holding it is fatal. The robe's pocket refuses it.
+  - The box holds the ember, but not alongside anything that burns ("It would go up in flames"), either way round.
+  - Burning the umbrella, charm, brain, skin or Veg-O-Matic makes `goals` say you've missed your chance. Climbing out of 49 W into the fissure has its own message, and the fissure is scenery.
+  - The ember checks off "Flame 560 deg." in `goals`. No points for the ember itself; delivering it is worth 10 (see the budget).
   - The village: `READ TREE` (or the carvings) shows "E = ?". `SAY "E = MC^2"` (or E=MC2, MC SQUARED and the like, or ask the chief about it) starts the argument: 10 points, new. Taking the ornament before that is fatal, as in the original; `GET ALL` leaves it alone. The chief speaks only in equations ("Sqr (-1)" for anything he doesn't know).
   - The argument runs nine turns, as in the original, and if you're still in the village then, the tribe adopts you. If they settle it while you're away, the ornament is guarded again; say it again to start them off (no more points).
   - `OPEN COMMUNICATOR`, then `SAY "BEAM ME UP, SCOTTY"` (or just "beam me up", or `SCOTTY, BEAM ME UP`): 12 points the first time. Closed, it does nothing ("keeps its own counsel"). Open, it answers what you say, when nobody else is there to.
@@ -371,7 +378,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - Asking for the pillow or chair rock gets you that one instead, and the note doesn't want it.
 - Clues: the pun, once the player looks at the rocks (the cave text mentions "the furniture (all of it rocks)"). Ugo's furry green teeth, and asking him about them (he scrubs at them with a twig, then flings it in the fire).
 - Decided: you can trade back. Give Ugo the wrong rock and he puts it back and asks you to pick again. You can carry only one rock at a time.
-- Remake: done (`tests/ugo.cmds`), 10 points for the bed rock. `SAY "BED ROCK"`, `ASK UGO FOR THE BED ROCK` and `GET BED ROCK` all work once he has the toothbrush. All three rocks are heavy. Closed while carrying one: 40 U (the steep path to the gnomes), 36 U (the tree) and 44 W (the fire escape). Still to do: the umbrella flight and the persontrap's vine, once those exist. `FLEE` with a rock can pick a closed way, and then you stay put.
+- Remake: done (`tests/ugo.cmds`), 10 points for the bed rock. `SAY "BED ROCK"`, `ASK UGO FOR THE BED ROCK` and `GET BED ROCK` all work once he has the toothbrush. All three rocks are heavy. Closed while carrying one: 40 U (the steep path to the gnomes), 36 U (the tree), 44 W (the fire escape) and the umbrella flight ("you stay firmly on the ground"). Still to do: the persontrap's vine, once it exists. `FLEE` with a rock can pick a closed way, and then you stay put.
 
 **West Wind (new).** At the Edge of World (17), a corked quart bottle is wedged in the glowing grid just below the edge, out of reach ("your fingers brush the cork"). Hook it with the umbrella's crook handle (`GET BOTTLE WITH UMBRELLA`, `HOOK BOTTLE`, or `USE UMBRELLA ON BOTTLE`). `UNCORK BOTTLE` and take out the message (the creator's note to self: "TODO: finish this bit"). Then at Grasslands Near Palace (21), `UNCORK BOTTLE` fills it with gale, and `CORK BOTTLE` keeps it. A west wind blows from the west, as the palace gale does.
 
@@ -383,8 +390,12 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 - The original probably meant the charm as a red herring; this use is better.
 - Clues: the ship in orbit seen from the summit, and the summit seen from the ship. The snowman's sighing. The charm's "good luck token" description.
-- Open: does the heart melt (keep it in the box? only near the volcano or magma)? Simplest is a heart of ice that never melts ("ask anyone who's been dumped").
-- Remake: the viewport, Scotty's hint ("I could put ye down on top of it, sir, if ye asked"), beaming to the mountain (5 points; `SAY "BEAM ME TO THE MOUNTAIN"`, or anything asking for the mountain, peak or summit) and the ice slide are done (`tests/tribe.cmds`). Not yet the snowman or the charm's use.
+- Decided: the heart never melts ("ask anyone who's been dumped").
+- Remake: done. The viewport, Scotty's hint ("I could put ye down on top of it, sir, if ye asked"), beaming to the mountain (5 points; `SAY "BEAM ME TO THE MOUNTAIN"`, or anything asking for the mountain, peak or summit) and the ice slide are in `tests/tribe.cmds`. The snowman and the charm are in `tests/ember.cmds`:
+  - The snowman's lady is Yvette, on the next peak over, who said he had "all the charm of a glacier" and left with a polar bear. Asking him about his heart, Yvette or charm says so; that's the clue to the charm.
+  - `GIVE CHARM TO SNOWMAN`: 15 points. He hands over the Heart of Ice ("Where I'm going, I'll want a warmer one") and leaves down the ice slide.
+  - Before that, the heart can be examined in his chest, but `GET HEART` refuses. Any other gift is handed back; the ember (or the box holding it) alarms him.
+  - The money: until the McSlop mini-game exists, `CHEAT [N]` gives N gold pieces (default 20) for testing. It's switched off by setting `cheatsEnabled` to false in `game.ms`.
 
 **Navel Lint (new), with the persontrap and the vine.**
 
@@ -460,15 +471,14 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 225 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 235 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 149 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, and 5 for beaming to the mountain): West Wind 12, Heart of Ice 15, Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 134 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, and 15 for the Heart of Ice): West Wind 12, Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
-- [ ] **Heart of Ice** (ingredient 2): the snowman and the charm (the viewport and beaming to the Mountain Top are done). Open: does it melt?
 - [ ] **1 qt. West Wind** (ingredient 5): the bottle at the Edge of World, the umbrella hook, the gale.
 - [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
 - [ ] **Navel Lint from a Green Dragon** (ingredient 8): the persontrap (the 10-try lasso), the vine bridge (33 S to 35), the sandwich, the dragon.
@@ -480,7 +490,7 @@ Designed (see the Walkthrough), not yet coded:
 Still to design:
 
 - [ ] **The contraption's details** and the ending's text: what it looks like, the German instructions, the reunion, and the closing words on tokens and deeds.
-- [ ] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella, pit (done) and persontrap.
+- [ ] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella (done), pit (done) and persontrap.
 - [ ] **Hans' role along the way**: now distracting Cliff and pulling you out of the persontrap, both optional shortcuts. Buff's McSlop mini-game is now needed (for the charm money). The beer still has no use.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
 
@@ -495,7 +505,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
 - [x] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
 - [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins).
-- [ ] **The ember as the flame.** Nothing says the ember can stand in for "Flame 560 deg."
+- [x] **The ember as the flame.** Decided: no further clue needed. The note allows "some substitution", the ember is "HOT", and `goals` checks off the flame once you hold it.
 - [ ] **The umbrella flight.** Only the "beach umbrella" line in room 21 hints at it.
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
 - [ ] **The hotel couple.** No warning before they arrive. (The flask is now Cliff's.)

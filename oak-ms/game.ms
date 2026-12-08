@@ -14,7 +14,11 @@ textAdventure.useGlobals
 
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
 addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
-  "rub", "wipe"]
+  "rub", "wipe", "cheat"]
+
+// CHEAT [N] gives you N gold pieces (default 20), for testing.  Set
+// this to false to turn it off.
+cheatsEnabled = true
 
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
@@ -43,6 +47,13 @@ Place.handleCommand = function(cmd, pass)
 	end if
 	if cmd == "diagnose" or cmd == "status" or cmd == "diagnose me" then
 		Player.diagnose
+		return true
+	end if
+	if words[0] == "cheat" and cheatsEnabled then
+		amount = 20
+		if words.len > 1 then amount = val(words[1])
+		Player.receive amount
+		printWrap "[Cheat: you now have " + moneyPhrase(Player.cash) + ".]"
 		return true
 	end if
 	if words[0] == "cover" then return coverEyes(cmd)
@@ -800,6 +811,10 @@ umbrella.handleCommand = function(cmd, pass)
 		else if verb == "open" then
 			self.isOpen = true
 			printWrap strings.umbrellaOpened
+			if Player.location == grasslandsNearPalace then
+				print
+				umbrellaFlight
+			end if
 		else
 			self.isOpen = false
 			printWrap "Okay, the umbrella is now closed."
@@ -1382,8 +1397,8 @@ uncoverEyes = function(cmd)
 	return true
 end function
 
-// Hills and mountains.  The volcano (47-49) and mountain top (50) have
-// no way in yet.
+// Hills and mountains.  The volcano (47-49) is reached by the umbrella
+// flight, and the mountain top (50) by the transporter.
 addExits foothills, {"e":hillsBelowCave, "w":castleGate, "ne":midHills}
 addExits hillsBelowCave, {"w":foothills, "u":caveEntrance}
 addExits midHills, {"n":fissure, "sw":foothills}
@@ -1962,6 +1977,237 @@ box.capacity = 7
 box.size = 3
 
 //----------------------------------------------------------------------
+// The umbrella flight and the volcano (47-49).  Walk into the gale near
+// the palace (21) holding the open umbrella, or open it there, and the
+// wind carries you off to the volcano (10 points); without the suit on,
+// you fry.  Hans stays where he was.  The umbrella survives, battered.
+// The volcano's ember burns: held bare, it kills you without the suit,
+// and with the suit it burns what else you carry (not what you wear),
+// one thing at a time; the ship's box carries it safely.  Down through the magma, west, west,
+// and you climb out of the steaming fissure in the hills (42).
+//----------------------------------------------------------------------
+
+Thing.burns = false   // does the ember burn it?  (and has it, burnt)
+Thing.burnt = false
+for thing in [robe, gauntlets, sandwich, beer, umbrella, charm, brain,
+  skin, vegOMatic, toothbrush]   // (and the note, below)
+	thing.burns = true
+end for
+
+umbrella.battered = false
+umbrella.desc = function
+	if self.battered then return strings.umbrellaBattered
+	return strings.umbrellaDesc
+end function
+
+// Fly to the volcano, if you're holding the open umbrella in the gale.
+// Return true if you flew (or died trying).
+umbrellaFlight = function
+	if umbrella.location != Player or not umbrella.isOpen then return false
+	if gale.calm >= 2 then return false
+	rock = Player.heavyLoad
+	if rock then
+		printWrap strings.flightTooHeavy.replace("ROCK", rock.name)
+		return false
+	end if
+	printWrap strings.umbrellaFlight
+	if hans.location == Player.location then printWrap strings.flightHansWaves
+	print
+	if not suit.worn then
+		die strings.volcanoNoSuit
+		return true
+	end if
+	printWrap strings.volcanoLanding
+	umbrella.isOpen = false
+	umbrella.battered = true
+	state.lastExit = null   // (Hans stays behind)
+	print
+	Player.moveTo volcano
+	look
+	scoring.awardOnce "volcano", 10, "riding the gale to the volcano"
+	return true
+end function
+
+// the two ways into the gale
+for ex in [exitOf(grasslandsWind, "west"), exitOf(wizardsShack, "east")]
+	ex.invoke = function
+		if umbrellaFlight then return
+		return super.invoke
+	end function
+end for
+
+makeScenery "crater", ["walls", "wall", "cone", "rock", "chili",
+  "meatball", "stove", "pot", "volcano"], strings.craterDesc, volcano,
+  "It's all much too hot to handle, even for you."
+makeScenery "magma", ["lava"], strings.craterDesc, volcano,
+  "Not even with the suit's gloves on."
+makeScenery "magma", ["lava", "molten rock", "rock"], strings.magmaDesc,
+  magma, "It runs through your gloves like hot soup."
+makeScenery "magma", ["lava", "molten rock", "rock"], strings.magmaWestDesc,
+  magmaWest, "It runs through your gloves like warm soup."
+makeScenery "fissure", ["crack", "steam", "fumes"], strings.fissureScenery,
+  fissure, "You can't get steam.  Except in a metaphorical sense."
+exitOf(magmaWest, "west").successMsg = strings.fissureClimb
+
+ember = makeThing("ember", ["fiery ember", "firey ember", "glowing ember",
+  "coal"], strings.emberDesc, volcano)
+ember.descInRoom = function
+	if self.location == volcano then return strings.emberInRoom
+	return "There's a fiery ember here, glowing fiercely."
+end function
+ember.safeTurns = 0   // turns before it starts burning your things
+ember.canGet = function
+	if not suit.worn then
+		printWrap strings.emberTooHot
+		return false
+	end if
+	self.moveTo Player
+	printWrap strings.emberGet
+	self.safeTurns = 1
+	return false
+end function
+
+// Is the ember in your hands (or a pocket), not in the box?
+ember.heldBare = function
+	loc = self.location
+	if loc == Player then return true
+	return loc != null and loc != box and loc.location == Player
+end function
+
+// The box holds the ember safely, but nothing that burns along with it.
+box.contain = function(obj)
+	if obj == ember then
+		for item in self.contents
+			if item.burns then
+				printWrap "Not with the " + item.name + " in there.  It would go up in flames."
+				return
+			end if
+		end for
+		obj.moveTo self
+		printWrap strings.emberInBox
+		return
+	end if
+	if obj.burns and ember.location == self then
+		printWrap "In there with the ember?  The " + obj.name + " would go up in flames."
+		return
+	end if
+	super.contain obj
+end function
+
+robe.contain = function(obj)
+	if obj == ember then
+		printWrap "Put a live ember in the pocket of an old robe?  No."
+		return
+	end if
+	super.contain obj
+end function
+
+heat = {}
+heat.hotRooms = [volcano, magma, magmaWest]
+heat.tick = function
+	if not suit.worn then
+		if self.hotRooms.indexOf(Player.location) != null then
+			die strings.heatKillsYou
+		else if ember.heldBare then
+			die strings.emberBurnsYou
+		end if
+		return
+	end if
+	if not ember.heldBare then return
+	if ember.safeTurns > 0 then
+		ember.safeTurns -= 1
+		return
+	end if
+	if rnd < 0.5 then return
+	burnable = []
+	for item in Player.contents
+		if item.burns and not item.worn then burnable.push item
+	end for
+	if not burnable then return
+	item = burnable[floor(rnd * burnable.len)]
+	for sub in item.contents[:]
+		sub.moveTo Player
+	end for
+	item.moveTo null
+	item.burnt = true
+	printWrap "You notice your " + item.name + " burning to a crisp."
+end function
+addDaemon heat
+
+//----------------------------------------------------------------------
+// The Abominable Snowman, on the Mountain Top (50).  His heart froze
+// when Yvette said he had all the charm of a glacier.  Give him the
+// charm: now charming, he goes off to see her, and leaves you his Heart
+// of Ice (15 points), which never melts.
+//----------------------------------------------------------------------
+
+snowman = makePerson("snowman", ["abominable snowman", "yeti",
+  "abominable", "monster", "bigfoot", "fur"], strings.snowmanDesc, mountainTop)
+snowman.introDesc = strings.snowmanIntro
+snowman.descInRoom = function
+	if not self.seen then return super.descInRoom
+	return strings.snowmanInRoom
+end function
+snowman.canGet = function
+	printWrap "He's eight feet tall and mostly muscle.  He'd get you first."
+	return false
+end function
+snowman.talkMsgs = [
+  "The snowman sighs, a long, frosty sigh that rattles the icicles.",
+  """Go away,"" the snowman sniffs.  ""Can't you see I'm abominable?""",
+  "The snowman stares at the next peak over, and sighs.",
+  """Nobody loves a snowman,"" the snowman says.  ""Not after the first thaw."""]
+snowman.dontKnow = function(topic)
+	printWrap "The snowman just sighs, a long, frosty sigh, and doesn't answer."
+end function
+snowman.addSpeech ["heart", "ice", "frozen", "chest", "heart of ice"], strings.snowmanHeart
+snowman.addSpeech ["yvette", "love", "she", "her", "girlfriend", "snowwoman",
+  "lady", "woman", "polar bear", "next peak", "peak"], strings.snowmanYvette
+snowman.addSpeech ["charm", "charming", "luck", "good luck"],
+  """Charm?""  The snowman laughs hollowly.  ""I haven't got an ounce of it.  If I had, she'd never have left."""
+snowman.addSpeech ["abominable", "yeti", "name", "snowman"],
+  """Abominable is a strong word,"" says the snowman.  ""But it's what they all call me.  She did too, in the end."""
+snowman.addSpeech ["ship", "sky", "orbit", "view"],
+  """It goes round and round,"" says the snowman, ""like my thoughts of her."""
+snowman.addSpeech ["slide", "ice slide", "down"],
+  """It goes down to the hills,"" says the snowman.  ""Everything goes downhill, in the end."""
+snowman.addSpeech ["baroness", "waiting"],
+  """Waiting?""  The snowman nods slowly.  ""I know all about waiting."""
+snowman.contain = function(obj)
+	if obj == charm then
+		charm.moveTo null
+		heartOfIce.moveTo Player
+		heartOfIce.salient = true
+		self.moveTo null
+		printWrap strings.snowmanGetsCharm
+		scoring.awardOnce "heart", 15, "winning the Heart of Ice"
+	else if obj == ember or obj == box and ember.location == box then
+		printWrap "The snowman scrambles back through the snow.  ""Are you trying to kill me?"""
+	else
+		printWrap "The snowman looks at the " + obj.name + " and sighs.  ""That's nice,"" he says, and hands it back.  ""But it won't make her love me."""
+	end if
+end function
+
+heartOfIce = makeThing("Heart of Ice", ["heart", "ice", "frozen heart",
+  "heart of ice"], strings.heartDesc, mountainTop)
+heartOfIce.a = "the"
+heartOfIce.salient = false   // (in the snowman's chest)
+heartOfIce.inChest = function
+	return self.location == mountainTop and snowman.location == mountainTop
+end function
+heartOfIce.desc = function
+	if self.inChest then return "Through a gap in the snowman's fur, you can see his heart: a lump of solid ice, which clinks when he sighs."
+	return strings.heartDesc
+end function
+heartOfIce.canGet = function
+	if self.inChest then
+		printWrap strings.heartInChest
+		return false
+	end if
+	return super.canGet
+end function
+
+//----------------------------------------------------------------------
 // The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but
 // can't resist a gadget: give them the Veg-O-Matic and they play with
 // it for two turns (the turn you give it and the next), then pocket it
@@ -2205,6 +2451,7 @@ note.describe = function
 	super.describe
 end function
 note.descInRoom = "A note lies in the middle of the floor, weighted down with a bottle."
+note.burns = true   // (see the ember)
 
 // The skin fits only once your flesh is back; then it's yours for good.
 skin.wearable = true
@@ -2282,8 +2529,8 @@ end function
 // until that ingredient exists in the game)]
 goals.ingredients = [
   ["1 pt. Healing Elixir", elixir],
-  ["1 Heart of Ice", null],
-  ["1 Flame 560 deg.", null],
+  ["1 Heart of Ice", heartOfIce],
+  ["1 Flame 560 deg.", ember],
   ["1 lb. Bedrock", bedRock],
   ["1 qt. West Wind", null],
   ["1 flask Desire", null],
@@ -2323,6 +2570,9 @@ end function
 // Have you missed a chance you can't get back?  (The guards keep the
 // only Veg-O-Matic; or you can no longer afford what you still need.)
 goals.stuck = function
+	for thing in [umbrella, charm, brain, skin, vegOMatic]
+		if thing.burnt then return true   // (by the ember)
+	end for
 	if gnolan.doneWorking then return false
 	if gnolan.treatment == 0 and vegOMatic.location == captain and
 	  not captain.busy and Player.location != gnomeShaft then return true

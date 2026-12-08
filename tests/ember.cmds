@@ -1,0 +1,120 @@
+# game: game.ms
+# The umbrella flight, the volcano and the ember; the snowman and the
+# Heart of Ice.  CHEAT for the charm money.  The ship's suit and box,
+# beaming to the Mountain Top, the snowman's sighs and the charm; the
+# slide down, and back to town; the flight without the suit (fatal) and
+# with it; the ember (too hot without the suit, burns your things
+# with it), the box, and out through the magma to the fissure.
+
+# the disguise, and the umbrella
+search trash
+get broach
+w
+w
+wear robe
+get key
+get toothbrush
+e
+e
+unlock door
+n
+wear gauntlets
+get sandwich
+s
+w
+n
+n
+n
+e
+buy umbrella
+w
+n
+w
+cheat
+cheat 3
+buy charm
+e
+s
+s
+sw
+s
+s
+se
+e
+se
+pray
+e
+e
+say "E = mc^2"
+get ornament
+w
+open communicator
+say beam me up
+w
+w
+get suit
+get box
+wear suit
+e
+e
+say beam me to the mountain
+x snowman
+talk to snowman
+x heart
+ask snowman about heart
+ask snowman about yvette
+ask snowman about charm
+get heart
+get snowman
+give box to snowman
+give charm to snowman
+look
+i
+x heart
+goals
+d
+sw
+w
+n
+n
+w
+w
+w
+# the flight
+x umbrella
+open umbrella
+save flight
+remove suit
+w
+restore
+w
+look
+x umbrella
+x ember
+remove suit
+restore
+w
+put umbrella in box
+get ember
+i
+z
+z
+z
+put ember in robe
+put ember in box
+drop ember
+get umbrella
+get ember
+put ember in box
+put umbrella in box
+i
+z
+look in box
+d
+w
+w
+look
+x fissure
+d
+goals
+score
