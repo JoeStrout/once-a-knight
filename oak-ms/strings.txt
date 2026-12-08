@@ -794,7 +794,8 @@ vegOMaticDesc: It's a gleaming contraption of blades, cranks, springs and
 little plastic hoppers.  A decal on the side promises, "It slices!  It
 dices!  It juliennes!  It does things to carrots you wouldn't believe!"
 
-umbrellaDesc: It looks like every other umbrella you've ever seen.
+umbrellaDesc: It looks like every other umbrella you've ever seen, right
+down to the crook of its handle.
 
 umbrellaOpened: As you open the umbrella, the storm clouds which were
 building on the horizon suddenly vanish.
@@ -1166,6 +1167,7 @@ The umbrella, singed and a little battered, folds itself shut.
 
 umbrellaBattered: It's an umbrella, a little battered and singed around
 the edges from its trip to the volcano, but still in working order.
+Its handle still has a good crook to it.
 
 flightTooHeavy: The gale catches your umbrella and tugs hard, but with
 the ROCK in your arms, you stay firmly on the ground.
@@ -1246,3 +1248,50 @@ something.
 heartDesc: The Heart of Ice is a lump of clear blue ice the size of your
 fist, so cold that it smokes.  It will never melt; ask anyone who's been
 dumped.
+
+#----------------------------------------------------------------------
+# The West Wind (all new): the bottle at the Edge of World (17), hooked
+# with the umbrella, emptied, and filled in the gale (21)
+#----------------------------------------------------------------------
+
+bottleWedged: Just below the edge, a corked bottle is wedged in the
+glowing grid, as if it had washed up there.
+
+bottleOutOfReach: You lie flat at the edge of the world and stretch
+down as far as you can.  Your fingers brush the cork, but that's as far
+as they'll go.  What you need is a longer arm, preferably with a hook
+on the end.
+
+bottleHooked: You lie flat at the edge of the world, reach down with
+the umbrella, and hook its crook handle around the neck of the bottle.
+A careful tug, and the bottle pops free of the grid.  You reel it in.
+
+bottleDesc: A quart bottle of thick green glass, the kind that washes
+up on beaches with messages in it.
+
+bottleMessageStuck: The gale howls across the neck of the bottle like a
+foghorn, but can't get in: the rolled-up message is stuck in the neck.
+
+bottleFills: The gale rushes into the bottle with a whoop, and the
+bottle bucks and tugs in your hand like a dog on a leash.
+
+bottleBreeze: A mild breeze wanders into the bottle.  It's about a pint
+of breeze, and not nearly westerly enough.
+
+bottleCalm: There's no wind to catch.  The air is strangely, eerily
+still.
+
+bottleWindOut: WHOOSH!  The West Wind roars out of the bottle and away
+across the countryside, rattling every shutter in town.
+
+bottleWindEscapes: With a rude noise, the West Wind escapes from the
+open bottle and heads for home.
+
+westWindDesc: You can't see it, of course, but you can hear it: a thin
+westerly whistle inside the glass.  The bottle tugs gently westward.
+
+messageDesc: A scrap of paper, rolled up tight.  In a tidy but hurried
+hand, it says: "Note to self.  TODO: finish this bit."
+
+edgeLookDown: You peer over the edge into the endless blackness below
+the glowing grid, and decide that you'd rather not.

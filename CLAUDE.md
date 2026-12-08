@@ -284,6 +284,11 @@ Top, give the charm to the snowman for the Heart of Ice (15), which
 never melts.  `CHEAT [N]` gives N gold pieces (default 20) for
 testing, until the McSlop mini-game exists; `cheatsEnabled = false`
 in `game.ms` turns it off.
+The West Wind (`tests/wind.cmds`): hook the bottle out of the grid at
+the Edge of World with the umbrella; uncork it and take out the
+message stuck in its neck; uncorked in the gale (21) it fills, and
+corked it keeps the West Wind (12), a thing inside the bottle; left
+open elsewhere, the wind escapes.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

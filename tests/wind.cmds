@@ -1,0 +1,101 @@
+# game: game.ms
+# The West Wind: the bottle wedged below the Edge of World, out of
+# reach until you hook it with the umbrella's crook handle; the message
+# stuck in its neck; a mild breeze isn't enough; uncorked in the gale
+# (21) it fills, and corked it keeps the West Wind; left open away from
+# the gale the wind escapes, and uncorking a full bottle lets it out.
+
+# the disguise, to get into town
+search trash
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+n
+n
+n
+n
+n
+look
+x bottle
+get bottle
+get all
+hook bottle
+get bottle with key
+d
+s
+s
+s
+e
+buy umbrella
+x umbrella
+w
+n
+n
+n
+open umbrella
+save edge
+use umbrella on bottle
+restore
+get bottle with umbrella
+look
+i
+x bottle
+read message
+get message
+pull cork
+look in bottle
+read message
+get message
+read message
+fill bottle
+put message in bottle
+put key in bottle
+cork bottle
+s
+s
+s
+w
+w
+uncork bottle
+get message
+cork bottle
+put message in bottle
+uncork bottle
+put message in bottle
+cork bottle
+w
+w
+uncork bottle
+put message in bottle
+get message
+x bottle
+e
+look in bottle
+w
+x wind
+x bottle
+cork bottle
+goals
+e
+e
+e
+look in bottle
+x west wind
+get west wind
+uncork bottle
+cork bottle
+w
+w
+w
+uncork bottle
+cork bottle
+score

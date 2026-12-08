@@ -15,6 +15,7 @@ textAdventure.useGlobals
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
 addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
   "rub", "wipe", "cheat"]
+addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
 
 // CHEAT [N] gives you N gold pieces (default 20), for testing.  Set
 // this to false to turn it off.
@@ -2208,6 +2209,235 @@ heartOfIce.canGet = function
 end function
 
 //----------------------------------------------------------------------
+// The West Wind.  At the Edge of World (17), a corked bottle is wedged
+// in the grid below the edge, just out of reach: hook it with the
+// umbrella's crook handle (GET BOTTLE WITH UMBRELLA, HOOK BOTTLE, USE
+// UMBRELLA ON BOTTLE).  Uncork it and take out the message stuck in
+// its neck.  Uncork the empty bottle in the gale (21) and it fills;
+// cork it to keep the West Wind (12 points).  Left open anywhere else,
+// the wind escapes.
+//----------------------------------------------------------------------
+
+bottle = makeThing("bottle", ["quart bottle", "green bottle", "glass bottle",
+  "corked bottle", "cork", "neck"], strings.bottleDesc, edgeOfWorld, Container)
+bottle.wedged = true
+bottle.fixed = true    // ("get all" skips it while it's wedged)
+bottle.corked = true
+bottle.size = 2
+bottle.descInRoom = function
+	if self.wedged then return strings.bottleWedged
+	return super.descInRoom
+end function
+bottle.desc = function
+	s = strings.bottleDesc
+	if self.corked then s += "  The cork is in tight." else s += "  It's uncorked."
+	return s
+end function
+
+bottle.canGet = function
+	if self.wedged then
+		printWrap strings.bottleOutOfReach
+		return false
+	end if
+	return super.canGet
+end function
+
+// Hook the bottle out of the grid with tool.
+bottle.hookWith = function(tool)
+	if not self.wedged then
+		printWrap "The bottle's not stuck anywhere now."
+	else if tool == null then
+		printWrap "You've nothing with a hook on it."
+	else if tool != umbrella then
+		printWrap "The " + tool.name + " doesn't reach, and has no hook on the end."
+	else
+		if umbrella.isOpen then
+			printWrap "(closing the umbrella first)"
+			umbrella.isOpen = false
+		end if
+		printWrap strings.bottleHooked
+		self.wedged = false
+		self.fixed = false
+		self.moveTo Player
+	end if
+end function
+bottle.useWith = function(tool)
+	if tool != umbrella or not self.wedged then return false
+	self.hookWith tool
+	return true
+end function
+
+// The room the bottle is in (through whatever holds it)
+bottle.room = function
+	loc = self.location
+	while loc != null and not (loc isa Room)
+		loc = loc.location
+	end while
+	return loc
+end function
+
+bottle.uncork = function
+	if self.wedged then return self.canGet
+	if not self.corked then
+		printWrap "It's already uncorked."
+		return
+	end if
+	self.corked = false
+	printWrap "You pull out the cork with a satisfying pop."
+	if westWind.location == self then
+		if self.room == grasslandsNearPalace and gale.calm < 2 then
+			printWrap "The wind in the bottle whistles a greeting to the gale."
+			return
+		end if
+		westWind.moveTo null
+		printWrap strings.bottleWindOut
+		return
+	end if
+	if self.room == grasslandsNearPalace then
+		if gale.calm >= 2 then
+			printWrap strings.bottleCalm
+		else if message.location == self then
+			printWrap strings.bottleMessageStuck
+		else
+			westWind.moveTo self
+			printWrap strings.bottleFills
+		end if
+	else if [grasslandsBreeze, grasslandsWind].indexOf(self.room) != null and message.location != self then
+		printWrap strings.bottleBreeze
+	end if
+end function
+
+bottle.cork = function
+	if self.wedged then return self.canGet
+	if self.corked then
+		printWrap "It's already corked."
+		return
+	end if
+	self.corked = true
+	if westWind.location == self then
+		printWrap "You jam the cork in tight, with the wind inside.  The bottle hums faintly, and tugs westward."
+		scoring.awardOnce "westWind", 12, "bottling the West Wind"
+	else
+		printWrap "You push the cork back in."
+	end if
+end function
+
+bottle.handleCommand = function(cmd, pass)
+	objs = matchPrep(["get", "take", "pick up", "hook", "reach", "fish",
+	  "fish for", "grab"], "with", cmd)
+	if objs and self.isCalled(objs[0]) and self.wedged then
+		tool = Player.findObj(objs[1], true)
+		if tool and not Player.has(tool) then tool = null
+		if not tool then
+			printWrap "You don't have any " + objs[1] + "."
+		else
+			self.hookWith tool
+		end if
+		state.it = self.name
+		return true
+	end if
+	if self.matches(["hook", "fish", "fish for"], cmd) then
+		tool = null
+		if Player.has(umbrella) then tool = umbrella
+		self.hookWith tool
+		return true
+	end if
+	if self.matches(["uncork", "open", "unstopper"], cmd) or cmd == "pull cork" or
+	  cmd == "remove cork" or cmd == "pull out cork" then
+		self.uncork
+		return true
+	end if
+	if self.matches("fill", cmd) or matchPrep("fill", "with", cmd) and self.isCalled(matchPrep("fill", "with", cmd)[0]) then
+		if self.wedged then return self.canGet or true
+		if self.corked then
+			printWrap "You'd have to uncork it first."
+		else if westWind.location == self then
+			printWrap "It's already full of wind."
+		else if self.room == grasslandsNearPalace and gale.calm >= 2 then
+			printWrap strings.bottleCalm
+		else if self.room == grasslandsNearPalace then
+			printWrap strings.bottleMessageStuck
+		else
+			printWrap "With what?  There's nothing here worth bottling."
+		end if
+		return true
+	end if
+	if self.matches(["cork", "close", "shut", "stopper", "recork"], cmd) or
+	  cmd == "put cork in bottle" or cmd == "replace cork" then
+		self.cork
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+bottle.contain = function(obj)
+	if obj == message and not self.corked and westWind.location != self then
+		obj.moveTo self
+		printWrap "You poke the message back into the neck of the bottle."
+	else if obj == message and self.corked then
+		printWrap "The bottle's corked."
+	else
+		printWrap "That won't go through the neck of the bottle."
+	end if
+end function
+
+// Left open in the gale, an empty bottle fills; left open away from
+// it, the wind goes home.
+bottle.tick = function
+	if self.corked or self.wedged then return
+	room = self.room
+	inGale = (room == grasslandsNearPalace and gale.calm < 2)
+	if westWind.location == self then
+		if inGale then return
+		westWind.moveTo null
+		if room == Player.location then printWrap strings.bottleWindEscapes
+	else if inGale and message.location != self then
+		westWind.moveTo self
+		if room == Player.location then printWrap strings.bottleFills
+	end if
+end function
+addDaemon bottle
+
+message = makeThing("message", ["scroll", "letter", "rolled paper",
+  "rolled-up message", "scrap"], strings.messageDesc, bottle)
+message.handleCommand = function(cmd, pass)
+	if self.matches("read", cmd) then
+		if self.location == bottle then
+			printWrap "It's rolled up inside the bottle.  You'll have to get it out first."
+		else
+			self.describe
+		end if
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+message.canGet = function
+	if self.location != bottle then return super.canGet
+	if bottle.wedged then return bottle.canGet
+	if bottle.corked then
+		printWrap "You'd have to uncork the bottle first."
+		return false
+	end if
+	self.moveTo Player
+	printWrap "You fish the message out of the neck of the bottle."
+	return false
+end function
+
+westWind = makeThing("West Wind", ["west wind", "westerly", "wind in bottle"],
+  strings.westWindDesc, null)
+westWind.a = "the"
+westWind.size = 0
+westWind.canGet = function
+	printWrap "It's in the bottle.  That's rather the point."
+	return false
+end function
+
+edgeDrop = Exit.oneWay(edgeOfWorld, "d", null)
+edgeDrop.altNames = ["edge", "blackness", "grid"]
+edgeDrop.obvious = false
+edgeDrop.failureMsg = strings.edgeLookDown
+
+//----------------------------------------------------------------------
 // The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but
 // can't resist a gadget: give them the Veg-O-Matic and they play with
 // it for two turns (the turn you give it and the next), then pocket it
@@ -2532,7 +2762,7 @@ goals.ingredients = [
   ["1 Heart of Ice", heartOfIce],
   ["1 Flame 560 deg.", ember],
   ["1 lb. Bedrock", bedRock],
-  ["1 qt. West Wind", null],
+  ["1 qt. West Wind", westWind],
   ["1 flask Desire", null],
   ["3 drops Poison Saliva", saliva],
   ["Navel Lint from a Green Dragon", null]]

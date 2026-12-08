@@ -22,7 +22,7 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 ## Story and progression
 
-The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the saliva and the bed rock so far.
+The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind and the saliva so far.
 
 ```mermaid
 flowchart TD
@@ -247,7 +247,7 @@ Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance,
 
 ## Walkthrough
 
-The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (166 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
+The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (178 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
 ### Act 1: the skeleton
 
@@ -323,7 +323,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 3: the ingredients
 
-The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the saliva and the bed rock so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
+The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind and the saliva so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
@@ -341,7 +341,6 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 - Clues: the chief speaks in equations, the warriors chant "Y = mx + b", and the tree asks "E = ?". Taking the ornament too early is fatal, which teaches the order. The voice from Scotland suggests Scotty. Grasslands Near Palace warns of being "blown over like a beach umbrella". The ember is "HOT"; the box is an inch-thick metal box.
 - Decided: no further clue that the ember is the flame. The store's is guaranteed only past 200 degrees, the note allows "some substitution", and `goals` checks the line off once you hold the ember. Buying the store flame costs money you can't spare.
-- Missing: a better clue for the umbrella flight, a long leap from the "beach umbrella" line (see Missing clues).
 - Decided: the umbrella survives the flight (battered but usable), since it's needed again for the bottle at the Edge of World.
 - Remake: steps 1 and 2 are done (`tests/tribe.cmds`), and steps 3 to 5 (`tests/ember.cmds`):
   - The flight: walking into the gale (from 20, or out of the wizard's shack) with the open umbrella, or opening it in the gale, unless Nilrem's chant has calmed it. Without the suit you die on landing. With one of Ugo's rocks you stay on the ground. Hans stays where he was. The umbrella lands closed, "a little battered and singed".
@@ -385,6 +384,14 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - Uncorked in the milder grasslands (19, 20), it gets only "a pint of mild breeze, not nearly westerly enough." Uncorking a full bottle lets the wind out.
 - Clues: the bottle in the room text, the crook handle, and the umbrella's otherwise single use.
 - Deliberately not in the wizard's shack, and not labeled: that made it too easy.
+- Remake: done (`tests/wind.cmds`), 12 points for corking the full bottle.
+  - The bottle shows in the Edge of World's room text while it's wedged, and `GET ALL` skips it. Reaching for it: "Your fingers brush the cork... What you need is a longer arm, preferably with a hook on the end." The umbrella's description now mentions the crook of its handle.
+  - Hooking it: `GET BOTTLE WITH UMBRELLA` (also HOOK, FISH, REACH or GRAB ... WITH), `HOOK BOTTLE` while you carry the umbrella, or `USE UMBRELLA ON BOTTLE`. An open umbrella is closed first. Anything else "doesn't reach".
+  - `UNCORK BOTTLE` (or OPEN, or PULL CORK); `CORK BOTTLE` (or CLOSE). The message is stuck in the neck: you can't read it or take it out until the bottle is uncorked, and it can go back in. Nothing else fits through the neck.
+  - In the gale, an uncorked empty bottle fills (as you uncork it, or on the turn you take the message out); the message in the neck keeps the wind out, and a gale calmed by Nilrem's chant gives nothing. The milder grasslands (19, 20) give only a pint of breeze.
+  - Left uncorked away from the gale, the wind escapes "with a rude noise". Uncorking a full bottle anywhere else lets it out (WHOOSH); you can go back and refill it.
+  - The West Wind is a thing in the bottle (you can examine it), and checks off "1 qt. West Wind" in `goals`.
+  - `DOWN` at the Edge of World: "you'd rather not".
 
 **Heart of Ice (new).** Buy the charm while the store is Charmz-R-Us (10; the McSlop mini-game covers the shortfall). On the ship, the corridor's viewport shows a snowy peak far below. In the transporter room, `SAY "BEAM ME TO THE MOUNTAIN"` (Scotty: "Aye, sir"). On the Mountain Top (50), a lovelorn Abominable Snowman sits whose heart has frozen over, which echoes the Baroness's long wait. `GIVE CHARM TO SNOWMAN`: newly charming, he sets off to find a lady snowman and leaves you his Heart of Ice ("I won't be needing it"). Ride the ice slide down to the hills (41).
 
@@ -471,15 +478,14 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 235 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 220 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 134 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, and 15 for the Heart of Ice): West Wind 12, Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 122 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, and 12 for the West Wind): Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
-- [ ] **1 qt. West Wind** (ingredient 5): the bottle at the Edge of World, the umbrella hook, the gale.
 - [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
 - [ ] **Navel Lint from a Green Dragon** (ingredient 8): the persontrap (the 10-try lasso), the vine bridge (33 S to 35), the sandwich, the dragon.
 - [ ] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key.
@@ -506,7 +512,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
 - [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins).
 - [x] **The ember as the flame.** Decided: no further clue needed. The note allows "some substitution", the ember is "HOT", and `goals` checks off the flame once you hold it.
-- [ ] **The umbrella flight.** Only the "beach umbrella" line in room 21 hints at it.
+- [x] **The umbrella flight.** Decided: the "beach umbrella" line in room 21 is hint enough.
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
 - [ ] **The hotel couple.** No warning before they arrive. (The flask is now Cliff's.)
 - [ ] **The resurrection.** Once you have all eight ingredients, something must say where to take them (the note could say "bring them here").
