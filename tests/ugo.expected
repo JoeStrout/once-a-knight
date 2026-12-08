@@ -1,0 +1,480 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+get toothbrush
+You get a toothbrush.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.
+[Your score just went up by 15 points.]
+
+>
+e
+Foothills
+As you look out over the terrain, you see that it goes up and down and up and
+down and up and down, and you promptly fall over with dizziness.  Flatter
+ground can be found to the west, and paths between the hills also lead
+northeast and east.
+
+>
+ne
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+
+>
+n
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+ne
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town.
+
+>
+n
+Cave
+Except for the crude paintings on the walls of stick figures engaged in
+exciting pursuit of wild beasts and other stick figures, the rough stone
+fireplace by the door, the beer can pyramid in the back, and the furniture (all
+of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
+door is to the south, where you can see some (can you guess?) hills.
+A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
+has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
+and you wish he hadn't.  His teeth are green and furry, like cheese left too
+long in the back of the larder.
+
+>
+get all
+There's nothing like that here.
+
+>
+x furniture
+The furniture is rocks, arranged with care: a long, flat one for a bed, a round
+one with a head-shaped dent for a pillow, and a squat, square one for a chair.
+Each is worn smooth by years of caveman.
+
+>
+x bed rock
+A long, flat slab of stone, worn smooth by years of caveman slumber.  It weighs
+a good deal more than a pound, but the note didn't say you couldn't bring
+extra.
+
+>
+get bed rock
+Ugo grabs your arm.  "Ugo rock!" he growls.
+
+>
+get rock
+Ugo grabs your arm.  "Ugo rock!" he growls.
+
+>
+talk to ugo
+"Ugo buga," says Ugo, thumping his chest.
+
+>
+ask ugo about rocks
+"Ugo rock!" says Ugo, and pats each in turn.  "Bed rock.  Pillow rock.  Chair
+rock.  Ugo rock!"
+
+>
+ask ugo about the wizard
+"Ugo buga," says Ugo, with a shrug.
+
+>
+ask ugo about his teeth
+Ugo points at his teeth and makes a face.  He picks up a twig, scrubs at them
+with it, then flings it into the fire in disgust.  "Ugo buga," he says sadly.
+
+>
+say ugo buga
+You say, "ugo buga"
+"Ugo buga!" says Ugo, delighted.  At last, someone who speaks his language.
+
+>
+give key to ugo
+"Ugo buga," says Ugo, and shakes his head.
+
+>
+give toothbrush to ugo
+Ugo turns the toothbrush over in his hands, sniffs it, and then lights up.  He
+scrubs furiously at his teeth, spits into the fire (which flares green), and
+grins at you with teeth that are very nearly white.  "Ugo happy!  You take
+gift!" he says, and sweeps an arm at his furniture.  "Pillow rock, bed rock,
+chair rock?"
+
+>
+x ugo
+Ugo is a caveman of the old school, built like a boulder and dressed in a
+bearskin.  He keeps flashing you a grin, now that his teeth are something to
+grin about.
+
+>
+look
+Cave
+Except for the crude paintings on the walls of stick figures engaged in
+exciting pursuit of wild beasts and other stick figures, the rough stone
+fireplace by the door, the beer can pyramid in the back, and the furniture (all
+of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
+door is to the south, where you can see some (can you guess?) hills.
+Ugo is here, admiring his teeth in the back of a beer can.
+
+>
+say "pillow rock"
+You say, "pillow rock"
+Ugo squats, heaves up the pillow rock, and dumps it in your arms.  Your bones
+creak alarmingly.
+"Ugo sleep on arm," he says with a shrug.  "Ugo tough."
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - a pillow rock
+
+>
+get chair rock
+Your arms are full with the pillow rock already.
+
+>
+s
+You lug the pillow rock south.
+Base of a Cliff
+
+>
+n
+You lug the pillow rock north.
+Cave
+Ugo is here, admiring his teeth in the back of a beer can.
+
+>
+give pillow rock to ugo
+Ugo takes the pillow rock, sets it back in its place, and pats it fondly.  "You
+pick again?" he asks.  "Pillow rock, bed rock, chair rock?"
+
+>
+ask ugo for the bed rock
+Ugo squats, heaves up the bed rock, and dumps it in your arms.  Your bones
+creak alarmingly.
+"Ugo sleep on floor," he says with a shrug.  "Ugo tough."
+[Your score just went up by 10 points.]
+
+>
+score
+You have 25 points, out of 400 possible.  Most recently, you got 10 points for
+getting the bed rock.
+
+>
+get pillow rock
+Your arms are full with the bed rock already.
+
+>
+ask ugo about rocks
+"Ugo rock!" says Ugo, and pats each in turn.  "Bed rock.  Pillow rock.  Chair
+rock.  Ugo rock!"
+
+>
+save rock
+Game saved as "rock".
+
+>
+s
+You lug the bed rock south.
+Base of a Cliff
+
+>
+w
+You lug the bed rock west.
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+
+>
+w
+Up the fire escape with the bed rock?  It would come down like a house of
+cards, and so would you.
+
+>
+drop rock
+You drop a bed rock.
+
+>
+look
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+You see a bed rock here.
+
+>
+w
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+
+>
+e
+Hills
+You see a bed rock here.
+
+>
+get rock
+You get a bed rock.
+
+>
+e
+You lug the bed rock east.
+Base of a Cliff
+
+>
+sw
+You lug the bed rock southwest.
+Hills
+
+>
+s
+You lug the bed rock south.
+Hills
+
+>
+sw
+You lug the bed rock southwest.
+Foothills
+
+>
+e
+You lug the bed rock east.
+Hills
+Standing among the hills at the base of a tall mountain range effectively
+blocks your view of the sun which, for some unknown reason, has slouched about
+in the eastern sky all day.  (Perhaps it has a hangover.)  Anyway, you can go
+back to the west or climb up a trail to a largish cave.
+
+>
+u
+Lug the bed rock up that steep mountain path?  Not with these bones, you won't.
+
+>
+w
+You lug the bed rock west.
+Foothills
+
+>
+w
+You lug the bed rock west.
+Castle Gate
+The guard is here.
+
+>
+n
+You lug the bed rock north.
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+
+>
+n
+You lug the bed rock north.
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+w
+You lug the bed rock west.
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+
+>
+w
+You lug the bed rock west.
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+You lug the bed rock west.
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+You lug the bed rock west.
+Grasslands Near Palace
+A gale force wind whips at your body so hard you have to lean towards the
+palace to keep from being blown over like a beach umbrella.  The wind in your
+eyes makes the palace look almost transparent.
+
+>
+w
+The gale howls and tugs at you, but for once, the wind can't budge you.
+You lug the bed rock west.
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+A white-bearded old man is batting at a gruesome little demon clinging to his
+blue robes.  The creature seems to be trying to eat the tip of his beard; you
+can understand how that could be distracting.  The wizard has an absent air
+about him, giving the impression that if you said "Hello" his reply would be,
+"Yes, isn't it?"
+[Your score just went up by 8 points.]
+
+>
+e
+You lug the bed rock east.
+Grasslands Near Palace
+
+>
+flee
+You flee west!
+The gale howls and tugs at you, but for once, the wind can't budge you.
+You lug the bed rock west.
+Wizard's Shack
+The wizard is here.
+
+>
+restore rock
+Restored "rock".
+
+Cave
+Except for the crude paintings on the walls of stick figures engaged in
+exciting pursuit of wild beasts and other stick figures, the rough stone
+fireplace by the door, the beer can pyramid in the back, and the furniture (all
+of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
+door is to the south, where you can see some (can you guess?) hills.
+Ugo is here, admiring his teeth in the back of a beer can.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - a bed rock
+
+>
+quit
+Quitting game.

@@ -905,7 +905,9 @@ Exit.invoke = function
 		if not self.open then return
 	end if
 	if self.open and self.dest != null then
+		if not Player.canPass(self) then return
 		printIfNonEmpty self.successMsg
+		printIfNonEmpty Player.travelMsg(self)
 		state.lastExit = self
 		Player.moveTo self.dest
 		look
@@ -1556,6 +1558,18 @@ Player.blindRefusal = function(cmd)
 end function
 
 // "flee": out a random obvious exit (one not locked), even blind.
+// Whether the player may go through exit (a game overrides this: say
+// why not, and return false).  The exit is open and leads somewhere.
+Player.canPass = function(exit)
+	return true
+end function
+
+// Text to print as the player goes through exit (or null): a game
+// overrides this ("You lug the rock north.").
+Player.travelMsg = function(exit)
+	return null
+end function
+
 Player.flee = function
 	choices = []
 	for ex in self.location.obviousExits

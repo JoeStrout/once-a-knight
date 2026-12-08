@@ -360,9 +360,54 @@ slide that will return you to the lower hills with ease.
 # 54
 caveDesc: Except for the crude paintings on the walls of stick figures
 engaged in exciting pursuit of wild beasts and other stick figures, the
-rough stone fireplace by the door, and the beer can pyramid in the back,
-this looks like a wholly unremarkable cave.  The aforementioned door is
+rough stone fireplace by the door, the beer can pyramid in the back, and
+the furniture (all of it rocks), this looks like a wholly unremarkable
+cave.  The aforementioned door is
 to the south, where you can see some (can you guess?) hills.
+
+caveRocksDesc: The furniture is rocks, arranged with care: a long, flat
+one for a bed, a round one with a head-shaped dent for a pillow, and a
+squat, square one for a chair.  Each is worn smooth by years of caveman.
+
+ugoIntro: A caveman squats by the fireplace: low brow, big shoulders,
+and a bearskin that has seen better bears.  He thumps his chest.  "Ugo,"
+he says.  Then he grins, and you wish he hadn't.  His teeth are green
+and furry, like cheese left too long in the back of the larder.
+
+ugoDesc: Ugo is a caveman of the old school, built like a boulder and
+dressed in a bearskin.  Every so often he runs his tongue over his
+furry green teeth and makes a face.
+
+ugoDescBrushed: Ugo is a caveman of the old school, built like a boulder
+and dressed in a bearskin.  He keeps flashing you a grin, now that his
+teeth are something to grin about.
+
+ugoTeeth: Ugo points at his teeth and makes a face.  He picks up a twig,
+scrubs at them with it, then flings it into the fire in disgust.  "Ugo
+buga," he says sadly.
+
+ugoGetsToothbrush: Ugo turns the toothbrush over in his hands, sniffs
+it, and then lights up.  He scrubs furiously at his teeth, spits into
+the fire (which flares green), and grins at you with teeth that are very
+nearly white.  "Ugo happy!  You take gift!" he says, and sweeps an arm
+at his furniture.  "Pillow rock, bed rock, chair rock?"
+
+ugoGivesRock: Ugo squats, heaves up the ROCK, and dumps it in your arms.
+Your bones creak alarmingly.
+
+ugoTakesBack: Ugo takes the ROCK, sets it back in its place, and pats it
+fondly.  "You pick again?" he asks.  "Pillow rock, bed rock, chair
+rock?"
+
+bedRockDesc: A long, flat slab of stone, worn smooth by years of caveman
+slumber.  It weighs a good deal more than a pound, but the note didn't
+say you couldn't bring extra.
+
+pillowRockDesc: A round stone the size of a melon, with a dent in the
+top the exact shape of the back of Ugo's head.  Soft it is not.
+
+chairRockDesc: A squat, square block of stone, just the height for
+sitting on, if you're a caveman.
 
 #----------------------------------------------------------------------
 # Spaceship

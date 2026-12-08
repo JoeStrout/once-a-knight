@@ -1,0 +1,84 @@
+# game: game.ms
+# Ugo the caveman and the bed rock: his rock furniture, which he won't
+# let you take; his teeth (the clue); other gifts refused; the
+# toothbrush, then your pick of rock (SAY, ASK FOR, GET); trading a
+# wrong one back; lugging a rock (the changed movement messages, no
+# second rock, no fire escape, no steep path, drop and pick up
+# anywhere); and the gale, which can't blow you back while you carry it.
+
+# the disguise, and the toothbrush
+w
+w
+wear robe
+get key
+get toothbrush
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+# the hills, to the cave
+e
+ne
+n
+ne
+n
+get all
+x furniture
+x bed rock
+get bed rock
+get rock
+talk to ugo
+ask ugo about rocks
+ask ugo about the wizard
+ask ugo about his teeth
+say ugo buga
+give key to ugo
+give toothbrush to ugo
+x ugo
+look
+# the wrong rock
+say "pillow rock"
+i
+get chair rock
+s
+n
+give pillow rock to ugo
+ask ugo for the bed rock
+score
+get pillow rock
+ask ugo about rocks
+save rock
+# no fire escape, no steep path; drop it anywhere
+s
+w
+w
+drop rock
+look
+w
+e
+get rock
+e
+sw
+s
+sw
+e
+u
+# the gale can't stop you
+w
+w
+n
+n
+w
+w
+w
+w
+w
+e
+flee
+restore rock
+i
+quit

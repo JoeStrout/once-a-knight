@@ -1084,6 +1084,10 @@ palaceWay = Exit.oneWay(grasslandsNearPalace, "w", wizardsShack)
 palaceWay.altNames = ["palace"]
 palaceWay.invoke = function
 	if gale.calm == 3 then return super.invoke
+	if Player.heavyLoad then
+		printWrap "The gale howls and tugs at you, but for once, the wind can't budge you."
+		return super.invoke
+	end if
 	printWrap strings.galeBlowsBack
 	goals.learn "gale"
 	state.lastExit = self   // (Hans tumbles along with you)
@@ -1398,6 +1402,150 @@ addExits mountainTop, {"d":midHills}
 addExits locker, {"e":corridor}
 addExits corridor, {"e":transporterRoom, "w":locker}
 addExits transporterRoom, {"w":corridor}
+
+//----------------------------------------------------------------------
+// Ugo the caveman, in his cave (54).  His furniture is rocks, and he
+// won't let you take one, until you give him the toothbrush.  Then
+// he offers you your pick: pillow rock, bed rock or chair rock (SAY,
+// ASK UGO FOR, or GET it).  The bed rock is the note's "1 lb. Bedrock";
+// give back a wrong one and pick again.  Every rock is heavy: you lug
+// it (see Player.travelMsg), you can't take it uphill (an exit with a
+// steepMsg), and the palace gale can't blow you back.
+//----------------------------------------------------------------------
+
+// The exit from room going dir, or null
+exitOf = function(room, dir)
+	for item in room.contents
+		if item isa Exit and item.name == dir then return item
+	end for
+	return null
+end function
+
+ugo = makePerson("Ugo", ["ugo", "caveman", "cave man", "man"], strings.ugoDesc, cave)
+ugo.a = ""
+ugo.introDesc = strings.ugoIntro
+ugo.gifted = false   // he has the toothbrush
+ugo.owed = false     // you may pick a rock
+ugo.descInRoom = function
+	if not self.seen then return super.descInRoom
+	if self.gifted then return "Ugo is here, admiring his teeth in the back of a beer can."
+	return "Ugo is here, picking at his teeth with a twig."
+end function
+ugo.talk = function(said=null)
+	if self.owed then
+		printWrap """You pick!"" says Ugo.  ""Pillow rock, bed rock, chair rock?"""
+	else
+		printWrap """Ugo buga,"" says Ugo, thumping his chest."
+	end if
+end function
+ugo.dontKnow = function(topic)
+	printWrap """Ugo buga,"" says Ugo, with a shrug."
+end function
+ugo.addSpeech ["teeth", "tooth", "toothbrush", "brush", "mouth", "breath"], function
+	if ugo.gifted then return "Ugo grins hugely, to show off his teeth.  ""Teeth good!"""
+	return strings.ugoTeeth
+end function
+ugo.addSpeech ["ugo buga", "buga"], """Ugo buga!"" says Ugo, delighted.  At last, someone who speaks his language."
+ugo.addSpeech ["cave", "home", "fire", "fireplace", "paintings", "beer", "cans"],
+  """Ugo home,"" says Ugo, proudly.  ""Nice home."""
+ugo.addSpeech ["rock", "rocks", "furniture", "stone", "stones", "gift", "trade"], function
+	if ugo.owed then return """You pick!"" says Ugo.  ""Pillow rock, bed rock, chair rock?"""
+	return """Ugo rock!"" says Ugo, and pats each in turn.  ""Bed rock.  Pillow rock.  Chair rock.  Ugo rock!"""
+end function
+
+// Hand over a rock, if you're owed one.  (Returns nothing; prints.)
+ugo.giveRock = function(rock)
+	if Player.heavyLoad then
+		printWrap "Your arms are full with the " + Player.heavyLoad.name + " already."
+	else if self.owed then
+		self.owed = false
+		rock.yours = true
+		rock.salient = true
+		rock.moveTo Player
+		printWrap strings.ugoGivesRock.replace("ROCK", rock.name)
+		printWrap """Ugo " + rock.ugoDoesWithout + ","" he says with a shrug.  ""Ugo tough."""
+		if refEquals(rock, bedRock) then scoring.awardOnce "bedrock", 10, "getting the bed rock"
+	else if self.gifted then
+		printWrap """One gift, one rock,"" says Ugo firmly."
+	else
+		printWrap "Ugo grabs your arm.  ""Ugo rock!"" he growls."
+	end if
+end function
+
+ugo.contain = function(obj)
+	if refEquals(obj, toothbrush) and not self.gifted then
+		obj.moveTo self
+		self.gifted = true
+		self.owed = true
+		self.desc = strings.ugoDescBrushed
+		printWrap strings.ugoGetsToothbrush
+	else if obj.hasIndex("yours") and obj.yours then
+		obj.yours = false
+		obj.salient = false
+		obj.moveTo cave
+		self.owed = true
+		printWrap strings.ugoTakesBack.replace("ROCK", obj.name)
+	else
+		printWrap """Ugo buga,"" says Ugo, and shakes his head."
+	end if
+end function
+
+makeScenery "furniture", ["rocks", "stones", "stone furniture"], strings.caveRocksDesc,
+  cave, "Which one?  There's a pillow rock, a bed rock and a chair rock."
+
+// A heavy rock of Ugo's
+Thing.heavy = false
+makeRock = function(name, altNames, desc)
+	rock = makeThing(name, altNames, desc, cave)
+	rock.heavy = true
+	rock.size = 1000   // too big to put in anything
+	rock.salient = false
+	rock.yours = false
+	rock.canGet = function
+		if Player.heavyLoad then
+			printWrap "Your arms are full with the " + Player.heavyLoad.name + " already."
+			return false
+		end if
+		if self.yours or self.location != cave then return true
+		ugo.giveRock self
+		return false
+	end function
+	ugo.addSpeech [name, name.split[0]], function
+		ugo.giveRock rock
+	end function
+	return rock
+end function
+bedRock = makeRock("bed rock", ["bedrock", "bed", "rock", "slab", "stone"], strings.bedRockDesc)
+pillowRock = makeRock("pillow rock", ["pillow", "rock", "stone"], strings.pillowRockDesc)
+chairRock = makeRock("chair rock", ["chair", "rock", "stone", "block"], strings.chairRockDesc)
+bedRock.ugoDoesWithout = "sleep on floor"
+pillowRock.ugoDoesWithout = "sleep on arm"
+chairRock.ugoDoesWithout = "sit on floor"
+
+// The heavy thing you're carrying, or null
+Player.heavyLoad = function
+	for item in self.contents
+		if item.heavy then return item
+	end for
+	return null
+end function
+Player.canPass = function(exit)
+	rock = self.heavyLoad
+	if rock == null or not exit.steepMsg then return true
+	printWrap exit.steepMsg.replace("ROCK", rock.name)
+	return false
+end function
+Player.travelMsg = function(exit)
+	rock = self.heavyLoad
+	if rock == null then return null
+	return "You lug the " + rock.name + " " + exit.name + "."
+end function
+
+// Ways you can't lug a rock
+Exit.steepMsg = null
+exitOf(hillsBelowCave, "up").steepMsg = "Lug the ROCK up that steep mountain path?  Not with these bones, you won't."
+exitOf(treeBase, "up").steepMsg = "You can't climb a tree with the ROCK in your arms."
+exitOf(hotelBack, "west").steepMsg = "Up the fire escape with the ROCK?  It would come down like a house of cards, and so would you."
 
 //----------------------------------------------------------------------
 // The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but
@@ -1722,7 +1870,7 @@ goals.ingredients = [
   ["1 pt. Healing Elixir", elixir],
   ["1 Heart of Ice", null],
   ["1 Flame 560 deg.", null],
-  ["1 lb. Bedrock", null],
+  ["1 lb. Bedrock", bedRock],
   ["1 qt. West Wind", null],
   ["1 flask Desire", null],
   ["3 drops Poison Saliva", saliva],

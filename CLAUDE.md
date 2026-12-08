@@ -138,6 +138,10 @@ is wry and jokey, Infocom-style.
   `look` prints only `Player.blindMsg`, and `Player.blindRefusal(cmd)`
   turns away looking and walking (still taking a turn).  `flee` (or
   `run away`) goes out a random obvious, unlocked exit, blind or not.
+- Moving: a game overrides `Player.canPass(exit)` (say why not and
+  return false) and `Player.travelMsg(exit)` (text printed as you go,
+  or null); `Exit.invoke` calls both.  The game uses them for the
+  heavy rocks (`Exit.steepMsg`, `Player.heavyLoad`).
 - `plural = true` on a thing with a plural name ("shot glasses") makes
   container messages say "contain" and "are"; `obj.verbS("contain")`.
 - `Money` is a countable pile (the game names it "gold piece"); it also
@@ -258,6 +262,11 @@ WEAR GLASSES) for the Poison Saliva (14), and blinds, then bites, if
 you come without them or linger (FLEE saves you); covering your eyes
 with the robe or gauntlets leaves you blind (`Player.eyeCover`); the hissing and the blinded monkey on
 the narrow path (27) warn you.  The map test wears the glasses there.
+Ugo and the bed rock (`tests/ugo.cmds`): he trades a rock for the
+toothbrush (SAY, ASK FOR or GET it; give back a wrong one to pick
+again), 10 points for the bed rock; you lug a rock (one at a time),
+can't take it up 40 U, 36 U or the fire escape, and the gale can't
+blow you back while you carry it.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

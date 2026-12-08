@@ -362,8 +362,10 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - The bed rock is heavy. While you carry it, movement messages change: "You go north" becomes "You lug the bed rock with you north." Some ways are closed to you while you carry it: anything uphill or up stairs (40 U to the cave entrance, 36 U into the tree, the hotel's fire escape), flying with the umbrella, and so on. The refusal should say why ("Not with that rock, you won't").
 - You can drop it anywhere and pick it up later, but in the end you must lug it to the wizard's shack. The route from the cave (43, 42, 41, 39, the gate, town, the grasslands) has no uphill step.
 - Decided: with the rock in your arms, the gale can't blow you back, so you can walk from 21 into the shack without the chant ("For once, the wind can't budge you"). It's a reward for the lugging. It doesn't break anything: by now you've long since used the chant.
-- Asking for the pillow or chair rock gets you that one instead, and the note doesn't want it; whether you can trade back is open.
-- Clues: the pun, once the player looks at the rocks; the cave text should mention the stone furniture.
+- Asking for the pillow or chair rock gets you that one instead, and the note doesn't want it.
+- Clues: the pun, once the player looks at the rocks (the cave text mentions "the furniture (all of it rocks)"). Ugo's furry green teeth, and asking him about them (he scrubs at them with a twig, then flings it in the fire).
+- Decided: you can trade back. Give Ugo the wrong rock and he puts it back and asks you to pick again. You can carry only one rock at a time.
+- Remake: done (`tests/ugo.cmds`), 10 points for the bed rock. `SAY "BED ROCK"`, `ASK UGO FOR THE BED ROCK` and `GET BED ROCK` all work once he has the toothbrush. All three rocks are heavy. Closed while carrying one: 40 U (the steep path to the gnomes), 36 U (the tree) and 44 W (the fire escape). Still to do: the umbrella flight and the persontrap's vine, once those exist. `FLEE` with a rock can pick a closed way, and then you stay put.
 
 **West Wind (new).** At the Edge of World (17), a corked quart bottle is wedged in the glowing grid just below the edge, out of reach ("your fingers brush the cork"). Hook it with the umbrella's crook handle (`GET BOTTLE WITH UMBRELLA`, `HOOK BOTTLE`, or `USE UMBRELLA ON BOTTLE`). `UNCORK BOTTLE` and take out the message (the creator's note to self: "TODO: finish this bit"). Then at Grasslands Near Palace (21), `UNCORK BOTTLE` fills it with gale, and `CORK BOTTLE` keeps it. A west wind blows from the west, as the palace gale does.
 
@@ -451,16 +453,15 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 260 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 250 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 174 unassigned points before the resurrection (proposed, not final): Bedrock 10, West Wind 12, Heart of Ice 15 (+5 for beaming to the mountain), Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, the tribe's E = mc² 10, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 164 unassigned points before the resurrection (proposed, not final; the bed rock's 10 are assigned now): West Wind 12, Heart of Ice 15 (+5 for beaming to the mountain), Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, the tribe's E = mc² 10, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
 - [ ] **Heart of Ice** (ingredient 2): the ship's viewport, beaming to the Mountain Top, the snowman and the charm. Open: does it melt?
-- [ ] **1 lb. Bedrock** (ingredient 4): Ugo's stone furniture, the toothbrush, and lugging the rock (changed movement messages, ways closed while carrying it, and the gale can't blow you back).
 - [ ] **1 qt. West Wind** (ingredient 5): the bottle at the Edge of World, the umbrella hook, the gale.
 - [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
 - [ ] **Navel Lint from a Green Dragon** (ingredient 8): the persontrap (the 10-try lasso), the vine bridge (33 S to 35), the sandwich, the dragon.
