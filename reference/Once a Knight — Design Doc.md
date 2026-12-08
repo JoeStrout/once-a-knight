@@ -22,7 +22,7 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 ## Story and progression
 
-The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). Only the elixir is coded so far.
+The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the saliva and the bed rock so far.
 
 ```mermaid
 flowchart TD
@@ -323,7 +323,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 3: the ingredients
 
-The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. Only the elixir is coded so far. It comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
+The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the saliva and the bed rock so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
@@ -342,7 +342,13 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - Clues: the chief speaks in equations, the warriors chant "Y = mx + b", and the tree asks "E = ?". Taking the ornament too early is fatal, which teaches the order. The voice from Scotland suggests Scotty. Grasslands Near Palace warns of being "blown over like a beach umbrella". The ember is "HOT"; the box is an inch-thick metal box.
 - Missing: why the ember and not the store's flame. The store's is guaranteed only past 200 degrees, and the note allows "some substitution", but nothing says the ember counts. The umbrella flight is a long leap too. And buying the store flame costs money you can't spare.
 - Decided: the umbrella survives the flight (battered but usable), since it's needed again for the bottle at the Edge of World.
-- Remake: only the umbrella (it opens and closes).
+- Remake: steps 1 and 2 are done (`tests/tribe.cmds`), and the umbrella opens and closes; not yet the flight, the volcano, the ember or the magma.
+  - The village: `READ TREE` (or the carvings) shows "E = ?". `SAY "E = MC^2"` (or E=MC2, MC SQUARED and the like, or ask the chief about it) starts the argument: 10 points, new. Taking the ornament before that is fatal, as in the original; `GET ALL` leaves it alone. The chief speaks only in equations ("Sqr (-1)" for anything he doesn't know).
+  - The argument runs nine turns, as in the original, and if you're still in the village then, the tribe adopts you. If they settle it while you're away, the ornament is guarded again; say it again to start them off (no more points).
+  - `OPEN COMMUNICATOR`, then `SAY "BEAM ME UP, SCOTTY"` (or just "beam me up", or `SCOTTY, BEAM ME UP`): 12 points the first time. Closed, it does nothing ("keeps its own counsel"). Open, it answers what you say, when nobody else is there to.
+  - Scotty, a voice in the transporter room, answers questions, and beams you down to the mountain if asked (see Heart of Ice), or back down. The platform (`NORTH`) returns you to where you beamed up from. Hans can't come; he stays where he was.
+  - Scotty won't beam you out of a cave or a pit (the gnome shaft, Ugo's cave, the persontrap, the dragon's den, the magma: "I cannae get a lock on ye through all that rock"), which keeps the persontrap's puzzle, or while you carry one of Ugo's rocks ("Ye cannae change the laws of physics!").
+  - The ship: south in the corridor (the footsteps) is refused, and the viewport shows the snowy peak. In the locker, the suit (wearable; its label says "Fireproof to 2000 degrees") and the box (holds 7).
 
 **Poison Saliva (14 points).** `COVER EYES WITH GLASSES` (the tavern's shot glasses) before entering the Dead End (from Fork in Path: `SOUTH`, `SOUTHWEST`, `NORTHWEST`). The serpent spits into the glasses. Leave the next turn.
 
@@ -378,6 +384,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - The original probably meant the charm as a red herring; this use is better.
 - Clues: the ship in orbit seen from the summit, and the summit seen from the ship. The snowman's sighing. The charm's "good luck token" description.
 - Open: does the heart melt (keep it in the box? only near the volcano or magma)? Simplest is a heart of ice that never melts ("ask anyone who's been dumped").
+- Remake: the viewport, Scotty's hint ("I could put ye down on top of it, sir, if ye asked"), beaming to the mountain (5 points; `SAY "BEAM ME TO THE MOUNTAIN"`, or anything asking for the mountain, peak or summit) and the ice slide are done (`tests/tribe.cmds`). Not yet the snowman or the charm's use.
 
 **Navel Lint (new), with the persontrap and the vine.**
 
@@ -453,15 +460,15 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 250 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 225 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 164 unassigned points before the resurrection (proposed, not final; the bed rock's 10 are assigned now): West Wind 12, Heart of Ice 15 (+5 for beaming to the mountain), Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, the tribe's E = mc² 10, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 149 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, and 5 for beaming to the mountain): West Wind 12, Heart of Ice 15, Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
-- [ ] **Heart of Ice** (ingredient 2): the ship's viewport, beaming to the Mountain Top, the snowman and the charm. Open: does it melt?
+- [ ] **Heart of Ice** (ingredient 2): the snowman and the charm (the viewport and beaming to the Mountain Top are done). Open: does it melt?
 - [ ] **1 qt. West Wind** (ingredient 5): the bottle at the Edge of World, the umbrella hook, the gale.
 - [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
 - [ ] **Navel Lint from a Green Dragon** (ingredient 8): the persontrap (the 10-try lasso), the vine bridge (33 S to 35), the sandwich, the dragon.
@@ -473,7 +480,7 @@ Designed (see the Walkthrough), not yet coded:
 Still to design:
 
 - [ ] **The contraption's details** and the ending's text: what it looks like, the German instructions, the reunion, and the closing words on tokens and deeds.
-- [ ] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter, umbrella, pit (done) and persontrap.
+- [ ] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella, pit (done) and persontrap.
 - [ ] **Hans' role along the way**: now distracting Cliff and pulling you out of the persontrap, both optional shortcuts. Buff's McSlop mini-game is now needed (for the charm money). The beer still has no use.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
 

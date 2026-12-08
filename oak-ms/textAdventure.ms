@@ -627,8 +627,9 @@ Object.search = function
 	return true
 end function
 
-// Called on everything in the room when the player says something
-// (except a character who answered it; see Player.converse).
+// Called on everything in the room, and everything the player carries,
+// when the player says something (except a character who answered it;
+// see Player.converse).
 Object.hear = function(said)
 end function
 
@@ -1435,8 +1436,8 @@ end function
 // may answer; if not, any of them may.  The first one that knows a
 // topic in it answers about that topic.  If none does, the characters
 // named (or, for a greeting like "hello", everyone here) are talked to.
-// Then everything else in the room hears it, for special effects (the
-// wind chant).
+// Then everything else in the room, and everything we carry, hears it,
+// for special effects (the wind chant).
 Player.converse = function(said)
 	chars = self.charactersHere
 	addressed = []
@@ -1470,6 +1471,9 @@ Player.converse = function(said)
 			if refEquals(c, item) then heard = false
 		end for
 		if heard then item.hear said
+	end for
+	for item in self.contents[:]
+		item.hear said
 	end for
 end function
 

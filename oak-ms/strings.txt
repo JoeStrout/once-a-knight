@@ -233,8 +233,10 @@ and back to the west.
 
 # 32
 villageDesc: In the middle of a large clearing is a bonfire, and around
-the perimeter is a circle of grass huts.  The trees between the huts are
-thick and tall, blocking off any movement but west.
+the perimeter is a circle of grass huts.  Dominating the village is a
+huge oak tree, its trunk carved all over on the side facing the
+clearing.  The trees between the huts are thick and tall, blocking off
+any movement but west.
 
 # 33
 thickJungleDesc: You're in the thickest part of the jungle now.  Ferns
@@ -423,7 +425,8 @@ or leg outside!
 # 52
 corridorDesc: This is the north end of a short corridor.  From around
 the bend, you hear footsteps.  Luckily, there is a door to the west,
-opposite the transporter room.
+opposite the transporter room.  Beside it, a small round viewport looks
+down on the world.
 
 # 53
 transporterRoomDesc: This room is made of the same dull grey metal of
@@ -1011,3 +1014,124 @@ glops around.
 
 glassesWorn: Okay, you now look very silly, peering through two shot
 glasses.
+
+#----------------------------------------------------------------------
+# The Tribal Village (32): the chief, the warriors, the tribespeople,
+# the tree and its ornament (CHAR.DESC 15-17; OBJ.DESC 18-20; EFFECTS
+# 18-21; PARSER9 lines 1810-1818, 2110-2120 and 14140)
+#----------------------------------------------------------------------
+
+chiefDesc: One man sits in a tree which through persuasion of axes and
+saws has been shaped into a simple throne, much to the tree's chagrin.
+He wears colored beads around his neck, leaf rings on his ankles and
+wrists, and shades on his head.  When he notices you studying him, he
+says, "Sqr (7) * tan (43pi - log (1))," and quite feelingly, too.
+
+# EFFECTS 18
+tribeIntro: Besides the chief, there are six or seven armed warriors
+dancing around a bonfire, and numerous other tribespeople lounging about
+the clearing.  They watch you with various states of interest.
+
+warriorsDesc: Dancing around the fire are six or seven tall warriors.
+They are clad in headbands, earrings and crittershin boxer shorts, with
+knives tucked into the elastic.  A few also wear bows strung across
+their backs, and a few more, plastic straws and funny-looking darts.
+You hear them chanting, "Y = mx + b, hey!  Y = mx + b!"
+
+tribespeopleDesc: Other people lounge about the perimeter of the
+clearing, doing whatever it is the other tribespeople lounging about on
+perimeters of clearings do.  They all watch you with mild interest.
+
+treeDesc: Dominating the village is a huge oak tree.  The side facing
+the clearing is worn smooth (well, smoother than it was) and seems to be
+covered with some sort of carvings.
+
+# EFFECTS 19
+carvingsDesc: The carvings seem to be equations!  Yes, no doubt about
+it, the tree is covered from leaves to roots with complicated equations.
+Only one seems unsolved, at the very bottom: "E = ?"
+
+ornamentInRoom: Hanging high on the trunk of the tree is a shiny
+trinket.  From its elevated position (and because I'm telling you), you
+can assume it is some sort of tribal ornament.
+
+# (new)
+ornamentDesc: It's a shiny trinket, hanging high on the trunk of the
+tree.  It doesn't look like anything a jungle tribe could have made, or
+like anything you've ever seen, for that matter.
+
+# PARSER9 line 14140
+tribeArgues: The tribespeople all stop what they're doing and stare at
+you.  Then, just as suddenly, they all begin to talk at once.
+
+# (new) said again, after they've settled the first argument
+tribeArguesAgain: The tribespeople stop what they're doing and stare
+at you.  Then the whole argument starts up again, louder than before.
+
+# EFFECTS 20, and the next line if Hans is with you
+ornamentTooSoon: You really shouldn't mess with jungle warriors' tribal
+ornament before they've had their morning coffee, a point they drive
+home with knives, axes, and other fun toys.
+
+# PARSER9 line 2120, and (new) what it turns out to be
+ornamentTaken: The tribe is so busy arguing about the new formula that
+they fail to even notice you've taken it.  (I wouldn't press my luck
+too long, though!)  Up close, the ornament turns out to be no trinket at
+all, but some sort of communications device.
+
+# EFFECTS 21
+tribeAdopts: The tribespeople seem to have come to a decision, part of
+which includes making you an honorary member of the tribe (whether you
+like it or not).  You spend the rest of your days there, and die.
+
+#----------------------------------------------------------------------
+# The communicator and the transporter (OBJ.DESC 20-22; PARSER9 lines
+# 4440, 14180-14190 and 21150)
+#----------------------------------------------------------------------
+
+communicatorDesc: What the jungle villagers were using as a tribal
+ornament appears to be actually some ill-gotten communications device.
+It seems far beyond any technology you've ever seen.
+
+communicatorOpened: The communicator is now open.  A voice, apparently
+from Scotland, says, "Aye, sir."
+
+beamUp: Your stomach does flip-flops as the scenery fades around you...
+
+beamDown: Your stomach again does skilled flip-flops as you step onto
+the transporter platform...
+
+# (new)
+beamToMountain: "Aye, sir," says the voice.  "One wee mountain, comin'
+up."  Your stomach does flip-flops as the room fades around you...
+
+# (new)
+scottyDesc: You can't see him.  He's just a voice from nowhere, with a
+Scottish accent and an air of having seen it all.
+
+# (new) carrying one of Ugo's rocks
+scottyTooHeavy: "She cannae take the weight, sir!" cries the voice.
+"Ye cannae change the laws of physics!"
+
+# (new) in a cave or a pit
+scottyNoLock: "Sorry, sir," says the voice.  "I cannae get a lock on
+ye through all that rock."
+
+# (new)
+viewportDesc: Far below, the world turns slowly: green forests, brown
+hills, and one snowy mountain peak poking up through the clouds.  It
+looks very cold up there, and very lonely.
+
+# OBJ.DESC 21 (seen in the room) and (new) examined
+suitInRoom: There's a metallic suit here which would cover a body from
+head to toe.  And if that's not astonishing enough, it looks just the
+right size to fit you.  You figure it out.
+
+suitDesc: An environment suit of the same dull grey metal as the ship,
+with a visored helmet and heavy gloves.  The label on the collar reads,
+"Fireproof to 2000 degrees.  Not for use in vacuum."
+
+# OBJ.DESC 22
+boxDesc: You see a box made from the same grey metal as the ship it
+came from.  What's more, the walls of the box are about an inch thick.
+It looks like a lunch box, but it's built like a tank.

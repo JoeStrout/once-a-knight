@@ -1,0 +1,705 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+get key
+You get a key.
+
+>
+get toothbrush
+You get a toothbrush.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+Hans follows faithfully.
+
+>
+w
+You climb out through the empty window frame and drop to the ground.
+West of Castle
+Hans follows faithfully.
+[Your score just went up by 5 points.]
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+Hans follows faithfully.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+Hans follows faithfully.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+Hans follows faithfully.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+Hans follows faithfully.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+Hans tumbles in after you, and by some miracle lands between the spikes.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+Hans is here too, patting himself all over for holes and finding none.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+Hans follows faithfully.
+
+>
+e
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+One man sits in a tree which through persuasion of axes and saws has been
+shaped into a simple throne, much to the tree's chagrin.  He wears colored
+beads around his neck, leaf rings on his ankles and wrists, and shades on his
+head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
+(1))," and quite feelingly, too.  Besides the chief, there are six or seven
+armed warriors dancing around a bonfire, and numerous other tribespeople
+lounging about the clearing.  They watch you with various states of interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+Hans follows faithfully.
+
+>
+x chief
+One man sits in a tree which through persuasion of axes and saws has been
+shaped into a simple throne, much to the tree's chagrin.  He wears colored
+beads around his neck, leaf rings on his ankles and wrists, and shades on his
+head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
+(1))," and quite feelingly, too.
+
+>
+x warriors
+Dancing around the fire are six or seven tall warriors.  They are clad in
+headbands, earrings and crittershin boxer shorts, with knives tucked into the
+elastic.  A few also wear bows strung across their backs, and a few more,
+plastic straws and funny-looking darts.  You hear them chanting, "Y = mx + b,
+hey!  Y = mx + b!"
+
+>
+x tribespeople
+Other people lounge about the perimeter of the clearing, doing whatever it is
+the other tribespeople lounging about on perimeters of clearings do.  They all
+watch you with mild interest.
+
+>
+talk to tribespeople
+They watch you with mild interest.
+
+>
+get warriors
+Each of them is seven feet tall, and armed.  Perhaps not.
+
+>
+x tree
+Dominating the village is a huge oak tree.  The side facing the clearing is
+worn smooth (well, smoother than it was) and seems to be covered with some sort
+of carvings.
+
+>
+read carvings
+The carvings seem to be equations!  Yes, no doubt about it, the tree is covered
+from leaves to roots with complicated equations.  Only one seems unsolved, at
+the very bottom: "E = ?"
+
+>
+x ornament
+It's a shiny trinket, hanging high on the trunk of the tree.  It doesn't look
+like anything a jungle tribe could have made, or like anything you've ever
+seen, for that matter.
+
+>
+ask chief about tree
+"E = ?" says the chief sadly, pointing to the bottom of the tree.
+
+>
+ask chief about the weather
+The chief shrugs.  "Sqr (-1)," he says.  It's imaginary, apparently.
+
+>
+give key to chief
+The chief turns the key over in his hands.  "Undefined," he says, and hands it
+back.
+
+>
+say "E = mc"
+You say, "E = mc"
+"E = ?" says the chief sadly, pointing to the bottom of the tree.
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+
+>
+get all
+There's nothing like that here.
+
+>
+save village
+Game saved as "village".
+
+>
+get ornament
+You really shouldn't mess with jungle warriors' tribal ornament before they've
+had their morning coffee, a point they drive home with knives, axes, and other
+fun toys.  At least Hans was spared...
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 20 out of
+a possible 400, in 32 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "village".
+
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+The chief sits on his throne, the warriors dance around the bonfire, and the
+tribespeople watch you with mild interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+Hans is here, keeping close to you.
+
+>
+say "E = mc^2"
+You say, "E = mc^2"
+The tribespeople all stop what they're doing and stare at you.  Then, just as
+suddenly, they all begin to talk at once.
+[Your score just went up by 10 points.]
+Hans gives you a wobbly smile and edges a little farther away.
+
+>
+look
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+The whole tribe is arguing about your formula, the chief loudest of all.  Even
+the warriors have stopped dancing to join in.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+Hans is here, keeping close to you.
+The tribespeople's discussion is becoming quite heated.
+
+>
+talk to chief
+The chief waves you off.  "E = mc^3!" he shouts at a warrior.
+In fact, they seem to be arguing.
+
+>
+get ornament
+The tribe is so busy arguing about the new formula that they fail to even
+notice you've taken it.  (I wouldn't press my luck too long, though!)  Up
+close, the ornament turns out to be no trinket at all, but some sort of
+communications device.
+Yes, they ARE, in fact, arguing.
+
+>
+x communicator
+What the jungle villagers were using as a tribal ornament appears to be
+actually some ill-gotten communications device.  It seems far beyond any
+technology you've ever seen.
+It's closed.
+About the validity of your statement, I think.
+
+>
+w
+Another Fork
+Hans follows faithfully.
+
+>
+say beam me up, Scotty
+You say, "beam me up scotty"
+"Ja, ja," Hans mumbles, nodding vaguely.
+Nothing happens.  The communicator, being closed, keeps its own counsel.
+
+>
+open communicator
+The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
+sir."
+
+>
+close communicator
+Okay, the communicator is now closed.
+
+>
+Scotty, beam me up
+"Und I vas only going sixty-two!" Hans protests to nobody in particular.
+Nothing happens.  The communicator, being closed, keeps its own counsel.
+
+>
+open communicator
+The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
+sir."
+
+>
+talk into communicator
+Just say what you want.  Somebody's listening.
+
+>
+say hello
+You say, "hello"
+Hans scratches his beard.  "Vatever you shay."
+
+>
+Hans, wait
+"Ja, I vait here," Hans says, and plops himself down where he stands.
+
+>
+e
+Tribal Village
+The chief sits on his throne, the warriors dance around the bonfire, and the
+tribespeople watch you with mild interest.
+
+>
+look
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+The chief sits on his throne, the warriors dance around the bonfire, and the
+tribespeople watch you with mild interest.
+
+>
+say "e=mc2"
+You say, "e=mc2"
+The tribespeople stop what they're doing and stare at you.  Then the whole
+argument starts up again, louder than before.
+
+>
+save again
+Game saved as "again".
+
+>
+z
+Time passes.
+The tribespeople's discussion is becoming quite heated.
+
+>
+z
+Time passes.
+In fact, they seem to be arguing.
+
+>
+z
+Time passes.
+Yes, they ARE, in fact, arguing.
+
+>
+z
+Time passes.
+About the validity of your statement, I think.
+
+>
+z
+Time passes.
+The people of the tribe continue to argue heatedly.
+
+>
+z
+Time passes.
+The people of the tribe continue to argue heatedly.
+
+>
+z
+Time passes.
+The people of the tribe continue to argue heatedly.
+
+>
+z
+Time passes.
+The tribespeople seem to have come to a decision, part of which includes making
+you an honorary member of the tribe (whether you like it or not).  You spend
+the rest of your days there, and die.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 30 out of
+a possible 400, in 57 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "again".
+
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+The whole tribe is arguing about your formula, the chief loudest of all.  Even
+the warriors have stopped dancing to join in.
+
+>
+w
+Another Fork
+Hans is sitting here, waiting for you.
+
+>
+Scotty, beam me up
+"Ja, ja," Hans mumbles, nodding vaguely.
+Your stomach does flip-flops as the scenery fades around you...
+The last thing you see is Hans' jaw dropping.
+
+Transporter Room
+This room is made of the same dull grey metal of which all movie spaceships are
+made.  For the sake of simplicity, let's call the direction towards the door
+west; this would put the quietly humming platform to the north.  A voice from
+nowhere is calling, "Alert!  Security to transporter room, el pronto!"
+[Your score just went up by 12 points.]
+
+>
+talk to scotty
+"Aye, sir?" says the voice.  "Where to?"
+
+>
+ask scotty about security
+"Dinnae mind the alert, sir," says the voice.  "Security's been on its way
+since Tuesday."
+
+>
+ask scotty about communicator
+"Aye, that'd be the one we lost," says the voice.  "Keep it, sir.  We've
+plenty."
+
+>
+ask scotty about the weather
+"Couldnae say, sir," says the voice.
+
+>
+say beam me up
+You say, "beam me up"
+"Ye're already aboard, sir!" says the voice.
+
+>
+w
+Corridor
+This is the north end of a short corridor.  From around the bend, you hear
+footsteps.  Luckily, there is a door to the west, opposite the transporter
+room.  Beside it, a small round viewport looks down on the world.
+
+>
+x viewport
+Far below, the world turns slowly: green forests, brown hills, and one snowy
+mountain peak poking up through the clouds.  It looks very cold up there, and
+very lonely.
+
+>
+s
+You'd rather not meet whoever owns those footsteps.
+
+>
+w
+Locker
+As fate would have it, this is a sparsely equipped equipment locker.  As fate
+would also have it, there is just enough room for your whole body to fit
+inside, and still allow the door to close.  Appreciate it; you can't imagine
+how annoying it is when you have to leave an arm or leg outside!
+There's a metallic suit here which would cover a body from head to toe.  And if
+that's not astonishing enough, it looks just the right size to fit you.  You
+figure it out.
+You see a box here.
+
+>
+get all
+a suit: You get a suit.
+a box: You get a box.
+
+>
+wear suit
+Okay, you're now wearing the suit.
+
+>
+x suit
+An environment suit of the same dull grey metal as the ship, with a visored
+helmet and heavy gloves.  The label on the collar reads, "Fireproof to 2000
+degrees.  Not for use in vacuum."
+
+>
+put elixir in box
+You put a flask of healing elixir into a box.
+
+>
+look in box
+It looks like the box contains:
+   - a flask of healing elixir
+
+>
+e
+Corridor
+
+>
+e
+Transporter Room
+
+>
+ask scotty about mountain
+"That snowy peak?" says the voice.  "I could put ye down on top of it, sir, if
+ye asked."
+
+>
+say beam me to the mountain
+You say, "beam me to mountain"
+"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
+flip-flops as the room fades around you...
+
+Mountain Top
+From your vantage point on the icy top of the mountain, you feel that you are
+now the highest man in the world, and that nothing can reach you.  Until, of
+course, you notice in the distance a sort of metal ship sailing in a
+geosynchronous orbit.  You also notice an ice slide that will return you to the
+lower hills with ease.
+[Your score just went up by 5 points.]
+
+>
+d
+Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap
+at the bottom.
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+
+>
+n
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+ne
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town.
+
+>
+n
+Cave
+Except for the crude paintings on the walls of stick figures engaged in
+exciting pursuit of wild beasts and other stick figures, the rough stone
+fireplace by the door, the beer can pyramid in the back, and the furniture (all
+of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
+door is to the south, where you can see some (can you guess?) hills.
+A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
+has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
+and you wish he hadn't.  His teeth are green and furry, like cheese left too
+long in the back of the larder.
+
+>
+say beam me up
+You say, "beam me up"
+"Sorry, sir," says the voice.  "I cannae get a lock on ye through all that
+rock."
+
+>
+give toothbrush to ugo
+Ugo turns the toothbrush over in his hands, sniffs it, and then lights up.  He
+scrubs furiously at his teeth, spits into the fire (which flares green), and
+grins at you with teeth that are very nearly white.  "Ugo happy!  You take
+gift!" he says, and sweeps an arm at his furniture.  "Pillow rock, bed rock,
+chair rock?"
+
+>
+say "bed rock"
+You say, "bed rock"
+Ugo squats, heaves up the bed rock, and dumps it in your arms.  Your bones
+creak alarmingly.
+"Ugo sleep on floor," he says with a shrug.  "Ugo tough."
+[Your score just went up by 10 points.]
+
+>
+s
+You lug the bed rock south.
+Base of a Cliff
+
+>
+say beam me up
+You say, "beam me up"
+"She cannae take the weight, sir!" cries the voice.  "Ye cannae change the laws
+of physics!"
+
+>
+drop rock
+You drop a bed rock.
+
+>
+say beam me up
+You say, "beam me up"
+Your stomach does flip-flops as the scenery fades around you...
+
+Transporter Room
+
+>
+n
+Your stomach again does skilled flip-flops as you step onto the transporter
+platform...
+
+Base of a Cliff
+You see a bed rock here.
+
+>
+look
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town.
+You see a bed rock here.
+
+>
+score
+You have 57 points, out of 400 possible.  Most recently, you got 10 points for
+getting the bed rock.
+
+>

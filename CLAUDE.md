@@ -90,8 +90,8 @@ is wry and jokey, Infocom-style.
 - Per-turn behavior: `addDaemon obj`; `obj.tick` runs after every turn.
   `state.lastExit` is the exit the player took this turn (or null), for
   followers like Hans.
-- Other hooks: `obj.hear(said)` (called on everything in the room when
-  the player speaks), `obj.useWith(tool)` ("use X on Y"; return false
+- Other hooks: `obj.hear(said)` (called on everything in the room, and
+  everything the player carries, when the player speaks), `obj.useWith(tool)` ("use X on Y"; return false
   if it makes no sense), `obj.hide thing` + `obj.search` (hidden things
   appear in the room when searched; bare `search` searches the room and
   everything in it).
@@ -266,7 +266,13 @@ Ugo and the bed rock (`tests/ugo.cmds`): he trades a rock for the
 toothbrush (SAY, ASK FOR or GET it; give back a wrong one to pick
 again), 10 points for the bed rock; you lug a rock (one at a time),
 can't take it up 40 U, 36 U or the fire escape, and the gale can't
-blow you back while you carry it.
+blow you back while you carry it.  The tribe and the transporter
+(`tests/tribe.cmds`): "E = mc^2" sets the tribe arguing (10), so you
+can take the ornament, the communicator (too soon is fatal; stay too
+long and they adopt you); open it and say "beam me up" (12); Scotty
+in the transporter room (53) beams you back (the platform, N) or to
+the Mountain Top (5); the locker's suit and box; no beaming from
+`underground` rooms or with a rock.  Hans stays where you left him.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
@@ -279,10 +285,10 @@ by region.
 Map notes: `game.ms` wires the exits exactly as `ROOM.INFO` has them
 (checked mechanically), except the gnome shaft's (45 E is guarded;
 see `shaftWay`; 29 SE, into the spike pit, leads to 55 once Mercury
-has been, see `pitWay`) and two left for their puzzles: 33 E into the
-persontrap (34), which has no way out, and the transporter platform
-(53 N).  So for now the persontrap and beyond (34-38), the volcano (47-49), the mountain top (50) and the
-spaceship (51-53) exist but can't be reached.  Room numbers are in
+has been, see `pitWay`; the transporter platform, 53 N, beams you
+back down, see `platform`) and one left for its puzzle: 33 E into the
+persontrap (34), which has no way out.  So for now the persontrap and
+beyond (34-38) and the volcano (47-49) exist but can't be reached.  Room numbers are in
 comments in `game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the

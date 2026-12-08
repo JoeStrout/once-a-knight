@@ -1398,7 +1398,7 @@ addExits magmaWest, {"e":magma, "w":fissure}
 addExits mountainTop, {"d":midHills}
 
 // The spaceship, reached only by transporter (its platform, north in
-// 53, should beam you back down)
+// 53, beams you back down; see the communicator, below)
 addExits locker, {"e":corridor}
 addExits corridor, {"e":transporterRoom, "w":locker}
 addExits transporterRoom, {"w":corridor}
@@ -1546,6 +1546,420 @@ Exit.steepMsg = null
 exitOf(hillsBelowCave, "up").steepMsg = "Lug the ROCK up that steep mountain path?  Not with these bones, you won't."
 exitOf(treeBase, "up").steepMsg = "You can't climb a tree with the ROCK in your arms."
 exitOf(hotelBack, "west").steepMsg = "Up the fire escape with the ROCK?  It would come down like a house of cards, and so would you."
+
+//----------------------------------------------------------------------
+// The Tribal Village (32).  The tribe's oak tree is carved with
+// equations, the last one unsolved: "E = ?".  Say "E = mc^2" and the
+// tribe falls to arguing about it (10 points).  While they argue, you
+// can take the ornament from the tree: it's the communicator.  Take it
+// before, and the warriors kill you; still be there when they settle
+// the argument (nine turns on), and they adopt you for life.  If
+// they settle it while you're away, they're on guard again, until
+// you start them off once more.
+//----------------------------------------------------------------------
+
+chief = makePerson("chief", ["tribal chief", "throne", "beads", "shades"],
+  strings.chiefDesc, village)
+chief.introDesc = strings.chiefDesc + "  " + strings.tribeIntro
+chief.argument = 0   // turns since you started the argument (0: none)
+chief.started = false   // you've started it once
+chief.descInRoom = function
+	if not self.seen then return super.descInRoom
+	if self.argument then return "The whole tribe is arguing about your formula, the chief loudest of all.  Even the warriors have stopped dancing to join in."
+	return "The chief sits on his throne, the warriors dance around the bonfire, and the tribespeople watch you with mild interest."
+end function
+chief.canGet = function
+	printWrap "The warriors would have something to say about that, mostly with knives."
+	return false
+end function
+chief.contain = function(obj)
+	printWrap "The chief turns the " + obj.name + " over in his hands.  ""Undefined,"" he says, and hands it back."
+end function
+chief.talkMsgs = [
+  "The chief nods gravely.  ""Sin^2 x + cos^2 x,"" he says, and you can't argue with that.",
+  """Pi r squared,"" says the chief, waving at the huts.  ""Pi r squared!""",
+  "The chief taps his temple.  ""dy/dx,"" he says meaningfully.",
+  """Sqr (7) * tan (43pi - log (1)),"" the chief says, quite feelingly."]
+chief.talk = function(said=null)
+	if self.argument then
+		printWrap "The chief waves you off.  ""E = mc^3!"" he shouts at a warrior."
+	else
+		super.talk
+	end if
+end function
+chief.dontKnow = function(topic)
+	printWrap "The chief shrugs.  ""Sqr (-1),"" he says.  It's imaginary, apparently."
+end function
+chief.addSpeech ["tree", "oak", "carvings", "carving", "equations",
+  "equation", "e", "e equals"],
+  """E = ?"" says the chief sadly, pointing to the bottom of the tree."
+chief.addSpeech ["e mc2", "emc2", "mc2", "mc 2", "e mc 2", "mc squared",
+  "e mc squared", "e equals mc squared", "e equals mc2", "e is mc2",
+  "speed of light squared"], function
+	chief.solve
+end function
+chief.addSpeech ["ornament", "trinket", "device", "communicator"],
+  "The chief gazes up at the ornament and sighs happily.  ""Lim x -> infinity,"" he murmurs."
+chief.addSpeech ["warriors", "chant", "chanting", "y mx b", "dance", "dancing"],
+  """Y = mx + b,"" says the chief, nodding at the warriors.  ""Y = mx + b."""
+chief.addSpeech ["tribe", "village", "huts", "people", "tribespeople", "bonfire", "fire"],
+  "The chief spreads his arms to take in the whole village.  ""Sum, n = 1 to infinity, of 1/2^n,"" he says.  ""One!"""
+
+// You said "E = mc^2" (or the like) in the village.
+chief.solve = function
+	if self.argument then
+		printWrap "Nobody can hear you over the arguing."
+		return
+	end if
+	self.argument = 1
+	if self.started then
+		printWrap strings.tribeArguesAgain
+	else
+		printWrap strings.tribeArgues
+	end if
+	self.started = true
+	scoring.awardOnce "emc2", 10, "solving the tribe's equation"
+end function
+
+chief.tick = function
+	if not self.argument then return
+	self.argument += 1
+	here = (Player.location == village)
+	if self.argument >= 10 then
+		if here then die strings.tribeAdopts else self.argument = 0
+		return
+	end if
+	if not here then return
+	msgs = [null, null, null,
+	  "The tribespeople's discussion is becoming quite heated.",
+	  "In fact, they seem to be arguing.",
+	  "Yes, they ARE, in fact, arguing.",
+	  "About the validity of your statement, I think."]
+	if self.argument < msgs.len then
+		printIfNonEmpty msgs[self.argument]
+	else
+		printWrap "The people of the tribe continue to argue heatedly."
+	end if
+end function
+addDaemon chief
+
+warriors = makePerson("warriors", ["warrior", "knives", "knife", "bows",
+  "darts", "straws"], strings.warriorsDesc, village)
+warriors.descInRoom = null
+warriors.canGet = function
+	printWrap "Each of them is seven feet tall, and armed.  Perhaps not."
+	return false
+end function
+warriors.talk = function(said=null)
+	if chief.argument then
+		printWrap "The warriors are arguing too, waving their knives for emphasis."
+	else
+		printWrap """Y = mx + b, hey!"" chant the warriors, ignoring you.  ""Y = mx + b!"""
+	end if
+end function
+warriors.dontKnow = function(topic)
+	self.talk
+end function
+warriors.contain = function(obj)
+	printWrap "A warrior looks the " + obj.name + " over and shakes his head.  ""No slope,"" he says."
+end function
+
+tribespeople = makePerson("tribespeople", ["tribesmen", "tribe", "people",
+  "villagers", "natives"], strings.tribespeopleDesc, village)
+tribespeople.descInRoom = null
+tribespeople.canGet = function
+	printWrap "There are far too many of them."
+	return false
+end function
+tribespeople.talk = function(said=null)
+	if chief.argument then
+		printWrap "Nobody pays you any attention; they're all too busy arguing."
+	else
+		printWrap "They watch you with mild interest."
+	end if
+end function
+tribespeople.dontKnow = function(topic)
+	self.talk
+end function
+tribespeople.contain = function(obj)
+	printWrap "They watch you with mild interest, but don't take the " + obj.name + "."
+end function
+
+// The tree, its carvings, and the ornament
+readable = function(thing, text)
+	thing.readText = text
+	thing.handleCommand = function(cmd, pass)
+		if self.matches("read", cmd) then
+			printWrap self.readText
+			return true
+		end if
+		return super.handleCommand(cmd, pass)
+	end function
+end function
+oakTree = makeScenery("tree", ["oak", "oak tree", "trunk", "huge oak tree"],
+  strings.treeDesc, village, "It's a huge oak tree.  You'd need a bigger pocket.")
+readable oakTree, strings.carvingsDesc
+carvings = makeScenery("carvings", ["carving", "equations", "equation",
+  "formulas", "formula"], strings.carvingsDesc, village,
+  "They're carved into the tree.")
+readable carvings, strings.carvingsDesc
+
+ornament = makeThing("ornament", ["trinket", "shiny trinket",
+  "tribal ornament", "device"], strings.ornamentDesc, village)
+ornament.descInRoom = strings.ornamentInRoom
+ornament.fixed = true   // ("get all" doesn't try it)
+ornament.canGet = function
+	if not chief.argument then
+		msg = strings.ornamentTooSoon
+		if hans.location == village then msg += "  At least Hans was spared..."
+		die msg
+		return false
+	end if
+	self.moveTo null
+	communicator.moveTo Player
+	printWrap strings.ornamentTaken
+	return false
+end function
+
+//----------------------------------------------------------------------
+// The communicator and the transporter.  OPEN COMMUNICATOR, then say
+// "Beam me up, Scotty" (12 points, once) and you're on the ship, in
+// the transporter room (53).  Its platform (north) beams you back to
+// where you were.  Or tell Scotty "beam me to the mountain" (5
+// points, once), and you're on the Mountain Top (50), whose ice slide
+// leads down to the hills.  Hans can't come, so he stays where you
+// left him.  Scotty won't beam you out of a cave or a pit, or with one
+// of Ugo's rocks.
+//----------------------------------------------------------------------
+
+Place.onShip = false
+Place.underground = false   // (Scotty can't beam you out)
+for room in [locker, corridor, transporterRoom]
+	room.onShip = true
+end for
+for room in [pit, persontrap, gnomeShaft, cave, dragonsDen, magma, magmaWest]
+	room.underground = true
+end for
+
+transporter = {}
+transporter.returnTo = null   // where you beamed up from
+transporter.lastTurn = -1     // the turn you last beamed (beam once a turn)
+
+// Beam to dest, if you can.  Prints why not (Scotty's words), or msg.
+transporter.beam = function(dest, msg)
+	if Player.heavyLoad then
+		printWrap strings.scottyTooHeavy
+		return
+	end if
+	if Player.location.underground then
+		printWrap strings.scottyNoLock
+		return
+	end if
+	if dest == transporterRoom then self.returnTo = Player.location
+	printWrap msg
+	if hans.location == Player.location and dest == transporterRoom then
+		printWrap "The last thing you see is Hans' jaw dropping."
+	end if
+	print
+	self.lastTurn = state.turns
+	Player.moveTo dest
+	look
+end function
+
+// Does what was said ask to be beamed somewhere?  Returns "up",
+// "down", "mountain", or null.
+transporter.request = function(said)
+	words = " " + plainWords(said) + " "
+	asked = false
+	for verb in ["beam", "energize", "transport", "send", "take", "put"]
+		if words.indexOf(" " + verb + " ") != null then asked = true
+	end for
+	for place in ["mountain", "peak", "summit", "mountaintop", "snow", "snowy"]
+		if words.indexOf(" " + place + " ") != null then return "mountain"
+	end for
+	if not asked then return null
+	if words.indexOf(" up ") != null then return "up"
+	for place in ["down", "back", "home", "ground", "planet"]
+		if words.indexOf(" " + place + " ") != null then return "down"
+	end for
+	return null
+end function
+
+communicator = makeThing("communicator", ["device", "communications device",
+  "ornament", "trinket"], strings.communicatorDesc, null)
+communicator.isOpen = false
+communicator.replies = [
+  """Aye, sir?"" says the voice from the communicator.",
+  """I cannae make ye out, sir,"" says the voice.  ""Are ye wantin' somethin'?""",
+  """Just say the word, sir,"" says the voice, ""and I'll beam ye up."""]
+communicator.describe = function
+	super.describe
+	if self.isOpen then printWrap "It's open." else printWrap "It's closed."
+end function
+communicator.handleCommand = function(cmd, pass)
+	for verb in ["open", "flip open", "close", "shut"]
+		if not self.matches(verb, cmd) then continue
+		opening = (verb.indexOf("open") != null)
+		if self.location != Player then
+			printWrap "You aren't holding the communicator."
+		else if self.isOpen == opening then
+			printWrap "It's already " + "closed open".split[opening] + "."
+		else if opening then
+			self.isOpen = true
+			printWrap strings.communicatorOpened
+		else
+			self.isOpen = false
+			printWrap "Okay, the communicator is now closed."
+		end if
+		return true
+	end for
+	// "Scotty, beam me up" (that is, "tell scotty to beam me up"): he
+	// isn't here, but he may be listening
+	words = cmd.split
+	if self.location == Player and scotty.location != Player.location and
+	  words.len > 2 and ["tell", "ask"].indexOf(words[0]) != null and scotty.isCalled(words[1]) then
+		order = words[2:].join
+		if words[2] == "to" then order = words[3:].join
+		if not self.isOpen and transporter.request(order) != "up" then
+			printWrap "Nobody answers."
+		else
+			Player.converse "Scotty, " + order
+		end if
+		return true
+	end if
+	if self.matches(["talk to", "talk into", "speak to", "speak into", "use", "call"], cmd) then
+		if self.isOpen then
+			printWrap "Just say what you want.  Somebody's listening."
+		else
+			printWrap "You'd have to open it first."
+		end if
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+communicator.hear = function(said)
+	if transporter.lastTurn == state.turns then return
+	if Player.location.onShip then
+		// (in the transporter room, Scotty answers in person)
+		if self.isOpen and Player.location != transporterRoom and transporter.request(said) == "up" then
+			printWrap """Ye're already aboard, sir!"" says the voice."
+		end if
+		return
+	end if
+	req = transporter.request(said)
+	if not self.isOpen then
+		if req == "up" then printWrap "Nothing happens.  The communicator, being closed, keeps its own counsel."
+		return
+	end if
+	if req == "up" then
+		transporter.beam transporterRoom, strings.beamUp
+		if Player.location == transporterRoom then
+			scoring.awardOnce "beamUp", 12, "beaming up to the ship"
+		end if
+		return
+	end if
+	if scotty.namedIn(said) or not Player.charactersHere then
+		reply = self.replies.pull
+		self.replies.push reply
+		printWrap reply
+	end if
+end function
+
+// Scotty: a voice in the transporter room
+scotty = makePerson("Scotty", ["scotty", "scottie", "voice", "scot",
+  "scotsman", "engineer"], strings.scottyDesc, transporterRoom)
+scotty.a = ""
+scotty.descInRoom = null
+scotty.canGet = function
+	printWrap "He's only a voice."
+	return false
+end function
+scotty.contain = function(obj)
+	printWrap "There's nobody here to give it to, only a voice."
+end function
+scotty.dontKnow = function(topic)
+	printWrap """Couldnae say, sir,"" says the voice."
+end function
+// What you say that asks for beaming isn't a topic: see listen.
+scotty.topicIn = function(text)
+	if transporter.request(text) != null then return null
+	return super.topicIn(text)
+end function
+scotty.talk = function(said=null)
+	if said != null then return self.listen(said)
+	printWrap """Aye, sir?"" says the voice.  ""Where to?"""
+end function
+scotty.hear = function(said)
+	self.listen said
+end function
+scotty.listen = function(said)
+	if transporter.lastTurn == state.turns then return
+	req = transporter.request(said)
+	if req == "mountain" then
+		transporter.beam mountainTop, strings.beamToMountain
+		if Player.location == mountainTop then
+			scoring.awardOnce "mountain", 5, "beaming down to the mountain"
+		end if
+	else if req == "down" then
+		transporter.beam transporter.returnTo, """Aye, sir.""  " + strings.beamUp
+	else if req == "up" then
+		printWrap """Ye're already aboard, sir!"" says the voice."
+	else
+		printWrap """Where to, sir?"" says the voice.  ""Back down, or somewhere else?"""
+	end if
+end function
+scotty.order = function(order)
+	self.listen order
+end function
+scotty.addSpeech ["mountain", "peak", "snowy peak", "summit", "snow", "mountain top"],
+  """That snowy peak?"" says the voice.  ""I could put ye down on top of it, sir, if ye asked."""
+scotty.addSpeech ["security", "alert", "footsteps", "guards"],
+  """Dinnae mind the alert, sir,"" says the voice.  ""Security's been on its way since Tuesday."""
+scotty.addSpeech ["ship", "spaceship", "starship", "locker", "suit", "box"],
+  """She's a fine ship, sir,"" says the voice, ""but dinnae touch anythin'.  Except the locker; help yourself to that."""
+scotty.addSpeech ["transporter", "platform", "beam", "beaming"],
+  """Step onto the platform, sir, and I'll send ye back where ye came from,"" says the voice.  ""Or tell me where else ye'd like to go."""
+scotty.addSpeech ["communicator", "ornament", "trinket", "device"],
+  """Aye, that'd be the one we lost,"" says the voice.  ""Keep it, sir.  We've plenty."""
+scotty.addSpeech ["scotland", "scottish", "haggis", "whisky", "bagpipes"],
+  """Och, dinnae get me started,"" says the voice."
+
+// The platform, north: back down to where you beamed up from
+platform = Exit.oneWay(transporterRoom, "n", null)
+platform.type = "platform"
+platform.altNames = ["platform", "transporter platform", "transporter", "pad"]
+platform.desc = "A round metal platform, quietly humming."
+platform.invoke = function
+	transporter.beam transporter.returnTo, strings.beamDown
+end function
+
+makeScenery "viewport", ["porthole", "window", "world", "view"],
+  strings.viewportDesc, corridor, "It's part of the ship."
+makeScenery "footsteps", ["bend", "security"], "You can hear them, but you can't see them.  You'd like to keep it that way.",
+  corridor, "They're only sounds."
+
+bend = Exit.oneWay(corridor, "s", null)
+bend.altNames = ["bend", "corridor"]
+bend.obvious = false
+bend.failureMsg = "You'd rather not meet whoever owns those footsteps."
+
+// The ice slide, down from the Mountain Top
+exitOf(mountainTop, "down").altNames = ["slide", "ice slide"]
+exitOf(mountainTop, "down").successMsg = "Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap at the bottom."
+
+// The ship's locker: an environment suit, and a metal box
+suit = makeThing("suit", ["environment suit", "metallic suit",
+  "metal suit", "helmet", "visor"], strings.suitDesc, locker)
+suit.descInRoom = function
+	if self.location == locker then return strings.suitInRoom
+	return super.descInRoom
+end function
+suit.wearable = true
+suit.size = 3
+box = makeThing("box", ["metal box", "grey box", "gray box", "lunch box",
+  "lunchbox"], strings.boxDesc, locker, Container)
+box.capacity = 7
+box.size = 3
 
 //----------------------------------------------------------------------
 // The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but

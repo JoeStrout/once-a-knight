@@ -1,0 +1,113 @@
+# game: game.ms
+# The Tribal Village, the communicator and the transporter: the tree's
+# unsolved "E = ?"; taking the ornament too soon (fatal); "E = mc^2"
+# starts the tribe arguing, and while they argue the ornament is yours
+# (the communicator); they settle it while you're away, and if you're
+# there when they do, they adopt you (fatal).  Then the communicator
+# (closed, it does nothing), beaming up, Scotty, the ship, the suit and
+# box, beaming to the mountain, the ice slide, and no beaming from a
+# cave or with one of Ugo's rocks.  Hans stays where you left him.
+
+# Hans, the key and the toothbrush; out the bathroom window to the
+# spike pit, and on into the jungle
+w
+w
+get key
+get toothbrush
+e
+e
+free hans
+unlock door
+n
+w
+w
+s
+s
+se
+e
+se
+pray
+e
+e
+# the village
+x chief
+x warriors
+x tribespeople
+talk to tribespeople
+get warriors
+x tree
+read carvings
+x ornament
+ask chief about tree
+ask chief about the weather
+give key to chief
+say "E = mc"
+get all
+save village
+# too soon
+get ornament
+restore
+say "E = mc^2"
+look
+talk to chief
+get ornament
+x communicator
+w
+# Scotty doesn't hear you with the communicator closed
+say beam me up, Scotty
+open communicator
+close communicator
+Scotty, beam me up
+open communicator
+talk into communicator
+say hello
+Hans, wait
+# by now the tribe has settled the argument
+e
+look
+say "e=mc2"
+save again
+z
+z
+z
+z
+z
+z
+z
+z
+restore
+w
+Scotty, beam me up
+talk to scotty
+ask scotty about security
+ask scotty about communicator
+ask scotty about the weather
+say beam me up
+w
+x viewport
+s
+w
+get all
+wear suit
+x suit
+put elixir in box
+look in box
+e
+e
+ask scotty about mountain
+say beam me to the mountain
+d
+n
+ne
+n
+# no beaming from a cave, or with a rock
+say beam me up
+give toothbrush to ugo
+say "bed rock"
+s
+say beam me up
+drop rock
+say beam me up
+n
+look
+score
