@@ -22,7 +22,7 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 ## Story and progression
 
-The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind, the saliva and the Navel Lint so far.
+The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has all eight.
 
 ```mermaid
 flowchart TD
@@ -247,7 +247,7 @@ Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance,
 
 ## Walkthrough
 
-The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (208 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
+The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (222 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
 ### Act 1: the skeleton
 
@@ -323,7 +323,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 3: the ingredients
 
-The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind, the saliva and the Navel Lint so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
+The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has all eight. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
@@ -366,8 +366,9 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 - The flask trick is distraction, a new kind of puzzle (we've used buying, selling and gifts already). Hans can be the distraction too ("Hans, talk to the guard"). Taking the flask while Cliff is watching gets "Hey! That's mine." Cliff's obsession with skeletons is what makes the shout work, which is funny coming from one in a robe.
 - Clues: Cliff's swig, and his gaze that keeps searching the road. The note asks for "1 flask Desire". The clerk's "no vacancy; try again in an hour or two" and the large bed. Not hiding is fatal.
-- Missing: a warning before the couple arrives (footsteps and giggling in the hall).
-- Remake: the room is reachable; no flask, `HIDE` or scene.
+- Missing: a warning before the couple arrives. Now the turn you arrive you hear "footsteps coming this way, and a giggle" in the hall.
+- Remake: done (`tests/desire.cmds`). Cliff's tin flask hangs at his belt (his description says so); `GET FLASK` there gets "he'd notice". Any chat with him (`TALK`, `HELLO`, or asking about any topic he knows) brings out the swig: he finds the flask empty and sets it on the gatepost, where it's listed. Take it while he's watching and he snatches it back to his belt, so you must chat again. A shout is any `SAY` (or `SHOUT`, `YELL` ...) that mentions a skeleton (or bones, undead, zombie) along with a word like look, there, behind, help or quick; plain talk of skeletons gets his usual answer. He looks away for one turn, then "Probably nothing"; a second shout gets "I'll get you this time". `HANS, TALK TO THE GUARD` (or distract, argue with, ...) has Hans argue about his speeding ticket ("Didn't I lock you up?" "Zat is exactly my point!") for three turns. Once the flask is gone, Cliff pats his belt, and asked about it, "Had it a minute ago". When you leave, a flask still on the gatepost goes back on his belt.
+- Remake, the hotel: the fire escape is scenery (`CLIMB FIRE ESCAPE` or `UP` goes in). `HIDE` (or `GET UNDER BED`, `GO BENEATH BED`, `CRAWL UNDER BED`; get, go, lie, climb, slide or squeeze, under, beneath, underneath or below) the next turn, as in the original; Hans squeezes in too, if he's there. The scene runs as the original's (PARSER9 1850-1869): the couple come in on your second turn, Desire appears on your fifth and fades at the end of your seventh, and they snore on your eighth. Out from under the bed (`COME OUT`, or any direction, which only brings you out) at any point from their arrival until the snoring, and they kill you. `GET DESIRE`, `PUT DESIRE IN FLASK`, `FILL FLASK WITH DESIRE` all work from under the bed (14); without the flask it "slips through your fingers like smoke", and the elixir's flask or anything else won't do. Leave before you have it and the scene starts over next time; once it's in the flask, the room stays quiet. `HIDE` anywhere else: "Hiding from your problems will not solve them!" (the original's), and `HIDE` something: "It's not nice to hide things from people." Text fixes from the original: "a young couple", "oscillations", "men's", "that she is".
 
 **Bedrock (new).** In Ugo's cave (54, north of Base of a Cliff), rocks are arranged as furniture: one for a pillow, one for a bed, one for a chair. They aren't listed (`salient = false`), and if you try to take one, Ugo stops you. `GIVE TOOTHBRUSH TO UGO` (he grins, showing why he needed it) and he looks happy: "You take gift! Pillow rock, bed rock, chair rock?" Then `SAY "BED ROCK"` (or ask for it, or `GET BED ROCK`) and it goes into your inventory as "bed rock". Other gifts get "Ugo buga" and a shake of the head.
 
@@ -485,15 +486,14 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 190 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 175 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 92 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, 12 for the West Wind, and 8 for the persontrap, 7 for the vine bridge and 15 for the Navel Lint): Desire 14, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 78 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, 12 for the West Wind, 8 for the persontrap, 7 for the vine bridge, 15 for the Navel Lint and 14 for Desire): McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
-- [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
 - [ ] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key.
 
 - [ ] **Resurrection**: the wizard returns from fission with his isotope rod; show him the note; the false ending.
@@ -520,7 +520,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **The ember as the flame.** Decided: no further clue needed. The note allows "some substitution", the ember is "HOT", and `goals` checks off the flame once you hold it.
 - [x] **The umbrella flight.** Decided: the "beach umbrella" line in room 21 is hint enough.
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
-- [ ] **The hotel couple.** No warning before they arrive. (The flask is now Cliff's.)
+- [x] **The hotel couple.** No warning before they arrive. Now there are footsteps and a giggle in the hall the turn you arrive.
 - [ ] **The resurrection.** Once you have all eight ingredients, something must say where to take them (the note could say "bring them here").
 - [ ] **The steel door after the false ending.** Something must nudge the player to talk to Cliff again; the townspeople's congratulations could mention that Cliff has been asking after the knight.
 

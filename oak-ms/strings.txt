@@ -665,6 +665,46 @@ guardSkeletons: "Skeletons?"  The guard's knuckles whiten on his
 polearm.  "If I see so much as a finger bone come up that road, it's
 going back down in pieces."
 
+# (new) Cliff's flask, which holds the Desire (see the hotel, below)
+guardFlaskBelt: A battered tin flask hangs at his belt.
+
+guardFlaskPost: His battered tin flask sits on the gatepost beside him.
+
+guardFlaskGone: Now and then he pats his belt and frowns, as though he's
+missing something else as well.
+
+guardSwig: Cliff unhooks a battered tin flask from his belt, takes a
+long swig, and smacks his lips.  He gives the flask a shake, frowns at
+it, and sets it on the gatepost.
+
+guardAlarm: Cliff whirls around, polearm leveled, and glares down the
+road.  "Where?  WHERE?"
+
+guardAlarmAgain: Cliff whirls around again, polearm leveled.  "I'll get
+you this time, you bony blighter!"
+
+guardCalms: Cliff lowers his polearm.  "Nothing," he mutters.  "Probably
+nothing."  He turns back to his post.
+
+guardFlaskSnatch: "Hey!  That's mine," snaps Cliff, and plucks the flask
+out of your hand.  He hooks it back on his belt.
+
+flaskStolen: While Cliff's back is turned, you palm the flask and tuck
+it out of sight.
+
+flaskDesc: A battered tin flask, dented from years of service.  It
+smells faintly of something that was probably once whisky.
+
+hansDistracts: Hans marches up to the guard and waves a crumpled scrap
+of paper under his nose.  "About zis ticket.  I vas only going
+sixty-two!"  Cliff squints at him.  "Didn't I lock you up?"  "Zat is
+exactly my point!" says Hans.  Soon the two of them are nose to nose,
+and neither one is looking at you.
+
+hansDoneDistracting: Cliff waves Hans off at last.  "Take it up with
+your own Baron," he says, and turns back to his post.  Hans stomps back
+to your side, muttering.
+
 #----------------------------------------------------------------------
 # Death (PARSER9 lines 40010-40020)
 #----------------------------------------------------------------------
@@ -1416,3 +1456,75 @@ hand, it says: "Note to self.  TODO: finish this bit."
 
 edgeLookDown: You peer over the edge into the endless blackness below
 the glowing grid, and decide that you'd rather not.
+
+#----------------------------------------------------------------------
+# Desire.  The Happy Hotel's room (16), by the fire escape: hide under
+# the bed before the couple come in, then catch the Desire in Cliff's
+# flask.  (PARSER9 lines 1850-1869 and 25010-25200; CHAR.DESC 10-11;
+# OBJ.DESC 25)
+#----------------------------------------------------------------------
+
+hotelFootsteps: Out in the hall you hear footsteps coming this way, and
+a giggle.
+
+hotelCoupleEnter: The door opens, and a young couple come in, giggling
+softly.  They close the door behind them, and pause a moment in a
+kiss...
+
+hotelCoupleBed: The couple move to the bed.
+
+hotelCantSee: You can no longer see what's happening, but it sounds
+interesting.
+
+hotelClothes: Various unmentionable articles of clothing leap to the
+floor, out of your reach.  Soft sounds are coming from the bed, and the
+air is dripping with desire.
+
+hotelMattress: The mattress is for some unfathomable reason describing
+wavelike vibrations with a period of several seconds.
+
+hotelSubside: The oscillations subside, and all is quiet except for
+some soft whispers.
+
+hotelDesireFades: The shimmer on the floor fades away to nothing.
+
+hotelSnoring: You hear the young couple on the bed snoring softly.
+
+hotelCaught: The young man fails to notice you, but the woman sees your
+reflection in the mirrored ceiling and lets out a scream.  "Undead
+pervert!" the man yells, and stops what he's doing long enough to kill
+you.
+
+hotelHide: You duck out of sight under the bed.
+
+hotelHideHans: You duck out of sight under the bed.  With a bit more
+trouble, Hans squeezes in beside you.
+
+hotelBedDesc: A large bed, with a pink satin spread and plenty of room
+underneath.
+
+hotelMirrorDesc: Your reflection looks down at you from the mirrored
+ceiling.  It is not a sight to put anyone in a romantic mood.
+
+hotelBathroomDesc: A bathroom with a shower, about the size of a
+wardrobe.  There's no room to hide in there, and in any case it's bound
+to be wanted.
+
+manDesc: One half of the couple in the hotel room is a young man,
+somewhere between the ages of seventeen and thirty-five.
+
+womanDesc: The other half of the couple is just as anonymous as the
+first.  All you can tell is that she is female, blond, and somewhere
+between sixteen and thirty-four.
+
+desireDesc: The desire is a magical, shimmering substance.  It is very
+beautiful, but very dangerous, for when it gets into men's blood it
+takes over their minds, and makes them wish for things like sound
+effects during the sex scenes.  But since you haven't got any blood,
+you needn't worry.
+
+desireSlips: You reach for the shimmer, and it slips through your
+fingers like smoke.  You'll need something to keep it in.
+
+desireInFlask: You hold the flask to the floor, and the shimmer pours
+into it as if it had been waiting for one.  You screw the cap on tight.

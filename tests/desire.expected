@@ -1,0 +1,557 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+search trash
+You find a broach!
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+Looking very out of place here, a gold broach lies forlornly in the filth.  It
+is in the shape of a sun, with a magnificent gold corona and a red ruby at the
+center.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+Hans follows faithfully.
+
+>
+w
+You climb out through the empty window frame and drop to the ground.
+West of Castle
+Hans follows faithfully.
+[Your score just went up by 5 points.]
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+Hans follows faithfully.
+[Your score just went up by 15 points.]
+
+>
+x guard
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+
+>
+get flask
+It's hooked on Cliff's belt, and he'd notice.
+
+>
+talk to guard
+The guard grunts, and goes back to watching the road.
+Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
+his lips.  He gives the flask a shake, frowns at it, and sets it on the
+gatepost.
+
+>
+x guard
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  His battered tin flask sits on the gatepost beside him.
+
+>
+look
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+The guard is here.
+Cliff's flask sits on the gatepost.
+Hans is here, keeping close to you.
+
+>
+x flask
+A battered tin flask, dented from years of service.  It smells faintly of
+something that was probably once whisky.
+
+>
+drink flask
+That's Cliff's.  He's not the sharing sort.
+
+>
+get flask
+"Hey!  That's mine," snaps Cliff, and plucks the flask out of your hand.  He
+hooks it back on his belt.
+
+>
+ask guard about castle
+"Castle's closed," says the guard.  "Has been since the old Baron passed on,
+thirty years back.  Nobody goes in, and nothing comes out."  He squints past
+you at the gate.  "Nothing."
+Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
+his lips.  He gives the flask a shake, frowns at it, and sets it on the
+gatepost.
+
+>
+save gate
+Game saved as "gate".
+
+>
+say "look, a skeleton!"
+You say, "look, a skeleton!"
+Cliff whirls around, polearm leveled, and glares down the road.  "Where?
+WHERE?"
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+
+>
+z
+Time passes.
+Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+turns back to his post.
+
+>
+get flask
+"Hey!  That's mine," snaps Cliff, and plucks the flask out of your hand.  He
+hooks it back on his belt.
+
+>
+yell there's a skeleton behind you!
+Cliff whirls around again, polearm leveled.  "I'll get you this time, you bony
+blighter!"
+
+>
+get flask
+It's hooked on Cliff's belt, and he'd notice.
+Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+turns back to his post.
+
+>
+x guard
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+
+>
+ask guard about flask
+"Medicinal," says Cliff, and winks.
+Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
+his lips.  He gives the flask a shake, frowns at it, and sets it on the
+gatepost.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+
+>
+restore gate
+Restored "gate".
+
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+The guard is here.
+Cliff's flask sits on the gatepost.
+Hans is here, keeping close to you.
+
+>
+hans, talk to the guard
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+Hans marches up to the guard and waves a crumpled scrap of paper under his
+nose.  "About zis ticket.  I vas only going sixty-two!"  Cliff squints at him.
+"Didn't I lock you up?"  "Zat is exactly my point!" says Hans.  Soon the two of
+them are nose to nose, and neither one is looking at you.
+
+>
+get flask
+While Cliff's back is turned, you palm the flask and tuck it out of sight.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+Cliff waves Hans off at last.  "Take it up with your own Baron," he says, and
+turns back to his post.  Hans stomps back to your side, muttering.
+
+>
+hide
+Hiding from your problems will not solve them!
+
+>
+hide flask
+It's not nice to hide things from people.
+
+>
+e
+Foothills
+As you look out over the terrain, you see that it goes up and down and up and
+down and up and down, and you promptly fall over with dizziness.  Flatter
+ground can be found to the west, and paths between the hills also lead
+northeast and east.
+Hans follows faithfully.
+
+>
+ne
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+Hans follows faithfully.
+
+>
+n
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+Hans follows faithfully.
+
+>
+ne
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town.
+Hans follows faithfully.
+
+>
+w
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+Hans follows faithfully.
+
+>
+x fire escape
+A rickety iron fire escape, zigzagging up the back of the hotel to a window on
+the second floor.  It looks as sound as anything else in this town.
+
+>
+climb fire escape
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Hans follows faithfully.
+Out in the hall you hear footsteps coming this way, and a giggle.
+
+>
+save hotel
+Game saved as "hotel".
+
+>
+z
+Time passes.
+The door opens, and a young couple come in, giggling softly.  They close the
+door behind them, and pause a moment in a kiss...
+The young man fails to notice you, but the woman sees your reflection in the
+mirrored ceiling and lets out a scream.  "Undead pervert!" the man yells, and
+stops what he's doing long enough to kill you.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 20 out of
+a possible 400, in 37 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore hotel
+Restored "hotel".
+
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Hans is here, keeping close to you.
+
+>
+go beneath the bed
+You duck out of sight under the bed.  With a bit more trouble, Hans squeezes in
+beside you.
+The door opens, and a young couple come in, giggling softly.  They close the
+door behind them, and pause a moment in a kiss...
+
+>
+x man
+One half of the couple in the hotel room is a young man, somewhere between the
+ages of seventeen and thirty-five.
+The couple move to the bed.
+
+>
+x woman
+The other half of the couple is just as anonymous as the first.  All you can
+tell is that she is female, blond, and somewhere between sixteen and
+thirty-four.
+You can no longer see what's happening, but it sounds interesting.
+
+>
+look
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.  A young couple are on
+the bed, and very busy.  You're hiding under the bed.
+Hans is here, keeping close to you.
+Various unmentionable articles of clothing leap to the floor, out of your
+reach.  Soft sounds are coming from the bed, and the air is dripping with
+desire.
+Desire shimmers on the floor beside the bed.
+
+>
+save desire
+Game saved as "desire".
+
+>
+z
+Time passes.
+The mattress is for some unfathomable reason describing wavelike vibrations
+with a period of several seconds.
+
+>
+z
+Time passes.
+The oscillations subside, and all is quiet except for some soft whispers.
+The shimmer on the floor fades away to nothing.
+
+>
+look
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.  A young couple are on
+the bed, and very busy.  You're hiding under the bed.
+Hans is here, keeping close to you.
+You hear the young couple on the bed snoring softly.
+
+>
+restore desire
+Restored "desire".
+
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.  A young couple are on
+the bed, and very busy.  You're hiding under the bed.
+Hans is here, keeping close to you.
+Desire shimmers on the floor beside the bed.
+
+>
+come out
+You come out from under the bed.
+The mattress is for some unfathomable reason describing wavelike vibrations
+with a period of several seconds.
+The young man fails to notice you, but the woman sees your reflection in the
+mirrored ceiling and lets out a scream.  "Undead pervert!" the man yells, and
+stops what he's doing long enough to kill you.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 20 out of
+a possible 400, in 41 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore desire
+Restored "desire".
+
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.  A young couple are on
+the bed, and very busy.  You're hiding under the bed.
+Hans is here, keeping close to you.
+Desire shimmers on the floor beside the bed.
+
+>
+get desire with key
+The shimmer slides off the key like smoke.  The note did say a flask.
+The mattress is for some unfathomable reason describing wavelike vibrations
+with a period of several seconds.
+
+>
+put desire in flask
+You hold the flask to the floor, and the shimmer pours into it as if it had
+been waiting for one.  You screw the cap on tight.
+[Your score just went up by 14 points.]
+The oscillations subside, and all is quiet except for some soft whispers.
+
+>
+x flask
+A battered tin flask, dented from years of service.  It smells faintly of
+something that was probably once whisky.
+The tin flask contains:
+   - some desire
+You hear the young couple on the bed snoring softly.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - a tin flask of Desire
+
+>
+z
+Time passes.
+
+>
+look
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.  A young couple are
+snoring softly on the bed.  You're hiding under the bed.
+Hans is here, keeping close to you.
+
+>
+e
+You come out from under the bed.
+
+>
+e
+Hills
+Hans follows faithfully.
+
+>
+w
+Happy Hotel
+Hans follows faithfully.
+
+>
+look
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Hans is here, keeping close to you.
+
+>
+w
+North End of Town
+The only building here, the "Happy Hotel", is to the east.  There is nothing
+interesting to the north; south lies the rest of this bustling metropolis.
+Hans follows faithfully.
+
+>
+e
+As you try to enter, the clerk informs you, "Sorry, we have no vacancy.  Try
+again in an hour or two."
+
+>
+score
+You have 34 points, out of 400 possible.  Most recently, you got 14 points for
+collecting a flask of Desire.
+
+>

@@ -1,0 +1,84 @@
+# game: game.ms
+# Desire: Cliff's flask (on his belt; he sets it on the gatepost after a
+# swig when you chat; snatches it back if he sees you take it; shout
+# that there's a skeleton, or have Hans talk to him, and take it while
+# he looks away), then the Happy Hotel by the fire escape: hide under
+# the bed before the couple come in (or die), catch the Desire in the
+# flask before it fades (coming out while they're busy is fatal too),
+# come out once they're snoring; after that the room stays quiet.
+
+# the disguise, Hans, and out the bathroom window to the gate
+search trash
+w
+w
+wear robe
+get key
+e
+e
+free hans
+unlock door
+n
+wear gauntlets
+w
+w
+n
+x guard
+get flask
+talk to guard
+x guard
+look
+x flask
+drink flask
+get flask
+ask guard about castle
+save gate
+say "look, a skeleton!"
+z
+get flask
+yell there's a skeleton behind you!
+get flask
+x guard
+ask guard about flask
+i
+restore gate
+hans, talk to the guard
+get flask
+z
+z
+hide
+hide flask
+# to the hotel, round the back
+e
+ne
+n
+ne
+w
+x fire escape
+climb fire escape
+save hotel
+z
+restore hotel
+go beneath the bed
+x man
+x woman
+look
+save desire
+z
+z
+look
+restore desire
+come out
+restore desire
+get desire with key
+put desire in flask
+x flask
+i
+z
+look
+e
+e
+w
+look
+w
+e
+score

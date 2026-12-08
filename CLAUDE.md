@@ -297,11 +297,17 @@ whatever you left below comes up too, and you never fall in again.
 PUT VINE ACROSS SLOWSAND opens 33 S (7).  From the tree (37), drop the
 sandwich through the hole: the dragon sleeps belly up (`dragon.coma`);
 meet it awake and it eats you.  JUMP into the den and GET LINT (15).
+Desire (`tests/desire.cmds`): chat with Cliff and he sets his empty
+flask on the gatepost; shout about a skeleton (`guard.isAlarm`) or
+"Hans, talk to the guard", and take it while he looks away.  In the
+hotel room (16, by the fire escape) the scene runs as the original's
+(`hotelRoom.step`): HIDE the turn after you arrive, or the couple kill
+you, and stay hidden until they snore; catch the Desire in the flask
+(14).  All eight ingredients are now in.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
-townspeople need topics too; the open items in `playtest.md`; the
-hotel couple (Desire);
+townspeople need topics too; the open items in `playtest.md`;
 asking "which do you mean?" for ambiguous non-door names; then the rest
 of the game, per the design doc: puzzles, characters and things, region
 by region.

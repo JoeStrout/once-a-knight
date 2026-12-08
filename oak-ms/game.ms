@@ -18,6 +18,7 @@ addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
 addVerbs ["throw", "fling", "hurl", "lasso", "bridge", "feed", "tickle", "pet",
   "wake", "kick", "hit", "attack", "kill", "poke", "punch", "slay", "pluck", "extract"], true
 addVerbs ["climb", "jump", "dive", "leap", "shout", "yell", "holler", "scream", "call"]
+addVerbs ["hide", "unhide", "duck", "crawl", "come", "stand", "emerge"]
 addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
 
 // CHEAT [N] gives you N gold pieces (default 20), for testing.  Set
@@ -58,6 +59,14 @@ Place.handleCommand = function(cmd, pass)
 		if words.len > 1 then amount = val(words[1])
 		Player.receive amount
 		printWrap "[Cheat: you now have " + moneyPhrase(Player.cash) + ".]"
+		return true
+	end if
+	if words[0] == "hide" then
+		if words.len == 1 or ["me", "myself", "under", "behind", "in"].indexOf(words[1]) != null then
+			printWrap "Hiding from your problems will not solve them!"
+		else
+			printWrap "It's not nice to hide things from people."
+		end if
 		return true
 	end if
 	if words[0] == "cover" then return coverEyes(cmd)
@@ -345,12 +354,33 @@ end function
 hans.addSpeech ["follow", "come", "come on", "come along", "lets go"], function
 	return hans.come
 end function
+hans.distracting = false   // keeping Cliff busy (see guard.tick)
 hans.order = function(order)
 	if not self.spoken then self.hear order   // (startled, the first time)
+	words = plainWords(order).split
+	if guard.namedIn(order) and ["talk", "speak", "chat", "distract",
+	  "argue", "tell", "show", "ask", "keep", "bother"].indexOf(words[0]) != null then
+		self.distract
+		return
+	end if
 	if self.topicIn(order) then
 		self.respondTo order
 	else
 		printWrap """Ach, I am not your butler,"" Hans grumbles."
+	end if
+end function
+// "Hans, talk to the guard": he argues about his ticket for a while.
+hans.distract = function
+	if not self.isFree then
+		printWrap "Hans rattles his chains meaningfully."
+	else if guard.location != self.location then
+		printWrap """Vat guard?"" says Hans, looking around."
+	else if self.distracting then
+		printWrap "Hans is already giving Cliff a piece of his mind."
+	else
+		printWrap strings.hansDistracts
+		self.distracting = true
+		guard.distractedUntil = state.turns + 3
 	end if
 end function
 hans.dontKnow = function(topic)
@@ -381,8 +411,73 @@ addDaemon hans
 //----------------------------------------------------------------------
 
 guard = makeThing("guard", ["surly guard", "polearm", "cliff"], strings.guardDesc, castleGate, Character)
+guard.distractedUntil = 0   // the last turn he's looking the other way
+guard.cryWolf = 0           // how often you've fooled him
+guard.desc = function
+	s = strings.guardDesc
+	if flask.stolen then
+		s += "  " + strings.guardFlaskGone
+	else if flask.onPost then
+		s += "  " + strings.guardFlaskPost
+	else
+		s += "  " + strings.guardFlaskBelt
+	end if
+	return s
+end function
+guard.distracted = function
+	return state.turns <= self.distractedUntil
+end function
+// Whenever you chat with him, he takes a swig and sets his flask down.
+guard.swig = function
+	if flask.stolen or flask.onPost or self.distracted then return
+	printWrap strings.guardSwig
+	flask.onPost = true
+	flask.salient = true
+end function
 guard.talk = function(said=null)
 	printWrap strings.guardTalk
+	self.swig
+end function
+guard.respondTo = function(topic)
+	if topic == "!alarm" then
+		self.alarm
+		return true
+	end if
+	result = super.respondTo(topic)
+	if result then self.swig
+	return result
+end function
+// Shout that there's a skeleton, and he looks down the road for a turn.
+guard.isAlarm = function(said)
+	words = plainWords(said).split
+	scary = false
+	for w in ["skeleton", "skeletons", "bones", "undead", "zombie", "zombies"]
+		if words.indexOf(w) != null then scary = true
+	end for
+	if not scary then return false
+	for w in ["look", "there", "behind", "watch", "help", "quick", "run",
+	  "eek", "aah", "aaah", "yikes", "coming", "over", "yonder", "road"]
+		if words.indexOf(w) != null then return true
+	end for
+	return false
+end function
+guard.topicIn = function(text)
+	if self.isAlarm(text) then return "!alarm"
+	return super.topicIn(text)
+end function
+guard.alarm = function
+	if self.cryWolf then printWrap strings.guardAlarmAgain else printWrap strings.guardAlarm
+	self.cryWolf += 1
+	self.distractedUntil = state.turns + 1
+end function
+guard.handleCommand = function(cmd, pass)
+	words = cmd.split
+	if ["shout", "yell", "holler", "scream", "call"].indexOf(words[0]) != null and
+	  words.len > 1 and self.isAlarm(words[1:].join) then
+		self.alarm
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
 end function
 guard.addSpeech ["castle", "dungeon"], strings.guardCastle
 guard.addSpeech ["pay", "back pay", "wages", "money", "job", "work"], strings.guardPay
@@ -390,9 +485,31 @@ guard.addSpeech ["baron", "baroness", "orders"], strings.guardBaron
 guard.addSpeech ["name"], """Cliff,"" says the guard.  ""Gate guard.  Thirty-one years, come spring."""
 guard.addSpeech ["skeleton", "skeletons", "bones", "bone", "undead"], strings.guardSkeletons
 guard.addSpeech ["town", "tavern"], """Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you."""
+guard.addSpeech ["flask", "drink", "whisky", "belt"], function
+	if flask.stolen then return """My flask?  Had it a minute ago,"" says Cliff.  He pats his belt, and looks all around the gatepost."
+	return """Medicinal,"" says Cliff, and winks."
+end function
 guard.addSpeech ["wizard", "magic"], """Wizard?""  The guard spits.  ""I don't hold with magic.  Ask in the tavern."""
 guard.tick = function
-	if Player.location != castleGate then return
+	if Player.location != castleGate then
+		// he picks his flask up again when you've gone
+		if flask.onPost then
+			flask.onPost = false
+			flask.salient = false
+		end if
+		self.distractedUntil = 0
+		hans.distracting = false
+		return
+	end if
+	if self.distractedUntil and state.turns > self.distractedUntil then
+		self.distractedUntil = 0
+		if hans.distracting then
+			hans.distracting = false
+			printWrap strings.hansDoneDistracting
+		else
+			printWrap strings.guardCalms
+		end if
+	end if
 	if robe.worn and gauntlets.worn then return
 	if gnolan.doneWorking then
 		printWrap strings.guardSeesFlesh
@@ -404,6 +521,70 @@ guard.tick = function
 	die strings.guardKills
 end function
 addDaemon guard
+
+// Cliff's flask: on his belt, or on the gatepost after a swig.  Take
+// it while he's looking the other way.  It holds the Desire.
+flask = makeThing("tin flask", ["flask", "battered flask", "hip flask",
+  "cliffs flask", "guards flask", "cap"], strings.flaskDesc, castleGate, Container)
+flask.salient = false   // (on his belt, so his description has it)
+flask.onPost = false
+flask.stolen = false
+flask.capacity = 0
+flask.descInRoom = function
+	if self.onPost then return "Cliff's flask sits on the gatepost."
+	return super.descInRoom
+end function
+flask.desc = function
+	s = strings.flaskDesc
+	if self.stolen and not self.contents then s += "  It's empty."
+	return s
+end function
+flask.listName = function
+	if desire.location == self then return "a tin flask of Desire"
+	return super.listName
+end function
+flask.canGet = function
+	if self.stolen then return super.canGet
+	if not self.onPost then
+		printWrap "It's hooked on Cliff's belt, and he'd notice."
+		return false
+	end if
+	if not guard.distracted then
+		printWrap strings.guardFlaskSnatch
+		self.onPost = false
+		self.salient = false
+		return false
+	end if
+	self.stolen = true
+	self.onPost = false
+	self.salient = true
+	self.moveTo Player
+	printWrap strings.flaskStolen
+	return false
+end function
+flask.contain = function(obj)
+	if obj == desire then return desire.catchIn(self)
+	printWrap "That won't go into the flask."
+end function
+flask.handleCommand = function(cmd, pass)
+	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
+		if self.stolen then
+			printWrap "It's empty.  Cliff saw to that."
+		else
+			printWrap "That's Cliff's.  He's not the sharing sort."
+		end if
+		return true
+	end if
+	if self.matches(["open", "close"], cmd) then
+		printWrap "You twiddle the cap.  It's a perfectly good cap."
+		return true
+	end if
+	if self.matches("fill", cmd) then
+		printWrap "There's nothing here worth putting in it."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 
 //----------------------------------------------------------------------
 // The town: money, shops and townspeople
@@ -1554,6 +1735,11 @@ Player.heavyLoad = function
 	return null
 end function
 Player.canPass = function(exit)
+	// under the hotel bed, walking anywhere just brings you out
+	if hotelRoom.hidden and self.location == hotelRoom then
+		hotelRoom.comeOut
+		return false
+	end if
 	rock = self.heavyLoad
 	if rock == null or not exit.steepMsg then return true
 	printWrap exit.steepMsg.replace("ROCK", rock.name)
@@ -3183,6 +3369,272 @@ end function
 addDaemon rat
 
 //----------------------------------------------------------------------
+// Desire.  Climb the fire escape (44 W) into the Happy Hotel's room
+// (16).  The turn you arrive you hear footsteps and giggling in the
+// hall; HIDE (under the bed) on the next turn, or the couple come in,
+// see you in the mirrored ceiling, and kill you.  Stay hidden while
+// they're busy: a few turns in, Desire appears on the floor, and fades
+// two turns later.  PUT DESIRE IN FLASK (Cliff's flask; see the gate
+// guard) for 14 points.  Once they're snoring you can come out.  Leave
+// before you have it, and the scene plays again next time; once you
+// have it, the room stays quiet.
+//----------------------------------------------------------------------
+
+hotelRoom.step = 0       // how far the scene has gone (8: snoring)
+hotelRoom.hidden = false // you're under the bed
+hotelRoom.desc = function
+	s = strings.hotelRoomDesc
+	if self.step >= 8 then
+		s += "  A young couple are snoring softly on the bed."
+	else if self.step >= 3 then
+		s += "  A young couple are on the bed, and very busy."
+	else if self.step == 2 then
+		s += "  A young couple are just inside the door, kissing."
+	end if
+	if self.hidden then s += "  You're hiding under the bed."
+	return s
+end function
+
+hotelBed = makeScenery("bed", ["large bed", "spread", "mattress",
+  "pink spread", "satin spread"], strings.hotelBedDesc, hotelRoom,
+  "It's rather too big to take, and rather too occupied, or about to be.")
+hotelMirror = makeScenery("mirror", ["mirrored ceiling", "ceiling",
+  "reflection"], strings.hotelMirrorDesc, hotelRoom, "It's on the ceiling.")
+hotelBathroom = makeScenery("bathroom", ["shower", "bath"],
+  strings.hotelBathroomDesc, hotelRoom, "Hotels frown on that.")
+
+hotelMan = makePerson("young man", ["man", "husband", "guy", "couple"],
+  strings.manDesc, null)
+hotelWoman = makePerson("young woman", ["woman", "wife", "girl", "lady",
+  "blonde", "blond", "couple"], strings.womanDesc, null)
+for c in [hotelMan, hotelWoman]
+	c.salient = false   // (the room text has them)
+	c.talk = function(said=null)
+		if hotelRoom.step >= 8 then
+			printWrap "They're asleep, and you'd rather keep it that way."
+		else
+			printWrap "Best not to draw attention to yourself."
+		end if
+	end function
+	c.dontKnow = function(topic)
+		self.talk
+	end function
+	c.hear = function(said)
+	end function
+	c.contain = function(obj)
+		self.talk
+	end function
+	c.canGet = function
+		self.talk
+		return false
+	end function
+	c.desc = function
+		if hotelRoom.hidden and hotelRoom.step >= 4 and hotelRoom.step < 8 then
+			return "From under the bed, all you can see is the underside of the mattress."
+		end if
+		return self.baseDesc
+	end function
+end for
+hotelMan.baseDesc = strings.manDesc
+// (Hans is a man too, but not the one you mean here)
+hans.isCalled = function(s)
+	if s == "man" and hotelMan.location == self.location and self.location != null then return false
+	return super.isCalled(s)
+end function
+
+fireEscape = makeScenery("fire escape", ["escape", "stairs", "ladder"],
+  "A rickety iron fire escape, zigzagging up the back of the hotel to a window on the second floor.  It looks as sound as anything else in this town.",
+  hotelBack, "It's bolted to the hotel, more or less.")
+fireEscape.handleCommand = function(cmd, pass)
+	if self.matches(["climb", "climb up", "go up", "use", "enter"], cmd) or
+	  ["u", "up", "climb", "climb up", "go up"].indexOf(cmd) != null then
+		exitOf(hotelBack, "west").invoke
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+hotelWoman.baseDesc = strings.womanDesc
+
+hotelRoom.hide = function
+	if self.hidden then
+		printWrap "You're already under the bed, as far as you can get."
+	else if hans.location == self then
+		printWrap strings.hotelHideHans
+		self.hidden = true
+	else
+		printWrap strings.hotelHide
+		self.hidden = true
+	end if
+end function
+hotelRoom.comeOut = function
+	self.hidden = false
+	printWrap "You come out from under the bed."
+end function
+hotelRoom.handleCommand = function(cmd, pass)
+	words = cmd.split
+	underBed = words.len == 3 and words[2] == "bed" and
+	  ["get", "go", "lie", "slide", "squeeze", "climb"].indexOf(words[0]) != null and
+	  ["under", "beneath", "underneath", "below"].indexOf(words[1]) != null
+	if ["hide", "duck", "crawl"].indexOf(words[0]) != null or underBed then
+		if words.indexOf("shower") != null or words.indexOf("bathroom") != null then
+			printWrap strings.hotelBathroomDesc
+		else if words[0] == "crawl" and (words.indexOf("out") != null or words.indexOf("from") != null) then
+			if self.hidden then self.comeOut else printWrap "You're not under anything."
+		else if words[0] == "hide" and words.len > 1 and ["under", "me", "myself", "in", "beneath", "underneath", "below"].indexOf(words[1]) == null then
+			printWrap "It's not nice to hide things from people."
+		else
+			self.hide
+		end if
+		return true
+	end if
+	if ["come out", "get out", "get up", "stand", "stand up", "unhide",
+	  "emerge", "come out from under bed", "get out from under bed",
+	  "leave bed", "exit"].indexOf(cmd) != null then
+		if self.hidden then self.comeOut else printWrap "You're not hiding."
+		return true
+	end if
+	if cmd == "look under bed" then
+		if self.hidden then
+			printWrap "You're under it.  It's dusty."
+		else
+			printWrap "Dust, and plenty of room for a skeleton."
+		end if
+		return true
+	end if
+	if ["sleep", "lie on bed", "sit on bed", "get on bed", "get in bed", "lie down"].indexOf(cmd) != null then
+		printWrap "You'd only rattle."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+hotelRoom.tick = function
+	if Player.location != self then
+		if self.step then
+			// they've gone by the time you come back
+			self.step = 0
+			hotelMan.moveTo null
+			hotelWoman.moveTo null
+			if desire.location == self then desire.moveTo null
+		end if
+		self.hidden = false
+		return
+	end if
+	if self.step == 0 and desire.location == flask then return
+	if self.step >= 8 then return
+	self.step += 1
+	if self.step == 1 then
+		printWrap strings.hotelFootsteps
+	else if self.step == 2 then
+		hotelMan.moveTo self
+		hotelWoman.moveTo self
+		printWrap strings.hotelCoupleEnter
+	else if self.step == 3 then
+		printWrap strings.hotelCoupleBed
+	else if self.step == 4 then
+		if self.hidden then printWrap strings.hotelCantSee
+	else if self.step == 5 then
+		printWrap strings.hotelClothes
+		desire.moveTo self
+		printWrap desire.descInRoom
+	else if self.step == 6 then
+		printWrap strings.hotelMattress
+	else if self.step == 7 then
+		printWrap strings.hotelSubside
+		if desire.location == self then
+			desire.moveTo null
+			printWrap strings.hotelDesireFades
+		end if
+	else if self.step == 8 then
+		printWrap strings.hotelSnoring
+	end if
+	if self.step >= 2 and self.step < 8 and not self.hidden then die strings.hotelCaught
+end function
+addDaemon hotelRoom
+
+desire = makeThing("desire", ["shimmer", "shimmering desire",
+  "shimmering substance", "substance"], strings.desireDesc, null)
+desire.a = "some"
+desire.size = 0
+desire.descInRoom = function
+	if self.location == hotelRoom then return "Desire shimmers on the floor beside the bed."
+	return super.descInRoom
+end function
+// Catch the Desire in vessel (or try to).
+desire.catchIn = function(vessel)
+	if vessel == null then
+		printWrap strings.desireSlips
+	else if vessel == flask then
+		if not Player.has(flask) then
+			printWrap "You'd have to be holding the flask."
+			return
+		end if
+		self.moveTo flask
+		printWrap strings.desireInFlask
+		scoring.awardOnce "desire", 14, "collecting a flask of Desire"
+	else if vessel == elixir then
+		printWrap "That flask is full of elixir.  The note says a flask of Desire, not a cocktail."
+	else
+		printWrap "The shimmer slides off the " + vessel.name + " like smoke.  The note did say a flask."
+	end if
+end function
+// What "flask" (or another name) means here: Cliff's flask first.
+desire.vesselNamed = function(name)
+	if flask.isCalled(name) and Player.has(flask) then return flask
+	return Player.findObj(name, true)
+end function
+desire.canGet = function
+	if self.location == flask then
+		printWrap "It's safer in the flask."
+		return false
+	end if
+	if Player.has(flask) then
+		self.catchIn flask
+	else
+		self.catchIn null
+	end if
+	return false
+end function
+desire.handleCommand = function(cmd, pass)
+	if self.location == hotelRoom then
+		for prep in ["in", "into", "with"]
+			objs = matchPrep(["put", "pour", "scoop", "catch", "collect",
+			  "get", "take", "gather", "sweep"], prep, cmd)
+			if objs and self.isCalled(objs[0]) then
+				state.it = self.name
+				vessel = self.vesselNamed(objs[1])
+				if vessel == null then
+					printWrap "You don't have any " + objs[1] + "."
+				else
+					self.catchIn vessel
+				end if
+				return true
+			end if
+		end for
+		objs = matchPrep("fill", "with", cmd)
+		if objs and self.isCalled(objs[1]) then
+			vessel = self.vesselNamed(objs[0])
+			if vessel == null then printWrap "You don't have any " + objs[0] + "." else self.catchIn vessel
+			return true
+		end if
+		if cmd == "fill flask" then
+			self.catchIn self.vesselNamed("flask")
+			return true
+		end if
+	end if
+	if self.matches(["drink", "taste", "sniff", "smell", "eat"], cmd) then
+		printWrap "You haven't got the blood for it.  Which is just as well."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+desire.useWith = function(tool)
+	if self.location != hotelRoom then return false
+	self.catchIn tool
+	return true
+end function
+
+//----------------------------------------------------------------------
 // Scoring (points as in the original, which awards them for these)
 //----------------------------------------------------------------------
 
@@ -3234,7 +3686,7 @@ goals.ingredients = [
   ["1 Flame 560 deg.", ember],
   ["1 lb. Bedrock", bedRock],
   ["1 qt. West Wind", westWind],
-  ["1 flask Desire", null],
+  ["1 flask Desire", desire],
   ["3 drops Poison Saliva", saliva],
   ["Navel Lint from a Green Dragon", lint]]
 

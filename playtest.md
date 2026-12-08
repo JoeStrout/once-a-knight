@@ -58,8 +58,8 @@ From the second playtest:
       ORDER a synonym for BUY.
 - [x] `speak to gnomes`: SPEAK TO already worked; the gnomes were
       missing.  Now they're there (`tests/gnomes.cmds`).
-- [ ] `hide under bed` (Happy Hotel): no HIDE verb.  Worth having when
-      the hotel couple arrive; until then, "There's no room under there."
+- [x] `hide under bed` (Happy Hotel): HIDE, GO/GET/LIE UNDER (or
+      BENEATH) BED and the like now hide you (`tests/desire.cmds`).
 - [ ] `give coin to evangelist`: "I don't know what coin you mean."
       A singular "coin" or "gold piece" should mean 1 gold piece.
       `give 2 coins to X` fails the same way.
@@ -79,7 +79,7 @@ Things a room's text mentions, which should be objects (`makeScenery`).
       window and the stool.
 - [ ] North End of Town: "building" and "hotel" should find the hotel's
       front door; "talk to clerk" there could repeat the no-vacancy line.
-- [ ] Happy Hotel: the bed, the mirrored ceiling, the bathroom and the
+- [x] Happy Hotel: the bed, the mirrored ceiling, the bathroom and the
       shower.
 - [ ] Cave (54): the paintings, the fireplace, the beer can pyramid.
       Also its text calls the entrance a "door"; make it "entrance".
