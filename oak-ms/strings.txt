@@ -244,10 +244,24 @@ as big as trees surround trees that would give an Ewok vertigo.  There
 is a large pit of slowsand blocking your southern progress, but you can
 still go east or northwest.
 
+thickJungleDescAfter: You're in the thickest part of the jungle now.
+Ferns as big as trees surround trees that would give an Ewok vertigo.
+There is a large pit of slowsand blocking your southern progress.  To
+the east is the persontrap, which you now give a wide berth, and the
+path goes northwest.
+
+thickJungleDescBridged: You're in the thickest part of the jungle now.
+Ferns as big as trees surround trees that would give an Ewok vertigo.
+Your vine bridges the pit of slowsand to the south.  To the east is the
+persontrap, which you now give a wide berth, and the path goes
+northwest.
+
 # 34
 persontrapDesc: Since "mantrap" is a term used only by male chauvinist
 swine, we'd better call what you've fallen into a "persontrap."  More
 specifically, you're stuck (unhurt, though!) in a hole ten feet deep.
+The walls are slick clay, the floor is ankle deep in dead leaves, and
+high above you a gnarled root pokes out just below the rim.
 
 # 35
 flowerPathDesc: There's a flower here bigger than Hans' beer gut;
@@ -269,12 +283,119 @@ you can see a green dragon snoozing lightly.  You can climb down the way
 you got up, or, if you so choose, jump through the hole into the
 dragon's den.
 
+inTreeDescComa: After climbing up the rough bark, you come to rest on a
+limb as wide as a carriage seat.  There is another hole here, and
+through it you can see a green dragon lying on its back, snoring.  You
+can climb down the way you got up, or, if you so choose, jump through
+the hole into the dragon's den.
+
 # 38
 dragonsDenDesc: You find yourself lying on a soft bed of earth, leaves,
 and Posturpedic mattresses.  The cave is small but dark with smoke that
 hangs in the air like... well, like smoke.  Actually, you don't know
 this, but in a parallel dimension this area is industrial London and the
 air looks much the same.
+
+# The Navel Lint: the persontrap, the vine, the slowsand and the dragon
+
+rootDesc: It's a gnarled old root, as thick as your arm, poking out of
+the clay just below the rim.  Ten feet up.  If only you had something
+to throw over it.
+
+trapClimb: You dig your fingers into the clay and climb.  About two
+feet up, the wall gently but firmly returns you to the bottom.
+
+hansAtRim: Hans stops short at the edge of the path, sniffs the air,
+and plants his feet.  A moment later his face appears over the rim,
+far above you.  "I had a feeling about zat spot," he says.
+
+vineDesc: You see a length of vine (fifteen feet of length, in fact).
+It is the industrial strength version, like the kind used by Tarzan in
+those nifty swinging scenes.
+
+vineMiss1: You miss by a mile.  This looks like a skill that needs
+practice.
+
+vineMiss2: Closer.  Well, a little closer.  The vine slithers back down
+onto your head.
+
+vineMiss3: You're clearly getting better.  That one nearly reached the
+rim.
+
+vineMiss4: That one was worse.  Perhaps it's hopeless after all.
+
+vineMiss5: The vine sails up, catches on the root... and slips off
+again.  So close!
+
+vineMiss6: You wind up like a cowboy at a rodeo, and lasso your own
+foot.
+
+vineMiss7: Not bad!  Not good, either, but not bad.
+
+vineMiss8: That was your best throw yet, if you don't count where it
+landed.
+
+vineMiss9: You can almost feel it now.  Almost.
+
+vineCatches: The vine sails up in a perfect arc, loops around the root,
+and pulls tight.  Practice makes perfect!  Or at least good enough.
+
+hansPullsYouOut: Hans catches the end of the vine, braces his feet,
+and heaves.  "Ach, for a zombie you are heavy," he puffs, as you come
+up over the rim like a cork out of a bottle.
+
+slowsandDesc: It's a wide pit of slowsand.  Quicksand's lazier cousin,
+it will swallow you just as surely, given time.  The far side is a
+good fifteen feet away.
+
+slowsandWade: You step into the slowsand and begin to sink...  slowly.
+Very slowly.  In fact, you have plenty of time to think it over, and
+climb back out.  You'll need some sort of bridge.
+
+vineBridge: You tie one end of the vine to the trunk of a giant fern
+and, with all that practice behind you, lasso a tree on the far side
+on the very first throw.  The vine stretches across the slowsand: a
+fine, if wobbly, bridge.
+
+dragonFromTree: It's big, green and scaly, and it's snoozing lightly:
+every so often one eye flickers open, then shuts again.  Even asleep,
+it looks hungry.
+
+dragonIntro: The large, green, scaly, fanged, taloned monster before
+you is undeniably a dragon.  The gargantuan beast begins to slaver as
+it looks at you hungrily.  Your whole adventure flashes before you as
+you realize you have absolutely no chance in the universe of defeating
+this behemoth.
+
+dragonEatsYou: The dragon makes a quick snack of you.  On the bright
+side, it was a very small snack.
+
+dragonEatsSandwich: The sandwich drops through the hole and lands right
+under the dragon's nose.  One nostril twitches.  Then the other.  In a
+single gulp, the sandwich is gone.  The dragon's eyes cross, its
+stomach makes a noise like a collapsing mine, and with a groan it rolls
+over onto its back, legs in the air, in a deep food coma.
+
+dragonComaDesc: The dragon lies on its back, legs in the air, snoring
+like a blacksmith's bellows.  Its great green belly rises and falls,
+and in the middle of it, in the dragon's navel, is a wad of lint the
+size of a hen's egg.
+
+dragonComaInRoom: A green dragon lies here on its back, belly up and
+snoring.  In its navel is a wad of lint the size of a hen's egg.
+
+dragonComaDescPlucked: The dragon lies on its back, legs in the air,
+snoring like a blacksmith's bellows.  Its great green belly rises and
+falls, and its navel is now spotlessly clean.
+
+dragonComaInRoomPlucked: A green dragon lies here on its back, belly up
+and snoring, with a smile on its face.
+
+lintDesc: It's a wad of blue-green navel lint the size of a hen's egg:
+warm, faintly smoky, and very, very rare.
+
+lintGet: Gingerly, you reach into the dragon's navel and pluck out the
+lint.  The dragon giggles in its sleep.
 
 # 55
 grassyPathDesc: The ground here is very smooth and covered with soft

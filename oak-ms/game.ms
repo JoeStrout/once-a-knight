@@ -15,6 +15,9 @@ textAdventure.useGlobals
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
 addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
   "rub", "wipe", "cheat"]
+addVerbs ["throw", "fling", "hurl", "lasso", "bridge", "feed", "tickle", "pet",
+  "wake", "kick", "hit", "attack", "kill", "poke", "punch", "slay", "pluck", "extract"], true
+addVerbs ["climb", "jump", "dive", "leap", "shout", "yell", "holler", "scream", "call"]
 addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
 
 // CHEAT [N] gives you N gold pieces (default 20), for testing.  Set
@@ -362,6 +365,10 @@ hans.followMsg = function
 	return "Hans follows faithfully."
 end function
 hans.canFollow = function(ex)
+	if refEquals(ex, trapWay) then
+		printWrap strings.hansAtRim
+		return false
+	end if
 	if ex.type != "grate" then return true
 	printWrap "Hans exclaims, ""Hey- dat graten's too shmall for mein boden!"""
 	return false
@@ -1112,8 +1119,9 @@ palaceWay.invoke = function
 end function
 
 // Forest and jungle.  29 SE leads into the spike pit (30), and only
-// prayer gets you out (see Prayer, below), onto 55.  Not yet: 33 E into
-// the persontrap (34), which has no way out without its puzzle.
+// prayer gets you out (see Prayer, below), onto 55.  33 E drops you into
+// the persontrap (34), and 33 S crosses the slowsand only once the vine
+// bridges it (see The Navel Lint, below).
 addExits edgeOfForest, {"n":shack, "s":forestPath, "ne":westOfCastle}
 addExits forestPath, {"n":edgeOfForest, "se":forkInPath}
 addExits forkInPath, {"e":forestGloom, "s":jungleVines, "nw":forestPath}
@@ -2438,6 +2446,469 @@ edgeDrop.obvious = false
 edgeDrop.failureMsg = strings.edgeLookDown
 
 //----------------------------------------------------------------------
+// The Navel Lint.  East of the Jungle Path (33) is a persontrap (34):
+// a ten-foot hole with no way out.  SEARCH the leaves for the vine,
+// and THROW VINE (or LASSO ROOT) at the root up at the rim: it catches
+// on the tenth try, every time (the misses come from a fixed list),
+// and you climb out (8).  If Hans was with you, he sensed the trap and
+// stayed at the rim: THROW VINE TO HANS and he pulls you out at once.
+// Whatever you left down there comes up with you, and you never fall
+// in again.  Back at 33, PUT VINE ACROSS SLOWSAND (or THROW VINE
+// OVER it) bridges the slowsand (7), south to 35.  From the limb of
+// the tree (37), DROP SANDWICH THROUGH HOLE: the dragon eats it and
+// sleeps belly up.  Then JUMP THROUGH HOLE (or walk in from 36) and
+// GET LINT (15).  Meet the dragon awake, and it eats you.
+//----------------------------------------------------------------------
+
+// Commands like "throw X at Y": [X, Y] (Y is null for a plain "throw
+// X" or "throw X up"), or null if cmd doesn't start with one of verbs.
+throwParse = function(cmd, verbs)
+	words = cmd.split
+	if verbs.indexOf(words[0]) == null or words.len < 2 then return null
+	rest = words[1:].join
+	for prep in [" at ", " to ", " over ", " across ", " around ",
+	  " onto ", " on ", " toward ", " towards ", " into ", " in ",
+	  " through ", " down ", " up "]
+		i = rest.indexOf(prep)
+		if i == null then continue
+		return [trimTail(rest[:i]), rest[i + prep.len:]]
+	end for
+	return [trimTail(rest), null]
+end function
+trimTail = function(s)
+	for tail in [" up", " down", " out", " upward", " upwards"]
+		if s.len > tail.len and s[-tail.len:] == tail then return s[:-tail.len]
+	end for
+	return s
+end function
+throwVerbs = ["throw", "toss", "fling", "cast", "hurl", "swing"]
+
+// The persontrap
+trapWay = Exit.oneWay(thickJungle, "e", persontrap)
+trapWay.successMsg = "You take one step east, and the ground gives way beneath your feet!"
+trapWay.escaped = false
+thickJungle.desc = function
+	if vine.bridging then return strings.thickJungleDescBridged
+	if trapWay.escaped then return strings.thickJungleDescAfter
+	return strings.thickJungleDesc
+end function
+persontrap.desc = function
+	s = strings.persontrapDesc
+	if hans.location == thickJungle then s += "  Hans is peering down at you from the rim."
+	return s
+end function
+
+leaves = makeScenery("leaves", ["leaf", "floor", "litter", "debris", "dead leaves"],
+  "A carpet of dead leaves, ankle deep, and whatever's under them.",
+  persontrap, "You pick up a handful of leaves, look at them, and drop them again.")
+makeScenery "walls", ["wall", "clay", "sides", "hole", "persontrap", "trap", "rim"],
+  "The walls are slick clay, ten feet high, without a handhold anywhere.",
+  persontrap, "The clay comes off in your hands.  Nothing useful comes with it."
+root = makeScenery("root", ["gnarled root", "roots"], strings.rootDesc,
+  persontrap, "It's ten feet up.  You're not.")
+root.useWith = function(tool)
+	if not refEquals(tool, vine) then return false
+	vine.throwAt "root"
+	return true
+end function
+
+// No way out but the vine
+persontrap.handleCommand = function(cmd, pass)
+	words = cmd.split
+	if hans.location == thickJungle and (["shout", "yell", "call", "holler",
+	  "scream"].indexOf(words[0]) != null or (["tell", "ask", "talk"].indexOf(words[0]) != null and
+	  words.indexOf("hans") != null) or words[0] == "hans") then
+		printWrap """Ja, I am here!"" Hans calls down.  ""Trow me ze end of somesing, und I pull you out!"""
+		return true
+	end if
+	if directions.indexOf(cmd) != null or ["go", "climb", "exit", "leave",
+	  "escape", "jump"].indexOf(words[0]) != null or cmd == "get out" then
+		if vine.caught then
+			vine.climbOut
+		else
+			printWrap strings.trapClimb
+		end if
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// The vine: a lasso in the persontrap, then the bridge over the slowsand
+vine = makeThing("vine", ["length of vine", "rope", "lasso", "creeper", "liana"],
+  strings.vineDesc, null)
+vine.a = "a length of"
+vine.tries = 0          // throws at the root so far
+vine.caught = false     // caught on the root, ready to climb
+vine.bridging = false   // across the slowsand
+leaves.hide vine
+vine.canGet = function
+	if not self.bridging then return true
+	printWrap "It's tied fast, and it's your only way across the slowsand."
+	return false
+end function
+
+vine.handleCommand = function(cmd, pass)
+	words = cmd.split
+	target = null
+	p = throwParse(cmd, throwVerbs)
+	if p and self.isCalled(p[0]) then
+		self.throwAt p[1]
+		return true
+	end if
+	if words[0] == "lasso" and words.len > 1 then
+		rest = words[1:].join.split(" with ")
+		if rest.len == 1 or self.isCalled(rest[1]) then
+			self.throwAt rest[0]
+			return true
+		end if
+	end if
+	if Player.location == thickJungle then
+		for verb in ["put", "lay", "place", "stretch", "tie", "use"]
+			for prep in ["across", "over", "on", "to"]
+				objs = matchPrep(verb, prep, cmd)
+				if objs and self.isCalled(objs[0]) and bridgeTarget(objs[1]) then
+					self.throwAt objs[1]
+					return true
+				end if
+			end for
+		end for
+		objs = matchPrep("bridge", "with", cmd)
+		if (objs and self.isCalled(objs[1])) or (words[0] == "bridge" and slowsand.isCalled(words[1:].join)) then
+			self.throwAt "slowsand"
+			return true
+		end if
+	end if
+	if Player.location == persontrap then
+		if matchPrep("tie", "to", cmd) and self.isCalled(matchPrep("tie", "to", cmd)[0]) then
+			printWrap "You'd have to get up there to tie it to anything.  Try throwing it."
+			return true
+		end if
+		if self.matches(["climb", "climb up"], cmd) then
+			if self.caught then
+				self.climbOut
+			else
+				printWrap "Climbing a vine works much better when the other end is tied to something."
+			end if
+			return true
+		end if
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// Something at 33 you could bridge the slowsand with the vine by
+// throwing it at (or putting it across)
+bridgeTarget = function(target)
+	return slowsand.isCalled(target) or ["other side", "far side", "tree",
+	  "trees", "fern", "ferns", "far tree", "it"].indexOf(target) != null
+end function
+
+// Throw the vine at target (or at nothing in particular, if null)
+vine.throwAt = function(target)
+	if self.bridging then
+		printWrap "It's tied fast across the slowsand."
+		return
+	end if
+	if not Player.has(self) then
+		printWrap "(first picking up the vine)"
+		self.moveTo Player
+	end if
+	if Player.location == persontrap then
+		if target and hans.isCalled(target) then
+			if hans.location == thickJungle then
+				self.hansPull
+			else
+				printWrap "Hans isn't up there to catch it.  Nobody is."
+			end if
+		else
+			self.lassoRoot
+		end if
+	else if Player.location == thickJungle and (target == null or bridgeTarget(target)) then
+		self.bridge
+	else
+		printWrap "You twirl the vine over your head like a cowboy, then feel silly and stop."
+	end if
+end function
+
+vine.lassoRoot = function
+	if self.caught then
+		printWrap "It's already caught on the root."
+		self.climbOut
+		return
+	end if
+	self.tries += 1
+	if self.tries < 10 then
+		printWrap strings["vineMiss" + self.tries]
+		return
+	end if
+	self.caught = true
+	printWrap strings.vineCatches
+	self.climbOut
+end function
+
+// Hans hauls you out, first time
+vine.hansPull = function
+	rock = Player.heavyLoad
+	if rock then
+		printWrap "Hans takes one look at the " + rock.name + ".  ""Ach, nein.  You I pull out.  Ze rock, no."""
+		return
+	end if
+	printWrap strings.hansPullsYouOut
+	self.escape
+end function
+
+vine.climbOut = function
+	rock = Player.heavyLoad
+	if rock then
+		printWrap "You can't climb a vine with the " + rock.name + " in your arms."
+		return
+	end if
+	printWrap "Hand over hand, you haul yourself up the vine and over the rim."
+	self.escape
+end function
+
+// Out of the persontrap, with the vine and whatever you left down there
+vine.escape = function
+	self.caught = false
+	self.moveTo Player
+	left = []
+	for item in persontrap.contents[:]
+		if item isa Exit or not item.salient or item isa Character or
+		  refEquals(item, Player) then continue
+		left.push item
+		item.moveTo thickJungle
+	end for
+	if left then
+		names = []
+		for item in left
+			names.push item.fullName
+		end for
+		printWrap "Then you haul up what you left below, on the end of the vine: " + names.join(", ") + "."
+	end if
+	trapWay.escaped = true
+	trapWay.dest = null
+	trapWay.failureMsg = "The only thing east is the persontrap, and you've seen quite enough of it."
+	persontrapHole.moveTo thickJungle
+	print
+	scoring.awardOnce "persontrap", 8, "climbing out of the persontrap"
+	print
+	state.lastExit = null
+	Player.moveTo thickJungle
+	look
+	if hans.location == thickJungle then
+		printWrap "Hans claps you on the back.  ""I knew you could do it!  Eventually."""
+	end if
+end function
+
+// The slowsand, and the bridge
+slowsand = makeScenery("slowsand", ["sand", "pit", "slowsand pit", "pit of slowsand",
+  "quicksand", "bog"], strings.slowsandDesc, thickJungle,
+  "You get a handful of it, eventually.  It isn't worth the wait.")
+slowsand.useWith = function(tool)
+	if not refEquals(tool, vine) then return false
+	vine.throwAt "slowsand"
+	return true
+end function
+persontrapHole = makeScenery("persontrap", ["hole", "trap", "mantrap"],
+  "It's a hole ten feet deep, cleverly hidden under leaves.  You know that now.",
+  null, "It's a hole.  You can't pick up a hole.")
+bridgeWay = Exit.oneWay(thickJungle, "s", null)
+bridgeWay.obvious = false
+bridgeWay.failureMsg = strings.slowsandWade
+bridgeWay.steepMsg = "Across that wobbly vine with the ROCK?  You'd both end up in the slowsand."
+vine.bridge = function
+	printWrap strings.vineBridge
+	self.bridging = true
+	self.fixed = true
+	self.salient = false   // (the room text has it)
+	self.moveTo thickJungle
+	bridgeWay.dest = flowerPath
+	bridgeWay.obvious = true
+	print
+	scoring.awardOnce "bridge", 7, "bridging the slowsand"
+end function
+makeScenery "vine bridge", ["vine", "bridge", "slowsand", "sand", "pit"],
+  "Your vine, stretched tight across the slowsand.  It sags in the middle, but it holds.",
+  flowerPath, "It's tied fast, and it's your only way back across the slowsand."
+
+// Climbing the tree
+treeBase.handleCommand = function(cmd, pass)
+	if ["climb", "climb tree", "climb up", "climb up tree", "climb bark"].indexOf(cmd) != null then
+		exitOf(self, "up").invoke
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// The hole, from the tree
+inTree.desc = function
+	if dragon.coma then return strings.inTreeDescComa
+	return strings.inTreeDesc
+end function
+treeHole = makeScenery("hole", ["den", "another hole"], "", inTree,
+  "It's a hole.  You can't pick up a hole.")
+treeHole.desc = function
+	if dragon.coma then return "Through the hole you can see the dragon, flat on its back and snoring."
+	return "Through the hole you can see the dragon, snoozing lightly, ten feet below.  That's a short way down, and an even shorter way into its mouth."
+end function
+treeDragon = makeScenery("dragon", ["green dragon", "beast", "monster"], "", inTree,
+  "From up here?  From anywhere?")
+treeDragon.desc = function
+	if dragon.coma then return dragon.desc
+	return strings.dragonFromTree
+end function
+treeHole.contain = function(obj)
+	dropThroughHole obj
+end function
+treeDragon.contain = @treeHole.contain
+
+inTree.handleCommand = function(cmd, pass)
+	words = cmd.split
+	p = throwParse(cmd, throwVerbs + ["drop", "push", "put", "dump", "lower", "give"])
+	if p and ((p[1] and (treeHole.isCalled(p[1]) or treeDragon.isCalled(p[1]))) or
+	  (p[1] == null and throwVerbs.indexOf(words[0]) != null)) then
+		obj = Player.findObj(p[0], true)
+		if obj == null then
+			printWrap "You don't have any " + p[0] + "."
+		else
+			state.it = obj.name
+			dropThroughHole obj
+		end if
+		return true
+	end if
+	if words[0] == "feed" then
+		if not Player.has(sandwich) then
+			printWrap "You have nothing it would want to eat.  Except you."
+		else
+			dropThroughHole sandwich
+		end if
+		return true
+	end if
+	if (words.len == 1 and ["jump", "dive", "leap"].indexOf(cmd) != null) or
+	  (["jump", "dive", "leap", "enter", "go", "climb"].indexOf(words[0]) != null and
+	  words.len > 1 and (treeHole.isCalled(words[-1]) or words[-1] == "dragon")) then
+		jumpIntoDen
+		return true
+	end if
+	if cmd == "climb down" or cmd == "climb down tree" then
+		exitOf(self, "down").invoke
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+dropThroughHole = function(obj)
+	if not Player.has(obj) then
+		printWrap "You aren't holding " + obj.fullName + "."
+		return
+	end if
+	if obj.worn then
+		printWrap "You'd have to take it off first."
+		return
+	end if
+	if refEquals(obj, sandwich) and not dragon.coma then
+		obj.moveTo null
+		dragon.coma = true
+		lint.moveTo dragonsDen
+		printWrap strings.dragonEatsSandwich
+		return
+	end if
+	obj.moveTo dragonsDen
+	if dragon.coma then
+		printWrap "The " + obj.name + " drops through the hole and bounces off the dragon's belly."
+	else
+		printWrap "The " + obj.name + " drops through the hole and lands by the dragon's nose.  It opens one eye, sniffs, and shuts it again.  Evidently the " + obj.name + " isn't edible."
+	end if
+end function
+
+jumpIntoDen = function
+	printWrap "You take a deep breath you don't strictly need, and jump."
+	print
+	withHans = hans.following and hans.location == inTree and dragon.coma
+	state.lastExit = null
+	Player.moveTo dragonsDen
+	look
+	if withHans then
+		hans.moveTo dragonsDen
+		printWrap "Hans lands beside you with a whump and a ""Hoopla!"""
+	end if
+end function
+
+// The dragon
+dragon = makePerson("dragon", ["green dragon", "beast", "monster", "belly",
+  "tummy", "stomach", "navel", "belly button"], "", dragonsDen)
+dragon.coma = false   // (it ate the sandwich)
+dragon.desc = function
+	if self.coma and lint.location != dragonsDen then return strings.dragonComaDescPlucked
+	if self.coma then return strings.dragonComaDesc
+	return strings.dragonIntro
+end function
+dragon.descInRoom = function
+	if self.coma and lint.location != dragonsDen then return strings.dragonComaInRoomPlucked
+	if self.coma then return strings.dragonComaInRoom
+	return strings.dragonIntro
+end function
+dragon.canGet = function
+	printWrap "It must weigh as much as a house.  A large house, with a dragon in it."
+	return false
+end function
+dragon.talk = function(said=null)
+	printWrap "The dragon only snores.  Somewhere in there is a contented ""mmmf."""
+end function
+dragon.dontKnow = function(topic)
+	self.talk
+end function
+dragon.contain = function(obj)
+	printWrap "It's had quite enough, thanks."
+end function
+dragon.handleCommand = function(cmd, pass)
+	if self.matches(["tickle", "pet", "pat", "scratch", "rub"], cmd) then
+		printWrap "The dragon giggles in its sleep, and a puff of smoke drifts from its nostrils."
+		return true
+	end if
+	if self.matches(["wake", "wake up", "kick", "hit", "attack", "kill", "poke", "punch", "fight", "slay"], cmd) then
+		printWrap "Let sleeping dragons lie.  Especially this one."
+		return true
+	end if
+	if self.matches("feed", cmd) then
+		self.contain null
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+dragon.tick = function
+	if Player.location == dragonsDen and not self.coma then die strings.dragonEatsYou
+end function
+addDaemon dragon
+
+lint = makeThing("navel lint", ["lint", "wad", "wad of lint", "fluff", "fuzz",
+  "dragon lint", "belly button lint"], strings.lintDesc, null)
+lint.a = "some"
+lint.salient = false   // (the dragon's description has it, at first)
+lint.canGet = function
+	if self.location != dragonsDen then return true
+	self.salient = true
+	self.moveTo Player
+	printWrap strings.lintGet
+	print
+	scoring.awardOnce "lint", 15, "getting the navel lint"
+	return false
+end function
+lint.handleCommand = function(cmd, pass)
+	for verb in ["get", "take", "pick", "pull", "pluck", "remove", "extract"]
+		objs = matchPrep(verb, "from", cmd)
+		if objs and self.isCalled(objs[0]) and self.location == dragonsDen then
+			self.canGet
+			return true
+		end if
+	end for
+	if self.matches(["pick", "pluck", "pull", "pull out", "extract"], cmd) then
+		if self.location == dragonsDen then self.canGet else printWrap "You already have it."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+//----------------------------------------------------------------------
 // The gnomes.  Two guards at the Cave Entrance (45) let nobody in, but
 // can't resist a gadget: give them the Veg-O-Matic and they play with
 // it for two turns (the turn you give it and the next), then pocket it
@@ -2765,7 +3236,7 @@ goals.ingredients = [
   ["1 qt. West Wind", westWind],
   ["1 flask Desire", null],
   ["3 drops Poison Saliva", saliva],
-  ["Navel Lint from a Green Dragon", null]]
+  ["Navel Lint from a Green Dragon", lint]]
 
 // The next steps, as a list of sentences.
 goals.nextSteps = function
@@ -2803,6 +3274,7 @@ goals.stuck = function
 	for thing in [umbrella, charm, brain, skin, vegOMatic]
 		if thing.burnt then return true   // (by the ember)
 	end for
+	if sandwich.burnt and not dragon.coma then return true
 	if gnolan.doneWorking then return false
 	if gnolan.treatment == 0 and vegOMatic.location == captain and
 	  not captain.busy and Player.location != gnomeShaft then return true

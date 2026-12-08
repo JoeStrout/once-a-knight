@@ -1,0 +1,99 @@
+# game: game.ms
+# The Navel Lint: the persontrap (Hans waits at the rim; search for
+# the vine; Hans pulls you out, or the tenth throw at the root catches;
+# what you dropped comes up too; no falling in twice), the vine bridge
+# over the slowsand, the tree, the dragon (fatal awake, by the hole or
+# the cave mouth), the sandwich, and the lint.
+
+# Hans and the sandwich, out through the bathroom window, to the pit
+w
+w
+get key
+e
+e
+free hans
+unlock door
+n
+get sandwich
+w
+w
+s
+s
+se
+e
+se
+pray
+e
+se
+x slowsand
+s
+e
+u
+climb out
+x root
+x walls
+hans, help
+search
+x vine
+i
+save trap
+throw vine to hans
+score
+restore trap
+drop sandwich
+throw vine
+lasso root
+g
+throw vine at root
+throw vine up
+g
+g
+g
+climb vine
+throw vine
+score
+e
+x persontrap
+throw vine
+look
+get sandwich
+e
+x persontrap
+put vine across slowsand
+x vine
+get vine
+exits
+s
+x bridge
+n
+s
+w
+save den
+n
+restore
+u
+x dragon
+x hole
+jump
+restore
+climb tree
+drop key through hole
+feed dragon
+x dragon
+look
+jump through hole
+look
+x dragon
+tickle dragon
+wake dragon
+get lint
+get key
+x lint
+goals
+score
+s
+u
+x dragon
+throw elixir
+jump
+get elixir

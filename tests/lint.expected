@@ -1,0 +1,672 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+get sandwich
+You get a sandwich.
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+Hans follows faithfully.
+
+>
+w
+You climb out through the empty window frame and drop to the ground.
+West of Castle
+Hans follows faithfully.
+[Your score just went up by 5 points.]
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+Hans follows faithfully.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+Hans follows faithfully.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+Hans follows faithfully.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+Hans follows faithfully.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+Hans tumbles in after you, and by some miracle lands between the spikes.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+Hans is here too, patting himself all over for holes and finding none.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+Hans follows faithfully.
+
+>
+se
+Jungle Path
+You're in the thickest part of the jungle now.  Ferns as big as trees surround
+trees that would give an Ewok vertigo.  There is a large pit of slowsand
+blocking your southern progress, but you can still go east or northwest.
+Hans follows faithfully.
+
+>
+x slowsand
+It's a wide pit of slowsand.  Quicksand's lazier cousin, it will swallow you
+just as surely, given time.  The far side is a good fifteen feet away.
+
+>
+s
+You step into the slowsand and begin to sink...  slowly.  Very slowly.  In
+fact, you have plenty of time to think it over, and climb back out.  You'll
+need some sort of bridge.
+
+>
+e
+You take one step east, and the ground gives way beneath your feet!
+Persontrap
+Since "mantrap" is a term used only by male chauvinist swine, we'd better call
+what you've fallen into a "persontrap."  More specifically, you're stuck
+(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
+is ankle deep in dead leaves, and high above you a gnarled root pokes out just
+below the rim.  Hans is peering down at you from the rim.
+Hans stops short at the edge of the path, sniffs the air, and plants his feet.
+A moment later his face appears over the rim, far above you.  "I had a feeling
+about zat spot," he says.
+
+>
+u
+You dig your fingers into the clay and climb.  About two feet up, the wall
+gently but firmly returns you to the bottom.
+
+>
+climb out
+You dig your fingers into the clay and climb.  About two feet up, the wall
+gently but firmly returns you to the bottom.
+
+>
+x root
+It's a gnarled old root, as thick as your arm, poking out of the clay just
+below the rim.  Ten feet up.  If only you had something to throw over it.
+
+>
+x walls
+The walls are slick clay, ten feet high, without a handhold anywhere.
+
+>
+hans, help
+"Ja, I am here!" Hans calls down.  "Trow me ze end of somesing, und I pull you
+out!"
+
+>
+search
+You find a length of vine!
+
+>
+x vine
+You see a length of vine (fifteen feet of length, in fact).  It is the
+industrial strength version, like the kind used by Tarzan in those nifty
+swinging scenes.
+
+>
+i
+You are carrying:
+   - a key
+   - a sandwich
+   - a flask of healing elixir
+
+>
+save trap
+Game saved as "trap".
+
+>
+throw vine to hans
+(first picking up the vine)
+Hans catches the end of the vine, braces his feet, and heaves.  "Ach, for a
+zombie you are heavy," he puffs, as you come up over the rim like a cork out of
+a bottle.
+
+[Your score just went up by 8 points.]
+
+Jungle Path
+Hans is here, keeping close to you.
+Hans claps you on the back.  "I knew you could do it!  Eventually."
+
+>
+score
+You have 28 points, out of 400 possible.  Most recently, you got 8 points for
+climbing out of the persontrap.
+
+>
+restore trap
+Restored "trap".
+
+Persontrap
+Since "mantrap" is a term used only by male chauvinist swine, we'd better call
+what you've fallen into a "persontrap."  More specifically, you're stuck
+(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
+is ankle deep in dead leaves, and high above you a gnarled root pokes out just
+below the rim.  Hans is peering down at you from the rim.
+You see a length of vine here.
+
+>
+drop sandwich
+You drop a sandwich.
+
+>
+throw vine
+(first picking up the vine)
+You miss by a mile.  This looks like a skill that needs practice.
+
+>
+lasso root
+Closer.  Well, a little closer.  The vine slithers back down onto your head.
+
+>
+g
+You're clearly getting better.  That one nearly reached the rim.
+
+>
+throw vine at root
+That one was worse.  Perhaps it's hopeless after all.
+
+>
+throw vine up
+The vine sails up, catches on the root... and slips off again.  So close!
+
+>
+g
+You wind up like a cowboy at a rodeo, and lasso your own foot.
+
+>
+g
+Not bad!  Not good, either, but not bad.
+
+>
+g
+That was your best throw yet, if you don't count where it landed.
+
+>
+climb vine
+Climbing a vine works much better when the other end is tied to something.
+
+>
+throw vine
+You can almost feel it now.  Almost.
+
+>
+score
+You have 20 points, out of 400 possible.  Most recently, you got 15 points for
+getting the healing elixir.
+
+>
+e
+You dig your fingers into the clay and climb.  About two feet up, the wall
+gently but firmly returns you to the bottom.
+
+>
+x persontrap
+The walls are slick clay, ten feet high, without a handhold anywhere.
+
+>
+throw vine
+The vine sails up in a perfect arc, loops around the root, and pulls tight.
+Practice makes perfect!  Or at least good enough.
+Hand over hand, you haul yourself up the vine and over the rim.
+Then you haul up what you left below, on the end of the vine: a sandwich.
+
+[Your score just went up by 8 points.]
+
+Jungle Path
+Hans is here, keeping close to you.
+You see a sandwich here.
+Hans claps you on the back.  "I knew you could do it!  Eventually."
+
+>
+look
+Jungle Path
+You're in the thickest part of the jungle now.  Ferns as big as trees surround
+trees that would give an Ewok vertigo.  There is a large pit of slowsand
+blocking your southern progress.  To the east is the persontrap, which you now
+give a wide berth, and the path goes northwest.
+Hans is here, keeping close to you.
+You see a sandwich here.
+
+>
+get sandwich
+You get a sandwich.
+
+>
+e
+The only thing east is the persontrap, and you've seen quite enough of it.
+
+>
+x persontrap
+It's a hole ten feet deep, cleverly hidden under leaves.  You know that now.
+
+>
+put vine across slowsand
+You tie one end of the vine to the trunk of a giant fern and, with all that
+practice behind you, lasso a tree on the far side on the very first throw.  The
+vine stretches across the slowsand: a fine, if wobbly, bridge.
+
+[Your score just went up by 7 points.]
+
+>
+x vine
+You see a length of vine (fifteen feet of length, in fact).  It is the
+industrial strength version, like the kind used by Tarzan in those nifty
+swinging scenes.
+
+>
+get vine
+It's tied fast, and it's your only way across the slowsand.
+
+>
+exits
+Obvious exits: south, east, northwest.
+
+>
+s
+Jungle Path
+There's a flower here bigger than Hans' beer gut; imagine what the bees must be
+like!  To the north is the pit of slowsand, bridged with the vine, and a small
+path runs west.
+Hans follows faithfully.
+
+>
+x bridge
+Your vine, stretched tight across the slowsand.  It sags in the middle, but it
+holds.
+
+>
+n
+Jungle Path
+Hans follows faithfully.
+
+>
+s
+Jungle Path
+Hans follows faithfully.
+
+>
+w
+Base of Tree Cave
+Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
+the base.  You can't see far into the blackness of the tree cave, but the faint
+noises therein tell you you probably wouldn't want to anyway.  The bark is very
+rough and torn, as if a large beast had sharpened its claws there.  (Hint,
+hint.)  The cave is to the north, and the path goes off to the east.
+Hans follows faithfully.
+
+>
+save den
+Game saved as "den".
+
+>
+n
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+The large, green, scaly, fanged, taloned monster before you is undeniably a
+dragon.  The gargantuan beast begins to slaver as it looks at you hungrily.
+Your whole adventure flashes before you as you realize you have absolutely no
+chance in the universe of defeating this behemoth.
+Hans follows faithfully.
+The dragon makes a quick snack of you.  On the bright side, it was a very small
+snack.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 35 out of
+a possible 400, in 59 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "den".
+
+Base of Tree Cave
+Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
+the base.  You can't see far into the blackness of the tree cave, but the faint
+noises therein tell you you probably wouldn't want to anyway.  The bark is very
+rough and torn, as if a large beast had sharpened its claws there.  (Hint,
+hint.)  The cave is to the north, and the path goes off to the east.
+Hans is here, keeping close to you.
+
+>
+u
+In the Tree
+After climbing up the rough bark, you come to rest on a limb as wide as a
+carriage seat.  There is another hole here, and through it you can see a green
+dragon snoozing lightly.  You can climb down the way you got up, or, if you so
+choose, jump through the hole into the dragon's den.
+Hans follows faithfully.
+
+>
+x dragon
+It's big, green and scaly, and it's snoozing lightly: every so often one eye
+flickers open, then shuts again.  Even asleep, it looks hungry.
+
+>
+x hole
+Through the hole you can see the dragon, snoozing lightly, ten feet below.
+That's a short way down, and an even shorter way into its mouth.
+
+>
+jump
+You take a deep breath you don't strictly need, and jump.
+
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+The large, green, scaly, fanged, taloned monster before you is undeniably a
+dragon.  The gargantuan beast begins to slaver as it looks at you hungrily.
+Your whole adventure flashes before you as you realize you have absolutely no
+chance in the universe of defeating this behemoth.
+The dragon makes a quick snack of you.  On the bright side, it was a very small
+snack.
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of, well, 35 out of
+a possible 400, in 62 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "den".
+
+Base of Tree Cave
+Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
+the base.  You can't see far into the blackness of the tree cave, but the faint
+noises therein tell you you probably wouldn't want to anyway.  The bark is very
+rough and torn, as if a large beast had sharpened its claws there.  (Hint,
+hint.)  The cave is to the north, and the path goes off to the east.
+Hans is here, keeping close to you.
+
+>
+climb tree
+In the Tree
+After climbing up the rough bark, you come to rest on a limb as wide as a
+carriage seat.  There is another hole here, and through it you can see a green
+dragon snoozing lightly.  You can climb down the way you got up, or, if you so
+choose, jump through the hole into the dragon's den.
+Hans follows faithfully.
+
+>
+drop key through hole
+The key drops through the hole and lands by the dragon's nose.  It opens one
+eye, sniffs, and shuts it again.  Evidently the key isn't edible.
+
+>
+feed dragon
+The sandwich drops through the hole and lands right under the dragon's nose.
+One nostril twitches.  Then the other.  In a single gulp, the sandwich is gone.
+The dragon's eyes cross, its stomach makes a noise like a collapsing mine, and
+with a groan it rolls over onto its back, legs in the air, in a deep food coma.
+
+>
+x dragon
+The dragon lies on its back, legs in the air, snoring like a blacksmith's
+bellows.  Its great green belly rises and falls, and in the middle of it, in
+the dragon's navel, is a wad of lint the size of a hen's egg.
+
+>
+look
+In the Tree
+After climbing up the rough bark, you come to rest on a limb as wide as a
+carriage seat.  There is another hole here, and through it you can see a green
+dragon lying on its back, snoring.  You can climb down the way you got up, or,
+if you so choose, jump through the hole into the dragon's den.
+Hans is here, keeping close to you.
+
+>
+jump through hole
+You take a deep breath you don't strictly need, and jump.
+
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+A green dragon lies here on its back, belly up and snoring.  In its navel is a
+wad of lint the size of a hen's egg.
+You see a key here.
+Hans lands beside you with a whump and a "Hoopla!"
+
+>
+look
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+A green dragon lies here on its back, belly up and snoring.  In its navel is a
+wad of lint the size of a hen's egg.
+You see a key here.
+Hans is here, keeping close to you.
+
+>
+x dragon
+The dragon lies on its back, legs in the air, snoring like a blacksmith's
+bellows.  Its great green belly rises and falls, and in the middle of it, in
+the dragon's navel, is a wad of lint the size of a hen's egg.
+
+>
+tickle dragon
+The dragon giggles in its sleep, and a puff of smoke drifts from its nostrils.
+
+>
+wake dragon
+Let sleeping dragons lie.  Especially this one.
+
+>
+get lint
+Gingerly, you reach into the dragon's navel and pluck out the lint.  The dragon
+giggles in its sleep.
+
+[Your score just went up by 15 points.]
+
+>
+get key
+You get a key.
+
+>
+x lint
+It's a wad of blue-green navel lint the size of a hen's egg: warm, faintly
+smoky, and very, very rare.
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Find someone who can help you.
+
+>
+score
+You have 50 points, out of 400 possible.  Most recently, you got 15 points for
+getting the navel lint.
+
+>
+s
+Base of Tree Cave
+Hans follows faithfully.
+
+>
+u
+In the Tree
+Hans follows faithfully.
+
+>
+x dragon
+The dragon lies on its back, legs in the air, snoring like a blacksmith's
+bellows.  Its great green belly rises and falls, and its navel is now
+spotlessly clean.
+
+>
+throw elixir
+The flask of healing elixir drops through the hole and bounces off the dragon's
+belly.
+
+>
+jump
+You take a deep breath you don't strictly need, and jump.
+
+Dragon's Den
+A green dragon lies here on its back, belly up and snoring, with a smile on its
+face.
+You see a flask of healing elixir here.
+Hans lands beside you with a whump and a "Hoopla!"
+
+>
+get elixir
+You get a flask of healing elixir.
+
+>

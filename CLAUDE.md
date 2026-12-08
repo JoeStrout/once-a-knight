@@ -289,6 +289,14 @@ the Edge of World with the umbrella; uncork it and take out the
 message stuck in its neck; uncorked in the gale (21) it fills, and
 corked it keeps the West Wind (12), a thing inside the bottle; left
 open elsewhere, the wind escapes.
+The Navel Lint (`tests/lint.cmds`): 33 E drops you into the persontrap
+(34); Hans, if following, stays at the rim.  Search for the vine;
+THROW VINE (or LASSO ROOT) catches the root on the tenth try, from a
+fixed list (`vineMiss1`..`9`), or THROW VINE TO HANS at once (8);
+whatever you left below comes up too, and you never fall in again.
+PUT VINE ACROSS SLOWSAND opens 33 S (7).  From the tree (37), drop the
+sandwich through the hole: the dragon sleeps belly up (`dragon.coma`);
+meet it awake and it eats you.  JUMP into the den and GET LINT (15).
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
@@ -302,10 +310,10 @@ Map notes: `game.ms` wires the exits exactly as `ROOM.INFO` has them
 (checked mechanically), except the gnome shaft's (45 E is guarded;
 see `shaftWay`; 29 SE, into the spike pit, leads to 55 once Mercury
 has been, see `pitWay`; the transporter platform, 53 N, beams you
-back down, see `platform`) and one left for its puzzle: 33 E into the
-persontrap (34), which has no way out.  So for now the persontrap and
-beyond (34-38) exist but can't be reached.  The volcano (47) is reached
-only by the umbrella flight (see `umbrellaFlight`).  Room numbers are in
+back down, see `platform`; 33 E into the persontrap, see `trapWay`,
+which has no way out but the vine, and 33 S, see `bridgeWay`, which
+the vine opens).  The volcano (47) is reached only by the umbrella
+flight (see `umbrellaFlight`).  Room numbers are in
 comments in `game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the

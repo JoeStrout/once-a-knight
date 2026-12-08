@@ -22,7 +22,7 @@ The tone is wry and self-aware. The narrator jokes with the player, the gods are
 
 ## Story and progression
 
-The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind and the saliva so far.
+The knight's path runs skeleton, then zombie, then living man, then the Baroness. The first eight steps are a single chain and all are coded. The note then asks for eight ingredients that can be gathered in any order. The original wrote four of them; the other four, the resurrection and the ending are designed new for the remake (see Act 3 and Act 4 of the Walkthrough). The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind, the saliva and the Navel Lint so far.
 
 ```mermaid
 flowchart TD
@@ -247,7 +247,7 @@ Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance,
 
 ## Walkthrough
 
-The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (178 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
+The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (208 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
 ### Act 1: the skeleton
 
@@ -323,7 +323,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 3: the ingredients
 
-The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind and the saliva so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
+The note's list is the guide from here on. The original wrote four ingredients (the elixir, the ember, the saliva and Desire); the other four are designed new for the remake, marked "(new)" below. The remake has the elixir, the Heart of Ice, the ember, the bed rock, the West Wind, the saliva and the Navel Lint so far. The elixir comes first in practice, because the path it opens leads to the communicator, the ship and the jungle beyond.
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
@@ -377,7 +377,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - Asking for the pillow or chair rock gets you that one instead, and the note doesn't want it.
 - Clues: the pun, once the player looks at the rocks (the cave text mentions "the furniture (all of it rocks)"). Ugo's furry green teeth, and asking him about them (he scrubs at them with a twig, then flings it in the fire).
 - Decided: you can trade back. Give Ugo the wrong rock and he puts it back and asks you to pick again. You can carry only one rock at a time.
-- Remake: done (`tests/ugo.cmds`), 10 points for the bed rock. `SAY "BED ROCK"`, `ASK UGO FOR THE BED ROCK` and `GET BED ROCK` all work once he has the toothbrush. All three rocks are heavy. Closed while carrying one: 40 U (the steep path to the gnomes), 36 U (the tree), 44 W (the fire escape) and the umbrella flight ("you stay firmly on the ground"). Still to do: the persontrap's vine, once it exists. `FLEE` with a rock can pick a closed way, and then you stay put.
+- Remake: done (`tests/ugo.cmds`), 10 points for the bed rock. `SAY "BED ROCK"`, `ASK UGO FOR THE BED ROCK` and `GET BED ROCK` all work once he has the toothbrush. All three rocks are heavy. Closed while carrying one: 40 U (the steep path to the gnomes), 36 U (the tree), 44 W (the fire escape) and the umbrella flight ("you stay firmly on the ground"). In the persontrap you can't climb the vine with a rock in your arms (and Hans won't pull you out with one): drop it, and it comes up on the end of the vine after you. The vine bridge (33 S) is closed to a rock too. `FLEE` with a rock can pick a closed way, and then you stay put.
 
 **West Wind (new).** At the Edge of World (17), a corked quart bottle is wedged in the glowing grid just below the edge, out of reach ("your fingers brush the cork"). Hook it with the umbrella's crook handle (`GET BOTTLE WITH UMBRELLA`, `HOOK BOTTLE`, or `USE UMBRELLA ON BOTTLE`). `UNCORK BOTTLE` and take out the message (the creator's note to self: "TODO: finish this bit"). Then at Grasslands Near Palace (21), `UNCORK BOTTLE` fills it with gale, and `CORK BOTTLE` keeps it. A west wind blows from the west, as the palace gale does.
 
@@ -409,10 +409,17 @@ The note's list is the guide from here on. The original wrote four ingredients (
 1. From Jungle Path (33), go `EAST` into the persontrap (34). `SEARCH` finds the vine.
 2. `THROW VINE` (or `LASSO ROOT`) to climb out. It works on the 10th try, every time: the puzzle is raw perseverance, very Infocom. The results come from a preset list, not random. The first hints gently to try again ("You miss by a mile. This looks like a skill that needs practice."); the rest vary between encouraging ("You're clearly getting better.") and less so ("That one was worse. Perhaps it's hopeless after all."). `AGAIN` (`G`) works. If Hans is at the rim, `THROW VINE TO HANS` works the first time ("Ach, for a zombie you are heavy").
 3. Back at 33, `PUT VINE ACROSS SLOWSAND` (or `THROW VINE OVER SLOWSAND`) opens south to Jungle Path (35), whose text already shows the vine bridge. Then `WEST` to the Base of Tree Cave (36), and `UP` into the tree (37).
-4. From the limb, `DROP SANDWICH THROUGH HOLE` (or `DROP SANDWICH IN HOLE`). The dragon wolfs it down, falls into a food coma and rolls onto its back. Then `JUMP THROUGH HOLE` (or `DOWN`) into the den (38) and `GET LINT`. Out the cave mouth to the south (36).
+4. From the limb, `DROP SANDWICH THROUGH HOLE` (or `DROP SANDWICH IN HOLE`). The dragon wolfs it down, falls into a food coma and rolls onto its back. Then `JUMP THROUGH HOLE` (or `JUMP`) into the den (38) and `GET LINT`. Out the cave mouth to the south (36). (`DOWN` from the limb climbs back down the tree; once the dragon sleeps, you can also just walk in at 36 N.)
 
 - Jumping in without the sandwich is fatal: the dragon wakes "slavering as it looks at you hungrily".
 - Clues: "snoozing lightly" from the tree, and the slavering. The sandwich's sad description. The note itself (navel lint means getting at the dragon's belly).
+- Remake: done (`tests/lint.cmds`): 8 points for climbing out of the persontrap, 7 for the vine bridge, 15 for the lint.
+  - The persontrap's text now mentions the dead leaves (search them for the vine) and the root up at the rim. Climbing the walls slides you back down.
+  - `THROW VINE`, `THROW VINE AT ROOT`, `THROW VINE UP`, `LASSO ROOT` and `USE VINE ON ROOT` all count as tries; the ninth miss is "You can almost feel it now. Almost." `THROW VINE TO HANS` works the first time. If Hans was following you, he stops at the rim ("I had a feeling about zat spot"), the room text says he's peering down, and calling to him (`HANS, HELP`, `SHOUT`) gets "Trow me ze end of somesing, und I pull you out!"
+  - Whatever you dropped in the persontrap comes up after you on the vine, so nothing is lost down there. After that, 33 E won't let you fall in again.
+  - The bridge: `PUT VINE ACROSS SLOWSAND`, `THROW VINE OVER SLOWSAND`, `TIE VINE TO TREE`, `LASSO TREE`, `BRIDGE SLOWSAND WITH VINE`, or just `THROW VINE` at 33. Before that, 33 S wades into the slowsand and back out ("You'll need some sort of bridge"). Once tied, the vine can't be taken back.
+  - Anything else dropped or thrown through the hole lands in the den (the dragon sniffs at it); `GIVE SANDWICH TO DRAGON` and `FEED DRAGON` work from the limb. Entering the den awake, through the hole or at 36 N, is fatal. Asleep, the dragon can be tickled ("giggles in its sleep"), not woken. `GET LINT` (or `GET LINT FROM DRAGON`, `PICK LINT`).
+  - If the ember burns the sandwich before the dragon eats it, `goals` says you've missed your chance.
 
 ### Act 4: the ending
 
@@ -478,16 +485,15 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 220 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 190 more points of puzzles, the resurrection ending, and fixing the loose ends below.
 
-A rough points budget for the 122 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, and 12 for the West Wind): Desire 14, out of the persontrap 8, the vine bridge 7, Navel Lint 15, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 92 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, 12 for the West Wind, and 8 for the persontrap, 7 for the vine bridge and 15 for the Navel Lint): Desire 14, McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
 Designed (see the Walkthrough), not yet coded:
 
 - [ ] **1 flask Desire** (ingredient 6): Cliff's flask and the distraction, then the hotel scene.
-- [ ] **Navel Lint from a Green Dragon** (ingredient 8): the persontrap (the 10-try lasso), the vine bridge (33 S to 35), the sandwich, the dragon.
 - [ ] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key.
 
 - [ ] **Resurrection**: the wizard returns from fission with his isotope rod; show him the note; the false ending.
@@ -496,7 +502,7 @@ Designed (see the Walkthrough), not yet coded:
 Still to design:
 
 - [ ] **The contraption's details** and the ending's text: what it looks like, the German instructions, the reunion, and the closing words on tokens and deeds.
-- [ ] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella (done), pit (done) and persontrap.
+- [x] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella (done), pit (done) and persontrap (done).
 - [ ] **Hans' role along the way**: now distracting Cliff and pulling you out of the persontrap, both optional shortcuts. Buff's McSlop mini-game is now needed (for the charm money). The beer still has no use.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
 
