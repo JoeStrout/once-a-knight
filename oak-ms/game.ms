@@ -510,7 +510,7 @@ guard.tick = function
 			printWrap strings.guardCalms
 		end if
 	end if
-	if robe.worn and gauntlets.worn then return
+	if goals.alive or (robe.worn and gauntlets.worn) then return
 	if gnolan.doneWorking then
 		printWrap strings.guardSeesFlesh
 	else if not robe.worn then
@@ -847,6 +847,7 @@ wizard.planStep = 0       // which part of the plan he tells you next
 
 // What he tells you to do next.
 wizard.plan = function
+	if self.returned then return self.planTopic(strings.wizardPlanForgot)
 	if not self.brainDone then
 		goals.learn "brain"
 		return strings.wizardPlanBrain
@@ -865,6 +866,10 @@ wizard.talk = function(said=null)
 			printWrap "The wizard replies, ""Yes, isn't it?"""
 			if self.noticed then return
 		end if
+	end if
+	if self.returned then
+		if goals.alive then printWrap strings.wizardAfter else printWrap strings.wizardForgot
+		return
 	end if
 	if not self.noticed then
 		self.noticed = true
@@ -909,6 +914,15 @@ end function
 wizard.addSpeech ["body", "help", "plan", "resurrection", "alive", "life",
   "skeleton", "bones"], function
 	return wizard.plan
+end function
+wizard.addSpeech ["note", "list", "recipe", "ingredients"], function
+	if wizard.returned then return wizard.planTopic(strings.wizardNoteTopic)
+	return strings.wizardNoteTopic
+end function
+wizard.addSpeech ["fission", "fishing", "trip", "rod", "isotope", "isotope rod",
+  "uranium"], function
+	if wizard.returned then return strings.wizardFission
+	return """Fission?"" says the wizard.  ""Love to.  Never have the time."""
 end function
 wizard.addSpeech ["demon", "creature", "beard"],
   """What demon?"" asks the wizard, batting absently at the creature gnawing on his beard."
@@ -1411,6 +1425,8 @@ prayer.healedTurn = -100
 Player.diagnose = function
 	if self.location == pit then
 		printWrap "Well, with spikes sticking through your body, I'm afraid you're in pretty bad shape."
+	else if goals.alive then
+		printWrap "You feel alive.  Gloriously, ordinarily alive, with a pulse and everything."
 	else if state.turns - prayer.healedTurn < 10 then
 		printWrap "You feel, well, pretty OK.  In fact, darn good.  Better than that, even, almost; but I won't go on."
 	else if self.hasSkin then
@@ -3635,6 +3651,146 @@ desire.useWith = function(tool)
 end function
 
 //----------------------------------------------------------------------
+// The resurrection (new).  Once all eight ingredients are in the
+// Wizard's Shack (22), dropped there or carried, the wizard comes home
+// from fission with his isotope rod.  He has forgotten everything:
+// SHOW NOTE TO WIZARD, and he brews them, and you're alive (30
+// points), the false ending.  The townspeople then welcome you back,
+// and the gate guard no longer cares what you wear.
+//----------------------------------------------------------------------
+
+// Is this thing in the shack: on the floor, carried, or in something?
+inShack = function(thing)
+	loc = thing.location
+	while loc != null
+		if loc == wizardsShack then return true
+		loc = loc.location
+	end while
+	return false
+end function
+
+resurrection = {}
+resurrection.allHere = function
+	for item in goals.ingredients
+		if not inShack(item[1]) then return false
+	end for
+	return true
+end function
+resurrection.tick = function
+	if inShack(ember) then
+		scoring.awardOnce "ember", 10, "bringing the ember to the wizard's shack"
+	end if
+	if wizard.returned or not gnolan.doneWorking then return
+	if Player.location != wizardsShack or not self.allHere then return
+	wizard.returned = true
+	wizard.noticed = true
+	wizard.moveTo wizardsShack
+	isotopeRod.moveTo wizardsShack
+	print
+	printWrap strings.wizardReturns
+end function
+addDaemon resurrection
+
+isotopeRod = makeScenery("isotope rod", ["rod", "glowing rod", "isotope",
+  "green rod"], strings.isotopeRodDesc, null,
+  """Ah-ah,"" says the wizard.  ""Not without lead gloves.  Or lead hands, ideally.""")
+
+wizard.returned = false   // back from fission?
+wizard.desc = function
+	if self.returned then return strings.wizardDescBack
+	return strings.wizardDesc
+end function
+
+// Show him the note (or, if the ember burnt it, talk him round).
+wizard.remember = function(withNote)
+	if goals.alive then
+		printWrap strings.wizardAfter
+		return
+	end if
+	if not Player.hasSkin then
+		printWrap strings.wizardNoSkin
+		return
+	end if
+	if not resurrection.allHere then
+		printWrap strings.wizardMissing
+		return
+	end if
+	if not withNote then printWrap strings.wizardRemembersNoNote
+	printWrap strings.wizardBrews
+	for item in goals.ingredients
+		item[1].moveTo null
+	end for
+	print
+	printWrap strings.resurrectionText
+	if hans.location == wizardsShack then printWrap strings.resurrectionHans
+	goals.alive = true
+	print
+	scoring.awardOnce "resurrection", 30, "coming back to life"
+	print
+	print "      *** Congratulations! ***"
+	print
+	printWrap "You are a living man again.  You have scored " + state.score +
+	  " out of " + state.maxScore + " points, in " + state.turns + " turns."
+end function
+
+wizard.isShowNote = function(cmd)
+	words = cmd.split
+	if ["show", "give", "hand", "read"].indexOf(words[0]) == null then return false
+	if not self.namedIn(cmd) then return false
+	for w in words
+		if note.isCalled(w) then return true
+	end for
+	return false
+end function
+
+wizard.handleCommand = function(cmd, pass)
+	if self.returned and self.isShowNote(cmd) then
+		state.it = self.name
+		if not Player.has(note) then
+			if note.location == wizardsShack then
+				printWrap "You'll have to pick up the note first."
+			else
+				printWrap "You don't have the note."
+			end if
+		else
+			self.remember true
+		end if
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// Once you're alive, each townsperson welcomes you back, the first
+// time you're in the same place (one a turn).
+welcome = {}
+welcome.people = [[bartender, "bartenderWelcome"], [ron, "ronWelcome"],
+  [ian, "ianWelcome"], [proprietor, "proprietorWelcome"],
+  [evangelist, "evangelistWelcome"], [buff, "buffWelcome"]]
+welcome.done = {}   // name -> true, once they've welcomed you
+welcome.tick = function
+	if not goals.alive then return
+	for pair in self.people
+		who = pair[0]
+		if who.location != Player.location or self.done.hasIndex(who.name) then continue
+		self.done[who.name] = true
+		printWrap strings[pair[1]]
+		return
+	end for
+end function
+addDaemon welcome
+
+// Topics about the plan, after his return: reply, unless he's done it
+// already, or the ember burnt the note (then he remembers anyway).
+wizard.planTopic = function(reply)
+	if goals.alive then return strings.wizardAfter
+	if note.burnt then
+		wizard.remember false
+		return null
+	end if
+	return reply
+end function
+
+//----------------------------------------------------------------------
 // Scoring (points as in the original, which awards them for these)
 //----------------------------------------------------------------------
 
@@ -3669,7 +3825,7 @@ addDaemon scoring
 
 goals = {}
 goals.learned = {}   // what you've been told: "wizard", "gale", "brain", ...
-goals.alive = false  // (set by the resurrection, once there is one)
+goals.alive = false  // (set by the resurrection)
 
 goals.learn = function(key)
 	self.learned[key] = true

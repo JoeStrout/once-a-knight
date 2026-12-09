@@ -1,0 +1,1698 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+search trash
+You find a broach!
+
+>
+get broach
+You get a broach.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+get toothbrush
+You get a toothbrush.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+get sandwich
+You get a sandwich.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+[Your score just went up by 15 points.]
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+talk to guard
+The guard grunts, and goes back to watching the road.
+Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
+his lips.  He gives the flask a shake, frowns at it, and sets it on the
+gatepost.
+
+>
+yell there is a skeleton behind you!
+Cliff whirls around, polearm leveled, and glares down the road.  "Where?
+WHERE?"
+
+>
+get flask
+While Cliff's back is turned, you palm the flask and tuck it out of sight.
+Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+turns back to his post.
+
+>
+n
+South End of Town
+
+>
+w
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
+
+>
+sell broach
+"Good deal," says the bartender, handing you 45 gold pieces for it.
+
+>
+get glasses
+You get two shot glasses.
+
+>
+e
+South End of Town
+
+>
+e
+Ron Company
+This store seems to be filled with all manner of miscellaneous merchandise and
+gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
+in all shapes and sizes.  Oddly, every one seems to be marked, "Only $19.95!"
+Decked out in corduroys, oxfords, and a button-collar shirt with pencils
+sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
+grin at you.
+
+>
+buy veg-o-matic
+"Good deal," Ron says, taking your money.
+
+>
+w
+South End of Town
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+n
+In Town
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
+north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
+
+>
+give 1 to evangelist
+The evangelist accepts the money gratefully, bending toward your ear.
+"Listen," he whispers, "Only pray when you're very, very hurt."  He then
+resumes calling to the townspeople.
+
+>
+w
+Charmz-R-Us
+As far as the shops in this town go, this is a pretty nice one.  The floor is
+covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
+generates cooling currents, and light music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a mustache, and a few
+strands of hair combed over a bald spot.  He seems to be continually washing
+his hands in the air, as if there was something very bad on them, and the wide
+smile is apparently etched on his face.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, "All charms backed by our Satisfaction Guarantee!"
+
+>
+buy charm
+"Good deal," the proprietor says, taking your money.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Brainz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of brains in all shapes and sizes.  A sign
+proudly states, "All brains backed by our Satisfaction Guarantee!"
+
+>
+buy brain
+"Good deal," the proprietor says, taking your money.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Skinz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of skins in all shapes and sizes.  A sign
+proudly states, "All skins backed by our Satisfaction Guarantee!"
+
+>
+buy skin
+When the proprietor sees that you don't have enough money, he becomes very
+angry and tells you kindly to stick a tree up your nose and light it.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a toothbrush
+   - a pair of gauntlets (being worn)
+   - a sandwich
+   - a tin flask
+   - two shot glasses
+   - a Veg-O-Matic
+   - a charm
+   - a brain
+
+>
+cheat
+[Cheat: you now have 20 gold pieces.]
+
+>
+buy skin
+"Good deal," the proprietor says, taking your money.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+e
+Umbrella Shop
+This is a small store with racks of blue umbrellas, red umbrellas, green
+umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
+appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
+name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+
+>
+buy umbrella
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
+umbrella.  You're my first customer this year, so it hasn't been a big
+expense."
+
+>
+w
+In Town
+
+>
+w
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+Nilrem comes along from the west, heading for town.
+
+>
+w
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Grasslands Near Palace
+A gale force wind whips at your body so hard you have to lean towards the
+palace to keep from being blown over like a beach umbrella.  The wind in your
+eyes makes the palace look almost transparent.
+
+>
+say "Frippin on the jim jam. Footen on the wazza."
+You say, "Frippin on the jim jam. Footen on the wazza."
+You feel power bubbling forth as you form the words...
+Suddenly, the air is calm!
+
+>
+w
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+A white-bearded old man is batting at a gruesome little demon clinging to his
+blue robes.  The creature seems to be trying to eat the tip of his beard; you
+can understand how that could be distracting.  The wizard has an absent air
+about him, giving the impression that if you said "Hello" his reply would be,
+"Yes, isn't it?"
+[Your score just went up by 8 points.]
+
+>
+talk to wizard
+Then his eyes focus on you, and his eyebrows climb halfway up his forehead.
+"Oh!  A visitor.  A rather bony one."
+"You'll be wanting your body back, I expect," says the wizard, swatting at the
+demon.  "They always do.  Well, it can be done, but not all at once, and I
+can't do a thing with someone thinking through an empty skull.  How are you
+thinking, come to that?  Never mind.  Bring me a brain, we'll see what we can
+do."
+
+>
+give brain to wizard
+The wizard takes the brain, examines it critically, and finally nods in
+satisfaction.  A word and gesture sends you into blackness, and when you wake
+up, you have a new brain!
+"There," says the wizard, as you blink yourself awake.  "Much better.  Now you
+can worry properly."
+"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
+"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+post.  He's a gnome, an inventor, in the caves up in the hills east of the
+castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+[Your score just went up by 12 points.]
+
+>
+talk to wizard
+"And skin!" the wizard adds, as though it has only just occurred to him.
+"Flesh on its own is a bit... raw.  You'll need some skin in game, eh?  Eh?"
+The wizard finds himself quite witty.
+
+>
+talk to wizard
+"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
+"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+post.  He's a gnome, an inventor, in the caves up in the hills east of the
+castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+
+>
+e
+Grasslands Near Palace
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+e
+Foothills
+As you look out over the terrain, you see that it goes up and down and up and
+down and up and down, and you promptly fall over with dizziness.  Flatter
+ground can be found to the west, and paths between the hills also lead
+northeast and east.
+
+>
+e
+Hills
+Standing among the hills at the base of a tall mountain range effectively
+blocks your view of the sun which, for some unknown reason, has slouched about
+in the eastern sky all day.  (Perhaps it has a hangover.)  Anyway, you can go
+back to the west or climb up a trail to a largish cave.
+
+>
+u
+Cave Entrance
+The path leads to a large cave entrance, through which sounds of machinery and
+glimpses of odd contraptions and many little people reach your senses.  Looking
+up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
+can go back down, or east into the cave (if the guards will let you!).
+Standing rigidly in front of the cave mouth is a tall (three feet tall) gnome.
+His bright red coat is adorned with shiny metal buttons, and a badge
+designating him a captain.  He wears a bulky gun.
+On the other side of the entrance is a gnome almost as tall as the first.  He
+doesn't wear the captain's insignia, but his coat is just as bright and his
+buttons as shiny.  He looks up at you, and puffs his chest out a bit more.
+
+>
+give veg-o-matic to captain
+The guards' eyes light up at the device, and they begin babbling excitedly,
+turning it this way and that.  For the moment, they have eyes for nothing else.
+
+>
+e
+The gnome guards are so interested in their new gadget that they fail to notice
+as you enter the cave.
+
+[Your score just went up by 10 points.]
+Gnome Shaft
+You discover upon entering the gnomes' cave that it isn't really a cave at all,
+but more like a shaft twelve stories high, er, deep, I mean.  Sunlight slants
+in from the open top, lighting literally hundreds of little gnomes bustling
+about, running here or there, and working their contraptions.
+A gnome hustles up to you, wearing overalls and carrying a metal staff.  "I am
+sorry," he says, "but you'll have to leave.  Very busy today.  No time; come
+back tomorrow."  He turns to leave.
+
+>
+say the wizard sent me
+You say, "wizard sent me"
+"Oh, the wizard sent you?" Gnolan asks.  "Well, that's different then!"  He
+listens attentively as you describe your plight.  "Regrow flesh!" he finally
+says.  "Unusual, but... yes, I think I can."
+"Please disrobe, so I may study your bones for a moment."
+
+>
+remove robe
+Okay, you're no longer wearing the robe.
+"Please take off the gauntlets, so I may study your bones for a moment."
+
+>
+remove gauntlets
+Okay, you're no longer wearing the gauntlets.
+Gnolan asks that you permit him to study your bones for a moment.
+
+>
+z
+Time passes.
+Gnolan begins poking at your bones with a finger, and making notes on a pad.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Gnolan continues to make notes and poke at your bones.
+
+>
+z
+Time passes.
+Finally, Gnolan sets to work.  Gnolan signals an underling, who brings him a
+large bucket of thick paste.  This he applies generously to your bones.  Then
+he carefully hooks you up with two wires to an electrical device, and pulls a
+switch.  You feel prickly all over, and the pain becomes so great you pass out.
+When you come to, some unknown amount of time later, your flesh and muscles are
+whole.
+"Splendid, splendid!" says Gnolan, admiring his work.  "A bit raw, of course;
+you'll want some skin on that.  Off you go, now.  The wizard will want to see
+how you turned out."
+[Your score just went up by 25 points.]
+
+>
+z
+Time passes.
+
+>
+wear skin
+The skin stretches over your flesh snugly, and closes permanently without a
+seam!
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+w
+Cave Entrance
+The gnome captain stands guard at the cave mouth.
+The other gnome guard puffs out his chest at you.
+
+>
+d
+Hills
+
+>
+w
+Foothills
+
+>
+w
+Castle Gate
+The guard is here.
+
+>
+n
+South End of Town
+
+>
+sw
+West of Castle
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+
+>
+se
+Jungle Path
+You're in the thickest part of the jungle now.  Ferns as big as trees surround
+trees that would give an Ewok vertigo.  There is a large pit of slowsand
+blocking your southern progress, but you can still go east or northwest.
+
+>
+x slowsand
+It's a wide pit of slowsand.  Quicksand's lazier cousin, it will swallow you
+just as surely, given time.  The far side is a good fifteen feet away.
+
+>
+e
+You take one step east, and the ground gives way beneath your feet!
+Persontrap
+Since "mantrap" is a term used only by male chauvinist swine, we'd better call
+what you've fallen into a "persontrap."  More specifically, you're stuck
+(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
+is ankle deep in dead leaves, and high above you a gnarled root pokes out just
+below the rim.
+
+>
+search
+You find a length of vine!
+
+>
+throw vine
+(first picking up the vine)
+You miss by a mile.  This looks like a skill that needs practice.
+
+>
+g
+Closer.  Well, a little closer.  The vine slithers back down onto your head.
+
+>
+g
+You're clearly getting better.  That one nearly reached the rim.
+
+>
+g
+That one was worse.  Perhaps it's hopeless after all.
+
+>
+g
+The vine sails up, catches on the root... and slips off again.  So close!
+
+>
+g
+You wind up like a cowboy at a rodeo, and lasso your own foot.
+
+>
+g
+Not bad!  Not good, either, but not bad.
+
+>
+g
+That was your best throw yet, if you don't count where it landed.
+
+>
+g
+You can almost feel it now.  Almost.
+
+>
+g
+The vine sails up in a perfect arc, loops around the root, and pulls tight.
+Practice makes perfect!  Or at least good enough.
+Hand over hand, you haul yourself up the vine and over the rim.
+
+[Your score just went up by 8 points.]
+
+Jungle Path
+
+>
+put vine across slowsand
+You tie one end of the vine to the trunk of a giant fern and, with all that
+practice behind you, lasso a tree on the far side on the very first throw.  The
+vine stretches across the slowsand: a fine, if wobbly, bridge.
+
+[Your score just went up by 7 points.]
+
+>
+s
+Jungle Path
+There's a flower here bigger than Hans' beer gut; imagine what the bees must be
+like!  To the north is the pit of slowsand, bridged with the vine, and a small
+path runs west.
+
+>
+w
+Base of Tree Cave
+Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
+the base.  You can't see far into the blackness of the tree cave, but the faint
+noises therein tell you you probably wouldn't want to anyway.  The bark is very
+rough and torn, as if a large beast had sharpened its claws there.  (Hint,
+hint.)  The cave is to the north, and the path goes off to the east.
+
+>
+u
+In the Tree
+After climbing up the rough bark, you come to rest on a limb as wide as a
+carriage seat.  There is another hole here, and through it you can see a green
+dragon snoozing lightly.  You can climb down the way you got up, or, if you so
+choose, jump through the hole into the dragon's den.
+
+>
+drop sandwich through hole
+The sandwich drops through the hole and lands right under the dragon's nose.
+One nostril twitches.  Then the other.  In a single gulp, the sandwich is gone.
+The dragon's eyes cross, its stomach makes a noise like a collapsing mine, and
+with a groan it rolls over onto its back, legs in the air, in a deep food coma.
+
+>
+jump
+You take a deep breath you don't strictly need, and jump.
+
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+A green dragon lies here on its back, belly up and snoring.  In its navel is a
+wad of lint the size of a hen's egg.
+
+>
+get lint
+Gingerly, you reach into the dragon's navel and pluck out the lint.  The dragon
+giggles in its sleep.
+
+[Your score just went up by 15 points.]
+
+>
+s
+Base of Tree Cave
+
+>
+e
+Jungle Path
+
+>
+n
+Jungle Path
+
+>
+nw
+Another Fork
+
+>
+e
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+One man sits in a tree which through persuasion of axes and saws has been
+shaped into a simple throne, much to the tree's chagrin.  He wears colored
+beads around his neck, leaf rings on his ankles and wrists, and shades on his
+head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
+(1))," and quite feelingly, too.  Besides the chief, there are six or seven
+armed warriors dancing around a bonfire, and numerous other tribespeople
+lounging about the clearing.  They watch you with various states of interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+
+>
+say "E = mc^2"
+You say, "E = mc^2"
+The tribespeople all stop what they're doing and stare at you.  Then, just as
+suddenly, they all begin to talk at once.
+[Your score just went up by 10 points.]
+
+>
+get ornament
+The tribe is so busy arguing about the new formula that they fail to even
+notice you've taken it.  (I wouldn't press my luck too long, though!)  Up
+close, the ornament turns out to be no trinket at all, but some sort of
+communications device.
+The tribespeople's discussion is becoming quite heated.
+
+>
+w
+Another Fork
+
+>
+open communicator
+The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
+sir."
+
+>
+say beam me up
+You say, "beam me up"
+Your stomach does flip-flops as the scenery fades around you...
+
+Transporter Room
+This room is made of the same dull grey metal of which all movie spaceships are
+made.  For the sake of simplicity, let's call the direction towards the door
+west; this would put the quietly humming platform to the north.  A voice from
+nowhere is calling, "Alert!  Security to transporter room, el pronto!"
+[Your score just went up by 12 points.]
+
+>
+w
+Corridor
+This is the north end of a short corridor.  From around the bend, you hear
+footsteps.  Luckily, there is a door to the west, opposite the transporter
+room.  Beside it, a small round viewport looks down on the world.
+
+>
+w
+Locker
+As fate would have it, this is a sparsely equipped equipment locker.  As fate
+would also have it, there is just enough room for your whole body to fit
+inside, and still allow the door to close.  Appreciate it; you can't imagine
+how annoying it is when you have to leave an arm or leg outside!
+There's a metallic suit here which would cover a body from head to toe.  And if
+that's not astonishing enough, it looks just the right size to fit you.  You
+figure it out.
+You see a box here.
+
+>
+get suit
+You get a suit.
+
+>
+get box
+You get a box.
+
+>
+e
+Corridor
+
+>
+e
+Transporter Room
+
+>
+say beam me to the mountain
+You say, "beam me to mountain"
+"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
+flip-flops as the room fades around you...
+
+Mountain Top
+From your vantage point on the icy top of the mountain, you feel that you are
+now the highest man in the world, and that nothing can reach you.  Until, of
+course, you notice in the distance a sort of metal ship sailing in a
+geosynchronous orbit.  You also notice an ice slide that will return you to the
+lower hills with ease.
+Sitting in a snowdrift, his chin in his enormous hands, is an Abominable
+Snowman: eight feet of shaggy white fur, fangs and claws.  He is sighing fit to
+start an avalanche.
+[Your score just went up by 5 points.]
+
+>
+give charm to snowman
+The snowman turns the charm over in his huge paw.  Then something happens.  He
+sits up straighter, smooths down his fur, and flashes you a smile with every
+one of his fangs in it.  He is, all at once, utterly charming.  "Do you know,"
+he says, "I think I'll go and see Yvette."  He reaches into his chest, pulls
+out his heart of ice, and presses it into your hands.  "Here.  Where I'm going,
+I'll want a warmer one."  Then he leaps onto the ice slide and whizzes off down
+the mountain, whistling.
+[Your score just went up by 15 points.]
+
+>
+d
+Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap
+at the bottom.
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+
+>
+n
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+ne
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town.
+
+>
+w
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+
+>
+climb fire escape
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Out in the hall you hear footsteps coming this way, and a giggle.
+
+>
+hide under bed
+You duck out of sight under the bed.
+The door opens, and a young couple come in, giggling softly.  They close the
+door behind them, and pause a moment in a kiss...
+
+>
+z
+Time passes.
+The couple move to the bed.
+
+>
+z
+Time passes.
+You can no longer see what's happening, but it sounds interesting.
+
+>
+z
+Time passes.
+Various unmentionable articles of clothing leap to the floor, out of your
+reach.  Soft sounds are coming from the bed, and the air is dripping with
+desire.
+Desire shimmers on the floor beside the bed.
+
+>
+z
+Time passes.
+The mattress is for some unfathomable reason describing wavelike vibrations
+with a period of several seconds.
+
+>
+put desire in flask
+You hold the flask to the floor, and the shimmer pours into it as if it had
+been waiting for one.  You screw the cap on tight.
+[Your score just went up by 14 points.]
+The oscillations subside, and all is quiet except for some soft whispers.
+
+>
+z
+Time passes.
+You hear the young couple on the bed snoring softly.
+
+>
+z
+Time passes.
+
+>
+come out
+You come out from under the bed.
+
+>
+e
+Hills
+
+>
+e
+Base of a Cliff
+
+>
+sw
+Hills
+
+>
+s
+Hills
+
+>
+sw
+Foothills
+
+>
+w
+Castle Gate
+The guard is here.
+
+>
+sw
+West of Castle
+
+>
+s
+Edge of Forest
+
+>
+s
+Forest Path
+
+>
+se
+Fork in Path
+
+>
+s
+Jungle Path
+With vines hanging from and exotic plants growing under trees as big around as
+Dolly Parton's, er, hands, this section of the forest is more aptly described
+as "jungle."  The path, such as it is, heads north and southwest.
+
+>
+sw
+Jungle Path
+The path seems to be growing smaller and less worn, while the sounds of jungle
+birds and other beasts grow louder and closer.  From somewhere to the northwest
+comes a low, dangerous hissing.  You can only go northeast or northwest.
+A small monkey comes crashing out of the undergrowth to the northwest,
+squealing and rubbing furiously at its eyes.  It runs smack into a tree, picks
+itself up, and staggers off to the northeast, still rubbing.
+
+>
+wear glasses
+Okay, you now look very silly, peering through two shot glasses.
+
+>
+nw
+Dead End
+The path comes to a dead end here, and it looks possible you will too.  As you
+blunder into this tiny clearing, the animals you've grown used to hearing
+freeze.  The only thing you hear is a dangerous hissing, and the only thing you
+see is the ten-foot-high serpent making it.
+SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva sstraight
+into the glasssess sshielding your eyess.  SSaid sserpent is sstruck
+sspeechless, ass it sseess you sstill sstanding.
+[Your score just went up by 14 points.]
+
+>
+se
+Jungle Path
+
+>
+remove glasses
+You lower the glasses carefully, keeping the saliva from slopping out.
+
+>
+ne
+Jungle Path
+
+>
+n
+Fork in Path
+
+>
+nw
+Forest Path
+
+>
+n
+Edge of Forest
+
+>
+ne
+West of Castle
+
+>
+n
+Castle Gate
+The guard is here.
+
+>
+n
+South End of Town
+
+>
+n
+In Town
+
+>
+n
+In Town
+The evangelist is here.
+
+>
+n
+North End of Town
+The only building here, the "Happy Hotel", is to the east.  There is nothing
+interesting to the north; south lies the rest of this bustling metropolis.
+
+>
+n
+Edge of World
+Boy, if Christopher Columbus could only see this!  After walking for a while
+you've stumbled across, well, the edge of the world!  No, really!  It just
+stops, and all is blackness underneath!  You can see the superstructure and the
+glowing blue grid supporting the ground.  It's as if the creator never got
+around to finishing this part of the world.  The only way you can move is
+south.
+Just below the edge, a corked bottle is wedged in the glowing grid, as if it
+had washed up there.
+
+>
+get bottle with umbrella
+You lie flat at the edge of the world, reach down with the umbrella, and hook
+its crook handle around the neck of the bottle.  A careful tug, and the bottle
+pops free of the grid.  You reel it in.
+
+>
+pull cork
+You pull out the cork with a satisfying pop.
+
+>
+get message
+You fish the message out of the neck of the bottle.
+
+>
+s
+North End of Town
+
+>
+s
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+w
+Grasslands Near Town
+
+>
+w
+Grasslands
+
+>
+w
+Grasslands
+
+>
+w
+Grasslands Near Palace
+The gale rushes into the bottle with a whoop, and the bottle bucks and tugs in
+your hand like a dog on a leash.
+
+>
+cork bottle
+You jam the cork in tight, with the wind inside.  The bottle hums faintly, and
+tugs westward.
+[Your score just went up by 12 points.]
+
+>
+wear suit
+Okay, you're now wearing the suit.
+
+>
+open umbrella
+As you open the umbrella, the storm clouds which were building on the horizon
+suddenly vanish.
+
+Suddenly, the wind catches your umbrella and lifts you high into the sky!  You
+are thrown into the air as if you weighed no more than a feather, and the
+ground lurches sickeningly away.  As you drift towards the mountains in the
+east, you seem to be approaching one mountain in particular.  It seems very
+angry about it, too - smoking and spitting fire and all that.  You rise up over
+the cone, then slowly sink down, gently supported by the heated air...
+
+You touch down on a crust of black rock in the middle of the crater.  The suit
+creaks and pings in the heat, but it holds.  The umbrella, singed and a little
+battered, folds itself shut.
+
+Volcano
+Imagine... a pot of chili.  On a stove.  With you floating on, say, a meatball.
+Make the pot out of blackened, rough volcanic rock.  Now turn the stove very
+high, so that the chili bubbles and hisses and steams like a demon with a
+hangover, and despite the mixed metaphor you have a very good likeness of your
+surroundings.  The only way out, if you can call it that, is down into the
+magma.
+Among the spatters of molten rock at your feet, one ember glows brighter than
+all the rest.
+[Your score just went up by 10 points.]
+
+>
+get ember
+You pick up the ember in your gloved hand.  Even through the suit, you can feel
+the heat.  Whatever else you're carrying isn't so well protected.
+
+>
+put ember in box
+You drop the ember into the box.  Its thick walls tick and ping as they warm,
+but they hold.
+
+>
+d
+In the Magma
+You are swimming through magma.  You may have mistaken it for lava, but you see
+you can't call it lava until it actually spews out onto the surface.  Then it
+will be lava, but for now it is mere magma, and that is definitely what you are
+swimming through.  But, I digress.  You can only swim to the west, or back up.
+
+>
+w
+Still in the Magma
+The temperature seems to be growing cooler here, but not enough to keep you
+from growing warmer.  These environment suits are only good for so long, you
+know.  I suggest you swim west.
+
+>
+w
+You haul yourself up through the steaming fissure and out into the cool air of
+the hills, smoking gently.
+Hills
+
+>
+remove suit
+Okay, you're no longer wearing the suit.
+
+>
+ne
+Base of a Cliff
+
+>
+n
+Cave
+Except for the crude paintings on the walls of stick figures engaged in
+exciting pursuit of wild beasts and other stick figures, the rough stone
+fireplace by the door, the beer can pyramid in the back, and the furniture (all
+of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
+door is to the south, where you can see some (can you guess?) hills.
+A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
+has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
+and you wish he hadn't.  His teeth are green and furry, like cheese left too
+long in the back of the larder.
+
+>
+give toothbrush to ugo
+Ugo turns the toothbrush over in his hands, sniffs it, and then lights up.  He
+scrubs furiously at his teeth, spits into the fire (which flares green), and
+grins at you with teeth that are very nearly white.  "Ugo happy!  You take
+gift!" he says, and sweeps an arm at his furniture.  "Pillow rock, bed rock,
+chair rock?"
+
+>
+ask ugo for the bed rock
+Ugo squats, heaves up the bed rock, and dumps it in your arms.  Your bones
+creak alarmingly.
+"Ugo sleep on floor," he says with a shrug.  "Ugo tough."
+[Your score just went up by 10 points.]
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - a tin flask of Desire
+   - two shot glasses
+   - 11 gold pieces
+   - an umbrella
+   - a flask of healing elixir
+   - some navel lint
+   - a communicator
+   - a suit
+   - a box
+   - the Heart of Ice
+   - a bottle
+   - a message
+   - a bed rock
+
+>
+s
+You lug the bed rock south.
+Base of a Cliff
+
+>
+sw
+You lug the bed rock southwest.
+Hills
+
+>
+s
+You lug the bed rock south.
+Hills
+
+>
+sw
+You lug the bed rock southwest.
+Foothills
+
+>
+w
+You lug the bed rock west.
+Castle Gate
+The guard is here.
+
+>
+n
+You lug the bed rock north.
+South End of Town
+
+>
+n
+You lug the bed rock north.
+In Town
+
+>
+w
+You lug the bed rock west.
+Grasslands Near Town
+
+>
+w
+You lug the bed rock west.
+Grasslands
+
+>
+w
+You lug the bed rock west.
+Grasslands
+
+>
+w
+You lug the bed rock west.
+Grasslands Near Palace
+
+>
+w
+The gale howls and tugs at you, but for once, the wind can't budge you.
+You lug the bed rock west.
+Wizard's Shack
+A note lies in the middle of the floor, weighted down with a bottle.
+[Your score just went up by 10 points.]
+
+The door bangs open, and in walks the wizard, humming.  His beard is singed,
+his eyebrows are gone, and he carries a rod that glows a cheerful, unhealthy
+green.  He sets it on the bookcase, where it makes Fred hide even harder, and
+beams at nothing in particular.  "Fission!" he says.  "Marvellous sport.  You
+should try it sometime."  Then he notices you, and your heap of oddments.  "Oh!
+A visitor.  And you've brought...  things.  How nice.  What are they for?"
+
+>
+look
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+A note lies in the middle of the floor, weighted down with a bottle.
+The wizard is here.
+
+>
+x wizard
+The wizard is back from his fission trip, beardless at the edges and
+eyebrowless altogether, and very pleased with himself.  The demon seems to have
+gone elsewhere, which is the trip's other benefit.  He has the absent air of a
+man who has forgotten something, and expects it to turn up.
+
+>
+x rod
+A metal rod about a foot long, glowing a gentle green.  The wizard calls it his
+isotope rod, and it hums faintly when you look at it, which you probably
+shouldn't do for long.
+
+>
+get rod
+"Ah-ah," says the wizard.  "Not without lead gloves.  Or lead hands, ideally."
+
+>
+talk to wizard
+"Have we met?" asks the wizard, peering at you.  "You do look familiar.  It'll
+come to me.  These things usually do, if they're written down."
+
+>
+say hello
+You say, "hello"
+The wizard replies, "Yes, isn't it?"
+
+>
+ask wizard about resurrection
+"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I meant to do
+one for somebody.  I expect I wrote it down; I write everything down.  Then I
+lose it."
+
+>
+ask wizard about fission
+"Went fission," says the wizard happily.  "Caught a beauty, too."  He nods at
+the glowing rod.  "Uranium.  Put up a terrific fight.  You should have seen the
+one that got away; it took half a mountain with it."
+
+>
+show note to wizard
+You'll have to pick up the note first.
+
+>
+get note
+You get a note.
+
+>
+save shack
+Game saved as "shack".
+
+>
+ask wizard about resurrection
+"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I meant to do
+one for somebody.  I expect I wrote it down; I write everything down.  Then I
+lose it."
+
+>
+ask wizard about fission
+"Went fission," says the wizard happily.  "Caught a beauty, too."  He nods at
+the glowing rod.  "Uranium.  Put up a terrific fight.  You should have seen the
+one that got away; it took half a mountain with it."
+
+>
+e
+You lug the bed rock east.
+Grasslands Near Palace
+
+>
+drop heart
+You drop the Heart of Ice.
+
+>
+w
+The gale howls and tugs at you, but for once, the wind can't budge you.
+You lug the bed rock west.
+Wizard's Shack
+The wizard is here.
+
+>
+show note to wizard
+The wizard reads the note, then looks over your collection, counting on his
+fingers.  "No, no.  Not all here.  I said eight, and I meant eight.  Come back
+when you have the lot."
+
+>
+restore shack
+Restored "shack".
+
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+The wizard is here.
+
+>
+show the wizard the note
+The wizard reads the note, and his face lights up.  "Of course!  The
+resurrection!  I knew I'd been meaning to do something."  He gathers up your
+ingredients, mutters over them, and tips them one by one into a pot.  The
+elixir goes in with a glug, the lint with a sort of apologetic fluff, and the
+saliva with a hiss.  The Heart of Ice cracks; the ember roars; the bedrock
+sinks with a thud.  He uncorks the West Wind, and it whistles round the pot
+like a kettle.  Last of all goes the Desire, and the whole brew turns a deep,
+warm red.  "Drink up," says the wizard, "and try not to think about the lint."
+
+You drink.  It tastes of thunder and dragon and, a little, of lint.  Warmth
+floods through you; it starts at your toes and doesn't stop.  Your heart gives
+a thump, then another, then gets the hang of it.  You take a deep breath, the
+first in fifty years, and sneeze.  You're alive!
+
+[Your score just went up by 30 points.]
+
+      *** Congratulations! ***
+
+You are a living man again.  You have scored 257 out of 400 points, in 224
+turns.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - a tin flask
+   - two shot glasses
+   - 11 gold pieces
+   - an umbrella
+   - a communicator
+   - a suit
+   - a box
+   - a bottle
+   - a message
+   - a note
+
+>
+goals
+You are a living knight again.  What more could you want?
+
+>
+diagnose
+You feel alive.  Gloriously, ordinarily alive, with a pulse and everything.
+
+>
+talk to wizard
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
+you go, then, and live a little.  That's what it's for."
+
+>
+show note to wizard
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
+you go, then, and live a little.  That's what it's for."
+
+>
+ask wizard about resurrection
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
+you go, then, and live a little.  That's what it's for."
+
+>
+score
+You have 257 points, out of 400 possible.  Most recently, you got 30 points for
+coming back to life.
+
+>
+e
+Grasslands Near Palace
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+w
+Tavern
+The bartender is here.
+The bartender looks up, and his rag stops dead on the bar.  "Well, I'll be.
+The wizard really did it, didn't he?  Welcome back to the land of the living,
+friend.  This calls for a drink."  He thinks about it.  "You're buying."
+
+>
+remove robe
+Okay, you're no longer wearing the robe.
+
+>
+remove gauntlets
+Okay, you're no longer wearing the gauntlets.
+
+>
+e
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+talk to guard
+The guard grunts, and goes back to watching the road.
+
+>
+n
+South End of Town
+
+>
+n
+In Town
+
+>
+e
+Umbrella Shop
+Ian is here.
+Ian beams at you.  "Look at you, all pink and alive!  Now you'll need an
+umbrella more than ever.  Living people get wet."
+
+>
+w
+In Town
+
+>
+n
+In Town
+The evangelist is here.
+The evangelist flings his arms wide.  "BEHOLD!  A man RAISED from the DEAD!  If
+ZEUS can do THAT, he can surely spare FIFTY THOUSAND coins!"  Nobody is
+listening, but he seems happy anyway.
+
+>
+w
+Flamze-R-Us
+The proprietor is here.
+The shelves are lined with a variety of flames in all shapes and sizes.  A sign
+proudly states, "All flames backed by our Satisfaction Guarantee!"
+The proprietor shakes your hand, then counts his fingers.  "All there.  Well,
+congratulations on not being dead.  Very good for business, people not being
+dead."
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+e
+McSlop
+You are currently in the favorite eatery in town (next to the tavern, of
+course).  Plastic tables and chairs adorn the room, many harboring paper cups,
+napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
+are in the wrong place.
+Behind the counter is a very cute teenage girl with dimples.  She smiles at you
+and blows a strand of blond hair out of her face.  Her nametag says she is
+"Buff".
+Buff looks up from the counter.  "Oh, hey, you're like, alive now?  That's so
+cool.  Do you want fries with that?"
+
+>
+w
+In Town
+The evangelist is here.
+
+>

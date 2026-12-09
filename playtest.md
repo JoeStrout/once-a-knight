@@ -54,6 +54,10 @@ From the second playtest:
 - [ ] `exit`, `leave` with no direction (Ron Company, Umbrella Shop,
       Happy Hotel): "I don't understand that."  In a room with only
       one obvious exit, take it; otherwise ask "Which way?"
+- [ ] `shout look, a skeleton over there!` (Castle Gate): the parser
+      splits at the comma, so the shout is "look" and the alarm never
+      happens ("You don't see any look here.").  Perhaps don't split
+      after SHOUT/YELL/SAY, as with quoted text.
 - [ ] `order fries` (McSlop): "I don't know the word "order"."  Make
       ORDER a synonym for BUY.
 - [x] `speak to gnomes`: SPEAK TO already worked; the gnomes were

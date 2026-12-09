@@ -1528,3 +1528,103 @@ fingers like smoke.  You'll need something to keep it in.
 
 desireInFlask: You hold the flask to the floor, and the shimmer pours
 into it as if it had been waiting for one.  You screw the cap on tight.
+
+#----------------------------------------------------------------------
+# The resurrection (new): the wizard comes home from fission
+#----------------------------------------------------------------------
+
+wizardReturns: The door bangs open, and in walks the wizard, humming.
+His beard is singed, his eyebrows are gone, and he carries a rod that
+glows a cheerful, unhealthy green.  He sets it on the bookcase, where
+it makes Fred hide even harder, and beams at nothing in particular.
+"Fission!" he says.  "Marvellous sport.  You should try it sometime."
+Then he notices you, and your heap of oddments.  "Oh!  A visitor.  And
+you've brought...  things.  How nice.  What are they for?"
+
+wizardDescBack: The wizard is back from his fission trip, beardless at
+the edges and eyebrowless altogether, and very pleased with himself.
+The demon seems to have gone elsewhere, which is the trip's other
+benefit.  He has the absent air of a man who has forgotten something,
+and expects it to turn up.
+
+isotopeRodDesc: A metal rod about a foot long, glowing a gentle green.
+The wizard calls it his isotope rod, and it hums faintly when you look
+at it, which you probably shouldn't do for long.
+
+wizardForgot: "Have we met?" asks the wizard, peering at you.  "You do
+look familiar.  It'll come to me.  These things usually do, if they're
+written down."
+
+wizardNoteTopic: "A note?" says the wizard.  "Did I leave a note?  I'm
+always leaving notes.  I never read them, of course.  Too busy writing
+the next one."
+
+wizardPlanForgot: "Resurrection?" says the wizard.  "Now there's a
+thing.  I'm sure I meant to do one for somebody.  I expect I wrote it
+down; I write everything down.  Then I lose it."
+
+wizardFission: "Went fission," says the wizard happily.  "Caught a
+beauty, too."  He nods at the glowing rod.  "Uranium.  Put up a terrific
+fight.  You should have seen the one that got away; it took half a
+mountain with it."
+
+wizardRemembersNoNote: The wizard screws up his face in thought.  "A
+resurrection.  A resurrection...  Yes!  I wrote you a list, didn't I?
+I'd show it to you, but it seems to have gone up in smoke.  No matter.
+It's all coming back to me."
+
+wizardNoSkin: The wizard reads the note, moving his lips.  "'If you got
+your flesh and skin put on'...  Hmm.  You haven't, have you?  Come back
+when you're decent.  I can't resurrect raw meat; it's undignified."
+
+wizardMissing: The wizard reads the note, then looks over your
+collection, counting on his fingers.  "No, no.  Not all here.  I said
+eight, and I meant eight.  Come back when you have the lot."
+
+# The brewing; then you're alive
+wizardBrews: The wizard reads the note, and his face lights up.  "Of
+course!  The resurrection!  I knew I'd been meaning to do something."
+He gathers up your ingredients, mutters over them, and tips them one by
+one into a pot.  The elixir goes in with a glug, the lint with a sort of
+apologetic fluff, and the saliva with a hiss.  The Heart of Ice cracks;
+the ember roars; the bedrock sinks with a thud.  He uncorks the West
+Wind, and it whistles round the pot like a kettle.  Last of all goes the
+Desire, and the whole brew turns a deep, warm red.  "Drink up," says the
+wizard, "and try not to think about the lint."
+
+resurrectionText: You drink.  It tastes of thunder and dragon and, a
+little, of lint.  Warmth floods through you; it starts at your toes and
+doesn't stop.  Your heart gives a thump, then another, then gets the
+hang of it.  You take a deep breath, the first in fifty years, and
+sneeze.  You're alive!
+
+resurrectionHans: Hans pounds you on the back.  "Ach, now you are a
+real boy!" he says, and wipes his eyes.
+
+wizardAfter: "Still alive?" asks the wizard.  "Good, good.  It
+sometimes doesn't take.  Off you go, then, and live a little.  That's
+what it's for."
+
+# Townspeople, the first time they see you alive
+bartenderWelcome: The bartender looks up, and his rag stops dead on the
+bar.  "Well, I'll be.  The wizard really did it, didn't he?  Welcome
+back to the land of the living, friend.  This calls for a drink."  He
+thinks about it.  "You're buying."
+
+ronWelcome: "Look at you!" says Ron.  "A brand-new man!  It lives!  It
+breathes!  But wait, there's more: it can shop!  Congratulations, my
+friend.  Operators are standing by."
+
+ianWelcome: Ian beams at you.  "Look at you, all pink and alive!  Now
+you'll need an umbrella more than ever.  Living people get wet."
+
+proprietorWelcome: The proprietor shakes your hand, then counts his
+fingers.  "All there.  Well, congratulations on not being dead.  Very
+good for business, people not being dead."
+
+evangelistWelcome: The evangelist flings his arms wide.  "BEHOLD!  A
+man RAISED from the DEAD!  If ZEUS can do THAT, he can surely spare
+FIFTY THOUSAND coins!"  Nobody is listening, but he seems happy anyway.
+
+buffWelcome: Buff looks up from the counter.  "Oh, hey, you're like,
+alive now?  That's so cool.  Do you want fries with that?"

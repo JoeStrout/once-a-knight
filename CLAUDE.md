@@ -304,6 +304,13 @@ hotel room (16, by the fire escape) the scene runs as the original's
 (`hotelRoom.step`): HIDE the turn after you arrive, or the couple kill
 you, and stay hidden until they snore; catch the Desire in the flask
 (14).  All eight ingredients are now in.
+The resurrection (`tests/resurrection.cmds`, the whole game so far,
+dungeon to false ending): with all eight in the Wizard's Shack (on the
+floor or carried; `inShack`), the wizard comes home from fission
+(`resurrection` daemon); SHOW NOTE TO WIZARD and he brews them (30;
+the ember's arrival there is 10), `goals.alive`, and the false ending.
+Then each townsperson welcomes you once (`welcome` daemon), and Cliff
+no longer needs the disguise.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

@@ -247,7 +247,7 @@ Object types: 0 plain, 1 container, 2 wearable, 3 readable, 4 food, 5 substance,
 
 ## Walkthrough
 
-The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (222 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
+The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gather the ingredients for resurrection, then remember who you were and wake the Baroness. Each step gives the commands and points (262 of the 400 are coded), how a player could work it out without trying random things, what's missing, and where the remake stands. Spoilers throughout.
 
 ### Act 1: the skeleton
 
@@ -348,7 +348,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
   - The ember: too hot to pick up without the suit on. Once you hold it bare, after one safe turn, each turn has an even chance of burning one thing you carry that burns (the robe, gauntlets, sandwich, beer, umbrella, charm, brain, skin, Veg-O-Matic, note or toothbrush; never what you wear). Taking the suit off while holding it is fatal. The robe's pocket refuses it.
   - The box holds the ember, but not alongside anything that burns ("It would go up in flames"), either way round.
   - Burning the umbrella, charm, brain, skin or Veg-O-Matic makes `goals` say you've missed your chance. Climbing out of 49 W into the fissure has its own message, and the fissure is scenery.
-  - The ember checks off "Flame 560 deg." in `goals`. No points for the ember itself; delivering it is worth 10 (see the budget).
+  - The ember checks off "Flame 560 deg." in `goals`. No points for the ember itself; bringing it to the Wizard's Shack is worth 10 (`tests/resurrection.cmds`).
   - The village: `READ TREE` (or the carvings) shows "E = ?". `SAY "E = MC^2"` (or E=MC2, MC SQUARED and the like, or ask the chief about it) starts the argument: 10 points, new. Taking the ornament before that is fatal, as in the original; `GET ALL` leaves it alone. The chief speaks only in equations ("Sqr (-1)" for anything he doesn't know).
   - The argument runs nine turns, as in the original, and if you're still in the village then, the tribe adopts you. If they settle it while you're away, the ornament is guarded again; say it again to start them off (no more points).
   - `OPEN COMMUNICATOR`, then `SAY "BEAM ME UP, SCOTTY"` (or just "beam me up", or `SCOTTY, BEAM ME UP`): 12 points the first time. Closed, it does nothing ("keeps its own counsel"). Open, it answers what you say, when nobody else is there to.
@@ -428,6 +428,13 @@ New in the remake; never written in the original.
 
 **Resurrection.** The wizard comes back once all eight ingredients are in his shack. He really did go *fission*, not fishing: he comes home with a glowing isotope rod and other fission by-products, and is very pleased with himself. Being absent-minded, he's forgotten the whole thing, so `SHOW NOTE TO WIZARD` reminds him. He brews the ingredients, and you're a living man: "Congratulations!" and your score (at most 300 by then), the false ending. You're still at the prompt, and the townspeople congratulate you.
 
+- Remake: done (`tests/resurrection.cmds`, which plays the whole game so far, from the dungeon to the false ending):
+  - The ingredients count as in the shack when they're on its floor, carried, or inside something either way (the Desire in the flask, the ember in the box). The wizard comes home at the end of the first turn you're there with all eight, once Gnolan has done your flesh: singed, eyebrowless, demon-free, with his isotope rod (scenery; "Not without lead gloves"). Bringing the ember to the shack is worth 10 points, whenever it happens.
+  - He doesn't remember you ("It'll come to me... if they're written down"). Asked about the resurrection, the plan or your body, he's sure he wrote it down somewhere; about the note, he never reads his notes; about fission, the rod or uranium, he tells a fishing story.
+  - `SHOW NOTE TO WIZARD` (also `GIVE`, `HAND`, `READ NOTE TO WIZARD`, `SHOW WIZARD THE NOTE`): you must be holding it ("You'll have to pick up the note first"). Without your skin on, he won't ("I can't resurrect raw meat"); with an ingredient missing, "I said eight, and I meant eight." Otherwise he brews them all (they're gone; the flask, bottle, box and glasses stay with you), you drink, and you're alive: 30 points, "*** Congratulations! ***", and your score and turns. Hans, if he's there, says "Ach, now you are a real boy!"
+  - If the ember burnt the note, asking him about the resurrection, the plan or the note brings it back to him anyway, so you can't get stuck.
+  - Afterwards: `goals` says "What more could you want?"; `DIAGNOSE` says you're alive; the wizard says "Still alive?  Good, good."  Each townsperson (the bartender, Ron, Ian, the proprietor, the evangelist, Buff) welcomes you back the first time you meet. Cliff no longer cares what you wear.
+
 **Remember who you were.** Once you're alive, talking to Cliff starts his quiz. He has the Baroness's orders to admit her knight and no one else, but anyone could claim to be the knight. He asks three questions:
 
 1. "What was the lady's name?" Constance: the broach's inscription. Examine it at the start of the game, or ask whoever bought it about it and they show it to you briefly.
@@ -486,9 +493,9 @@ All prose lives in four random-access DOS text files of 207-byte records: `ROOM.
 
 ## Gaps, bugs and open questions
 
-Finishing the game means writing about 175 more points of puzzles, the resurrection ending, and fixing the loose ends below.
+Finishing the game means writing about 140 more points of puzzles, the real ending, and fixing the loose ends below.
 
-A rough points budget for the 78 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, 12 for the West Wind, 8 for the persontrap, 7 for the vine bridge, 15 for the Navel Lint and 14 for Desire): McSlop earnings 5, delivering the ember 10, the resurrection itself 30, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
+A rough points budget for the 38 unassigned points before the resurrection (proposed, not final; assigned now: the bed rock's 10, the tribe's E = mc² 10, 5 for beaming to the mountain, 15 for the Heart of Ice, 12 for the West Wind, 8 for the persontrap, 7 for the vine bridge, 15 for the Navel Lint, 14 for Desire, 10 for delivering the ember and 30 for the resurrection itself): McSlop earnings 5, and about 33 for smaller awards. The ending's 100: 50 for passing Cliff's quiz, 50 for finishing the game.
 
 ### Unwritten content
 
@@ -496,7 +503,6 @@ Designed (see the Walkthrough), not yet coded:
 
 - [ ] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key.
 
-- [ ] **Resurrection**: the wizard returns from fission with his isotope rod; show him the note; the false ending.
 - [ ] **Behind the steel door**: the contraption (Hans solves it, and it wakes her), the kiss joke, the Gift of the Magi exchange.
 
 Still to design:
@@ -521,7 +527,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **The umbrella flight.** Decided: the "beach umbrella" line in room 21 is hint enough.
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
 - [x] **The hotel couple.** No warning before they arrive. Now there are footsteps and a giggle in the hall the turn you arrive.
-- [ ] **The resurrection.** Once you have all eight ingredients, something must say where to take them (the note could say "bring them here").
+- [x] **The resurrection.** Decided: no clue needed. The note says "I'll need", and the shack is the only place to look for the wizard.
 - [ ] **The steel door after the false ending.** Something must nudge the player to talk to Cliff again; the townspeople's congratulations could mention that Cliff has been asking after the knight.
 
 ### Bugs in `PARSER9.TXT`

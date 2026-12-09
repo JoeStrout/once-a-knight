@@ -1,0 +1,271 @@
+# game: game.ms
+# The whole game so far, from the dungeon to the false ending: a brain,
+# flesh and skin; all eight ingredients (CHEAT for the charm money);
+# then the bed rock carried through the gale to the Wizard's Shack,
+# where the wizard comes home from fission.  He has forgotten the plan
+# (resurrection, fission topics); the note must be picked up first; one
+# ingredient short, he won't start; SHOW THE WIZARD THE NOTE brews them
+# and you're alive (the false ending).  Then goals, diagnose, the
+# townspeople's welcomes, and the gate guard, who no longer cares.
+
+search trash
+get broach
+w
+w
+wear robe
+get key
+get toothbrush
+e
+e
+unlock door
+n
+wear gauntlets
+get sandwich
+s
+w
+n
+n
+s
+talk to guard
+yell there is a skeleton behind you!
+get flask
+n
+w
+sell broach
+get glasses
+e
+e
+buy veg-o-matic
+w
+n
+n
+give 1 to evangelist
+w
+buy charm
+e
+w
+buy brain
+e
+w
+buy skin
+i
+cheat
+buy skin
+e
+s
+e
+buy umbrella
+w
+w
+w
+w
+w
+say "Frippin on the jim jam. Footen on the wazza."
+w
+talk to wizard
+give brain to wizard
+talk to wizard
+talk to wizard
+e
+e
+e
+e
+e
+s
+s
+e
+e
+u
+give veg-o-matic to captain
+e
+say the wizard sent me
+remove robe
+remove gauntlets
+z
+z
+z
+z
+z
+z
+z
+z
+z
+wear skin
+wear robe
+wear gauntlets
+w
+d
+w
+w
+n
+sw
+s
+s
+se
+e
+se
+pray
+e
+se
+x slowsand
+e
+search
+throw vine
+g
+g
+g
+g
+g
+g
+g
+g
+g
+put vine across slowsand
+s
+w
+u
+drop sandwich through hole
+jump
+get lint
+s
+e
+n
+nw
+e
+say "E = mc^2"
+get ornament
+w
+open communicator
+say beam me up
+w
+w
+get suit
+get box
+e
+e
+say beam me to the mountain
+give charm to snowman
+d
+n
+ne
+w
+climb fire escape
+hide under bed
+z
+z
+z
+z
+put desire in flask
+z
+z
+come out
+e
+e
+sw
+s
+sw
+w
+sw
+s
+s
+se
+s
+sw
+wear glasses
+nw
+se
+remove glasses
+ne
+n
+nw
+n
+ne
+n
+n
+n
+n
+n
+n
+get bottle with umbrella
+pull cork
+get message
+s
+s
+s
+w
+w
+w
+w
+cork bottle
+wear suit
+open umbrella
+get ember
+put ember in box
+d
+w
+w
+remove suit
+ne
+n
+give toothbrush to ugo
+ask ugo for the bed rock
+i
+s
+sw
+s
+sw
+w
+n
+n
+w
+w
+w
+w
+w
+look
+x wizard
+x rod
+get rod
+talk to wizard
+say hello
+ask wizard about resurrection
+ask wizard about fission
+show note to wizard
+get note
+save shack
+ask wizard about resurrection
+ask wizard about fission
+e
+drop heart
+w
+show note to wizard
+restore shack
+show the wizard the note
+i
+goals
+diagnose
+talk to wizard
+show note to wizard
+ask wizard about resurrection
+score
+e
+e
+e
+e
+e
+s
+w
+remove robe
+remove gauntlets
+e
+s
+talk to guard
+n
+n
+e
+w
+n
+w
+e
+e
+w
