@@ -944,6 +944,14 @@ beerDrunk: You raise the mug and take a long, satisfying pull.  The beer
 runs straight down through your ribcage and splashes over your feet.
 Long, yes; satisfying, not so much.
 
+beerDrunkZombie: You raise the mug and take a long pull.  The beer stays
+in, which is progress, but it sloshes about somewhere inside you and
+tastes of nothing at all.  Zombies don't get much out of a beer.
+
+beerDrunkAlive: You raise the mug and take a long, satisfying pull: the
+first beer you've tasted in fifty years.  It's cold, it's bitter, and it
+stays inside you, where it belongs.  Being alive has its points.
+
 glassesDesc: They're two shot glasses, like the kind often found lying
 around taverns.
 
@@ -1608,8 +1616,8 @@ what it's for."
 # Townspeople, the first time they see you alive
 bartenderWelcome: The bartender looks up, and his rag stops dead on the
 bar.  "Well, I'll be.  The wizard really did it, didn't he?  Welcome
-back to the land of the living, friend.  This calls for a drink."  He
-thinks about it.  "You're buying."
+back to the land of the living, friend.  First beer's on the house."
+He thinks about it.  "Second one isn't."
 
 ronWelcome: "Look at you!" says Ron.  "A brand-new man!  It lives!  It
 breathes!  But wait, there's more: it can shop!  Congratulations, my

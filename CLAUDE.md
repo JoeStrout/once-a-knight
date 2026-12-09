@@ -309,8 +309,9 @@ dungeon to false ending): with all eight in the Wizard's Shack (on the
 floor or carried; `inShack`), the wizard comes home from fission
 (`resurrection` daemon); SHOW NOTE TO WIZARD and he brews them (30;
 the ember's arrival there is 10), `goals.alive`, and the false ending.
-Then each townsperson welcomes you once (`welcome` daemon), and Cliff
-no longer needs the disguise.
+Then each townsperson welcomes you once (`welcome` daemon), your
+first beer is free (`bartender.sell`), and Cliff no longer needs the
+disguise.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

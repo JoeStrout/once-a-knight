@@ -1612,7 +1612,32 @@ Tavern
 The bartender is here.
 The bartender looks up, and his rag stops dead on the bar.  "Well, I'll be.
 The wizard really did it, didn't he?  Welcome back to the land of the living,
-friend.  This calls for a drink."  He thinks about it.  "You're buying."
+friend.  First beer's on the house."  He thinks about it.  "Second one isn't."
+
+>
+ask bartender about beer
+"For you, my resurrected friend, the first one's on the house," says the
+bartender.
+
+>
+buy beer
+The bartender slides a foaming mug across the bar, and waves away your money.
+"On the house.  It's not every day a fellow comes back from the dead."
+
+>
+drink beer
+You raise the mug and take a long, satisfying pull: the first beer you've
+tasted in fifty years.  It's cold, it's bitter, and it stays inside you, where
+it belongs.  Being alive has its points.
+
+>
+buy beer
+"Good deal," the bartender says, taking your money.
+
+>
+ask bartender about beer
+"Best beer in town," says the bartender.  "Only beer in town, come to that.
+One gold piece."
 
 >
 remove robe

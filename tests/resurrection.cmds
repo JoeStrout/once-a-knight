@@ -6,7 +6,7 @@
 # (resurrection, fission topics); the note must be picked up first; one
 # ingredient short, he won't start; SHOW THE WIZARD THE NOTE brews them
 # and you're alive (the false ending).  Then goals, diagnose, the
-# townspeople's welcomes, and the gate guard, who no longer cares.
+# townspeople's welcomes (and the free beer), and the gate guard, who no longer cares.
 
 search trash
 get broach
@@ -255,6 +255,11 @@ e
 e
 s
 w
+ask bartender about beer
+buy beer
+drink beer
+buy beer
+ask bartender about beer
 remove robe
 remove gauntlets
 e

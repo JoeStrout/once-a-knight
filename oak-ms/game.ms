@@ -658,7 +658,25 @@ bartender.addSpeech ["wind", "gale"], strings.barWind
 bartender.addSpeech ["castle"], strings.barCastle
 bartender.addSpeech ["baron", "baroness", "daughter"], strings.barBaron
 bartender.addSpeech ["guard", "cliff"], """Oh, that's Cliff,"" says the bartender.  ""He just keeps showing up for work."""
-bartender.addSpeech ["beer", "ale", "drink"], """Best beer in town,"" says the bartender.  ""Only beer in town, come to that.  One gold piece."""
+bartender.addSpeech ["beer", "ale", "drink"], function
+	if goals.alive and not bartender.freeBeerGiven then
+		return """For you, my resurrected friend, the first one's on the house,"" says the bartender."
+	end if
+	return """Best beer in town,"" says the bartender.  ""Only beer in town, come to that.  One gold piece."""
+end function
+
+// Once you're alive, your first beer is free.
+bartender.freeBeerGiven = false
+bartender.sell = function(item)
+	if refEquals(item, beer) and goals.alive and not self.freeBeerGiven then
+		self.freeBeerGiven = true
+		item.moveTo Player
+		item.bought = true
+		printWrap "The bartender slides a foaming mug across the bar, and waves away your money.  ""On the house.  It's not every day a fellow comes back from the dead."""
+		return
+	end if
+	super.sell item
+end function
 bartender.addSpeech ["nilrem", "magician", "young man"], function
 	if nilrem.location == tavern then return strings.barNilremHere
 	return strings.barNilremGone
@@ -671,7 +689,13 @@ beer.handleCommand = function(cmd, pass)
 		if self.location != Player then
 			printWrap "You'll have to buy it first."
 		else
-			printWrap strings.beerDrunk
+			if goals.alive then
+				printWrap strings.beerDrunkAlive
+			else if gnolan.doneWorking then
+				printWrap strings.beerDrunkZombie
+			else
+				printWrap strings.beerDrunk
+			end if
 			// the bartender has plenty more where that came from
 			self.moveTo bartender
 			self.bought = false
