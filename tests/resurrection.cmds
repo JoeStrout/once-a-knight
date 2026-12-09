@@ -7,6 +7,11 @@
 # ingredient short, he won't start; SHOW THE WIZARD THE NOTE brews them
 # and you're alive (the false ending).  Then goals, diagnose, the
 # townspeople's welcomes (and the free beer), and the gate guard, who no longer cares.
+# Then Act 4's clues and Cliff's quiz: the statuette recalls Biscuit,
+# the bartender shows the broach (Constance); Cliff's questions, with
+# wrong answers, SAY, ANSWER and bare answers, and resuming; the steel
+# key (50); the verse on the dungeon wall; the steel door, which opens
+# on nothing yet; the mirror shows Sir Ossian.
 
 search trash
 get broach
@@ -248,6 +253,8 @@ talk to wizard
 show note to wizard
 ask wizard about resurrection
 score
+x bookcase
+x statuette
 e
 e
 e
@@ -262,9 +269,41 @@ buy beer
 ask bartender about beer
 remove robe
 remove gauntlets
+ask bartender about broach
 e
 s
+ask guard about knight
 talk to guard
+say Connie
+answer biscuit
+talk to guard
+constance
+answer it was Daisy
+talk to guard
+answer biscuit
+say once more unto the breach
+talk to guard
+once a knight, forever your knight
+score
+goals
+talk to guard
+ask cliff about pay
+w
+e
+x wall
+clean wall
+read verse
+n
+x steel door
+unlock steel door with key
+unlock door
+n
+w
+x mirror
+e
+s
+w
+n
 n
 n
 e

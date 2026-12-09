@@ -19,6 +19,11 @@ addVerbs ["throw", "fling", "hurl", "lasso", "bridge", "feed", "tickle", "pet",
   "wake", "kick", "hit", "attack", "kill", "poke", "punch", "slay", "pluck", "extract"], true
 addVerbs ["climb", "jump", "dive", "leap", "shout", "yell", "holler", "scream", "call"]
 addVerbs ["hide", "unhide", "duck", "crawl", "come", "stand", "emerge"]
+addVerbs ["clean", "scrub", "scrape", "polish", "decipher"], true
+addVerbs ["answer", "reply", "respond"]
+for v in ["answer", "reply", "respond"]
+	speechVerbs.push v   // "answer once a knight, forever your knight"
+end for
 addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
 
 // CHEAT [N] gives you N gold pieces (default 20), for testing.  Set
@@ -222,7 +227,59 @@ end function
 
 broach = makeThing("broach", ["brooch", "sun", "gold broach"], strings.broachDesc, null)
 broach.descInRoom = strings.broachInRoom
+broach.desc = function
+	if goals.alive then return strings.broachDesc + "  " + strings.broachRecall
+	return strings.broachDesc
+end function
+broach.handleCommand = function(cmd, pass)
+	if self.matches("read", cmd) then
+		self.describe
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 trash.hide broach
+
+// The knight's verse, scratched into the wall under the grime: the
+// answer to Cliff's third question.
+dungeonWall = makeThing("wall", ["walls", "grime", "stone", "scratches",
+  "scratching", "verse", "writing", "letters", "inscription"], strings.dungeonWallDesc, dungeon)
+dungeonWall.salient = false
+dungeonWall.canGet = function
+	printWrap "It's holding up the castle."
+	return false
+end function
+dungeonWall.cleaned = false
+dungeonWall.desc = function
+	if self.cleaned then return strings.dungeonVerse
+	return strings.dungeonWallDesc
+end function
+dungeonWall.readVerse = function
+	if not self.cleaned then printWrap strings.dungeonVerseClean
+	self.cleaned = true
+	s = strings.dungeonVerse
+	if goals.alive then s += "  " + strings.dungeonVerseRecall
+	printWrap s
+end function
+dungeonWall.search = function
+	self.readVerse
+	return true
+end function
+dungeonWall.handleCommand = function(cmd, pass)
+	objStr = match(["look at", "look", "examine"], cmd)
+	if objStr != null and ["scratches", "scratching", "verse", "writing",
+	  "letters", "inscription"].indexOf(objStr) != null then
+		state.it = objStr
+		self.readVerse
+		return true
+	end if
+	if self.matches(["read", "clean", "wipe", "rub", "scrub", "scrape",
+	  "polish", "decipher"], cmd) then
+		self.readVerse
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 
 rat = makeThing("rat", ["rodent"], strings.ratDesc, dungeon)
 rat.salient = false   // the room description mentions it
@@ -435,10 +492,19 @@ guard.swig = function
 	flask.salient = true
 end function
 guard.talk = function(said=null)
+	if goals.alive then
+		self.quiz
+		return
+	end if
 	printWrap strings.guardTalk
 	self.swig
 end function
 guard.respondTo = function(topic)
+	if self.quizAsking and topic[:1] != "!" then topic = "!answer " + topic
+	if topic[:8] == "!answer " then
+		self.answer topic[8:]
+		return true
+	end if
 	if topic == "!alarm" then
 		self.alarm
 		return true
@@ -463,7 +529,64 @@ guard.isAlarm = function(said)
 end function
 guard.topicIn = function(text)
 	if self.isAlarm(text) then return "!alarm"
+	if self.quizAsking then return "!answer " + text
 	return super.topicIn(text)
+end function
+
+// Cliff's quiz: once you're alive, talking to him starts it.  He has
+// the Baroness's orders to open the steel door for her knight and no
+// one else, so he asks three things only the knight would know.  A
+// wrong answer stops it; talk to him again to go on where you left off.
+guard.quizStep = 0        // the question he's on (0-2); 3 once you've passed
+guard.quizAsking = false  // waiting for your answer
+guard.quizStarted = false
+guard.quizPassed = function
+	return self.quizStep >= 3
+end function
+guard.quizQuestions = ["guardQ1", "guardQ2", "guardQ3"]
+guard.quiz = function
+	if self.quizPassed then
+		printWrap strings.guardAfterQuiz
+		return
+	end if
+	if not self.quizAsking then
+		if self.quizStarted then
+			printWrap strings.guardQuizResume
+		else
+			printWrap strings.guardQuizStart
+			self.quizStarted = true
+		end if
+	end if
+	self.quizAsking = true
+	printWrap strings[self.quizQuestions[self.quizStep]]
+end function
+// Whether said answers question n (0-2).
+guard.isRightAnswer = function(n, said)
+	words = " " + plainWords(said) + " "
+	if n == 0 then return words.indexOf(" constance ") != null
+	if n == 1 then return words.indexOf(" biscuit ") != null or words.indexOf(" biscuits ") != null
+	return words.indexOf(" once knight ") != null   // ("a" is dropped)
+end function
+guard.answer = function(said)
+	if not self.quizAsking then
+		printWrap "Cliff hasn't asked you anything."
+		return
+	end if
+	if not self.isRightAnswer(self.quizStep, said) then
+		self.quizAsking = false
+		printWrap strings.guardQuizWrong
+		return
+	end if
+	self.quizStep += 1
+	if not self.quizPassed then
+		printWrap strings.guardQuizRight
+		printWrap strings[self.quizQuestions[self.quizStep]]
+		return
+	end if
+	self.quizAsking = false
+	printWrap strings.guardQuizPass
+	steelKey.moveTo Player
+	scoring.awardOnce "quiz", 50, "remembering who you were"
 end function
 guard.alarm = function
 	if self.cryWolf then printWrap strings.guardAlarmAgain else printWrap strings.guardAlarm
@@ -472,6 +595,32 @@ guard.alarm = function
 end function
 guard.handleCommand = function(cmd, pass)
 	words = cmd.split
+	// a bare answer: "constance", or "once a knight, forever your
+	// knight" (which the parser makes "tell once knight to forever...")
+	if self.quizAsking then
+		if pass == 2 and not isVerb(words[0]) and not isQuoted(words[0]) then
+			self.answer cmd
+			return true
+		end if
+		parts = matchPrep("tell", "to", cmd)
+		if parts and not Player.findObj(parts[0]) then
+			self.answer parts.join
+			return true
+		end if
+	end if
+	// "answer constance", "reply to cliff: biscuit"
+	if ["answer", "reply", "respond"].indexOf(words[0]) != null then
+		rest = words[1:]
+		while rest and ["to", "cliff", "guard", "him", "with", "that"].indexOf(rest[0]) != null
+			rest = rest[1:]
+		end while
+		if not rest then
+			if self.quizAsking then printWrap "What's your answer?" else printWrap "Cliff hasn't asked you anything."
+		else
+			self.answer rest.join
+		end if
+		return true
+	end if
 	if ["shout", "yell", "holler", "scream", "call"].indexOf(words[0]) != null and
 	  words.len > 1 and self.isAlarm(words[1:].join) then
 		self.alarm
@@ -489,9 +638,18 @@ guard.addSpeech ["flask", "drink", "whisky", "belt"], function
 	if flask.stolen then return """My flask?  Had it a minute ago,"" says Cliff.  He pats his belt, and looks all around the gatepost."
 	return """Medicinal,"" says Cliff, and winks."
 end function
+guard.addSpeech ["knight", "knights", "orders", "constance", "ossian", "sir ossian"], function
+	if guard.quizPassed then return strings.guardAfterQuiz
+	return strings.guardKnight
+end function
+guard.addSpeech ["steel door", "door", "key", "steel key"], function
+	if guard.quizPassed then return strings.guardAfterQuiz
+	return strings.guardDoor
+end function
 guard.addSpeech ["wizard", "magic"], """Wizard?""  The guard spits.  ""I don't hold with magic.  Ask in the tavern."""
 guard.tick = function
 	if Player.location != castleGate then
+		self.quizAsking = false   // (talk to him again to go on)
 		// he picks his flask up again when you've gone
 		if flask.onPost then
 			flask.onPost = false
@@ -521,6 +679,26 @@ guard.tick = function
 	die strings.guardKills
 end function
 addDaemon guard
+
+// The steel key, which Cliff gives you when you pass his quiz
+steelKey = makeThing("steel key", ["steel", "heavy key", "heavy steel key"], strings.steelKeyDesc, null)
+
+// The steel door in the Guard Room, to the Baroness.  (Beyond it: the
+// contraption and the ending, still to come.)
+steelDoor = new Exit
+steelDoor.name = "north"
+steelDoor.type = "steel door"
+steelDoor.altNames = ["steel door", "steel"]
+steelDoor.desc = strings.steelDoorDesc
+steelDoor.dest = null
+steelDoor.open = false
+steelDoor.locked = true
+steelDoor.key = steelKey
+steelDoor.failureMsg = function
+	if self.locked then return "The steel door is locked."
+	return strings.steelDoorBeyond
+end function
+steelDoor.moveTo guardRoom
 
 // Cliff's flask: on his belt, or on the gatepost after a swig.  Take
 // it while he's looking the other way.  It holds the Desire.
@@ -977,6 +1155,7 @@ statuette = makeScenery("statuette", ["bronze statuette", "horse", "warhorse",
   "bookend", "bronze horse", "figurine", "token"], "", wizardsShack,
   """Ah-ah,"" says the wizard, without looking.  ""That's my bookend.""")
 statuette.desc = function
+	if goals.alive then return strings.statuetteDesc + "  " + strings.statuetteRecall + "  " + strings.statuetteAlive
 	if wizard.brainDone then return strings.statuetteDesc + "  " + strings.statuetteRecall
 	return strings.statuetteDesc + "  " + strings.statuetteNoRecall
 end function
@@ -1221,8 +1400,29 @@ for g in grates
 	g.type = "grate"
 	g.altNames = ["grate"]
 	g.desc = "It's a small iron grate where the dirty water runs through."
-	g.successMsg = "You squeeze your bony frame through the grate."
+	g.successMsg = function
+		if gnolan.doneWorking then return "You squeeze through the grate.  It was roomier when you were all bones."
+		return "You squeeze your bony frame through the grate."
+	end function
 end for
+
+// The bathroom mirror shows what you are now.
+mirror = makeScenery("mirror", ["cracked mirror", "reflection"],
+  "", bathroom, "It's screwed to the wall, and seven more years of bad luck is the last thing you need.")
+mirror.desc = function
+	if guard.quizPassed then return strings.mirrorOssian
+	if goals.alive then return strings.mirrorAlive
+	if Player.hasSkin then return strings.mirrorSkin
+	if gnolan.doneWorking then return strings.mirrorZombie
+	return strings.mirrorBones
+end function
+mirror.handleCommand = function(cmd, pass)
+	if self.matches(["look in", "look into", "check"], cmd) then
+		self.describe
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 
 // the bathroom window is missing, so you can climb out (but not back in)
 window = new Exit
@@ -3784,6 +3984,18 @@ wizard.handleCommand = function(cmd, pass)
 	return super.handleCommand(cmd, pass)
 end function
 
+// Whoever bought the broach shows it to you, if asked about it (but
+// you can never get it back).
+for buyer in [bartender, wizard, ian, proprietor]
+	buyer.addSpeech ["broach", "brooch", "sun", "inscription"], function
+		who = broach.location
+		if not (who isa Character) or who.location != Player.location then return strings.broachNotSold
+		s = strings.broachShown.replace("{Who}", who.capName)
+		if goals.alive then s += "  " + strings.broachRecall
+		return s
+	end function
+end for
+
 // Once you're alive, each townsperson welcomes you back, the first
 // time you're in the same place (one a turn).
 welcome = {}
@@ -3915,7 +4127,7 @@ goals.stuck = function
 	if not vegOMatic.bought then need += vegOMatic.price
 	if not skin.bought then need += skin.price
 	have = Player.cash
-	if broach.location != null then have += broach.value
+	if broach.location != null and not (broach.location isa Character) then have += broach.value
 	for thing in trash.hiddenThings
 		if refEquals(thing, broach) then have += broach.value
 	end for
@@ -3923,6 +4135,10 @@ goals.stuck = function
 end function
 
 Player.showGoals = function
+	if guard.quizPassed then
+		printWrap "You are Sir Ossian, a living knight again.  What more could you want?"
+		return
+	end if
 	if goals.alive then
 		printWrap "You are a living knight again.  What more could you want?"
 		return

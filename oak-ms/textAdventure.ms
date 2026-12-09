@@ -781,7 +781,7 @@ end function
 
 // Would this verb ("open", "close", "lock", "unlock") change anything?
 Exit.wouldChange = function(verb)
-	if verb == "open" then return not self.open
+	if verb == "open" then return not self.open and not self.locked
 	if verb == "close" or verb == "shut" then return self.open
 	if verb == "lock" then return not self.locked
 	if verb == "unlock" then return self.locked
@@ -789,7 +789,8 @@ Exit.wouldChange = function(verb)
 end function
 
 // When several exits here share the name in cmd, prefer one for which
-// the verb would change something ("open door" opens the closed one).
+// the verb would change something ("open door" opens the closed one,
+// and an unlocked one rather than a locked one).
 Exit.defersTo = function(verb, objStr)
 	if self.wouldChange(verb) then return null
 	for item in self.location.contents
@@ -1366,7 +1367,7 @@ Character.buy = function(item)
 	else if not self.buys then
 		printWrap self.refuseMsg(item)
 	else
-		item.moveTo null
+		item.moveTo self   // (and it's not for sale, having no price)
 		Player.receive item.value
 		printWrap """Good deal,"" says " + self.fullName + ", handing you " +
 		  moneyPhrase(item.value) + " for it."

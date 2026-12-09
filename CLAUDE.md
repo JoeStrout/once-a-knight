@@ -111,7 +111,8 @@ is wry and jokey, Infocom-style.
 - `Character`: a person.  Not listed in "all"; first sight shows `desc`
   (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
   `hear` calls it on "hello" or its name), `contain` (given something),
-  `sell`/`buy`/`noStock`, and messages `saleMsg`, `cantAffordMsg`,
+  `sell`/`buy`/`noStock` (a thing it buys goes into its contents,
+with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg`,
   `refuseMsg`.  Its contents are its stock: a thing with a `price` is
   for sale (`buy X [from Y]`); a thing with a `value` sells to a
   character with `buys = true` (`sell X [to Y]`).  `following = true`
@@ -312,8 +313,18 @@ the ember's arrival there is 10), `goals.alive`, and the false ending.
 Then each townsperson welcomes you once (`welcome` daemon), your
 first beer is free (`bartender.sell`), and Cliff no longer needs the
 disguise.
+Cliff's quiz (the end of `tests/resurrection.cmds`): the clues are the
+broach's worn inscription (whoever bought it keeps it, and shows it
+again if asked), the verse under the dungeon wall's grime, and the
+statuette, which names Biscuit once you're alive.  Once alive, talking
+to Cliff starts the quiz; while he waits, anything said to him is the
+answer (SAY, ANSWER, ASK/TELL, or bare); a wrong one stops it, and he
+resumes from that question.  Passing gives the steel key (50), which
+unlocks the steel door (north of the Guard Room; it opens on a
+placeholder for now).  The bathroom mirror shows what you are.
 
-Next: the rest of the design doc's "Missing clues" checklist, mostly
+Next: behind the steel door (the contraption, Hans, the Baroness and
+the real ending); the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
 townspeople need topics too; the open items in `playtest.md`;
 asking "which do you mean?" for ambiguous non-door names; then the rest

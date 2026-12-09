@@ -585,7 +585,56 @@ trashNoGet: You'd need a shovel and a strong stomach.  You don't have a
 shovel, and come to think of it, you don't have a stomach either.
 
 broachDesc: It's a gold broach in the shape of a sun, with a magnificent
-gold corona and a red ruby at the center.
+gold corona and a red ruby at the center.  On the back, worn almost
+smooth, is an inscription: "...ever yours, C-nst--ce."
+
+# (new) once you're alive, the inscription brings her name back
+broachRecall: Your heart (you have one again) gives a thump.  Constance.
+Her name was Constance.
+
+# (new) asked about the broach, whoever bought it shows it to you
+broachShown: {Who} fishes out the broach and holds it up for you to see,
+though not to touch.  On the back, worn almost smooth, is the
+inscription: "...ever yours, C-nst--ce."
+
+broachNotSold: "Broach?  What broach?"
+
+# (new) the bathroom mirror shows what you are now
+mirrorBones: A skull grins back at you from the cracked mirror, which is
+only fair, since you're grinning at it.  You have looked better.  You
+have, presumably, looked worse, though you can't remember when.
+
+mirrorZombie: A grey, raw, faintly glistening face looks back at you
+from the cracked mirror.  Gnolan did his best.  You turn away before
+either of you can be sick.
+
+mirrorSkin: Someone vaguely human looks back at you from the cracked
+mirror, if you don't look too closely at the seams.
+
+mirrorAlive: A living man looks back at you from the cracked mirror,
+with color in his cheeks and a vague look of somebody you ought to
+know.
+
+mirrorOssian: Sir Ossian looks back at you from the cracked mirror,
+more or less.  Fifty years in a dungeon will do that to a fellow.
+
+# (new) the knight scratched his verse into the dungeon wall
+dungeonWallDesc: The walls are slick with centuries of grime.  Low down
+by the shackles, where a prisoner might have sat for a long, long time,
+scratches show through it, as if someone had written something there.
+
+dungeonVerseClean: You rub away the grime.  The scratches are letters,
+cut deep and patient into the stone, in a hand that got shakier as it
+went.
+
+dungeonVerse: Scratched into the wall, low down by the shackles:
+"Though stone may hold me, chains may bind, / And years may leave but
+bones behind, / Wait for me, Constance, day and night: / Once a knight,
+forever your knight."
+
+dungeonVerseRecall: Your new heart aches.  You know these lines.  You
+wrote them for her once, and you scratched them here, a letter a day,
+when you knew you weren't getting out.
 
 broachInRoom: Looking very out of place here, a gold broach lies
 forlornly in the filth.  It is in the shape of a sun, with a magnificent
@@ -660,6 +709,55 @@ guardBaron: "The old Baron hired me," says Cliff.  "Never fired me,
 either.  Then he died, and the young Baroness went off somewhere, and
 nobody's said a word to me since."  He straightens up.  "So I keep the
 gate."
+
+# (new) Cliff's orders, and his quiz once you're alive (see Act 4)
+guardKnight: "Knight?"  Cliff scratches his chin.  "The young Baroness
+did say a knight might turn up, before she went off.  I'm to let him in,
+and nobody else.  Haven't seen one.  Not in thirty years."
+
+guardDoor: Cliff pats a pocket, and something heavy clinks.  "Got my
+orders about that door.  Not for just anybody."
+
+guardQuizStart: Cliff looks you up and down, then up again, and his
+eyes narrow.  "Flesh and blood, and walking out of that castle.  You've
+got the look of somebody."  He leans on his polearm.  "Before she went
+off, the young Baroness gave me a key and my orders: open the steel door
+for her knight, and nobody else.  Well, anybody could say he's the
+knight.  So I'll ask you three things only he would know."
+
+guardQuizResume: "Back again?" says Cliff.  "Where were we?"
+
+guardQ1: "First: what was the lady's name?"
+
+guardQ2: "Second: what did the knight call his horse?"
+
+guardQ3: "Last one.  She taught me a verse, and you finish it."  Cliff
+shuts his eyes and recites, "Wait for me, Constance, day and night..."
+
+guardQuizRight: Cliff nods slowly.  "Could be," he says.
+
+guardQuizWrong: "Hmm.  No."  Cliff shakes his head.  "Come back when
+you've remembered yourself."
+
+guardQuizPass: Cliff's polearm clatters to the ground.
+"Sir Ossian!" he cries.  "It's you!  She said you'd come back.  She never said it'd
+take fifty years."  He digs in his pocket and presses a heavy steel key
+into your hand.  "There.  Orders done, after all this time."  He clears
+his throat.  "And if you should happen to see the Baroness, you might
+mention my back pay."
+
+guardAfterQuiz: "Sir Ossian," says Cliff, and stands up very straight.
+"The steel door's in the guard room, north side.  The key's yours now."
+
+steelKeyDesc: A heavy steel key, polished by thirty years in Cliff's
+pocket.
+
+steelDoorDesc: It's a door of solid steel, with a keyhole the skeleton
+key would rattle around in.
+
+steelDoorBeyond: You stand on the threshold of the steel door, and
+darkness looks back.  [This is as far as the story goes, for now.
+Congratulations on getting here!]
 
 guardSkeletons: "Skeletons?"  The guard's knuckles whiten on his
 polearm.  "If I see so much as a finger bone come up that road, it's
@@ -846,6 +944,13 @@ your skull to remember with.
 
 statuetteRecall: Your new brain stirs.  You've seen this horse before.
 You had it made, a long time ago, for someone.  But for whom?
+
+# (new) once you're alive, the memory comes back in full
+statuetteAlive: And now, with blood in your veins again, the memory
+comes back in full: a big-hearted grey charger who would carry you
+through anything for a biscuit.  So that's what you named him.
+Biscuit.  You had him cast in bronze for your lady, to keep while you
+were away.
 
 wizardBottles: Rows and rows of bottles, jars and flasks, holding
 powders, potions, and things that are definitely looking back at you.

@@ -49,7 +49,7 @@ flowchart TD
   quiz --> door["The steel door<br/><small>Hans and the contraption</small>"]
   door --> baroness["Wake the Baroness<br/><small>+50, the real ending</small>"]
   classDef todo stroke-dasharray: 4 4
-  class i2,i4,i5,i8,res,quiz,door,baroness todo
+  class i2,i4,i5,i8,res,door,baroness todo
 ```
 
 The note allows substitutions: the fiery ember stands in for "Flame 560 deg.", since the store's flame is only guaranteed past 200 degrees. Gathering the ember needs its own chain: the communicator, then the ship's suit and box, then the umbrella flight to the volcano. The Heart of Ice also needs the ship (its transporter), and the Navel Lint needs the persontrap and vine.
@@ -233,7 +233,7 @@ New in the remake (numbers continue the original's):
 | # | Object | Starts | Use |
 | --- | --- | --- | --- |
 | 27 | Statuette | Wizard's Shack, on the bookcase | Constance's token: your bronze warhorse, now a bookend. Once you're alive, examining it brings back his name, Biscuit (quiz answer 2). The wizard won't part with it |
-| 28 | Verse | Dungeon wall, under the grime (scenery) | Examine or search the wall. The end of the verse is quiz answer 3 |
+| 28 | Verse | Dungeon wall, under the grime (scenery) | Search, read or clean the wall. The end of the verse is quiz answer 3 |
 | 29 | Bottle | Edge of World, wedged in the grid | A corked quart bottle; hook it with the umbrella. Holds the message; empty, it holds the West Wind |
 | 30 | Message | In the bottle | The creator's note to self, "TODO: finish this bit" |
 | 31 | Flask | Cliff | Swiped while he's distracted; holds the Desire |
@@ -444,6 +444,14 @@ New in the remake; never written in the original.
 A wrong answer: "Hmm. No. Come back when you've remembered yourself." Go and jog your memory, then talk to him again; there's no limit on tries. Pass, and Cliff cries "Sir Ossian!", the first time the game uses your name, and hands over the steel key (with a word about his back pay): 50 points. The bathroom mirror then shows "Sir Ossian, more or less."
 
 - Why this is a real puzzle: your brain came from Brainz-R-Us, so you don't know the answers either, and the clues are scattered over the whole game, some of them seen in the very first room.
+- Remake: done (the end of `tests/resurrection.cmds`; the skeleton-era clues in `tests/talk.cmds`):
+  - **The broach**: its description includes the worn inscription "...ever yours, C-nst--ce." (also `READ BROACH`). Whoever buys it keeps it (the library's `buy` now moves a sold thing into the buyer); ask that buyer (the bartender, wizard, Ian or the proprietor) about the broach and they hold it up for you to read, but won't give it back; anyone else says "Broach?  What broach?"  Once you're alive, the inscription adds "Constance.  Her name was Constance."
+  - **The verse**: the dungeon wall (scenery) shows scratches under the grime; `READ`, `CLEAN`, `RUB` or `SEARCH` the wall (bare `SEARCH` there too), or examine the scratches or verse, rubs the grime away and shows the verse. Once you're alive, you remember writing it.
+  - **The statuette**: once you're alive, it names Biscuit.
+  - **Cliff**: before you're alive, asked about the knight or orders he says the Baroness told him to let her knight in and nobody else; about the door or key, he pats a pocket. Once you're alive, `TALK TO CLIFF` starts the quiz (an introduction, then the first question). Answers come by `SAY`, `ANSWER`/`REPLY` (with or without "to Cliff"), `ASK`/`TELL` him, or bare ("constance", or "once a knight, forever your knight", which the parser makes a TELL): while he waits for an answer, anything you say to him is your answer. Constance; Biscuit (or biscuits); anything with "once a knight". A wrong answer: "Hmm.  No." and the quiz stops; talk to him again and he goes on from the same question ("Where were we?"); leaving the gate stops it too. Passing: "Sir Ossian!", the steel key, 50 points (`scoring` key "quiz"). Afterwards he points you to the steel door, and `goals` says "You are Sir Ossian, a living knight again."
+  - **The steel door**: a real exit north of the Guard Room, locked with the steel key (the skeleton key doesn't fit). Unlocked and opened, it still leads nowhere: a placeholder says the story goes no further yet. ("Open door" there prefers the unlocked west door.)
+  - **The mirror** in the bathroom (`LOOK IN MIRROR`) shows a skull, a zombie, someone vaguely human (with skin), a living man, and, after the quiz, Sir Ossian, more or less.
+  - Also: the grate's message no longer calls you bony once you have flesh.
 
 **The steel door and the Baroness.** In the Guard Room, `UNLOCK STEEL DOOR`. Behind it is a horrendously complicated-looking contraption with its instructions in German. Hans says "Oh ya, ve yust do zis" and solves it instantly; if he isn't with you, the German is the clue to go and fetch him. Opening the contraption wakes Constance automatically. Then the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more. 50 points and the real ending.
 
@@ -501,9 +509,9 @@ A rough points budget for the 38 unassigned points before the resurrection (prop
 
 Designed (see the Walkthrough), not yet coded:
 
-- [ ] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key.
+- [x] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key. (See Act 4.)
 
-- [ ] **Behind the steel door**: the contraption (Hans solves it, and it wakes her), the kiss joke, the Gift of the Magi exchange.
+- [ ] **Behind the steel door** (the door and its key are done; it opens on a placeholder): the contraption (Hans solves it, and it wakes her), the kiss joke, the Gift of the Magi exchange.
 
 Still to design:
 

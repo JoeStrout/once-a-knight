@@ -75,12 +75,10 @@ From the second playtest:
 
 Things a room's text mentions, which should be objects (`makeScenery`).
 
-- [ ] Guard Room: the locked steel door to the north (the Baroness is
-      behind it; the skeleton key doesn't fit), and the stools, coffee
-      tables and weapons rack.
-- [ ] Bathroom: the mirror, which should show your current state (bare
-      bones, skin and bones, and so on); also the sink, the missing
-      window and the stool.
+- [ ] Guard Room: the stools, coffee tables and weapons rack.  (The
+      steel door is done: an exit locked with Cliff's steel key.)
+- [ ] Bathroom: the sink, the missing window and the stool.  (The
+      mirror is done: it shows your current state.)
 - [ ] North End of Town: "building" and "hotel" should find the hotel's
       front door; "talk to clerk" there could repeat the no-vacancy line.
 - [x] Happy Hotel: the bed, the mirrored ceiling, the bathroom and the
@@ -124,7 +122,7 @@ Things a room's text mentions, which should be objects (`makeScenery`).
       doors): the room text already mentions them.  A game can still
       make a particular exit listed.
 - [ ] Selling the broach barely provides enough money to win the game;
-      there should be a second (probably smaller) source of coins.
+      fix that via the McSlop mini-game.
 - [ ] Freeing Hans first says the "key fits the shackles too"; we
       should switch that based on which you do first (unlock door or
       free Hans).

@@ -39,6 +39,42 @@ ask shackles about hans
 You get no answer from the shackles.
 
 >
+x wall
+The walls are slick with centuries of grime.  Low down by the shackles, where a
+prisoner might have sat for a long, long time, scratches show through it, as if
+someone had written something there.
+
+>
+read scratches
+You rub away the grime.  The scratches are letters, cut deep and patient into
+the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."
+The rat in the corner twitches its whiskers at you.
+
+>
+x verse
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."
+
+>
+search trash
+You find a broach!
+
+>
+get broach
+You get a broach.
+The rat in the corner twitches its whiskers at you.
+
+>
+read broach
+It's a gold broach in the shape of a sun, with a magnificent gold corona and a
+red ruby at the center.  On the back, worn almost smooth, is an inscription:
+"...ever yours, C-nst--ce."
+
+>
 w
 You squeeze your bony frame through the grate.
 West of Castle
@@ -185,6 +221,21 @@ ask guard about his name
 "Cliff," says the guard.  "Gate guard.  Thirty-one years, come spring."
 
 >
+ask guard about the knight
+"Knight?"  Cliff scratches his chin.  "The young Baroness did say a knight
+might turn up, before she went off.  I'm to let him in, and nobody else.
+Haven't seen one.  Not in thirty years."
+
+>
+ask cliff about the steel door
+Cliff pats a pocket, and something heavy clinks.  "Got my orders about that
+door.  Not for just anybody."
+
+>
+answer constance
+Cliff hasn't asked you anything.
+
+>
 say hello
 You say, "hello"
 The guard grunts, and goes back to watching the road.
@@ -287,6 +338,20 @@ say "I'd like a beer"
 You say, "I'd like a beer"
 "Best beer in town," says the bartender.  "Only beer in town, come to that.
 One gold piece."
+
+>
+ask bartender about the broach
+"Broach?  What broach?"
+
+>
+sell broach
+"Good deal," says the bartender, handing you 45 gold pieces for it.
+
+>
+ask bartender about the broach
+The bartender fishes out the broach and holds it up for you to see, though not
+to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
+C-nst--ce."
 
 >
 ask bartender about wizards

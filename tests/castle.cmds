@@ -3,9 +3,9 @@
 # abbreviations, AND/THEN/commas/periods, verb sharing, "it", "again",
 # "what?" prompts, quoted text), "all", containers, keys and locked doors,
 # door disambiguation, a one-way exit, a daemon (the rat), "*" comments,
-# scenery (the rat, the shackles), searching for hidden things, USE X ON Y,
-# opening doors by walking through them, the exits command, scoring, and
-# Hans: speech and following.
+# scenery (the rat, the shackles, the mirror), searching for hidden
+# things, USE X ON Y, opening doors by walking through them, the exits
+# command, scoring, and Hans: speech and following.
 
 goals
 x hans
@@ -50,6 +50,8 @@ north
 get gauntlets and sandwich
 open door
 w
+look in mirror
+get mirror
 x window
 list obvious exits
 w

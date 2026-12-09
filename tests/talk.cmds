@@ -1,11 +1,19 @@
 # game: game.ms
 # Conversation: ASK X ABOUT Y, topics found in SAY, addressing someone
-# by name, and greetings.
+# by name, and greetings.  Also the quiz's clues as a skeleton: the
+# verse on the dungeon wall, the broach's inscription, and the buyer
+# who shows it; Cliff's knight and door topics.
 
 ask
 ask about castle
 ask rat about cheese
 ask shackles about hans
+x wall
+read scratches
+x verse
+search trash
+get broach
+read broach
 # the disguise the gate guard demands
 w
 w
@@ -30,6 +38,9 @@ ask cliff about his pay
 say "Cliff, how long have you worked here?"
 ask guard his name
 ask guard about his name
+ask guard about the knight
+ask cliff about the steel door
+answer constance
 say hello
 n
 ask about wizard
@@ -47,6 +58,9 @@ ask bartender about the guard
 ask bartender about the castle
 ask bartender about the baroness
 say "I'd like a beer"
+ask bartender about the broach
+sell broach
+ask bartender about the broach
 # the wizard's two answers alternate; a restore puts them back in order
 ask bartender about wizards
 save

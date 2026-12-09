@@ -93,7 +93,11 @@ The rat in the corner twitches its whiskers at you.
 
 >
 search
-You find nothing of interest.
+You rub away the grime.  The scratches are letters, cut deep and patient into
+the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."
 
 >
 open door
@@ -256,6 +260,17 @@ the west wall is missing, the water in the stool is murky enough to hide any
 beasts that lurk within, and, well, you get the picture.  This section of the
 castle has apparently been the victim of budget cutbacks.
 Hans follows faithfully.
+
+>
+look in mirror
+A skull grins back at you from the cracked mirror, which is only fair, since
+you're grinning at it.  You have looked better.  You have, presumably, looked
+worse, though you can't remember when.
+
+>
+get mirror
+It's screwed to the wall, and seven more years of bad luck is the last thing
+you need.
 
 >
 x window

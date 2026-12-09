@@ -1583,6 +1583,22 @@ You have 257 points, out of 400 possible.  Most recently, you got 30 points for
 coming back to life.
 
 >
+x bookcase
+The bookcase sags under the weight of ancient books.  At one end, holding them
+upright, is a small bronze statuette of a horse.
+
+>
+x statuette
+It's a bronze warhorse, rearing, about a foot high, and heavy enough to hold up
+a shelf of spellbooks.  It's worn smooth in places, as if someone held it
+often.  Your new brain stirs.  You've seen this horse before.  You had it made,
+a long time ago, for someone.  But for whom?  And now, with blood in your veins
+again, the memory comes back in full: a big-hearted grey charger who would
+carry you through anything for a biscuit.  So that's what you named him.
+Biscuit.  You had him cast in bronze for your lady, to keep while you were
+away.
+
+>
 e
 Grasslands Near Palace
 
@@ -1648,6 +1664,13 @@ remove gauntlets
 Okay, you're no longer wearing the gauntlets.
 
 >
+ask bartender about broach
+The bartender fishes out the broach and holds it up for you to see, though not
+to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
+C-nst--ce."  Your heart (you have one again) gives a thump.  Constance.  Her
+name was Constance.
+
+>
 e
 South End of Town
 
@@ -1657,8 +1680,194 @@ Castle Gate
 The guard is here.
 
 >
+ask guard about knight
+"Knight?"  Cliff scratches his chin.  "The young Baroness did say a knight
+might turn up, before she went off.  I'm to let him in, and nobody else.
+Haven't seen one.  Not in thirty years."
+
+>
 talk to guard
-The guard grunts, and goes back to watching the road.
+Cliff looks you up and down, then up again, and his eyes narrow.  "Flesh and
+blood, and walking out of that castle.  You've got the look of somebody."  He
+leans on his polearm.  "Before she went off, the young Baroness gave me a key
+and my orders: open the steel door for her knight, and nobody else.  Well,
+anybody could say he's the knight.  So I'll ask you three things only he would
+know."
+"First: what was the lady's name?"
+
+>
+say Connie
+You say, "connie"
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+answer biscuit
+Cliff hasn't asked you anything.
+
+>
+talk to guard
+"Back again?" says Cliff.  "Where were we?"
+"First: what was the lady's name?"
+
+>
+constance
+Cliff nods slowly.  "Could be," he says.
+"Second: what did the knight call his horse?"
+
+>
+answer it was Daisy
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+talk to guard
+"Back again?" says Cliff.  "Where were we?"
+"Second: what did the knight call his horse?"
+
+>
+answer biscuit
+Cliff nods slowly.  "Could be," he says.
+"Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
+and recites, "Wait for me, Constance, day and night..."
+
+>
+say once more unto the breach
+You say, "once more unto breach"
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+talk to guard
+"Back again?" says Cliff.  "Where were we?"
+"Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
+and recites, "Wait for me, Constance, day and night..."
+
+>
+once a knight, forever your knight
+Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.  "It's you!
+She said you'd come back.  She never said it'd take fifty years."  He digs in
+his pocket and presses a heavy steel key into your hand.  "There.  Orders done,
+after all this time."  He clears his throat.  "And if you should happen to see
+the Baroness, you might mention my back pay."
+[Your score just went up by 50 points.]
+
+>
+score
+You have 307 points, out of 400 possible.  Most recently, you got 50 points for
+remembering who you were.
+
+>
+goals
+You are Sir Ossian, a living knight again.  What more could you want?
+
+>
+talk to guard
+"Sir Ossian," says Cliff, and stands up very straight.  "The steel door's in
+the guard room, north side.  The key's yours now."
+
+>
+ask cliff about pay
+"Thirty years I've stood this gate," says Cliff, "and not one gold piece since
+the old Baron passed.  It's all written down, mind."  He pats a pocket.  "When
+the Baroness comes back, I'll collect every penny."
+
+>
+w
+West of Castle
+
+>
+e
+You squeeze through the grate.  It was roomier when you were all bones.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+x wall
+The walls are slick with centuries of grime.  Low down by the shackles, where a
+prisoner might have sat for a long, long time, scratches show through it, as if
+someone had written something there.
+
+>
+clean wall
+You rub away the grime.  The scratches are letters, cut deep and patient into
+the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."  Your new
+heart aches.  You know these lines.  You wrote them for her once, and you
+scratched them here, a letter a day, when you knew you weren't getting out.
+
+>
+read verse
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."  Your new
+heart aches.  You know these lines.  You wrote them for her once, and you
+scratched them here, a letter a day, when you knew you weren't getting out.
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+Guard Room
+
+>
+x steel door
+It's a door of solid steel, with a keyhole the skeleton key would rattle around
+in.
+
+>
+unlock steel door with key
+That doesn't fit the lock.
+
+>
+unlock door
+(with a steel key)
+You unlock the steel door to the north.
+
+>
+n
+You open the steel door to the north.
+You stand on the threshold of the steel door, and darkness looks back.  [This
+is as far as the story goes, for now.  Congratulations on getting here!]
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+
+>
+x mirror
+Sir Ossian looks back at you from the cracked mirror, more or less.  Fifty
+years in a dungeon will do that to a fellow.
+
+>
+e
+Guard Room
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+w
+You squeeze through the grate.  It was roomier when you were all bones.
+West of Castle
+
+>
+n
+Castle Gate
+The guard is here.
 
 >
 n
