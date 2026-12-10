@@ -9,9 +9,14 @@
 # townspeople's welcomes (and the free beer), and the gate guard, who no longer cares.
 # Then Act 4's clues and Cliff's quiz: the statuette recalls Biscuit,
 # the bartender shows the broach (Constance); Cliff's questions, with
-# wrong answers, SAY, ANSWER and bare answers, and resuming; the steel
-# key (50); the verse on the dungeon wall; the steel door, which opens
-# on nothing yet; the mirror shows Sir Ossian.
+# wrong answers, SAY, ANSWER and bare answers, and resuming (by
+# asking, ordering, greeting or answering him); the steel
+# key (50).  Then the end of the game: Cliff blocks the castle gate
+# until then; the courtyard and hall; the mechanical room's vault door,
+# which you can't open, and its red herrings (the fish, red, then the
+# narrator); the steel door from the hall to the guard room; the mirror
+# shows Sir Ossian; the verse on the dungeon wall; free Hans there, and
+# he opens the vault; the Baroness asleep (the kiss joke).
 
 search trash
 get broach
@@ -272,37 +277,84 @@ remove gauntlets
 ask bartender about broach
 e
 s
+s
 ask guard about knight
-talk to guard
 say Connie
-answer biscuit
-talk to guard
+cliff, give me the key
+answer it was Daisy
+cliff, hello
 constance
 answer it was Daisy
-talk to guard
-answer biscuit
+ask cliff for questions
+say "Dobbin"
+ask cliff about key
+answer horsey
+say "biscuit"
 say once more unto the breach
-talk to guard
+cliff, open the door
 once a knight, forever your knight
+answer biscuit
 score
 goals
 talk to guard
 ask cliff about pay
-w
+s
+x gate
+x fountain
+s
+x banners
 e
-x wall
-clean wall
-read verse
-n
+open vault door
+s
+read plate
+x display
+turn dial
+flip switch
+pull lever
+press button
+tap gauge
+turn valve
+x display
+fiddle with controls
+play with controls
+fiddle with controls
+twiddle dials
+x display
+fiddle with controls
+pull levers
+push buttons
+tap pipe
+x display
+hans, open the door
+w
+s
 x steel door
 unlock steel door with key
 unlock door
-n
+s
 w
 x mirror
 e
 s
+x wall
+clean wall
+read verse
 w
+e
+free hans
+n
+n
+e
+s
+s
+x baroness
+kiss baroness
+wake constance
+say hello, Constance
+get baroness
+n
+w
+n
 n
 n
 n

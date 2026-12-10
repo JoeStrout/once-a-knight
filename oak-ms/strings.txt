@@ -72,6 +72,194 @@ shack or two; east you see a mountain range overlooking rolling
 foothills; and south the stone castle overshadows the town.  The gate
 here was apparently not subject to the aforementioned cutbacks.
 
+# (new) The inner castle, past Cliff, for the ending (rooms 56-59)
+
+# 56
+courtyardDesc: The castle courtyard is a broad square of flagstones,
+with weeds pushing up between them as if they'd been waiting thirty
+years for the chance, which they had.  A dry fountain stands in the
+middle, its stone dolphin spouting nothing but cobwebs.  The gate is to
+the north, and the great doors of the castle hall stand ajar to the
+south.
+
+# 57
+castleHallDesc: This was once a grand hall.  Faded banners hang from the
+rafters, a long oak table runs down the middle under a chandelier
+wearing a shawl of cobwebs, and thirty years of dust lie over
+everything.  The courtyard is north.  To the south is the back of a
+solid steel door, and through an archway to the east comes a faint
+clanking and hissing, as of machinery thinking to itself.
+
+# 58
+mechRoomDesc: Whoever built this room loved machinery the way other
+people love their children, only more so.  Every inch of the walls is
+covered with dials, switches, gauges, levers, buttons and pipes, all
+connected to each other by more pipes, which hiss gently.  Glass
+displays glow with columns of numbers.  In the middle of the south wall,
+surrounded by all of this, is a round steel vault door with no handle
+at all, and beside it a brass plate engraved with instructions.  The
+hall is back to the west.
+
+# 59
+sleepChamberDesc: The vault opens on a small round chamber, cool and
+quiet after the hissing of the machines.  Candles burn in sconces around
+the walls, and in thirty years they haven't burned down at all.  In the
+middle of the room stands a canopied bed, with blue curtains drawn back.
+The vault door is back to the north.
+
+fountainDesc: A stone dolphin balanced on its tail in a dry stone basin.
+It looks like it misses the water.
+
+hallTableDesc: A long oak table, set for a banquet nobody came to.  The
+dust on the plates is the only course.
+
+bannersDesc: Faded banners in blue and silver, with a sun on each one, a
+gold sun just like the one on the broach.
+
+# the contraption: the vault door, Hans' to open, and the red herrings
+contraptionDesc: It's a magnificent piece of German engineering.  There's
+a dial for everything, a switch for every dial, a gauge for every switch,
+and a pipe for every gauge, just in case.  What any of it does is
+anybody's guess.
+
+vaultDoorDesc: A round steel door, like a bank vault's, set deep in the
+wall.  It has no handle, no keyhole, and no hinges you can see.
+
+vaultNoHandle: You push the vault door, pull at its rim, and knock on it
+politely.  It doesn't notice.  There's no handle, no keyhole, and no
+obvious way to open it at all.
+
+vaultShut: The vault door is shut, and it has no handle.
+
+plateDesc: The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT
+FÜR DER GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER
+FACHMANN MIT DER PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN
+MACHEN.  ZUM ÖPENEN, FOLLOWEN DIESE SIMPLEN INSTRUKTIONEN:  1. RELAXEN
+UND WATCHEN DER BLINKENLICHTEN.  2. NICHT PANIKEN.  3. DER REST IST
+OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND LEVERSTICKEN: KEEPEN DAS
+COTTONPICKEN HÄNDER OFF!"
+
+dialsDesc: Dozens of black dials with white numbers, each one labeled.
+One says "WICHTIG."  Another says "VERY WICHTIG."  A third says "NICHT
+TOUCHEN, DUMMKOPF."  Most of them are set to 7.
+
+switchesDesc: Rows of brass toggle switches, every one of them labeled
+"ONNEN/OFFEN."  Half of them are ONNEN.  The other half are OFFEN.
+
+leversDesc: Big iron levers with red knobs, sticking out of the walls at
+hopeful angles.
+
+buttonsDesc: Round buttons in red, green, yellow, and a blue that you
+suspect was nobody's first choice.
+
+gaugesDesc: Round gauges with trembling needles.  Their faces read
+"PRESSUREN," "HOTNESS" and "MOODENMETER."
+
+pipesDesc: Copper pipes run everywhere, into and out of the walls and
+each other, hissing softly.  Here and there, a valve wheel invites you
+to turn it.
+
+displayNumbers: The glass displays, labeled "BLINKENLICHTEN," glow
+green.  Columns of numbers scroll slowly up them, and never seem to add
+up to anything.
+
+displayFish: The glass displays glow green with scrolling numbers.  On
+the largest one, a little green fish swims back and forth among them.
+
+displayRedFish: The glass displays glow green with scrolling numbers.
+On the largest one, a little red fish swims back and forth among them.
+
+displayHerring: The glass displays glow green with scrolling numbers.
+On the largest one, a red herring swims back and forth among them,
+looking pleased with itself.
+
+dialsFiddle1: You turn a dial from 7 to 8.  Deep in the wall, something
+goes "ka-chunk."  Nothing else happens.
+
+dialsFiddle2: You turn another dial all the way round to 11.  The needle
+on a nearby gauge leaps to "DANGERSTUFF," thinks better of it, and
+sinks back.
+
+switchesFiddle1: You flip a switch from OFFEN to ONNEN.  A row of little
+lamps lights up, blinks, and goes out again, as though embarrassed.
+
+switchesFiddle2: You flip a switch from ONNEN to OFFEN.  Somewhere far
+off, a bell rings once.
+
+leversFiddle1: You heave on a lever.  It moves with a deeply satisfying
+clunk, and a puff of steam escapes from a pipe near the ceiling.  The
+vault door doesn't so much as twitch.
+
+leversFiddle2: You push a lever back the other way.  The pipes gurgle
+thoughtfully.
+
+buttonsFiddle1: You press a red button.  A brass bell goes "ding," and
+the numbers on the displays scroll a little faster.
+
+buttonsFiddle2: You press a green button.  A little door in the wall
+pops open, revealing a smaller button.  You press that too.  A smaller
+door pops open, revealing nothing at all, and both doors close again.
+
+gaugesFiddle1: You tap a gauge.  Its needle jumps, wobbles, and settles
+back exactly where it was, which is the gauge's way of telling you to
+mind your own business.
+
+gaugesFiddle2: You tap the gauge marked "MOODENMETER."  Its needle sinks
+from "GUT" to "SO-SO."
+
+pipesFiddle1: You turn a valve wheel.  The hissing changes pitch, from a
+hiss to a slightly different hiss.
+
+pipesFiddle2: You bang on a pipe.  It bangs back, three times, from
+somewhere inside the wall.  You decide not to ask.
+
+displayFiddle1: You tap the glass.  The numbers ignore you.
+
+displayFiddle2: You tap the glass again.  The numbers scroll the other
+way for a moment, then think better of it.
+
+herringFish: On the largest display, a little green fish swims in among
+the numbers, looks around, and decides to stay.
+
+herringRed: On the largest display, the little fish slowly turns red,
+from the nose back, as though it had been caught at something.
+
+herringNarrator: Look, since you're still at it: the display is now,
+quite literally, showing a red herring.  That's what all these controls
+are.  Red herrings.  The narrator thought you'd want to know.
+
+# Hans and the vault
+hansSeesVault: Hans spots the brass plate and lets out a happy cry.
+"Ach, a Vaultendoorenöpenenmachine!  Ve had vun just like it at home."
+He reads the instructions with his lips moving, nodding all the way
+down.
+
+hansOpensVault: "Oh ya, ve yust do zis," says Hans, as if it were
+obvious.  He cracks his knuckles, rolls up his sleeves, reaches past
+every dial, switch and lever you've touched, and knocks on the vault
+door: twice, a pause, then once more.  From deep inside comes a polite
+click and a long sigh of steam, and the vault door swings slowly open.
+
+# The Baroness, asleep
+constanceIntro: On the bed, her hands folded and her dark hair spread
+on the pillow, lies Baroness Constance, fast asleep.  She was eighteen
+when you saw her last.  She's thirty-eight now, and has been for thirty
+years.  Your heart, which you've only just got back, does something
+complicated.
+
+constanceDesc: Baroness Constance lies asleep on the bed, breathing
+slow and even, her hands folded.  Not a speck of dust has settled on
+her.  She's older than the girl you remember, and lovelier.
+
+constanceSleeps: You say her name, softly, and then not so softly.  She
+sleeps on.  Whatever spell holds her, it isn't going to break for that.
+
+constanceKiss: Dude!  You don't kiss somebody while they're sleeping.
+Ever heard of "consent"?
+
+endingTodo: [This is as far as the story goes, for now.  Congratulations
+on getting here!]
+
 #----------------------------------------------------------------------
 # Town
 #----------------------------------------------------------------------
@@ -721,9 +909,9 @@ orders about that door.  Not for just anybody."
 guardQuizStart: Cliff looks you up and down, then up again, and his
 eyes narrow.  "Flesh and blood, and walking out of that castle.  You've
 got the look of somebody."  He leans on his polearm.  "Before she went
-off, the young Baroness gave me a key and my orders: open the steel door
-for her knight, and nobody else.  Well, anybody could say he's the
-knight.  So I'll ask you three things only he would know."
+off, the young Baroness gave me a key and my orders: let her knight
+into the castle, give him the key, and nobody else.  Well, anybody could
+say he's the knight.  So I'll ask you three things only he would know."
 
 guardQuizResume: "Back again?" says Cliff.  "Where were we?"
 
@@ -740,24 +928,28 @@ guardQuizWrong: "Hmm.  No."  Cliff shakes his head.  "Come back when
 you've remembered yourself."
 
 guardQuizPass: Cliff's polearm clatters to the ground.
-"Sir Ossian!" he cries.  "It's you!  She said you'd come back.  She never said it'd
-take fifty years."  He digs in his pocket and presses a heavy steel key
-into your hand.  "There.  Orders done, after all this time."  He clears
-his throat.  "And if you should happen to see the Baroness, you might
+"Sir Ossian!" he cries.  "It's you!  She said you'd come back.  She
+never said it'd take fifty years."  He digs in his pocket and presses a
+heavy steel key into your hand, then stands aside from the castle gate.
+"There.  Orders done, after all this time."  He clears his throat.  "And if you should happen to see the Baroness, you might
 mention my back pay."
 
 guardAfterQuiz: "Sir Ossian," says Cliff, and stands up very straight.
-"The steel door's in the guard room, north side.  The key's yours now."
+"Castle's yours, sir.  Go on in."
+
+# (new) Cliff keeps the castle gate (south of the Castle Gate room)
+gateClosed: "Castle's closed," says Cliff, and his polearm swings down
+across the gateway.  "Has been for thirty years.  Nobody goes in."
+
+gateKnightOnly: Cliff's polearm swings down across the gateway.  "Not so
+fast.  Orders.  The Baroness's knight goes in, and nobody else."  He
+squints at you.  "You're not him, are you?"
 
 steelKeyDesc: A heavy steel key, polished by thirty years in Cliff's
 pocket.
 
 steelDoorDesc: It's a door of solid steel, with a keyhole the skeleton
 key would rattle around in.
-
-steelDoorBeyond: You stand on the threshold of the steel door, and
-darkness looks back.  [This is as far as the story goes, for now.
-Congratulations on getting here!]
 
 guardSkeletons: "Skeletons?"  The guard's knuckles whiten on his
 polearm.  "If I see so much as a finger bone come up that road, it's

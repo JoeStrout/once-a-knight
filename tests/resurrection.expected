@@ -1680,19 +1680,19 @@ Castle Gate
 The guard is here.
 
 >
-ask guard about knight
-"Knight?"  Cliff scratches his chin.  "The young Baroness did say a knight
-might turn up, before she went off.  I'm to let him in, and nobody else.
-Haven't seen one.  Not in thirty years."
+s
+Cliff's polearm swings down across the gateway.  "Not so fast.  Orders.  The
+Baroness's knight goes in, and nobody else."  He squints at you.  "You're not
+him, are you?"
 
 >
-talk to guard
+ask guard about knight
 Cliff looks you up and down, then up again, and his eyes narrow.  "Flesh and
 blood, and walking out of that castle.  You've got the look of somebody."  He
 leans on his polearm.  "Before she went off, the young Baroness gave me a key
-and my orders: open the steel door for her knight, and nobody else.  Well,
-anybody could say he's the knight.  So I'll ask you three things only he would
-know."
+and my orders: let her knight into the castle, give him the key, and nobody
+else.  Well, anybody could say he's the knight.  So I'll ask you three things
+only he would know."
 "First: what was the lady's name?"
 
 >
@@ -1702,11 +1702,17 @@ You say, "connie"
 yourself."
 
 >
-answer biscuit
-Cliff hasn't asked you anything.
+cliff, give me the key
+"Back again?" says Cliff.  "Where were we?"
+"First: what was the lady's name?"
 
 >
-talk to guard
+answer it was Daisy
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+cliff, hello
 "Back again?" says Cliff.  "Where were we?"
 "First: what was the lady's name?"
 
@@ -1721,12 +1727,30 @@ answer it was Daisy
 yourself."
 
 >
-talk to guard
+ask cliff for questions
 "Back again?" says Cliff.  "Where were we?"
 "Second: what did the knight call his horse?"
 
 >
-answer biscuit
+say "Dobbin"
+You say, "Dobbin"
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+ask cliff about key
+"Back again?" says Cliff.  "Where were we?"
+"Second: what did the knight call his horse?"
+
+>
+answer horsey
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+say "biscuit"
+You say, "biscuit"
+"Back again?" says Cliff.  "Where were we?"
 Cliff nods slowly.  "Could be," he says.
 "Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
 and recites, "Wait for me, Constance, day and night..."
@@ -1738,7 +1762,7 @@ You say, "once more unto breach"
 yourself."
 
 >
-talk to guard
+cliff, open the door
 "Back again?" says Cliff.  "Where were we?"
 "Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
 and recites, "Wait for me, Constance, day and night..."
@@ -1747,10 +1771,15 @@ and recites, "Wait for me, Constance, day and night..."
 once a knight, forever your knight
 Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.  "It's you!
 She said you'd come back.  She never said it'd take fifty years."  He digs in
-his pocket and presses a heavy steel key into your hand.  "There.  Orders done,
-after all this time."  He clears his throat.  "And if you should happen to see
-the Baroness, you might mention my back pay."
+his pocket and presses a heavy steel key into your hand, then stands aside from
+the castle gate.  "There.  Orders done, after all this time."  He clears his
+throat.  "And if you should happen to see the Baroness, you might mention my
+back pay."
 [Your score just went up by 50 points.]
+
+>
+answer biscuit
+Cliff hasn't asked you anything.
 
 >
 score
@@ -1763,8 +1792,8 @@ You are Sir Ossian, a living knight again.  What more could you want?
 
 >
 talk to guard
-"Sir Ossian," says Cliff, and stands up very straight.  "The steel door's in
-the guard room, north side.  The key's yours now."
+"Sir Ossian," says Cliff, and stands up very straight.  "Castle's yours, sir.
+Go on in."
 
 >
 ask cliff about pay
@@ -1773,12 +1802,216 @@ the old Baron passed.  It's all written down, mind."  He pats a pocket.  "When
 the Baroness comes back, I'll collect every penny."
 
 >
-w
-West of Castle
+s
+Castle Courtyard
+The castle courtyard is a broad square of flagstones, with weeds pushing up
+between them as if they'd been waiting thirty years for the chance, which they
+had.  A dry fountain stands in the middle, its stone dolphin spouting nothing
+but cobwebs.  The gate is to the north, and the great doors of the castle hall
+stand ajar to the south.
+
+>
+x gate
+The castle gate: iron-bound oak, and in much better repair than anything else
+around here.
+
+>
+x fountain
+A stone dolphin balanced on its tail in a dry stone basin.  It looks like it
+misses the water.
+
+>
+s
+Castle Hall
+This was once a grand hall.  Faded banners hang from the rafters, a long oak
+table runs down the middle under a chandelier wearing a shawl of cobwebs, and
+thirty years of dust lie over everything.  The courtyard is north.  To the
+south is the back of a solid steel door, and through an archway to the east
+comes a faint clanking and hissing, as of machinery thinking to itself.
+
+>
+x banners
+Faded banners in blue and silver, with a sun on each one, a gold sun just like
+the one on the broach.
 
 >
 e
-You squeeze through the grate.  It was roomier when you were all bones.
+Mechanical Room
+Whoever built this room loved machinery the way other people love their
+children, only more so.  Every inch of the walls is covered with dials,
+switches, gauges, levers, buttons and pipes, all connected to each other by
+more pipes, which hiss gently.  Glass displays glow with columns of numbers.
+In the middle of the south wall, surrounded by all of this, is a round steel
+vault door with no handle at all, and beside it a brass plate engraved with
+instructions.  The hall is back to the west.
+
+>
+open vault door
+You push the vault door, pull at its rim, and knock on it politely.  It doesn't
+notice.  There's no handle, no keyhole, and no obvious way to open it at all.
+
+>
+s
+The vault door is shut, and it has no handle.
+
+>
+read plate
+The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR DER
+GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER FACHMANN MIT DER
+PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN MACHEN.  ZUM ÖPENEN, FOLLOWEN
+DIESE SIMPLEN INSTRUKTIONEN:  1. RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2.
+NICHT PANIKEN.  3. DER REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND
+LEVERSTICKEN: KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
+
+>
+x display
+The glass displays, labeled "BLINKENLICHTEN," glow green.  Columns of numbers
+scroll slowly up them, and never seem to add up to anything.
+
+>
+turn dial
+You turn a dial from 7 to 8.  Deep in the wall, something goes "ka-chunk."
+Nothing else happens.
+
+>
+flip switch
+You flip a switch from OFFEN to ONNEN.  A row of little lamps lights up,
+blinks, and goes out again, as though embarrassed.
+
+>
+pull lever
+You heave on a lever.  It moves with a deeply satisfying clunk, and a puff of
+steam escapes from a pipe near the ceiling.  The vault door doesn't so much as
+twitch.
+
+>
+press button
+You press a red button.  A brass bell goes "ding," and the numbers on the
+displays scroll a little faster.
+
+>
+tap gauge
+You tap a gauge.  Its needle jumps, wobbles, and settles back exactly where it
+was, which is the gauge's way of telling you to mind your own business.
+
+>
+turn valve
+You turn a valve wheel.  The hissing changes pitch, from a hiss to a slightly
+different hiss.
+On the largest display, a little green fish swims in among the numbers, looks
+around, and decides to stay.
+
+>
+x display
+The glass displays glow green with scrolling numbers.  On the largest one, a
+little green fish swims back and forth among them.
+
+>
+fiddle with controls
+You tap the glass.  The numbers ignore you.
+
+>
+play with controls
+You turn another dial all the way round to 11.  The needle on a nearby gauge
+leaps to "DANGERSTUFF," thinks better of it, and sinks back.
+
+>
+fiddle with controls
+You flip a switch from ONNEN to OFFEN.  Somewhere far off, a bell rings once.
+
+>
+twiddle dials
+You turn a dial from 7 to 8.  Deep in the wall, something goes "ka-chunk."
+Nothing else happens.
+On the largest display, the little fish slowly turns red, from the nose back,
+as though it had been caught at something.
+
+>
+x display
+The glass displays glow green with scrolling numbers.  On the largest one, a
+little red fish swims back and forth among them.
+
+>
+fiddle with controls
+You press a green button.  A little door in the wall pops open, revealing a
+smaller button.  You press that too.  A smaller door pops open, revealing
+nothing at all, and both doors close again.
+
+>
+pull levers
+You push a lever back the other way.  The pipes gurgle thoughtfully.
+
+>
+push buttons
+You press a red button.  A brass bell goes "ding," and the numbers on the
+displays scroll a little faster.
+
+>
+tap pipe
+You bang on a pipe.  It bangs back, three times, from somewhere inside the
+wall.  You decide not to ask.
+Look, since you're still at it: the display is now, quite literally, showing a
+red herring.  That's what all these controls are.  Red herrings.  The narrator
+thought you'd want to know.
+
+>
+x display
+The glass displays glow green with scrolling numbers.  On the largest one, a
+red herring swims back and forth among them, looking pleased with itself.
+
+>
+hans, open the door
+You don't see any hans here.
+
+>
+w
+Castle Hall
+
+>
+s
+The steel door to the south is locked.
+
+>
+x steel door
+It's a door of solid steel, with a keyhole the skeleton key would rattle around
+in.
+
+>
+unlock steel door with key
+That doesn't fit the lock.
+
+>
+unlock door
+(with a steel key)
+You unlock the steel door to the south.
+
+>
+s
+You open the steel door to the south.
+Guard Room
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+
+>
+x mirror
+Sir Ossian looks back at you from the cracked mirror, more or less.  Fifty
+years in a dungeon will do that to a fellow.
+
+>
+e
+Guard Room
+
+>
+s
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
@@ -1810,88 +2043,143 @@ scratched them here, a letter a day, when you knew you weren't getting out.
 The rat in the corner twitches its whiskers at you.
 
 >
-n
-Guard Room
-
->
-x steel door
-It's a door of solid steel, with a keyhole the skeleton key would rattle around
-in.
-
->
-unlock steel door with key
-That doesn't fit the lock.
-
->
-unlock door
-(with a steel key)
-You unlock the steel door to the north.
-
->
-n
-You open the steel door to the north.
-You stand on the threshold of the steel door, and darkness looks back.  [This
-is as far as the story goes, for now.  Congratulations on getting here!]
-
->
-w
-You open the door to the west.
-Bathroom
-For those of you who equate "comfort station" with "bathroom", you're much more
-correct than those who equate it with, say, "hat rack."  This is a rather
-unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
-the west wall is missing, the water in the stool is murky enough to hide any
-beasts that lurk within, and, well, you get the picture.  This section of the
-castle has apparently been the victim of budget cutbacks.
-
->
-x mirror
-Sir Ossian looks back at you from the cracked mirror, more or less.  Fifty
-years in a dungeon will do that to a fellow.
-
->
-e
-Guard Room
-
->
-s
-Dungeon
-You see a pile of trash here.
-A scraggly, portly man is chained to the wall.
-
->
 w
 You squeeze through the grate.  It was roomier when you were all bones.
 West of Castle
 
 >
+e
+You squeeze through the grate.  It was roomier when you were all bones.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+
+>
+n
+Guard Room
+Hans follows faithfully.
+
+>
+n
+Castle Hall
+Hans follows faithfully.
+
+>
+e
+Mechanical Room
+Hans follows faithfully.
+Hans spots the brass plate and lets out a happy cry.  "Ach, a
+Vaultendoorenöpenenmachine!  Ve had vun just like it at home."  He reads the
+instructions with his lips moving, nodding all the way down.
+
+>
+s
+The vault door is shut, and it has no handle.
+"Oh ya, ve yust do zis," says Hans, as if it were obvious.  He cracks his
+knuckles, rolls up his sleeves, reaches past every dial, switch and lever
+you've touched, and knocks on the vault door: twice, a pause, then once more.
+From deep inside comes a polite click and a long sigh of steam, and the vault
+door swings slowly open.
+
+>
+s
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, with blue curtains drawn back.  The vault door is back to the north.
+[This is as far as the story goes, for now.  Congratulations on getting here!]
+On the bed, her hands folded and her dark hair spread on the pillow, lies
+Baroness Constance, fast asleep.  She was eighteen when you saw her last.
+She's thirty-eight now, and has been for thirty years.  Your heart, which
+you've only just got back, does something complicated.
+Hans follows faithfully.
+
+>
+x baroness
+Baroness Constance lies asleep on the bed, breathing slow and even, her hands
+folded.  Not a speck of dust has settled on her.  She's older than the girl you
+remember, and lovelier.
+
+>
+kiss baroness
+Dude!  You don't kiss somebody while they're sleeping.  Ever heard of
+"consent"?
+
+>
+wake constance
+You say her name, softly, and then not so softly.  She sleeps on.  Whatever
+spell holds her, it isn't going to break for that.
+
+>
+say hello, Constance
+You say, "hello constance"
+You say her name, softly, and then not so softly.  She sleeps on.  Whatever
+spell holds her, it isn't going to break for that.
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+
+>
+get baroness
+Better not.  She might wake up, and then how would you explain it?
+
+>
+n
+Mechanical Room
+Hans follows faithfully.
+
+>
+w
+Castle Hall
+Hans follows faithfully.
+
+>
+n
+Castle Courtyard
+Hans follows faithfully.
+
+>
 n
 Castle Gate
 The guard is here.
+Hans follows faithfully.
 
 >
 n
 South End of Town
+Hans follows faithfully.
 
 >
 n
 In Town
+Hans follows faithfully.
 
 >
 e
 Umbrella Shop
 Ian is here.
+Hans follows faithfully.
 Ian beams at you.  "Look at you, all pink and alive!  Now you'll need an
 umbrella more than ever.  Living people get wet."
 
 >
 w
 In Town
+Hans follows faithfully.
 
 >
 n
 In Town
 The evangelist is here.
+Hans follows faithfully.
 The evangelist flings his arms wide.  "BEHOLD!  A man RAISED from the DEAD!  If
 ZEUS can do THAT, he can surely spare FIFTY THOUSAND coins!"  Nobody is
 listening, but he seems happy anyway.
@@ -1902,6 +2190,7 @@ Flamze-R-Us
 The proprietor is here.
 The shelves are lined with a variety of flames in all shapes and sizes.  A sign
 proudly states, "All flames backed by our Satisfaction Guarantee!"
+Hans follows faithfully.
 The proprietor shakes your hand, then counts his fingers.  "All there.  Well,
 congratulations on not being dead.  Very good for business, people not being
 dead."
@@ -1910,6 +2199,7 @@ dead."
 e
 In Town
 The evangelist is here.
+Hans follows faithfully.
 
 >
 e
@@ -1921,6 +2211,7 @@ are in the wrong place.
 Behind the counter is a very cute teenage girl with dimples.  She smiles at you
 and blows a strand of blond hair out of her face.  Her nametag says she is
 "Buff".
+Hans follows faithfully.
 Buff looks up from the counter.  "Oh, hey, you're like, alive now?  That's so
 cool.  Do you want fries with that?"
 
@@ -1928,5 +2219,6 @@ cool.  Do you want fries with that?"
 w
 In Town
 The evangelist is here.
+Hans follows faithfully.
 
 >

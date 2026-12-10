@@ -126,6 +126,11 @@ bathroom = makeRoom("Bathroom", strings.bathroomDesc)
 westOfCastle = makeRoom("West of Castle", strings.westOfCastleDesc)
 shack = makeRoom("Run-Down Shack", strings.shackDesc)
 castleGate = makeRoom("Castle Gate", strings.castleGateDesc)
+// (new: the inner castle, past Cliff, for the ending)
+courtyard = makeRoom("Castle Courtyard", strings.courtyardDesc)       // 56
+castleHall = makeRoom("Castle Hall", strings.castleHallDesc)          // 57
+mechRoom = makeRoom("Mechanical Room", strings.mechRoomDesc)          // 58
+sleepChamber = makeRoom("Sleep Chamber", "")                          // 59
 
 //----------------------------------------------------------------------
 // The rest of the map.  The comment on each room gives its number in
@@ -493,7 +498,7 @@ guard.swig = function
 end function
 guard.talk = function(said=null)
 	if goals.alive then
-		self.quiz
+		self.quiz said
 		return
 	end if
 	printWrap strings.guardTalk
@@ -507,6 +512,12 @@ guard.respondTo = function(topic)
 	end if
 	if topic == "!alarm" then
 		self.alarm
+		return true
+	end if
+	// once you're alive, anything you say to him starts (or resumes) the quiz
+	if self.wantsQuiz then
+		if topic[:6] == "!quiz " then topic = topic[6:]
+		self.quiz topic
 		return true
 	end if
 	result = super.respondTo(topic)
@@ -530,6 +541,7 @@ end function
 guard.topicIn = function(text)
 	if self.isAlarm(text) then return "!alarm"
 	if self.quizAsking then return "!answer " + text
+	if self.wantsQuiz then return "!quiz " + text
 	return super.topicIn(text)
 end function
 
@@ -544,7 +556,13 @@ guard.quizPassed = function
 	return self.quizStep >= 3
 end function
 guard.quizQuestions = ["guardQ1", "guardQ2", "guardQ3"]
-guard.quiz = function
+// Whether anything said to him should start (or resume) the quiz.
+guard.wantsQuiz = function
+	return goals.alive and not self.quizPassed and not self.quizAsking
+end function
+// Start or resume the quiz (said: what you said to him, if anything;
+// if it's the answer to the question he's on, he takes it).
+guard.quiz = function(said=null)
 	if self.quizPassed then
 		printWrap strings.guardAfterQuiz
 		return
@@ -552,6 +570,11 @@ guard.quiz = function
 	if not self.quizAsking then
 		if self.quizStarted then
 			printWrap strings.guardQuizResume
+			if said != null and self.isRightAnswer(self.quizStep, said) then
+				self.quizAsking = true
+				self.answer said
+				return
+			end if
 		else
 			printWrap strings.guardQuizStart
 			self.quizStarted = true
@@ -568,6 +591,10 @@ guard.isRightAnswer = function(n, said)
 	return words.indexOf(" once knight ") != null   // ("a" is dropped)
 end function
 guard.answer = function(said)
+	if self.wantsQuiz then
+		self.quiz said
+		return
+	end if
 	if not self.quizAsking then
 		printWrap "Cliff hasn't asked you anything."
 		return
@@ -683,22 +710,6 @@ addDaemon guard
 // The steel key, which Cliff gives you when you pass his quiz
 steelKey = makeThing("steel key", ["steel", "heavy key", "heavy steel key"], strings.steelKeyDesc, null)
 
-// The steel door in the Guard Room, to the Baroness.  (Beyond it: the
-// contraption and the ending, still to come.)
-steelDoor = new Exit
-steelDoor.name = "north"
-steelDoor.type = "steel door"
-steelDoor.altNames = ["steel door", "steel"]
-steelDoor.desc = strings.steelDoorDesc
-steelDoor.dest = null
-steelDoor.open = false
-steelDoor.locked = true
-steelDoor.key = steelKey
-steelDoor.failureMsg = function
-	if self.locked then return "The steel door is locked."
-	return strings.steelDoorBeyond
-end function
-steelDoor.moveTo guardRoom
 
 // Cliff's flask: on his belt, or on the gatepost after a swig.  Take
 // it while he's looking the other way.  It holds the Desire.
@@ -1463,6 +1474,11 @@ addExits shack, {"s":edgeOfForest}
 addExits castleGate, {"n":southEnd, "e":foothills, "w":westOfCastle,
   "ne":midHills, "sw":westOfCastle, "nw":grasslandsBreeze}
 
+// The inner castle (new), for the ending; see "The end of the game"
+addExits courtyard, {"s":castleHall}
+addExits castleHall, {"n":courtyard, "e":mechRoom}
+addExits mechRoom, {"w":castleHall}
+
 // Town
 addExits tavern, {"e":southEnd}
 addExits southEnd, {"n":inTown, "e":ronCompany, "s":castleGate, "w":tavern, "sw":westOfCastle}
@@ -1556,6 +1572,228 @@ addExits flowerPath, {"n":thickJungle, "w":treeBase}
 addExits treeBase, {"n":dragonsDen, "e":flowerPath, "u":inTree}
 addExits inTree, {"d":treeBase}
 addExits dragonsDen, {"s":treeBase}
+
+//----------------------------------------------------------------------
+// The end of the game (new).  Cliff keeps the castle gate until you
+// pass his quiz.  Past the courtyard is the castle hall, where the
+// steel key opens the steel door to the guard room, and the mechanical
+// room, whose controls are all red herrings: only Hans can open its
+// vault door, to the Sleep Chamber, where the Baroness sleeps.
+//----------------------------------------------------------------------
+
+// The castle gate, south of the Castle Gate room: Cliff blocks it
+castleGateway = Exit.connect(castleGate, "south", courtyard)
+for g in castleGateway
+	g.type = "gate"
+	g.altNames = ["gate", "castle gate", "gateway"]
+	g.closeable = false
+	g.desc = "The castle gate: iron-bound oak, and in much better repair than anything else around here."
+end for
+castleGateway[0].altNames = castleGateway[0].altNames + ["castle"]
+castleGateway[0].blocked = function
+	if guard.quizPassed then return false
+	if goals.alive then printWrap strings.gateKnightOnly else printWrap strings.gateClosed
+	return true
+end function
+castleGateway[0].invoke = function
+	if not self.blocked then super.invoke
+end function
+castleGateway[0].handleCommand = function(cmd, pass)
+	if self.matches(["open", "unlock"], cmd) then
+		if not self.blocked then printWrap "It's open.  Cliff is holding it for you."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// The steel door between the castle hall and the guard room
+makeDoor castleHall, "south", guardRoom, "steel door", ["steel door", "steel"],
+  strings.steelDoorDesc, steelKey
+
+makeScenery "fountain", ["dolphin", "stone dolphin", "basin"], strings.fountainDesc,
+  courtyard, "It's carved out of one block of stone, and it's staying put."
+makeScenery "weeds", ["weed", "flagstones", "flagstone"],
+  "Dandelions, mostly, and some thistles with ambitions.", courtyard,
+  "You pull up a weed.  Thirty more wave at you mockingly, so you put it back."
+makeScenery "table", ["oak table", "plates", "plate", "dust"], strings.hallTableDesc,
+  castleHall, "It's twenty feet long and solid oak."
+makeScenery "banners", ["banner", "sun", "suns"], strings.bannersDesc,
+  castleHall, "They're hung far out of reach, up in the rafters."
+makeScenery "chandelier", ["cobwebs", "cobweb", "shawl"],
+  "An iron wheel of candle stubs, swathed in cobwebs.  Something up there has done well for itself.",
+  castleHall, "It's hanging from the rafters, which is just as well."
+
+// The vault door: no handle, no keyhole.  Hans knows the trick.
+vaultDoors = Exit.connect(mechRoom, "south", sleepChamber)
+for d in vaultDoors
+	d.type = "vault door"
+	d.altNames = ["vault door", "vault", "door", "round door", "steel vault door"]
+	d.desc = strings.vaultDoorDesc
+	d.open = false
+	d.locked = true
+	d.handleCommand = function(cmd, pass)
+		if self.locked and (self.matches(["open", "unlock", "push", "pull", "knock on", "knock"], cmd) or
+		  matchPrep("unlock", "with", cmd) or matchPrep("open", "with", cmd)) then
+			printWrap strings.vaultNoHandle
+			return true
+		end if
+		return super.handleCommand(cmd, pass)
+	end function
+	d.failureMsg = function
+		if self.locked then return strings.vaultShut
+		return super.failureMsg
+	end function
+end for
+vaultDoor = vaultDoors[0]
+
+// The contraption: all red herrings.  Fiddle with it long enough, and
+// a fish appears on the display; then it turns red; then the narrator
+// spells it out.
+contraption = makeScenery("contraption", ["machine", "machinery", "controls",
+  "control", "engineering", "walls", "wall"], strings.contraptionDesc, mechRoom,
+  "It's built into the walls, and the walls are built into the castle.")
+contraption.fiddles = 0
+contraption.parts = []
+plate = makeScenery("brass plate", ["plate", "instructions", "sign", "label",
+  "german", "anleitung"], strings.plateDesc, mechRoom, "It's riveted to the wall.  Thoroughly.")
+fiddleVerbs = ["turn", "twist", "spin", "rotate", "adjust", "set", "flip",
+  "flick", "toggle", "throw", "pull", "push", "press", "tap", "hit", "bang",
+  "kick", "poke", "punch", "move", "use", "operate", "work", "yank", "jiggle",
+  "play with", "fiddle with", "twiddle", "tinker with", "mess with", "touch"]
+addVerbs fiddleVerbs, true
+addVerbs ["play", "fiddle", "tinker", "mess", "knock", "kiss", "shake"]
+
+// Make a part of the contraption, named key (for its strings).
+makePart = function(key, altNames)
+	part = makeScenery(key, altNames, strings.get(key + "Desc", ""), mechRoom,
+	  "It's bolted to the machinery, which is bolted to the wall.")
+	part.key = key
+	part.uses = 0
+	part.handleCommand = function(cmd, pass)
+		if self.matches(fiddleVerbs, cmd) then
+			contraption.fiddle self
+			return true
+		end if
+		return super.handleCommand(cmd, pass)
+	end function
+	contraption.parts.push part
+	return part
+end function
+makePart "dials", ["dial", "knob", "knobs"]
+makePart "switches", ["switch", "toggles", "toggle switch", "toggle switches", "lamps"]
+makePart "levers", ["lever", "handle", "handles", "red knobs"]
+makePart "buttons", ["button", "red button", "green button", "blue button", "yellow button"]
+makePart "gauges", ["gauge", "needle", "needles", "meter", "meters"]
+makePart "pipes", ["pipe", "valve", "valves", "wheel", "valve wheel", "steam"]
+display = makePart("display", ["displays", "screen", "screens", "readout",
+  "monitor", "numbers", "glass", "fish", "herring", "red herring"])
+display.desc = function
+	n = contraption.fiddles
+	if n >= 14 then return strings.displayHerring
+	if n >= 10 then return strings.displayRedFish
+	if n >= 6 then return strings.displayFish
+	return strings.displayNumbers
+end function
+
+contraption.fiddle = function(part)
+	if part == null then part = self.parts[self.fiddles % self.parts.len]
+	part.uses += 1
+	self.fiddles += 1
+	printWrap strings[part.key + "Fiddle" + (2 - part.uses % 2)]
+	if self.fiddles == 6 then printWrap strings.herringFish
+	if self.fiddles == 10 then printWrap strings.herringRed
+	if self.fiddles == 14 then printWrap strings.herringNarrator
+end function
+contraption.handleCommand = function(cmd, pass)
+	if self.matches(fiddleVerbs, cmd) then
+		self.fiddle null
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+plate.handleCommand = function(cmd, pass)
+	if self.matches("read", cmd) then
+		self.describe
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+
+// Hans reads the plate the turn he arrives, and opens the vault the
+// next (or at once, if you ask him to).
+vault = {}
+vault.hansHasSeen = false
+vault.open = function
+	printWrap strings.hansOpensVault
+	vaultDoor.setLocked false
+	vaultDoor.setOpen true
+end function
+vault.tick = function
+	if not vaultDoor.locked or Player.location != mechRoom or hans.location != mechRoom then return
+	if self.hansHasSeen then
+		self.open
+	else
+		printWrap strings.hansSeesVault
+		self.hansHasSeen = true
+	end if
+end function
+addDaemon vault
+hans.addSpeech ["open", "door", "vault", "vault door", "instructions", "plate",
+  "contraption", "machine", "german"], function
+	if hans.location != mechRoom then return """Vat door?"" says Hans, looking around."
+	if not vaultDoor.locked then return """Is open already!"" says Hans, beaming."
+	vault.open
+	return null
+end function
+
+// The Baroness, asleep (the ending is still to come)
+sleepChamber.desc = function
+	return strings.sleepChamberDesc + "  " + strings.endingTodo
+end function
+makeScenery "bed", ["canopy", "curtains", "pillow", "covers"],
+  "A canopied bed with blue curtains, drawn back.  The Baroness lies on it, asleep.",
+  sleepChamber, "The Baroness is on it."
+makeScenery "candles", ["candle", "sconces", "sconce"],
+  "Tall white candles, burning without flickering, and without getting any shorter.",
+  sleepChamber, "They're fixed in their sconces, and you'd rather not break the spell."
+constance = makePerson("Baroness", ["baroness", "constance", "baroness constance", "lady",
+  "woman", "sleeper", "princess", "her"], strings.constanceDesc, sleepChamber)
+constance.introDesc = strings.constanceIntro
+constance.descInRoom = function
+	if not self.seen then return super.descInRoom
+	return "Baroness Constance sleeps on the bed."
+end function
+constance.canGet = function
+	printWrap "Better not.  She might wake up, and then how would you explain it?"
+	return false
+end function
+constance.talk = function(said=null)
+	printWrap strings.constanceSleeps
+end function
+constance.respondTo = function(topic)
+	self.talk
+	return true
+end function
+constance.topicIn = function(text)
+	return "!asleep"
+end function
+constance.order = function(order)
+	self.talk
+end function
+constance.contain = function(obj)
+	printWrap "She's asleep.  It can wait."
+end function
+constance.handleCommand = function(cmd, pass)
+	if self.matches(["kiss"], cmd) then
+		printWrap strings.constanceKiss
+		return true
+	end if
+	if self.matches(["wake", "wake up", "shake", "poke", "nudge", "tickle"], cmd) then
+		self.talk
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 
 //----------------------------------------------------------------------
 // The spike pit and prayer.  Walk SE from the gloomy forest path (29)

@@ -221,6 +221,21 @@ ask guard about his name
 "Cliff," says the guard.  "Gate guard.  Thirty-one years, come spring."
 
 >
+s
+"Castle's closed," says Cliff, and his polearm swings down across the gateway.
+"Has been for thirty years.  Nobody goes in."
+
+>
+enter castle
+"Castle's closed," says Cliff, and his polearm swings down across the gateway.
+"Has been for thirty years.  Nobody goes in."
+
+>
+open gate
+"Castle's closed," says Cliff, and his polearm swings down across the gateway.
+"Has been for thirty years.  Nobody goes in."
+
+>
 ask guard about the knight
 "Knight?"  Cliff scratches his chin.  "The young Baroness did say a knight
 might turn up, before she went off.  I'm to let him in, and nobody else.

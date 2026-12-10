@@ -46,10 +46,10 @@ flowchart TD
   end
   ingredients --> res["Resurrection: false ending<br/><small>at most 300 points</small>"]
   res --> quiz["Cliff's quiz<br/><small>remember who you were, +50</small>"]
-  quiz --> door["The steel door<br/><small>Hans and the contraption</small>"]
+  quiz --> door["The inner castle<br/><small>Hans and the contraption</small>"]
   door --> baroness["Wake the Baroness<br/><small>+50, the real ending</small>"]
   classDef todo stroke-dasharray: 4 4
-  class i2,i4,i5,i8,res,door,baroness todo
+  class i2,i4,i5,i8,res,baroness todo
 ```
 
 The note allows substitutions: the fiery ember stands in for "Flame 560 deg.", since the store's flame is only guaranteed past 200 degrees. Gathering the ember needs its own chain: the communicator, then the ship's suit and box, then the umbrella flight to the volcano. The Heart of Ice also needs the ship (its transporter), and the Navel Lint needs the persontrap and vine.
@@ -59,7 +59,7 @@ The note allows substitutions: the fiery ember stands in for "Flame 560 deg.", s
 The original never said why the knight is in the dungeon. Decided:
 
 - Fifty years ago the knight fell in love with the old Baron's daughter, then 18, and the Baron threw him into the dungeon. She got the wizard, a young man then, to cast a spell that would wake the knight in 50 years, whatever state he was in.
-- The knight died in the dungeon long before the spell came due. Twenty years on, the Baron died of natural causes and his daughter became the Baroness. She asked the wizard to undo the spell, and he couldn't. So he put her into a deep, ageless sleep behind the castle's locked steel door, to wait for her knight.
+- The knight died in the dungeon long before the spell came due. Twenty years on, the Baron died of natural causes and his daughter became the Baroness. She asked the wizard to undo the spell, and he couldn't. So he put her into a deep, ageless sleep in a vault deep in the castle, to wait for her knight.
 - The wizard has since forgotten all of it, and the townspeople never knew. To them the castle has stood empty for 30 years, since the old Baron died and the new Baroness disappeared.
 - The gate guard is Cliff. Asked about him, townsfolk say "Oh, that's Cliff. He just keeps showing up for work." With the right prompting, Cliff mentions the back pay he's going to collect someday.
 - Hans is in the dungeon by mistake. He was meant to report for punishment (the speeding ticket) to the next barony over, but showed up here instead, and Cliff, being an obliging sort, shrugged and tossed him in the dungeon.
@@ -71,22 +71,22 @@ The original never said why the knight is in the dungeon. Decided:
   > *Wait for me, Constance, day and night:*
   > *Once a knight, forever your knight.*
 
-- **Cliff's orders.** Before her sleep, Constance gave Cliff the steel door's key and orders to open it for her knight and no one else, without saying what was behind it. Cliff believes she "went off somewhere" (as he already says in the game), and has no idea why the door matters; he just keeps the key, as he keeps the gate. Fifty years is a long time and anyone could claim to be the knight, so he asks three questions only the knight would know (see Act 4). Cliff also carries a flask, which he swigs from while chatting, and is forever searching for something he knows he's forgotten (the orders, mostly; later, his flask too).
+- **Cliff's orders.** Before her sleep, Constance gave Cliff the steel door's key and orders to let her knight into the castle and give him the key, and no one else, without saying why. Cliff believes she "went off somewhere" (as he already says in the game), and has no idea why the door matters; he just keeps the key, as he keeps the gate. Fifty years is a long time and anyone could claim to be the knight, so he asks three questions only the knight would know (see Act 4). Cliff also carries a flask, which he swigs from while chatting, and is forever searching for something he knows he's forgotten (the orders, mostly; later, his flask too).
 - The broach is a nod to *The Gift of the Magi*. A faint inscription on the back reads "...ever yours, C—nst—ce", readable from the start; whoever buys it will show it to you again if asked about it, but you can never get it back. It was her token of love to the knight, and his most treasured possession in the dungeon; he has to pawn it to be rebuilt. She, in turn, gave up a token of his to be reunited with him: a small bronze statuette of his warhorse. She paid the wizard with it for the sleep spell, and he decided it made a good bookend for his shelf. It's in the Wizard's Shack, not listed; you spot it by examining the bookcase. (Done, as scenery the wizard won't let you take; once you have your brain, examining it stirs a memory.) The moral: tokens of love matter less than deeds, and being together.
 
 Details already in the game that fit:
 
 - The guard kills any skeleton on sight. Suggestion: it's the old Baron's standing order (he learned of the spell), and nobody ever cancelled it.
-- The steel door in the Guard Room is "locked for some unfathomable reason". It leads to the Baroness.
+- The steel door in the Guard Room is "locked for some unfathomable reason". It leads to the castle hall, and on to the Baroness.
 - The gold broach "looking very out of place" in the dungeon trash: her token, which the player has to sell for the brain money.
 - The dungeon's budget cutbacks: nobody has paid for anything in 30 years.
 
 ### The ending (new in the remake)
 
 - **False ending.** When the resurrection makes you a living man, the game prints "Congratulations!" and your score (at most 300 by then), but doesn't end: you're still at the prompt. You can walk around, and the townspeople congratulate you and welcome you back. The player has to realize the game isn't really over.
-- **Real ending.** The locked steel door is the last puzzle. Get through it and wake the Baroness, now 38 (she was 18 when they met): 100 points in all (50 for Cliff's quiz, 50 for the ending) and the real ending.
+- **Real ending.** Getting into the inner castle, and through the vault door to the Sleep Chamber, is the last puzzle. Wake the Baroness, now 38 (she was 18 when they met): 100 points in all (50 for Cliff's quiz, 50 for the ending) and the real ending.
 - **Remember who you were.** Once you're alive, talking to Cliff starts his quiz: her name, your horse's name, and the end of the verse. Each memory comes back from something you can examine (the broach, the statuette, the dungeon wall). Pass, and he hails you as Sir Ossian and hands over the steel key. See Act 4.
-- **Hans solves it.** Past the steel door is a horrendously complicated-looking contraption, a piece of German engineering with its instructions in German. Hans says "Oh ya, ve yust do zis" and solves it instantly. The German is the clue to go and fetch Hans if he isn't with you. So you need Hans at the end: either let him follow you the whole game, or leave him somewhere with WAIT and fetch him with FOLLOW.
+- **Hans solves it.** In the Mechanical Room is a horrendously complicated-looking contraption, a piece of German engineering with its instructions in German, around a vault door with no handle. Hans says "Oh ya, ve yust do zis" and solves it instantly. The German is the clue to go and fetch Hans if he isn't with you. So you need Hans at the end: let him follow you the whole game, leave him somewhere with WAIT and fetch him with FOLLOW, or leave him in the dungeon at the start and rescue him at the end through the steel door (then you miss his help with Cliff's flask and the persontrap, and his comic relief).
 - **Hans can never be lost for good.** Where the player goes somewhere Hans can't follow, he's waiting afterwards:
   - **The transporter:** Hans is left behind when you beam up to the ship, and is there when you beam back down.
   - **The umbrella flight:** only you hold the open umbrella, so only you are blown into the volcano. Hans stays in the grasslands; find him there when you get back to town.
@@ -98,7 +98,7 @@ Details already in the game that fit:
 
 ## Map
 
-The world has 55 rooms in seven regions, all decoded from `ROOM.INFO`. The castle sits at the centre: the town runs north of it, the grasslands and palace west of town, the forest and jungle south-west, the hills and mountains east, and a spaceship in orbit is reached only by transporter.
+The world has 55 rooms in seven regions, all decoded from `ROOM.INFO`, plus four new ones in the inner castle (56-59) for the ending. The castle sits at the centre: the town runs north of it, the grasslands and palace west of town, the forest and jungle south-west, the hills and mountains east, and a spaceship in orbit is reached only by transporter.
 
 Exit notation: a negative exit is a secret door found by `LOOK`; 100–199 is a locked door; 200+ prints an EFFECTS message instead of moving you.
 
@@ -106,11 +106,15 @@ Exit notation: a negative exit is a secret door found by `LOOK`; 100–199 is a 
 | --- | --- | --- | --- |
 | **Castle** |  |  |  |
 | 1 | Dungeon | N (locked), W (secret grate) | Start. Hans chained here; broach hidden in the filth; the verse under the grime on the wall |
-| 4 | Guard Room | S 1, W 5 | Gauntlets, sandwich; the locked steel door (north) to the Baroness |
+| 4 | Guard Room | S 1, W 5, N 57 (steel door, locked) | Gauntlets, sandwich; the steel door opens with Cliff's steel key |
 | 5 | Bathroom | E 4, W 2 | Window is missing: the way out |
 | 2 | West of Castle | N 6, E 1, S 23, W 3, NE 6, SW 23 | Grate back into the dungeon (too small for Hans) |
 | 3 | Run-Down Shack | E 2, S 23 | Key, toothbrush, robe |
-| 6 | Castle Gate | N 8, E 39, W 2, NE 41, SW 2, NW 19 | Cliff the guard kills a visible skeleton; his flask |
+| 6 | Castle Gate | N 8, E 39, W 2, NE 41, SW 2, NW 19, S 56 | Cliff the guard kills a visible skeleton; his flask. He blocks the castle gate (S, new) until you pass his quiz |
+| 56 | Castle Courtyard | N 6, S 57 | New. Dry fountain, weeds |
+| 57 | Castle Hall | N 56, E 58, S 4 (steel door) | New. Banners with the sun from the broach, the banquet table, the chandelier |
+| 58 | Mechanical Room | W 57, S 59 (vault door) | New. The contraption: red-herring controls, the German plate, the vault door only Hans can open |
+| 59 | Sleep Chamber | N 58 | New. The Baroness asleep |
 | **Town** |  |  |  |
 | 8 | South End of Town | N 10, E 9, S 6, W 7, SW 2 |  |
 | 7 | Tavern | E 8 | Bartender, Nilrem; beer, shot glasses |
@@ -193,7 +197,7 @@ The original has 22 characters; 23-25 are new in the remake. Hostile ones (the s
 | 22 | Caveman (Ugo) | Cave (54) | "Ugo buga"; trades a rock for a gift: the source of Bedrock |
 | 23 | Snowman | Mountain Top (50) | New in the remake. A lovelorn Abominable Snowman whose heart has frozen; the charm makes him charming, and he gives up his Heart of Ice |
 | 24 | Scotty | Transporter (voice only) | Answers the communicator and the transporter room; beams you to the mountain if asked |
-| 25 | Baroness Constance | Behind the steel door | Asleep for 30 years, waiting for her knight |
+| 25 | Baroness Constance | Sleep Chamber (59) | Asleep for 30 years, waiting for her knight |
 
 ## Objects
 
@@ -448,12 +452,18 @@ A wrong answer: "Hmm. No. Come back when you've remembered yourself." Go and jog
   - **The broach**: its description includes the worn inscription "...ever yours, C-nst--ce." (also `READ BROACH`). Whoever buys it keeps it (the library's `buy` now moves a sold thing into the buyer); ask that buyer (the bartender, wizard, Ian or the proprietor) about the broach and they hold it up for you to read, but won't give it back; anyone else says "Broach?  What broach?"  Once you're alive, the inscription adds "Constance.  Her name was Constance."
   - **The verse**: the dungeon wall (scenery) shows scratches under the grime; `READ`, `CLEAN`, `RUB` or `SEARCH` the wall (bare `SEARCH` there too), or examine the scratches or verse, rubs the grime away and shows the verse. Once you're alive, you remember writing it.
   - **The statuette**: once you're alive, it names Biscuit.
-  - **Cliff**: before you're alive, asked about the knight or orders he says the Baroness told him to let her knight in and nobody else; about the door or key, he pats a pocket. Once you're alive, `TALK TO CLIFF` starts the quiz (an introduction, then the first question). Answers come by `SAY`, `ANSWER`/`REPLY` (with or without "to Cliff"), `ASK`/`TELL` him, or bare ("constance", or "once a knight, forever your knight", which the parser makes a TELL): while he waits for an answer, anything you say to him is your answer. Constance; Biscuit (or biscuits); anything with "once a knight". A wrong answer: "Hmm.  No." and the quiz stops; talk to him again and he goes on from the same question ("Where were we?"); leaving the gate stops it too. Passing: "Sir Ossian!", the steel key, 50 points (`scoring` key "quiz"). Afterwards he points you to the steel door, and `goals` says "You are Sir Ossian, a living knight again."
-  - **The steel door**: a real exit north of the Guard Room, locked with the steel key (the skeleton key doesn't fit). Unlocked and opened, it still leads nowhere: a placeholder says the story goes no further yet. ("Open door" there prefers the unlocked west door.)
+  - **Cliff**: before you're alive, asked about the knight or orders he says the Baroness told him to let her knight in and nobody else; about the door or key, he pats a pocket. Once you're alive, anything you say to him starts the quiz (an introduction, then the first question). Answers come by `SAY`, `ANSWER`/`REPLY` (with or without "to Cliff"), `ASK`/`TELL` him, or bare ("constance", or "once a knight, forever your knight", which the parser makes a TELL): while he waits for an answer, anything you say to him is your answer. Constance; Biscuit (or biscuits); anything with "once a knight". A wrong answer: "Hmm.  No." and the quiz stops; leaving the gate stops it too. Then anything you say to him (TALK TO CLIFF, "Cliff, hello", "Cliff, give me the key", ASK CLIFF ABOUT or FOR anything, SAY or ANSWER anything) resumes it from the same question ("Where were we?"); if what you said answers that question, he takes it. Passing: "Sir Ossian!", the steel key, 50 points (`scoring` key "quiz"). Afterwards he points you to the steel door, and `goals` says "You are Sir Ossian, a living knight again."
+  - **The steel door**: between the Guard Room (north) and the Castle Hall (south), locked with the steel key from either side (the skeleton key doesn't fit). ("Open door" in the Guard Room prefers the unlocked west door.)
   - **The mirror** in the bathroom (`LOOK IN MIRROR`) shows a skull, a zombie, someone vaguely human (with skin), a living man, and, after the quiz, Sir Ossian, more or less.
   - Also: the grate's message no longer calls you bony once you have flesh.
 
-**The steel door and the Baroness.** In the Guard Room, `UNLOCK STEEL DOOR`. Behind it is a horrendously complicated-looking contraption with its instructions in German. Hans says "Oh ya, ve yust do zis" and solves it instantly; if he isn't with you, the German is the clue to go and fetch him. Opening the contraption wakes Constance automatically. Then the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more. 50 points and the real ending.
+**The inner castle and the Baroness.** Once you pass the quiz, Cliff lets you through the castle gate (south from the Castle Gate) into the Castle Courtyard (56), and on to the Castle Hall (57). South of the hall, the steel door leads to the Guard Room (Cliff's steel key unlocks it), so you can rescue Hans from the dungeon now if you left him there. East is the Mechanical Room (58): a horrendously complicated-looking contraption of dials, switches, gauges, pipes and levers around a vault door with no handle, and a brass plate of instructions in German. None of the controls does anything (they're red herrings: play with them long enough and a fish appears on a display, then turns red, then the narrator says so). Hans says "Oh ya, ve yust do zis" and opens the vault; if he isn't with you, the German is the clue to go and fetch him. South of the vault is the Sleep Chamber (59), where Constance lies in her enchanted sleep. Then (still to design) she wakes, and the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more. 50 points and the real ending.
+
+- Remake: done up to the sleeping Baroness (the end of `tests/resurrection.cmds`):
+  - Cliff blocks the castle gate (`castleGateway`; also `ENTER CASTLE`, `OPEN GATE`): before you're alive, "Castle's closed"; after, "Not so fast... You're not him, are you?", a nudge toward the quiz. Passing it, he stands aside.
+  - The controls (`contraption`, and its parts: dials, switches, levers, buttons, gauges, pipes, the display) answer TURN, FLIP, PULL, PUSH, PRESS, TAP, USE, PLAY WITH, FIDDLE WITH and more, each with two messages in turn; FIDDLE WITH CONTROLS works through the parts. The 6th fiddle puts a green fish on the display, the 10th turns it red, the 14th brings the narrator: "the display is now, quite literally, showing a red herring." Examining the display shows its state.
+  - The vault door can't be opened, unlocked, pushed or knocked open by you. The turn Hans arrives in the Mechanical Room with you, he reads the plate (a Vaultendoorenöpenenmachine; "Ve had vun just like it at home"); the next turn, "Oh ya, ve yust do zis," and he opens it with a secret knock. The plate, the labels and Hans's word are faux German in the Blinkenlights tradition (GEFINGERPOKEN, LOOKENPEEPERS, BLINKENLICHTEN): readable by anyone, so the accent points to Hans, and no help, since its instructions end "DER REST IST OBVIOUS." It never says the controls do nothing, only to keep your hands off them. "Hans, open the door" (or the vault, the instructions...) there does it at once. No points.
+  - The Baroness: first sight describes her (38 now, and for thirty years); talking, waking, shaking: she sleeps on; `KISS BARONESS`: "Dude!..."; `GET BARONESS`: "Better not." The room ends with a placeholder line: the ending isn't written yet.
 
 - `KISS BARONESS` while she's asleep (the cliché most players will try) gets the narrator: "Dude! You don't kiss somebody while they're sleeping. Ever heard of 'consent'?"
 - You don't get the statuette back: that's the point of the exchange.
@@ -511,11 +521,11 @@ Designed (see the Walkthrough), not yet coded:
 
 - [x] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key. (See Act 4.)
 
-- [ ] **Behind the steel door** (the door and its key are done; it opens on a placeholder): the contraption (Hans solves it, and it wakes her), the kiss joke, the Gift of the Magi exchange.
+- [ ] **The ending** (the inner castle, the contraption, Hans opening the vault, and the sleeping Baroness with the kiss joke are done): how she wakes, the reunion, the Gift of the Magi exchange.
 
 Still to design:
 
-- [ ] **The contraption's details** and the ending's text: what it looks like, the German instructions, the reunion, and the closing words on tokens and deeds.
+- [ ] **The ending's text**: how she wakes, the reunion, and the closing words on tokens and deeds. (The contraption is done: see Act 4.)
 - [x] **Hans can't be lost** (WAIT and FOLLOW are done; see Act 1). He's needed for the final puzzle, so he must never be lost for good: see The ending for the transporter (done), umbrella (done), pit (done) and persontrap (done).
 - [ ] **Hans' role along the way**: now distracting Cliff and pulling you out of the persontrap, both optional shortcuts. Buff's McSlop mini-game is now needed (for the charm money). The beer still has no use.
 - [ ] **THROW/CAST** handler (26000) stops in a mangled line 26020.
@@ -536,7 +546,7 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
 - [x] **The hotel couple.** No warning before they arrive. Now there are footsteps and a giggle in the hall the turn you arrive.
 - [x] **The resurrection.** Decided: no clue needed. The note says "I'll need", and the shack is the only place to look for the wizard.
-- [ ] **The steel door after the false ending.** Something must nudge the player to talk to Cliff again; the townspeople's congratulations could mention that Cliff has been asking after the knight.
+- [ ] **The steel door after the false ending.** Something must nudge the player to talk to Cliff again; the townspeople's congratulations could mention that Cliff has been asking after the knight. (Partly done: trying the castle gate once you're alive, Cliff asks whether you're the Baroness's knight.)
 
 ### Bugs in `PARSER9.TXT`
 

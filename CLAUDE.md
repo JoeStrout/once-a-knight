@@ -11,7 +11,7 @@ is wry and jokey, Infocom-style.
   code in it).  Our own fork: change it freely; it is separate from the
   copy that ships with Mini Micro.
 - `oak-ms/game.ms` -- Once a Knight itself.  So far: all 55 rooms and
-  their plain paths, the castle's things and puzzles, and the town's
+  their plain paths, plus four new ones for the ending (56-59), the castle's things and puzzles, and the town's
   shops and people; it doubles as a test bed for library features.
 - `oak-ms/strings.txt` -- the game's longer text (room and object
   descriptions, long messages), loaded as `strings`; see below.
@@ -316,15 +316,23 @@ disguise.
 Cliff's quiz (the end of `tests/resurrection.cmds`): the clues are the
 broach's worn inscription (whoever bought it keeps it, and shows it
 again if asked), the verse under the dungeon wall's grime, and the
-statuette, which names Biscuit once you're alive.  Once alive, talking
-to Cliff starts the quiz; while he waits, anything said to him is the
-answer (SAY, ANSWER, ASK/TELL, or bare); a wrong one stops it, and he
-resumes from that question.  Passing gives the steel key (50), which
-unlocks the steel door (north of the Guard Room; it opens on a
-placeholder for now).  The bathroom mirror shows what you are.
+statuette, which names Biscuit once you're alive.  Once alive,
+anything said to Cliff (TALK, SAY, ASK, orders, ANSWER) starts the
+quiz, or resumes it at the question you missed (`guard.wantsQuiz`);
+while he waits, anything said to him is the answer, bare ones too.  Passing gives the steel key (50), which
+unlocks the steel door between the Guard Room and the Castle Hall.
+The bathroom mirror shows what you are.  The inner castle (the end of
+the same test): Cliff blocks the castle gate (`castleGateway`) until
+you pass; the Castle Courtyard (56), the Castle Hall (57), the
+Mechanical Room (58), whose controls are red herrings (`contraption`:
+a fish on the display, then red, then the narrator says so) around a
+vault door only Hans can open (`vault`: he reads the German plate the
+turn he arrives, and knocks it open the next), and the Sleep Chamber
+(59), where the Baroness sleeps (the kiss joke), with a placeholder
+for the ending.
 
-Next: behind the steel door (the contraption, Hans, the Baroness and
-the real ending); the rest of the design doc's "Missing clues" checklist, mostly
+Next: the real ending (how the Baroness wakes, the reunion, the Gift
+of the Magi exchange, 50 points); the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
 townspeople need topics too; the open items in `playtest.md`;
 asking "which do you mean?" for ambiguous non-door names; then the rest
@@ -338,7 +346,8 @@ has been, see `pitWay`; the transporter platform, 53 N, beams you
 back down, see `platform`; 33 E into the persontrap, see `trapWay`,
 which has no way out but the vine, and 33 S, see `bridgeWay`, which
 the vine opens).  The volcano (47) is reached only by the umbrella
-flight (see `umbrellaFlight`).  Room numbers are in
+flight (see `umbrellaFlight`).  The inner castle (56-59, through
+Cliff's gate, 6 S) is new, not in `ROOM.INFO`.  Room numbers are in
 comments in `game.ms` and `strings.txt`.
 
 Content fixes so far: the shack said "To the west is the castle"; the

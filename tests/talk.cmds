@@ -2,7 +2,7 @@
 # Conversation: ASK X ABOUT Y, topics found in SAY, addressing someone
 # by name, and greetings.  Also the quiz's clues as a skeleton: the
 # verse on the dungeon wall, the broach's inscription, and the buyer
-# who shows it; Cliff's knight and door topics.
+# who shows it; Cliff's knight and door topics, and his castle gate.
 
 ask
 ask about castle
@@ -38,6 +38,9 @@ ask cliff about his pay
 say "Cliff, how long have you worked here?"
 ask guard his name
 ask guard about his name
+s
+enter castle
+open gate
 ask guard about the knight
 ask cliff about the steel door
 answer constance
