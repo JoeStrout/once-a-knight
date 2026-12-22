@@ -1752,8 +1752,7 @@ say "biscuit"
 You say, "biscuit"
 "Back again?" says Cliff.  "Where were we?"
 Cliff nods slowly.  "Could be," he says.
-"Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
-and recites, "Wait for me, Constance, day and night..."
+"Last one.  What did she give you to remember her by?"
 
 >
 say once more unto the breach
@@ -1764,11 +1763,22 @@ yourself."
 >
 cliff, open the door
 "Back again?" says Cliff.  "Where were we?"
-"Last one.  She taught me a verse, and you finish it."  Cliff shuts his eyes
-and recites, "Wait for me, Constance, day and night..."
+"Last one.  What did she give you to remember her by?"
 
 >
 once a knight, forever your knight
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+yourself."
+
+>
+cliff, hello
+"Back again?" says Cliff.  "Where were we?"
+"Last one.  What did she give you to remember her by?"
+
+>
+a gold broach
+"A gold broach, that's right," says Cliff.  "Still got it, have you?"  There is
+an awkward pause.  "...None of my business."
 Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.  "It's you!
 She said you'd come back.  She never said it'd take fifty years."  He digs in
 his pocket and presses a heavy steel key into your hand, then stands aside from
@@ -2018,31 +2028,6 @@ A scraggly, portly man is chained to the wall.
 The rat in the corner twitches its whiskers at you.
 
 >
-x wall
-The walls are slick with centuries of grime.  Low down by the shackles, where a
-prisoner might have sat for a long, long time, scratches show through it, as if
-someone had written something there.
-
->
-clean wall
-You rub away the grime.  The scratches are letters, cut deep and patient into
-the stone, in a hand that got shakier as it went.
-Scratched into the wall, low down by the shackles: "Though stone may hold me,
-chains may bind, / And years may leave but bones behind, / Wait for me,
-Constance, day and night: / Once a knight, forever your knight."  Your new
-heart aches.  You know these lines.  You wrote them for her once, and you
-scratched them here, a letter a day, when you knew you weren't getting out.
-
->
-read verse
-Scratched into the wall, low down by the shackles: "Though stone may hold me,
-chains may bind, / And years may leave but bones behind, / Wait for me,
-Constance, day and night: / Once a knight, forever your knight."  Your new
-heart aches.  You know these lines.  You wrote them for her once, and you
-scratched them here, a letter a day, when you knew you weren't getting out.
-The rat in the corner twitches its whiskers at you.
-
->
 w
 You squeeze through the grate.  It was roomier when you were all bones.
 West of Castle
@@ -2079,8 +2064,33 @@ Vaultendoorenöpenenmachine!  Ve had vun just like it at home."  He reads the
 instructions with his lips moving, nodding all the way down.
 
 >
+z
+Time passes.
+
+>
 s
 The vault door is shut, and it has no handle.
+
+>
+x plate
+The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR DER
+GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER FACHMANN MIT DER
+PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN MACHEN.  ZUM ÖPENEN, FOLLOWEN
+DIESE SIMPLEN INSTRUKTIONEN:  1. RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2.
+NICHT PANIKEN.  3. DER REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND
+LEVERSTICKEN: KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
+
+>
+say hello
+You say, "hello"
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+
+>
+say what do you make of this mechanism?
+You say, "what do you make of this mechanism"
 "Oh ya, ve yust do zis," says Hans, as if it were obvious.  He cracks his
 knuckles, rolls up his sleeves, reaches past every dial, switch and lever
 you've touched, and knocks on the vault door: twice, a pause, then once more.
@@ -2088,13 +2098,17 @@ From deep inside comes a polite click and a long sigh of steam, and the vault
 door swings slowly open.
 
 >
+hans, open the door
+"Is open already!" says Hans, beaming.
+
+>
 s
 Sleep Chamber
 The vault opens on a small round chamber, cool and quiet after the hissing of
 the machines.  Candles burn in sconces around the walls, and in thirty years
 they haven't burned down at all.  In the middle of the room stands a canopied
-bed, with blue curtains drawn back.  The vault door is back to the north.
-[This is as far as the story goes, for now.  Congratulations on getting here!]
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
 On the bed, her hands folded and her dark hair spread on the pillow, lies
 Baroness Constance, fast asleep.  She was eighteen when you saw her last.
 She's thirty-eight now, and has been for thirty years.  Your heart, which
@@ -2122,14 +2136,524 @@ say hello, Constance
 You say, "hello constance"
 You say her name, softly, and then not so softly.  She sleeps on.  Whatever
 spell holds her, it isn't going to break for that.
-Hans' head snaps up to look at you, causing his hat to do a little flip in its
-surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
-intelligently.
+Hans gives you a wobbly smile and edges a little farther away.
 
 >
 get baroness
 Better not.  She might wake up, and then how would you explain it?
+
+>
+x bed
+A canopied bed with blue curtains, drawn back.  The Baroness lies on it,
+asleep.  There are words carved into the headboard above her.
+
+>
+read headboard
+Carved into the headboard, in a clear and determined hand: "Though sleep may
+hold me, spells may bind, / And years may leave the world behind, / I'll wait
+for you, love, day and night, / To hear the promise of my knight."  It reads
+like an answer to something.  You wish you could remember what.
+
+>
+recite verse
+You'd like to, but you can't remember how it goes.
+
+>
+n
+Mechanical Room
+Hans follows faithfully.
+
+>
+w
+Castle Hall
+Hans follows faithfully.
+
+>
+s
+Guard Room
+Hans follows faithfully.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+Hans follows faithfully.
+The rat in the corner twitches its whiskers at you.
+
+>
+x wall
+The walls are slick with centuries of grime.  Low down by the shackles, where a
+prisoner might have sat for a long, long time, scratches show through it, as if
+someone had written something there.
+
+>
+clean wall
+You rub away the grime.  The scratches are letters, cut deep and patient into
+the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."  Your new
+heart aches.  You know these lines.  You wrote them for her once, and you
+scratched them here, a letter a day, when you knew you weren't getting out.
+
+>
+read verse
+Scratched into the wall, low down by the shackles: "Though stone may hold me,
+chains may bind, / And years may leave but bones behind, / Wait for me,
+Constance, day and night: / Once a knight, forever your knight."  Your new
+heart aches.  You know these lines.  You wrote them for her once, and you
+scratched them here, a letter a day, when you knew you weren't getting out.
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+Guard Room
+Hans follows faithfully.
+
+>
+n
+Castle Hall
+Hans follows faithfully.
+
+>
+e
+Mechanical Room
+Hans follows faithfully.
+
+>
+s
+Sleep Chamber
+Baroness Constance sleeps on the bed.
+Hans follows faithfully.
+
+>
+x headboard
+Carved into the headboard, in a clear and determined hand: "Though sleep may
+hold me, spells may bind, / And years may leave the world behind, / I'll wait
+for you, love, day and night, / To hear the promise of my knight."  You know
+this rhythm.  It's yours.  She's answering you.
+
+>
+save chamber
+Game saved as "chamber".
+
+>
+recite the verse
+You say it aloud, and your voice only cracks once.  "Once a knight, forever
+your knight."
+
+All around the room, the candles flicker, for the first time in thirty years.
+Constance draws a long breath.  Her eyes open, and go to the canopy, and then
+to you, and stay there.
+
+"You're late," she says.
+
+>
+look
+She takes your hand, turns it over, and looks you up and down as if checking an
+inventory.  "Where's my broach?" she asks.
+
+There's no good way to say it, so you say it the short way.  You sold it to buy
+a brain.
+
+Constance stares at you.  Then she laughs until she has to hold on to the
+bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
+never once came up with that."
+
+>
+z
+Her smile slips.  "I've a confession too," she says.  "The little bronze horse
+you gave me.  The wizard needed sincere payment for the spell, and it was the
+only thing I had that was truly mine."  She looks at her hands.  "I gave him
+the Biscuit statuette.  I kissed him on the nose first, if that helps."  (You
+assume she means Biscuit, not the wizard.)
+
+You tell her the statue is well.  It's holding up some books.
+
+>
+xyzzy
+Neither of you says anything for a moment.
+
+"So you sold my gift to get back to me," Constance says slowly, "and I sold
+yours to wait for you."
+
+It was, you agree, a terrible way to look after presents.
+
+"It doesn't matter," she says, and tightens her grip on your hand.  "They're
+only things.  All that matters is that we are together again."
+
+From somewhere behind you comes a sound like a goose falling down a flight of
+stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+
+>
+i
+You are carrying:
+   - a robe
+   - a key
+   - a pair of gauntlets
+   - a tin flask
+   - two shot glasses
+   - 10 gold pieces
+   - an umbrella
+   - a communicator
+   - a suit
+   - a box
+   - a bottle
+   - a message
+   - a note
+   - a mug of beer
+   - a steel key
+
+>
+z
+Constance swings her feet to the floor, stands, wobbles, and takes your arm.
+"Come on," she says.  "I haven't had breakfast in thirty years."
+
+You walk out together through the vault, the hall and the courtyard, into the
+sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+only gold, and somewhere a bronze horse is only holding up books.  None of them
+ever waited for anybody.  You two did.
+
+At the gate, Cliff salutes, and clears his throat, and mentions a small matter
+of thirty years' back pay.
+
+And if your knees creak a little on the way down the road, well, they're old.
+Once a knight, forever her knight.
+
+      *** THE END ***
+
+[Your score just went up by 50 points.]
+
+You finished the game with a score of 357 out of a possible 400, in 348 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "chamber".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance sleeps on the bed.
+Hans is here, keeping close to you.
+
+>
+once a knight, forever your knight
+You say it aloud, and your voice only cracks once.  "Once a knight, forever
+your knight."
+
+All around the room, the candles flicker, for the first time in thirty years.
+Constance draws a long breath.  Her eyes open, and go to the canopy, and then
+to you, and stay there.
+
+"You're late," she says.
+
+>
+say hello
+"Hello, Ossian," she says.  It sounds a good deal better than when Cliff says
+it.
+
+>
+say I'm sorry I'm late
+You point out that the spell said fifty years.  "Fifty years, and then some,"
+says Constance.  "What kept you?"  You try to think where to begin.  There was
+a serpent.  There was some lint.
+
+>
+tell constance about biscuit
+You tell her you've seen her Biscuit statuette, on the wizard's bookcase,
+holding up some books.
+
+Constance goes pink.  "The wizard needed sincere payment for the spell," she
+says, "and he was the only thing I had that was truly mine.  I kissed him on
+the nose first, if that helps."  (You assume she means the Biscuit, not the
+wizard.)
+
+>
+say I love you
+You tell her you love her.  "I should hope so," she says impishly.  "I had it
+carved into the furniture."
+
+>
+z
+She takes your hand, turns it over, and looks you up and down as if checking an
+inventory.  "Well, that's my confession," she says.  "Now yours.  Where's my
+broach?"
+
+There's no good way to say it, so you say it the short way.  You sold it to buy
+a brain.
+
+Constance stares at you.  Then she laughs until she has to hold on to the
+bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
+never once came up with that."
+
+>
+kiss constance
+Dude!  Much better.  You ask first, and she says yes.  The narrator studies the
+ceiling for a while.  It's a very nice ceiling.
+
+>
+kiss constance
+Neither of you says anything for a moment.
+
+"So you sold my gift to get back to me," Constance says slowly, "and I sold
+yours to wait for you."
+
+It was, you agree, a terrible way to look after presents.
+
+"It doesn't matter," she says, and tightens her grip on your hand.  "They're
+only things.  All that matters is that we are together again."
+
+From somewhere behind you comes a sound like a goose falling down a flight of
+stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+
+>
+say Cliff wants his back pay
+"Cliff's still at the gate?" says Constance.  She counts on her fingers, and
+winces.  "We're going to owe that man a great deal of money."
+
+>
+wait
+Constance swings her feet to the floor, stands, wobbles, and takes your arm.
+"Come on," she says.  "I haven't had breakfast in thirty years."
+
+You walk out together through the vault, the hall and the courtyard, into the
+sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+only gold, and somewhere a bronze horse is only holding up books.  None of them
+ever waited for anybody.  You two did.
+
+And if your knees creak a little on the way down the road, well, they're old.
+Once a knight, forever her knight.
+
+      *** THE END ***
+
+[Your score just went up by 50 points.]
+
+You finished the game with a score of 357 out of a possible 400, in 352 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "chamber".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance sleeps on the bed.
+Hans is here, keeping close to you.
+
+>
+say "Once a knight, forever your knight."
+You say it aloud, and your voice only cracks once.  "Once a knight, forever
+your knight."
+
+All around the room, the candles flicker, for the first time in thirty years.
+Constance draws a long breath.  Her eyes open, and go to the canopy, and then
+to you, and stay there.
+
+"You're late," she says.
+
+>
+n
+You turn toward the door, and find that Constance has already got hold of your
+arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
+tell each other, we can tell each other on the way."
+
+You walk out together through the vault, the hall and the courtyard, into the
+sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+only gold, and somewhere a bronze horse is only holding up books.  None of them
+ever waited for anybody.  You two did.
+
+At the gate, Cliff salutes, and clears his throat, and mentions a small matter
+of thirty years' back pay.
+
+And if your knees creak a little on the way down the road, well, they're old.
+Once a knight, forever her knight.
+
+      *** THE END ***
+
+[Your score just went up by 50 points.]
+
+You finished the game with a score of 357 out of a possible 400, in 344 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore
+Restored "chamber".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance sleeps on the bed.
+Hans is here, keeping close to you.
+
+>
+Constance, once a knight, forever your knight
+You say it aloud, and your voice only cracks once.  "Once a knight, forever
+your knight."
+
+All around the room, the candles flicker, for the first time in thirty years.
+Constance draws a long breath.  Her eyes open, and go to the canopy, and then
+to you, and stay there.
+
+"You're late," she says.
+
+>
+tell constance I sold the broach to buy a brain
+You tell her about the broach: that you kept it all through the dungeon, and
+past the end of you, and then sold it to buy a brain.
+
+Constance stares at you.  Then she laughs until she has to hold on to the
+bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
+never once came up with that."
+
+>
+give note to constance
+"Is that what you brought me after fifty years?" she asks.  "No, don't tell me.
+I'm sure it was very hard to get."
+
+>
+save middle
+Game saved as "middle".
+
+>
+restore middle
+Restored "middle".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance is sitting up on the bed, wide awake, looking at you.
+Hans is here, keeping close to you.
+
+>
+talk to constance
+"Hello, Ossian," she says.  It sounds a good deal better than when Cliff says
+it.
+
+>
+x headboard
+"It never did scan," she says fondly.  "I fixed the meter in mine."
+
+>
+say hans opened the door
+You introduce Hans, who opened the vault.  Hans takes off his hat, and
+something falls out of it.  "Vas nussing," he says.  "Ve had vun just like it
+at home."
+
+>
+say the wizard is well
+"Does he remember any of it?" she asks.  You tell her he remembers some fish.
+
+>
+say I was dead
+You mention that you were dead for a while.  "You do look thin," she says.
+
+>
+say you look beautiful
+"I'm thirty-eight," she says.  "I've been thirty-eight for thirty years.  I've
+got rather good at it."
+
+>
+say your father was a hard man
+"He was wrong about you," she says.  "He was wrong about most things, but he
+was wrong about you first."
+
+>
+say marry me
+"Ask me after breakfast," says Constance, but she's smiling when she says it,
+and she says it very fast.
+
+>
+z
+Her smile slips.  "I've a confession too," she says.  "The little bronze horse
+you gave me.  The wizard needed sincere payment for the spell, and it was the
+only thing I had that was truly mine."  She looks at her hands.  "I gave him
+the Biscuit statuette.  I kissed him on the nose first, if that helps."  (You
+assume she means Biscuit, not the wizard.)
+
+You tell her the statue is well.  It's holding up some books.
+
+>
+talk to constance
+Neither of you says anything for a moment.
+
+"So you sold my gift to get back to me," Constance says slowly, "and I sold
+yours to wait for you."
+
+It was, you agree, a terrible way to look after presents.
+
+"It doesn't matter," she says, and takes your hand.  "They're only things.  All
+that matters is that we are together again."
+
+From somewhere behind you comes a sound like a goose falling down a flight of
+stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+
+>
+flee
+You turn toward the door, and find that Constance has already got hold of your
+arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
+tell each other, we can tell each other on the way."
+
+You walk out together through the vault, the hall and the courtyard, into the
+sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+only gold, and somewhere a bronze horse is only holding up books.  None of them
+ever waited for anybody.  You two did.
+
+At the gate, Cliff salutes, and clears his throat, and mentions a small matter
+of thirty years' back pay.
+
+And if your knees creak a little on the way down the road, well, they're old.
+Once a knight, forever her knight.
+
+      *** THE END ***
+
+[Your score just went up by 50 points.]
+
+You finished the game with a score of 357 out of a possible 400, in 356 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the beginning, or
+QUIT?
+>
+restore chamber
+Restored "middle".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance is sitting up on the bed, wide awake, looking at you.
+Hans is here, keeping close to you.
+
+>
+restore chamber
+Restored "chamber".
+
+Sleep Chamber
+The vault opens on a small round chamber, cool and quiet after the hissing of
+the machines.  Candles burn in sconces around the walls, and in thirty years
+they haven't burned down at all.  In the middle of the room stands a canopied
+bed, its blue curtains drawn back from a carved headboard.  The vault door is
+back to the north.
+Baroness Constance sleeps on the bed.
+Hans is here, keeping close to you.
 
 >
 n

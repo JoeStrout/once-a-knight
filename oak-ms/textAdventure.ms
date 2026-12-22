@@ -40,6 +40,8 @@ state.maxScore = null     // points possible, if the game sets it
 state.lastAward = 0       // the most recent award: how many points...
 state.lastAwardFor = ""   // ...and what for, e.g. "finding Nilrem"
 state.dead = false        // set by die; the main loop then offers restore etc.
+state.won = false         // set by win: as dead, but without the death messages
+state.dropRest = false    // set true to ignore the rest of the input line
 state.deathBanner = ["      *** You have died ***"]   // printed on death
 state.deathSummary = "You scored {score} out of {max} points, in {turns} turns."
 state.saveDir = env.get("TA_SAVEDIR", ".")   // where saved games go (see setSaveDir)
@@ -399,6 +401,7 @@ parseInput = function(line)
 	verb = null    // verb phrase (list of words) of the current group
 	group = []     // indexes into cmds of the current group
 	segs = splitSegments(line)
+	if not segs then return []   // (blank, or nothing but punctuation)
 	// "Hans, wait": a first segment that isn't a command names someone,
 	// and the next one is an order to them
 	first = segs[0][0]
@@ -659,6 +662,13 @@ Room.isLit = function
 			if sub.givesLight then return true
 		end for
 	end for
+	return false
+end function
+
+// Offered every command given here (except the meta-commands, such as
+// SAVE) before anything else sees it; return true if it's handled.  For
+// scenes that take over the game, such as an ending.
+Room.intercept = function(cmd)
 	return false
 end function
 
@@ -2204,16 +2214,26 @@ die = function(msg)
 	state.dead = true
 end function
 
-// After a death: show the banner and score, then ask what next.
+win = function
+	"End the game happily (the caller has already said so, and shown " +
+	"the score).  The main loop then asks what next, as for a death."
+	state.won = true
+	state.dead = true
+end function
+
+// After a death: show the banner and score.  Then (or after a win) ask
+// what next.
 afterDeath = function
-	print
-	for line in state.deathBanner
-		print line
-	end for
-	print
-	max = state.maxScore
-	if max == null then max = "?"
-	printWrap state.deathSummary.replace("{score}", str(state.score)).replace("{max}", str(max)).replace("{turns}", str(state.turns))
+	if not state.won then
+		print
+		for line in state.deathBanner
+			print line
+		end for
+		print
+		max = state.maxScore
+		if max == null then max = "?"
+		printWrap state.deathSummary.replace("{score}", str(state.score)).replace("{max}", str(max)).replace("{turns}", str(state.turns))
+	end if
 	while true
 		print
 		slot = latestSave
@@ -2652,6 +2672,7 @@ end function
 // Return true if something did.
 dispatch = function(cmd)
 	room = Player.location
+	if room.intercept(cmd) then return true
 	for pass in range(1,2)
 		// try all the objects in the room (except the player)
 		for item in room.contents
@@ -2770,9 +2791,12 @@ handleInput = function(line)
 		if state.logPath then printWrap "Noted." else printWrap "(Comment ignored.)"
 		return
 	end if
-	for cmd in parseInput(line)
+	state.dropRest = false
+	cmds = parseInput(line)
+	if not cmds then printWrap "I beg your pardon?"   // (takes no time)
+	for cmd in cmds
 		if not execute(cmd) then break
-		if state.done then break
+		if state.done or state.dropRest then break
 	end for
 end function
 

@@ -104,8 +104,8 @@ hall is back to the west.
 sleepChamberDesc: The vault opens on a small round chamber, cool and
 quiet after the hissing of the machines.  Candles burn in sconces around
 the walls, and in thirty years they haven't burned down at all.  In the
-middle of the room stands a canopied bed, with blue curtains drawn back.
-The vault door is back to the north.
+middle of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
 
 fountainDesc: A stone dolphin balanced on its tail in a dry stone basin.
 It looks like it misses the water.
@@ -257,8 +257,158 @@ sleeps on.  Whatever spell holds her, it isn't going to break for that.
 constanceKiss: Dude!  You don't kiss somebody while they're sleeping.
 Ever heard of "consent"?
 
-endingTodo: [This is as far as the story goes, for now.  Congratulations
-on getting here!]
+bedDesc: A canopied bed with blue curtains, drawn back.  The Baroness
+lies on it, asleep.  There are words carved into the headboard above her.
+
+headboardDesc: Carved into the headboard, in a clear and determined
+hand: "Though sleep may hold me, spells may bind, / And years may leave
+the world behind, / I'll wait for you, love, day and night, / To hear the
+promise of my knight."
+
+# (whether you've read the verse on the dungeon wall)
+headboardKnown: You know this rhythm.  It's yours.  She's answering you.
+
+headboardUnknown: It reads like an answer to something.  You wish you
+could remember what.
+
+# The ending (see ending in game.ms).  First she wakes...
+endingWake1: You say it aloud, and your voice only cracks once.  "Once a
+knight, forever your knight."
+
+endingWake2: All around the room, the candles flicker, for the first
+time in thirty years.  Constance draws a long breath.  Her eyes open,
+and go to the canopy, and then to you, and stay there.
+
+endingWake3: "You're late," she says.
+
+endingCantRecite: You'd like to, but you can't remember how it goes.
+
+# ...the broach: she asks, or you bring it up...
+endingBroachAsked: She takes your hand, turns it over, and looks you up
+and down as if checking an inventory.  "Where's my broach?" she asks.
+
+endingBroachAfterBiscuit: She takes your hand, turns it over, and looks
+you up and down as if checking an inventory.  "Well, that's my
+confession," she says.  "Now yours.  Where's my broach?"
+
+endingBroachSold: There's no good way to say it, so you say it the short
+way.  You sold it to buy a brain.
+
+endingBroachRaised: You tell her about the broach: that you kept it all
+through the dungeon, and past the end of you, and then sold it to buy a
+brain.
+
+endingBroachLaugh: Constance stares at you.  Then she laughs until she
+has to hold on to the bedpost.  "Fifty years I've wondered what you'd
+say to me," she says, "and I never once came up with that."
+
+# ...Biscuit: she confesses, or you bring him up...
+endingBiscuit1: Her smile slips.  "I've a confession too," she says.
+"The little bronze horse you gave me.  The wizard needed sincere payment
+for the spell, and it was the only thing I had that was truly mine."
+She looks at her hands.  "I gave him the Biscuit statuette.  I kissed
+him on the nose first, if that helps."  (You assume she means Biscuit,
+not the wizard.)
+
+endingBiscuit2: You tell her the statue is well.  It's holding up some
+books.
+
+endingBiscuitRaised1: You tell her you've seen her Biscuit statuette, on
+the wizard's bookcase, holding up some books.
+
+endingBiscuitRaised2: Constance goes pink.  "The wizard needed sincere
+payment for the spell," she says, "and he was the only thing I had that
+was truly mine.  I kissed him on the nose first, if that helps."  (You
+assume she means the Biscuit, not the wizard.)
+
+# ...what it means...
+endingMeaning1: Neither of you says anything for a moment.
+
+endingMeaning2: "So you sold my gift to get back to me," Constance says
+slowly, "and I sold yours to wait for you."
+
+endingMeaning3: It was, you agree, a terrible way to look after
+presents.
+
+endingMeaning4: "It doesn't matter," she says, and tightens her grip on
+your hand.  "They're only things.  All that matters is that we are
+together again."
+
+# (if she hasn't taken your hand yet)
+endingMeaning4TakesHand: "It doesn't matter," she says, and takes your
+hand.  "They're only things.  All that matters is that we are together
+again."
+
+endingHansSniffs: From somewhere behind you comes a sound like a goose
+falling down a flight of stairs.  Hans is blowing his nose.  "Is only ze
+dust," he says.
+
+# ...and the close (endingLeave replaces endingClose1 if you walk out)
+endingClose1: Constance swings her feet to the floor, stands, wobbles,
+and takes your arm.  "Come on," she says.  "I haven't had breakfast in
+thirty years."
+
+endingLeave: You turn toward the door, and find that Constance has
+already got hold of your arm.  "Not without me," she says.  "Not this
+time.  Whatever else we have to tell each other, we can tell each other
+on the way."
+
+endingClose2: You walk out together through the vault, the hall and the
+courtyard, into the sunlight.  The sun on the banners is only cloth, and
+the sun on the broach is only gold, and somewhere a bronze horse is only
+holding up books.  None of them ever waited for anybody.  You two did.
+
+endingClosePay: At the gate, Cliff salutes, and clears his throat, and
+mentions a small matter of thirty years' back pay.
+
+endingClose3: And if your knees creak a little on the way down the road,
+well, they're old.  Once a knight, forever her knight.
+
+endingSummary: You finished the game with a score of {score} out of a
+possible {max}, in {turns} turns.
+
+# Things you can bring up with her (see ending.topics), once each
+endingKiss: Dude!  Much better.  You ask first, and she says yes.  The
+narrator studies the ceiling for a while.  It's a very nice ceiling.
+
+endingLate: You point out that the spell said fifty years.  "Fifty
+years, and then some," says Constance.  "What kept you?"  You try to
+think where to begin.  There was a serpent.  There was some lint.
+
+endingLove: You tell her you love her.  "I should hope so," she says
+impishly.  "I had it carved into the furniture."
+
+endingVerse: "It never did scan," she says fondly.  "I fixed the meter
+in mine."
+
+endingAge: "I'm thirty-eight," she says.  "I've been thirty-eight for
+thirty years.  I've got rather good at it."
+
+endingHans: You introduce Hans, who opened the vault.  Hans takes off
+his hat, and something falls out of it.  "Vas nussing," he says.  "Ve
+had vun just like it at home."
+
+endingCliff: "Cliff's still at the gate?" says Constance.  She counts on
+her fingers, and winces.  "We're going to owe that man a great deal of
+money."
+
+endingBaron: "He was wrong about you," she says.  "He was wrong about
+most things, but he was wrong about you first."
+
+endingWizard: "Does he remember any of it?" she asks.  You tell her he
+remembers some fish.
+
+endingDead: You mention that you were dead for a while.  "You do look
+thin," she says.
+
+endingMarry: "Ask me after breakfast," says Constance, but she's smiling
+when she says it, and she says it very fast.
+
+endingHello: "Hello, Ossian," she says.  It sounds a good deal better
+than when Cliff says it.
+
+endingGive: "Is that what you brought me after fifty years?" she asks.
+"No, don't tell me.  I'm sure it was very hard to get."
 
 #----------------------------------------------------------------------
 # Town
@@ -919,13 +1069,15 @@ guardQ1: "First: what was the lady's name?"
 
 guardQ2: "Second: what did the knight call his horse?"
 
-guardQ3: "Last one.  She taught me a verse, and you finish it."  Cliff
-shuts his eyes and recites, "Wait for me, Constance, day and night..."
+guardQ3: "Last one.  What did she give you to remember her by?"
 
 guardQuizRight: Cliff nods slowly.  "Could be," he says.
 
 guardQuizWrong: "Hmm.  No."  Cliff shakes his head.  "Come back when
 you've remembered yourself."
+
+guardQuizBroach: "A gold broach, that's right," says Cliff.  "Still got
+it, have you?"  There is an awkward pause.  "...None of my business."
 
 guardQuizPass: Cliff's polearm clatters to the ground.
 "Sir Ossian!" he cries.  "It's you!  She said you'd come back.  She

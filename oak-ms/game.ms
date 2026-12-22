@@ -20,8 +20,8 @@ addVerbs ["throw", "fling", "hurl", "lasso", "bridge", "feed", "tickle", "pet",
 addVerbs ["climb", "jump", "dive", "leap", "shout", "yell", "holler", "scream", "call"]
 addVerbs ["hide", "unhide", "duck", "crawl", "come", "stand", "emerge"]
 addVerbs ["clean", "scrub", "scrape", "polish", "decipher"], true
-addVerbs ["answer", "reply", "respond"]
-for v in ["answer", "reply", "respond"]
+addVerbs ["answer", "reply", "respond", "recite", "whisper"]
+for v in ["answer", "reply", "respond", "recite", "whisper"]
 	speechVerbs.push v   // "answer once a knight, forever your knight"
 end for
 addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
@@ -245,8 +245,8 @@ broach.handleCommand = function(cmd, pass)
 end function
 trash.hide broach
 
-// The knight's verse, scratched into the wall under the grime: the
-// answer to Cliff's third question.
+// The knight's verse, scratched into the wall under the grime: its
+// last line is the promise the Baroness is waiting to hear.
 dungeonWall = makeThing("wall", ["walls", "grime", "stone", "scratches",
   "scratching", "verse", "writing", "letters", "inscription"], strings.dungeonWallDesc, dungeon)
 dungeonWall.salient = false
@@ -406,7 +406,7 @@ hans.stay = function
 end function
 hans.come = function
 	if not self.isFree then return "Hans rattles his chains meaningfully."
-	if self.following then return """I am right behind you!"" Hans says."
+	if self.following then return """Ja, ja, I am right behind you!  Vere else vould I be?"" Hans says."
 	self.following = true
 	return """Ja, I come!"" Hans says, heaving himself to his feet."
 end function
@@ -588,7 +588,10 @@ guard.isRightAnswer = function(n, said)
 	words = " " + plainWords(said) + " "
 	if n == 0 then return words.indexOf(" constance ") != null
 	if n == 1 then return words.indexOf(" biscuit ") != null or words.indexOf(" biscuits ") != null
-	return words.indexOf(" once knight ") != null   // ("a" is dropped)
+	for w in ["broach", "brooch", "sun", "pin", "jewel", "jewelry"]
+		if words.indexOf(" " + w + " ") != null then return true
+	end for
+	return false
 end function
 guard.answer = function(said)
 	if self.wantsQuiz then
@@ -611,6 +614,7 @@ guard.answer = function(said)
 		return
 	end if
 	self.quizAsking = false
+	printWrap strings.guardQuizBroach
 	printWrap strings.guardQuizPass
 	steelKey.moveTo Player
 	scoring.awardOnce "quiz", 50, "remembering who you were"
@@ -622,8 +626,8 @@ guard.alarm = function
 end function
 guard.handleCommand = function(cmd, pass)
 	words = cmd.split
-	// a bare answer: "constance", or "once a knight, forever your
-	// knight" (which the parser makes "tell once knight to forever...")
+	// a bare answer: "constance", or "a broach, shaped like a
+	// sun" (the parser can make "tell X to Y" of an answer with a comma)
 	if self.quizAsking then
 		if pass == 2 and not isVerb(words[0]) and not isQuoted(words[0]) then
 			self.answer cmd
@@ -1719,8 +1723,8 @@ plate.handleCommand = function(cmd, pass)
 	return super.handleCommand(cmd, pass)
 end function
 
-// Hans reads the plate the turn he arrives, and opens the vault the
-// next (or at once, if you ask him to).
+// Hans reads the plate the turn he arrives, but opens the vault only
+// when you ask him to (see hans.topicIn).
 vault = {}
 vault.hansHasSeen = false
 vault.open = function
@@ -1730,14 +1734,38 @@ vault.open = function
 end function
 vault.tick = function
 	if not vaultDoor.locked or Player.location != mechRoom or hans.location != mechRoom then return
-	if self.hansHasSeen then
-		self.open
-	else
-		printWrap strings.hansSeesVault
-		self.hansHasSeen = true
-	end if
+	if self.hansHasSeen then return
+	printWrap strings.hansSeesVault
+	self.hansHasSeen = true
 end function
 addDaemon vault
+// Be generous about what counts as asking: with the vault still shut in
+// front of him, any word that starts with one of these will do (so
+// "unlocked", "mechanism"...), and so will these phrases.
+vault.askStems = ["door", "vault", "open", "unlock", "lock", "mechani",
+  "machin", "contrapt", "control", "engineer", "instruct", "plate", "sign",
+  "german", "anleitung", "read", "knock", "handle", "dial", "knob", "switch",
+  "lever", "button", "gauge", "pipe", "valve", "display", "gadget", "device",
+  "work", "fix", "solve", "help"]
+vault.askPhrases = ["go ahead",
+  "get in", "let us in", "let me in", "get through", "your turn"]
+vault.isAsked = function(said)
+	words = plainWords(said)
+	if words.indexOf("do ") == 0 then return true   // ("do it": by now, "it" may be a name)
+	for w in words.split
+		for stem in self.askStems
+			if w.indexOf(stem) == 0 then return true
+		end for
+	end for
+	for phrase in self.askPhrases
+		if (" " + words + " ").indexOf(" " + phrase + " ") != null then return true
+	end for
+	return false
+end function
+hans.topicIn = function(text)
+	if self.location == mechRoom and vaultDoor.locked and vault.isAsked(text) then return "vault"
+	return super.topicIn(text)
+end function
 hans.addSpeech ["open", "door", "vault", "vault door", "instructions", "plate",
   "contraption", "machine", "german"], function
 	if hans.location != mechRoom then return """Vat door?"" says Hans, looking around."
@@ -1746,13 +1774,25 @@ hans.addSpeech ["open", "door", "vault", "vault door", "instructions", "plate",
 	return null
 end function
 
-// The Baroness, asleep (the ending is still to come)
-sleepChamber.desc = function
-	return strings.sleepChamberDesc + "  " + strings.endingTodo
-end function
-makeScenery "bed", ["canopy", "curtains", "pillow", "covers"],
-  "A canopied bed with blue curtains, drawn back.  The Baroness lies on it, asleep.",
+// The Baroness, asleep (until the ending, below)
+sleepChamber.desc = strings.sleepChamberDesc
+makeScenery "bed", ["canopy", "curtains", "pillow", "covers"], strings.bedDesc,
   sleepChamber, "The Baroness is on it."
+// Her answer to the verse on the dungeon wall
+headboard = makeScenery("headboard", ["head board", "carving", "carvings", "verse",
+  "poem", "writing", "letters", "inscription", "lines"], "", sleepChamber,
+  "It's attached to the bed, and the Baroness is on the bed.")
+headboard.desc = function
+	if dungeonWall.cleaned then return strings.headboardDesc + "  " + strings.headboardKnown
+	return strings.headboardDesc + "  " + strings.headboardUnknown
+end function
+headboard.handleCommand = function(cmd, pass)
+	if self.matches("read", cmd) then
+		self.describe
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 makeScenery "candles", ["candle", "sconces", "sconce"],
   "Tall white candles, burning without flickering, and without getting any shorter.",
   sleepChamber, "They're fixed in their sconces, and you'd rather not break the spell."
@@ -1760,6 +1800,7 @@ constance = makePerson("Baroness", ["baroness", "constance", "baroness constance
   "woman", "sleeper", "princess", "her"], strings.constanceDesc, sleepChamber)
 constance.introDesc = strings.constanceIntro
 constance.descInRoom = function
+	if ending.awake then return "Baroness Constance is sitting up on the bed, wide awake, looking at you."
 	if not self.seen then return super.descInRoom
 	return "Baroness Constance sleeps on the bed."
 end function
@@ -1793,6 +1834,178 @@ constance.handleCommand = function(cmd, pass)
 		return true
 	end if
 	return super.handleCommand(cmd, pass)
+end function
+
+//----------------------------------------------------------------------
+// The ending.  In the Sleep Chamber, say the promise ("once a knight,
+// forever your knight") and the Baroness wakes.  Then a scene plays, a
+// step a turn: the broach, Biscuit, what it means, and the close.  It's
+// interactive, but not a puzzle: mention something we know (see
+// ending.topics) and she answers that instead; anything else plays the
+// next step that hasn't happened; leaving goes straight to the close.
+//----------------------------------------------------------------------
+ending = {}
+ending.awake = false
+ending.done = {}          // steps and topics that have been played -> true
+ending.holdingHands = false
+
+// Print these strings, as paragraphs with a blank line between them.
+ending.tell = function(keys)
+	for i in keys.indexes
+		if i > 0 then print
+		printWrap strings[keys[i]]
+	end for
+end function
+
+// Things to talk about, in the order we look for them: [key, words].
+// "broach" and "biscuit" are steps in the script; the rest each have
+// a string named "ending" + the key, and are answered once.
+ending.topics = [
+  ["Biscuit", ["biscuit", "biscuits", "horse", "statuette", "statue", "bookend"]],
+  ["Broach", ["broach", "brooch", "sold", "sell", "pawn", "pawned", "lost", "gift", "token", "brain"]],
+  ["Biscuit", ["gift", "token"]],
+  ["Kiss", ["kiss", "kissing"]],
+  ["Marry", ["marry", "married", "marriage", "wedding", "wife", "husband", "propose"]],
+  ["Love", ["love", "loved"]],
+  ["Hans", ["hans"]],
+  ["Cliff", ["cliff", "guard", "pay", "wages"]],
+  ["Baron", ["baron", "father", "dad"]],
+  ["Verse", ["verse", "poem", "headboard", "carving", "carvings", "once knight", "forever your knight"]],
+  ["Wizard", ["wizard", "spell", "sleep", "asleep"]],
+  ["Dead", ["skeleton", "dead", "died", "bones", "dungeon"]],
+  ["Late", ["late", "sorry", "fifty", "50", "years", "time"]],
+  ["Age", ["age", "old", "beautiful", "thirty eight", "thirtyeight", "38"]],
+  ["Hello", ["hello", "hi"]]]
+
+ending.mentions = function(text, phrases)
+	text = " " + plainWords(text) + " "
+	for phrase in phrases
+		if text.indexOf(" " + phrase + " ") != null then return true
+	end for
+	return false
+end function
+ending.isPromise = function(cmd)
+	return self.mentions(cmd, ["once knight", "forever your knight"])   // ("a" is dropped)
+end function
+
+// Something she can answer in cmd, that she hasn't yet, or null.
+ending.topicIn = function(cmd)
+	for t in self.topics
+		if self.done.hasIndex(t[0]) or not self.mentions(cmd, t[1]) then continue
+		if t[0] == "Hans" and hans.location != sleepChamber then continue
+		return t[0]
+	end for
+	verb = cmd.split[0]
+	if ["give", "show", "hand", "offer"].indexOf(verb) != null and not self.done.hasIndex("Give") then
+		for item in Player.contents
+			if self.mentions(cmd, [item.name] + item.altNames) then return "Give"
+		end for
+	end if
+	// just her name, or TALK TO CONSTANCE
+	if ["say", "talk", "speak", "constance", "baroness"].indexOf(verb) != null and
+	  not self.done.hasIndex("Hello") and self.mentions(cmd, ["constance", "baroness", "her"]) then return "Hello"
+	return null
+end function
+
+ending.isLeaving = function(cmd)
+	if directions.indexOf(cmd) != null then return true
+	if ["go", "leave", "exit", "flee", "run", "walk", "out", "enter", "escape"].indexOf(cmd.split[0]) != null then return true
+	if self.mentions(cmd, ["lets go", "lets leave"]) then return true
+	return communicator.location == Player and communicator.isOpen and transporter.request(cmd) == "up"
+end function
+
+ending.wake = function
+	self.awake = true
+	Player.eyeCover = null
+	state.dropRest = true   // (the promise may be split at its comma)
+	self.tell ["endingWake1", "endingWake2", "endingWake3"]
+end function
+
+// The steps of the script
+ending.broach = function(raised)
+	self.done.Broach = true
+	if raised then
+		self.tell ["endingBroachRaised", "endingBroachLaugh"]
+		return
+	end if
+	self.holdingHands = true
+	if self.done.hasIndex("Biscuit") then first = "endingBroachAfterBiscuit" else first = "endingBroachAsked"
+	self.tell [first, "endingBroachSold", "endingBroachLaugh"]
+end function
+ending.biscuit = function(raised)
+	self.done.Biscuit = true
+	if raised then
+		self.tell ["endingBiscuitRaised1", "endingBiscuitRaised2"]
+	else
+		self.tell ["endingBiscuit1", "endingBiscuit2"]
+	end if
+end function
+ending.meaning = function
+	self.done.Meaning = true
+	last = "endingMeaning4"
+	if not self.holdingHands then last = "endingMeaning4TakesHand"
+	keys = ["endingMeaning1", "endingMeaning2", "endingMeaning3", last]
+	if hans.location == sleepChamber then keys.push "endingHansSniffs"
+	self.tell keys
+end function
+ending.close = function(leaving)
+	if leaving then keys = ["endingLeave"] else keys = ["endingClose1"]
+	keys.push "endingClose2"
+	if not self.done.hasIndex("Cliff") then keys.push "endingClosePay"
+	keys.push "endingClose3"
+	self.tell keys
+	print
+	print "      *** THE END ***"
+	print
+	scoring.awardOnce "ending", 50, "keeping your promise"
+	print
+	printWrap strings.endingSummary.replace("{score}", str(state.score)).replace("{max}", str(state.maxScore)).replace("{turns}", str(state.turns))
+	win
+end function
+ending.nextStep = function
+	if not self.done.hasIndex("Broach") then
+		self.broach false
+	else if not self.done.hasIndex("Biscuit") then
+		self.biscuit false
+	else if not self.done.hasIndex("Meaning") then
+		self.meaning
+	else
+		self.close false
+	end if
+end function
+
+sleepChamber.intercept = function(cmd)
+	words = cmd.split
+	if not ending.awake then
+		if ending.isPromise(cmd) then
+			ending.wake
+			return true
+		end if
+		if words[0] == "recite" then
+			if dungeonWall.cleaned then ending.wake else printWrap strings.endingCantRecite
+			return true
+		end if
+		return false
+	end if
+	// these work as usual, and don't move the scene along
+	if ["inventory", "inv", "score", "help", "quit", "diagnose", "status",
+	  "cheat"].indexOf(words[0]) != null then return false
+	if ending.isLeaving(cmd) then
+		ending.close true
+		return true
+	end if
+	topic = ending.topicIn(cmd)
+	if topic == "Broach" then
+		ending.broach true
+	else if topic == "Biscuit" then
+		ending.biscuit true
+	else if topic != null then
+		ending.done[topic] = true
+		printWrap strings["ending" + topic]
+	else
+		ending.nextStep
+	end if
+	return true
 end function
 
 //----------------------------------------------------------------------

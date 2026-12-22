@@ -169,6 +169,11 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   the main loop then prints `state.deathBanner` and
   `state.deathSummary` and asks: restore the last save, restart, or
   quit.
+- Winning: `win` ends the game without the death messages (print your own
+  ending and score first); then the same question as after a death.
+- Scenes: `room.intercept(cmd)` is offered every command (but the meta
+  ones, like SAVE) before anything else; return true if handled.  Set
+  `state.dropRest = true` to ignore the rest of the input line.
 - Saving: `save [NAME]`, `restore [NAME]` (or `load`), `restart`; these
   take no turn.  `run(@intro)` snapshots the whole game (every map
   reachable from the globals, numbered in a fixed order) before
@@ -315,7 +320,7 @@ first beer is free (`bartender.sell`), and Cliff no longer needs the
 disguise.
 Cliff's quiz (the end of `tests/resurrection.cmds`): the clues are the
 broach's worn inscription (whoever bought it keeps it, and shows it
-again if asked), the verse under the dungeon wall's grime, and the
+again if asked; it answers the first and third questions), and the
 statuette, which names Biscuit once you're alive.  Once alive,
 anything said to Cliff (TALK, SAY, ASK, orders, ANSWER) starts the
 quiz, or resumes it at the question you missed (`guard.wantsQuiz`);
@@ -327,12 +332,18 @@ you pass; the Castle Courtyard (56), the Castle Hall (57), the
 Mechanical Room (58), whose controls are red herrings (`contraption`:
 a fish on the display, then red, then the narrator says so) around a
 vault door only Hans can open (`vault`: he reads the German plate the
-turn he arrives, and knocks it open the next), and the Sleep Chamber
-(59), where the Baroness sleeps (the kiss joke), with a placeholder
-for the ending.
+turn he arrives, and knocks it open once you say almost anything to him
+about it, see `vault.isAsked`), and the Sleep Chamber
+(59), where the Baroness sleeps (the kiss joke) under a headboard
+carved with her answer to the verse on the dungeon wall.  The ending
+(`ending`; same test, four ways from one save): saying the promise there
+("once a knight, forever your knight", or RECITE VERSE once you've read
+the wall) wakes her, and `sleepChamber.intercept` runs the scene, a step
+a turn (broach, Biscuit, what it means, close).  A word in
+`ending.topics` gets its answer instead (once each); anything else plays
+the next step; leaving goes to the close.  50 points, and `win`.
 
-Next: the real ending (how the Baroness wakes, the reunion, the Gift
-of the Magi exchange, 50 points); the rest of the design doc's "Missing clues" checklist, mostly
+Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the
 townspeople need topics too; the open items in `playtest.md`;
 asking "which do you mean?" for ambiguous non-door names; then the rest

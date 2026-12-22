@@ -15,8 +15,11 @@
 # until then; the courtyard and hall; the mechanical room's vault door,
 # which you can't open, and its red herrings (the fish, red, then the
 # narrator); the steel door from the hall to the guard room; the mirror
-# shows Sir Ossian; the verse on the dungeon wall; free Hans there, and
-# he opens the vault; the Baroness asleep (the kiss joke).
+# shows Sir Ossian; free Hans in the dungeon, and
+# he opens the vault, but only once you mention it; the Baroness asleep (the kiss joke);
+# the headboard's verse, before and after reading the dungeon wall's;
+# the ending, four ways from one save: just waiting; talking, out of
+# order; leaving at once; and most of the topics, then fleeing.
 
 search trash
 get broach
@@ -293,6 +296,8 @@ say "biscuit"
 say once more unto the breach
 cliff, open the door
 once a knight, forever your knight
+cliff, hello
+a gold broach
 answer biscuit
 score
 goals
@@ -336,22 +341,79 @@ w
 x mirror
 e
 s
-x wall
-clean wall
-read verse
 w
 e
 free hans
 n
 n
 e
+z
 s
+x plate
+say hello
+say what do you make of this mechanism?
+hans, open the door
 s
 x baroness
 kiss baroness
 wake constance
 say hello, Constance
 get baroness
+x bed
+read headboard
+recite verse
+n
+w
+s
+s
+x wall
+clean wall
+read verse
+n
+n
+e
+s
+x headboard
+save chamber
+recite the verse
+look
+z
+xyzzy
+i
+z
+restore
+once a knight, forever your knight
+say hello
+say I'm sorry I'm late
+tell constance about biscuit
+say I love you
+z
+kiss constance
+kiss constance
+say Cliff wants his back pay
+wait
+restore
+say "Once a knight, forever your knight."
+n
+restore
+Constance, once a knight, forever your knight
+tell constance I sold the broach to buy a brain
+give note to constance
+save middle
+restore middle
+talk to constance
+x headboard
+say hans opened the door
+say the wizard is well
+say I was dead
+say you look beautiful
+say your father was a hard man
+say marry me
+z
+talk to constance
+flee
+restore chamber
+restore chamber
 n
 w
 n

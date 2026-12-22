@@ -8,6 +8,9 @@
 # command, scoring, and Hans: speech and following.
 
 goals
+
+   
+...
 x hans
 score
 exits
