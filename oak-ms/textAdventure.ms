@@ -41,6 +41,7 @@ state.lastAward = 0       // the most recent award: how many points...
 state.lastAwardFor = ""   // ...and what for, e.g. "finding Nilrem"
 state.dead = false        // set by die; the main loop then offers restore etc.
 state.won = false         // set by win: as dead, but without the death messages
+state.departed = null     // who last walked away from the player (see Character.walkTo)
 state.dropRest = false    // set true to ignore the rest of the input line
 state.deathBanner = ["      *** You have died ***"]   // printed on death
 state.deathSummary = "You scored {score} out of {max} points, in {turns} turns."
@@ -261,7 +262,7 @@ oppositeDir = {"north":"south", "south":"north", "east":"west", "west":"east",
 //         "get key and robe" -> "get key", "get robe"
 //     and lets a trailing preposition phrase apply to the whole group:
 //         "put key and coin in box" -> "put key in box", "put coin in box"
-//   - drops the articles "the", "a" and "an"
+//   - drops the articles "the", "a" and "an" (but not from things you say)
 //   - expands abbreviations: n/s/e/w/ne/nw/se/sw/u/d for directions, and
 //     x (examine), l (look), i (inventory), z (wait), g (again), q (quit)
 //   - keeps "quoted text" exactly as typed, as a single word
@@ -276,12 +277,15 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "wait", "again", "unlock", "lock", "use", "search", "dig", "rummage",
   "hello", "hi", "talk", "speak", "chat", "buy", "purchase", "sell", "exits",
   "list", "show", "check", "view", "score", "wear", "don", "remove", "doff",
-  "save", "restore", "load", "restart", "ask", "tell", "goals", "goal", "flee"] + directions
+  "save", "restore", "load", "restart", "ask", "tell", "goals", "goal", "flee",
+  "greet", "order", "follow", "yes", "no", "hand", "offer", "pay", "donate",
+  "shout", "yell", "holler", "scream", "call"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
   "examine", "read", "open", "close", "shut", "unlock", "lock", "use",
-  "buy", "purchase", "sell", "wear", "don", "remove", "doff"]
+  "buy", "purchase", "order", "sell", "wear", "don", "remove", "doff",
+  "follow", "hand", "offer"]
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
@@ -309,9 +313,20 @@ plainWords = function(s)
 	return result.join
 end function
 
+// plainWords(s), with a plural "s" taken off the end of each word.
+singularWords = function(s)
+	result = []
+	for w in plainWords(s).split
+		if w.len > 3 and w[-1] == "s" and w[-2] != "s" then w = w[:-1]
+		result.push w
+	end for
+	return result.join
+end function
+
 // verbs whose command takes in following verbless segments, so that
 // "hello, Hans" stays one thing to say
-speechVerbs = ["say", "hello", "hi"]
+speechVerbs = ["say", "hello", "hi", "shout", "yell", "holler", "scream", "call"]
+shoutVerbs = ["shout", "yell", "holler", "scream", "call"]
 
 verbAbbrevs = {"x":"examine", "l":"look", "i":"inventory", "z":"wait",
   "g":"again", "q":"quit"}
@@ -361,6 +376,7 @@ splitSegments = function(line)
 	words = []
 	word = ""
 	inQuote = false
+	quoted = false   // has this segment any quoted text?
 	for c in line + " "
 		if inQuote then
 			word += c
@@ -370,17 +386,23 @@ splitSegments = function(line)
 		if c == """" then
 			word += c
 			inQuote = true
+			quoted = true
 		else if c == " " or c == char(9) or ".,;!?".indexOf(c) != null then
 			if word == "and" or word == "then" then
 				segments.push words
 				words = []
-			else if word and articles.indexOf(word) == null then
+				quoted = false
+			else if word and (articles.indexOf(word) == null or
+			  (words and speechVerbs.indexOf(words[0]) != null)) then
 				words.push word
 			end if
 			word = ""
-			if c != " " and c != char(9) then
+			if c == "," and not quoted and words.len > 1 and speechVerbs.indexOf(words[0]) != null then
+				// "shout look, a skeleton!": it's all one thing to say
+			else if c != " " and c != char(9) then
 				segments.push words
 				words = []
+				quoted = false
 			end if
 		else
 			word += c.lower
@@ -417,6 +439,7 @@ parseInput = function(line)
 		// expand abbreviations
 		if verbAbbrevs.hasIndex(seg[0]) then seg[0] = verbAbbrevs[seg[0]]
 		for i in seg.indexes
+			if i > 0 and speechVerbs.indexOf(seg[0]) != null then break   // ("say E = mc2")
 			if dirAbbrevs.hasIndex(seg[i]) then seg[i] = dirAbbrevs[seg[i]]
 		end for
 		// answer to a "Get what?" question?
@@ -1162,6 +1185,13 @@ Money.isCalled = function(s)
 	return str(n) == s and n >= 1 and n <= self.count
 end function
 
+// Names that mean just one of them ("give coin to X").
+Money.singulars = ["coin"]
+Money.splitItem = function(s)
+	if self.singulars.indexOf(s) != null then s = "1 " + s
+	return super.splitItem(s)
+end function
+
 // Return how a sum of money reads: "a coin", "12 coins".
 moneyPhrase = function(amount)
 	m = new Money
@@ -1224,6 +1254,22 @@ Character.contain = function(obj)
 	printWrap self.capName + " politely refuses your offer."
 end function
 
+// Shown something by the player ("show X to us").  By default, offer to
+// buy it, if we would, or say what we know about it.
+Character.showTo = function(obj)
+	if obj.value and self.buys then
+		printWrap """I'd give you " + moneyPhrase(obj.value) + " for that,"" says " + self.fullName + ".  ""If you're selling."""
+		return
+	end if
+	for name in [obj.name] + obj.altNames
+		topic = self.topicIn(name)
+		if topic == null then continue
+		self.respondTo topic
+		return
+	end for
+	printWrap self.capName + " isn't interested in the " + obj.name + "."
+end function
+
 // Talked to ("talk to X"; said is null), or spoken to ("say hello",
 // "say 'X, ...'") with nothing in what was said that we have a topic
 // for (said is what the player said).
@@ -1256,13 +1302,26 @@ end function
 Character.topicIn = function(text)
 	if not self.speech then return null
 	words = " " + plainWords(text) + " "
+	singulars = " " + singularWords(text) + " "
 	best = null
 	for topic in self.speech.indexes
 		if words.indexOf(" " + topic + " ") == null then continue
 		if best == null or topic.len > best.len or (topic.len == best.len and topic < best) then best = topic
 	end for
+	if best != null then return best
+	// failing that, "drinks" will do for "drink", and the other way round
+	for topic in self.speech.indexes
+		if singulars.indexOf(" " + singularWords(topic) + " ") == null then continue
+		if best == null or topic.len > best.len or (topic.len == best.len and topic < best) then best = topic
+	end for
 	return best
 end function
+
+// What we say when asked about the player ("ask X about me"), unless we
+// know the word as a topic: a string, or a function returning one ("" if
+// it has printed the answer itself), or null for nothing to say.
+Character.aboutPlayer = null
+playerTopics = ["me", "myself"]   // (a game may add to these)
 
 // Say our piece about a topic ("ask X about topic", or a topic found
 // in something the player said).  Returns true if we knew the topic;
@@ -1270,6 +1329,13 @@ end function
 Character.respondTo = function(topic)
 	key = plainWords(topic)
 	if not self.speech or not self.speech.hasIndex(key) then key = self.topicIn(topic)
+	if key == null and playerTopics.indexOf(plainWords(topic)) != null then
+		s = self.aboutPlayer
+		if s != null then
+			printIfNonEmpty s
+			return true
+		end if
+	end if
 	if key == null then
 		self.dontKnow topic
 		return false
@@ -1392,7 +1458,10 @@ end function
 // Move to dest, printing leaveMsg if the player sees us go, and
 // arriveMsg if the player sees us come.
 Character.walkTo = function(dest, leaveMsg, arriveMsg)
-	if self.location == Player.location and leaveMsg then printWrap leaveMsg
+	if self.location == Player.location then
+		if leaveMsg then printWrap leaveMsg
+		state.departed = {"who":self, "from":self.location, "dest":dest, "turn":state.turns}
+	end if
 	self.moveTo dest
 	if dest == Player.location and arriveMsg then printWrap arriveMsg
 end function
@@ -1513,6 +1582,10 @@ Player.ask = function(rest)
 		end if
 	end if
 	if topic != null then topic = topic.trim
+	if topic == null and (" " + rest).indexOf(" for ") != null then
+		self.askFor rest
+		return
+	end if
 	if whoStr and topic == null and not self.findObj(whoStr) then
 		// "ask guard his name": the longest start that names someone
 		words = whoStr.split
@@ -1551,6 +1624,155 @@ Player.ask = function(rest)
 		return
 	end if
 	who.respondTo topic
+end function
+
+// "ask X for Y", "ask for Y": buy it, if X sells it; otherwise, see what
+// X has to say about it.
+Player.askFor = function(rest)
+	parts = (" " + rest).split(" for ")
+	whoStr = parts[0].trim
+	wanted = parts[1:].join(" for ")
+	who = null
+	if whoStr then
+		who = self.findObj(whoStr)
+		if not who then
+			printWrap "You don't see any " + whoStr + " here."
+			return
+		end if
+		if not (who isa Character) then
+			printWrap "You get no answer from the " + who.name + "."
+			return
+		end if
+	else
+		chars = self.charactersHere
+		for c in chars
+			item = c.contentNamed(wanted)
+			if who == null and item and item.price != null then who = c
+		end for
+		if who == null and chars.len == 1 then who = chars[0]
+		if who == null then
+			if chars then printWrap "Ask whom?" else printWrap "There's nobody here to ask."
+			return
+		end if
+	end if
+	item = who.contentNamed(wanted)
+	if item and item.price != null then
+		dispatch "buy " + item.name.lower + " from " + who.name.lower
+		return
+	end if
+	state.it = who.name
+	sells = false
+	for item in who.contents
+		if item.price != null then sells = true
+	end for
+	if sells and who.topicIn(wanted) == null then who.noStock wanted else who.respondTo wanted
+end function
+
+// "show X to Y"
+Player.showCommand = function(cmd)
+	objs = matchPrep("show", "to", cmd)
+	if not objs then return false
+	obj = self.findObj(objs[0], true)
+	who = self.findObj(objs[1])
+	if not who then
+		printWrap "You don't see any " + objs[1] + " here."
+	else if not obj or not self.has(obj) then
+		printWrap "You don't have any " + objs[0] + "."
+	else if not (who isa Character) then
+		printWrap "The " + who.name + " " + who.verbS("take") + " no notice."
+	else
+		state.it = obj.name
+		who.showTo obj
+	end if
+	return true
+end function
+
+// "follow X": go after someone who has just walked away.
+Player.followCommand = function(cmd)
+	whoStr = match("follow", cmd)
+	if whoStr == null then return false
+	gone = state.departed
+	who = self.findObj(whoStr)
+	if who then
+		if who isa Character then
+			printWrap who.capName + " isn't going anywhere just now."
+		else if ["path", "paths", "trail", "street", "road"].indexOf(whoStr) != null then
+			self.leaveRoom
+		else
+			return false
+		end if
+		return true
+	end if
+	if gone == null or not gone.who.isCalled(whoStr) then return false
+	if gone.from == self.location and state.turns - gone.turn <= 1 then
+		for ex in self.location.contents
+			if not (ex isa Exit) or ex.dest != gone.dest then continue
+			ex.invoke
+			return true
+		end for
+	end if
+	printWrap "You've lost sight of " + gone.who.fullName + "."
+	return true
+end function
+
+// Leave by the only obvious way out, or ask which way.
+Player.leaveRoom = function
+	if not self.canSee then
+		printWrap "You can't see where you're going."
+		return
+	end if
+	choices = []
+	for ex in self.location.obviousExits
+		if ex.dest != null then choices.push ex
+	end for
+	if choices.len == 1 then
+		choices[0].invoke
+	else if choices then
+		printWrap "Which way?"
+		self.location.listExits
+	else
+		printWrap "You don't see any way out."
+	end if
+end function
+
+// "exit", "leave", "get out", "get off the bus", "leave the shop"; but
+// "leave key" means drop it.  (Leaving by a named exit is the exit's job.)
+Player.leaveCommand = function(cmd)
+	if ["exit", "leave", "get out", "get off", "go out", "go outside", "leave here"].indexOf(cmd) != null then
+		self.leaveRoom
+		return true
+	end if
+	objStr = match(["get out of", "get off of", "get off", "go out of", "exit", "leave"], cmd)
+	if objStr == null then return false
+	obj = self.findObj(objStr, true)
+	if obj and self.has(obj) and match("leave", cmd) != null then return self.drop(obj)
+	names = plainWords(self.location.name).split + ["room", "place", "here", "area", "building", "shop", "store"]
+	if names.indexOf(objStr.split[-1]) == null then return false
+	self.leaveRoom
+	return true
+end function
+
+// "shout X" is saying it, only louder.
+Player.shoutCommand = function(cmd)
+	verb = cmd.split[0]
+	if shoutVerbs.indexOf(verb) == null then return false
+	said = cmd[verb.len:].trim
+	if not said then
+		printWrap "You " + verb + ".  It doesn't help, but you feel a little better."
+		return true
+	end if
+	for prep in ["at ", "to ", "for "]
+		if said[:prep.len] != prep then continue
+		who = self.findObj(plainWords(said[prep.len:]))
+		if who isa Character then
+			who.talk
+			return true
+		end if
+	end for
+	said = said.replace("""", "")
+	printWrap "You " + verb + ", """ + said + """"
+	self.converse said
+	return true
 end function
 
 // Whether we can see.  A game overrides this for blindness (eyes
@@ -1770,6 +1992,12 @@ Player.handleCommand = function(cmd, pass)
 		return true
 	end if
 
+	if self.shoutCommand(cmd) or self.showCommand(cmd) or self.followCommand(cmd) then return true
+	if cmd == "yes" or cmd == "no" then
+		printWrap "That was a rhetorical question."
+		return true
+	end if
+
 	if cmd == "ask" or cmd.indexOf("ask ") == 0 then
 		self.ask cmd[4:]
 		return true
@@ -1867,6 +2095,8 @@ Player.handleCommand = function(cmd, pass)
 			return self.drop(obj)
 		end if
 	end if
+
+	if pass == 2 and self.leaveCommand(cmd) then return true
 
 	return super.handleCommand(cmd, pass)
 end function
@@ -2137,6 +2367,7 @@ Player.printHelp = function
 	print "   look widget (or x widget) -- examine an object called ""widget"""
 	print "   talk to Bob, ask Bob about widget -- chat with people"
 	print "   say ""hello"" -- say something to anyone listening"
+	print "   ask Bob for widget, show widget to Bob, follow Bob"
 	print "   tell Bob to wait (or Bob, wait) -- ask someone to do something"
 	print "   get all, drop all -- take or drop everything you can"
 	print "   flee -- run away (in no particular direction)"
@@ -2718,7 +2949,15 @@ failureMessage = function(cmd)
 	for vp in [["put", "in"], ["put", "into"], ["give", "to"]]
 		objs = matchPrep(vp[0], vp[1], cmd)
 		if not objs then continue
-		if not Player.findObj(objs[0]) then return "I don't know what " + objs[0] + " you mean."
+		if not Player.findObj(objs[0]) then
+			lots = new Money
+			lots.count = 1000000
+			if vp[0] == "give" and lots.isCalled(objs[0]) then
+				if Player.cash then return "You don't have that much."
+				return "You haven't any money."
+			end if
+			return "I don't know what " + objs[0] + " you mean."
+		end if
 		return "I don't know what " + objs[1] + " you mean."
 	end for
 	if not isVerb(words[0]) and not isQuoted(words[0]) then
@@ -2733,6 +2972,52 @@ failureMessage = function(cmd)
 		return "That's not something you can " + verb + "."
 	end if
 	return "I don't understand that."
+end function
+
+// Reword a command that's only another way to say a common one, so that
+// handlers needn't know them all:
+//   "greet X" -> "talk to X"; "order X", "purchase X" -> "buy X" (but
+//   "order X to Y" -> "tell X to Y"); "hand", "offer", "pay" and
+//   "donate X to Y" -> "give X to Y"; "give X Y" (when X names a
+//   character here) -> "give Y to X", and likewise "show X Y"
+reword = function(cmd)
+	words = cmd.split
+	verb = words[0]
+	rest = words[1:].join
+	if verb == "greet" then
+		if not rest then return "hello"
+		return "talk to " + rest
+	end if
+	if verb == "order" and matchPrep("order", "to", cmd) then return "tell " + rest
+	if not rest then return cmd   // ("order" alone: "Order what?")
+	if verb == "order" or verb == "purchase" then return "buy " + rest
+	if ["give", "show", "hand", "offer", "pay", "donate"].indexOf(verb) == null then return cmd
+	newVerb = "give"
+	if verb == "show" then newVerb = "show"
+	if words.indexOf("to") != null then
+		if not matchPrep(verb, "to", cmd) then return cmd   // ("donate to X")
+		return newVerb + " " + rest
+	end if
+	for i in range(words.len - 1, 1, -1)
+		if words.len < 3 or i < 2 then break
+		for c in Player.charactersHere
+			if c.isCalled(words[1:i].join) then return newVerb + " " + words[i:].join + " to " + words[1:i].join
+		end for
+	end for
+	if verb == "hand" or verb == "offer" then return (newVerb + " " + rest).trim
+	return cmd
+end function
+
+// Whether the "it" at words[idx] stands for the last object mentioned:
+// not in something you say ("say can you do it").
+meansObject = function(words, idx)
+	verb = words[0]
+	if speechVerbs.indexOf(verb) != null then return false
+	if verb == "ask" or verb == "tell" then
+		if idx == 1 or words[idx-1] == "about" or words[idx-1] == "for" then return true
+		return words[:idx].indexOf("to") != null   // an order
+	end if
+	return true
 end function
 
 // Execute one parsed command.  Return true if it was understood.
@@ -2750,7 +3035,7 @@ execute = function(cmd)
 	// substitute "it" for the last object referred to
 	words = cmd.split
 	idx = words.indexOf("it")
-	if idx != null then
+	if idx != null and meansObject(words, idx) then
 		if not state.it then
 			printWrap "I don't know what you mean by ""it""."
 			return false
@@ -2758,6 +3043,8 @@ execute = function(cmd)
 		words[idx] = state.it
 		cmd = words.join
 	end if
+
+	cmd = reword(cmd)
 
 	meta = metaCommand(cmd)
 	if meta != null then return meta

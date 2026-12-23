@@ -515,7 +515,7 @@ back tomorrow."  He turns to leave.
 
 >
 say the wizard sent me
-You say, "wizard sent me"
+You say, "the wizard sent me"
 "Oh, the wizard sent you?" Gnolan asks.  "Well, that's different then!"  He
 listens attentively as you describe your plight.  "Regrow flesh!" he finally
 says.  "Unusual, but... yes, I think I can."
@@ -931,7 +931,7 @@ Transporter Room
 
 >
 say beam me to the mountain
-You say, "beam me to mountain"
+You say, "beam me to the mountain"
 "Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
 flip-flops as the room fades around you...
 
@@ -1858,7 +1858,7 @@ Cliff nods slowly.  "Could be," he says.
 
 >
 say once more unto the breach
-You say, "once more unto breach"
+You say, "once more unto the breach"
 "Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
 yourself."
 

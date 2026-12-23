@@ -21,6 +21,7 @@ addVerbs ["climb", "jump", "dive", "leap", "shout", "yell", "holler", "scream", 
 addVerbs ["hide", "unhide", "duck", "crawl", "come", "stand", "emerge"]
 addVerbs ["clean", "scrub", "scrape", "polish", "decipher"], true
 addVerbs ["answer", "reply", "respond", "recite", "whisper"]
+addVerbs ["make", "build", "break", "bend"], true
 for v in ["answer", "reply", "respond", "recite", "whisper"]
 	speechVerbs.push v   // "answer once a knight, forever your knight"
 end for
@@ -77,6 +78,10 @@ Place.handleCommand = function(cmd, pass)
 		else
 			printWrap "It's not nice to hide things from people."
 		end if
+		return true
+	end if
+	if pass == 2 and (words[0] == "make" or words[0] == "build") and words.len > 1 then
+		printWrap "You haven't the tools, the materials, or the faintest idea how."
 		return true
 	end if
 	if words[0] == "cover" then return coverEyes(cmd)
@@ -712,6 +717,7 @@ end function
 guard.addSpeech ["castle", "dungeon"], strings.guardCastle
 guard.addSpeech ["pay", "back pay", "wages", "money", "job", "work"], strings.guardPay
 guard.addSpeech ["baron", "baroness", "orders"], strings.guardBaron
+guard.addSpeech ["brooch", "broach", "sun"], strings.guardBrooch
 guard.addSpeech ["name"], function
 	guard.nameKnown = true
 	return """Cliff,"" says the guard.  ""Gate guard.  Thirty-one years, come spring."""
@@ -843,6 +849,7 @@ end function
 
 // Money is gold pieces (the original's "G.P.")
 Money.name = "gold piece"
+Money.singulars = ["coin", "gold piece", "piece"]
 Money.altNames = ["gold", "gold pieces", "piece", "coin", "money", "cash", "gp"]
 
 brooch.value = broochValue   // the only thing you can sell; it pays for the rest
@@ -2138,7 +2145,10 @@ makeScenery "spikes", ["spike", "pit", "trap", "walls"],
 pit.handleCommand = function(cmd, pass)
 	words = cmd.split
 	if directions.indexOf(cmd) != null or ["go", "climb", "exit", "leave",
-	  "escape", "jump"].indexOf(words[0]) != null or cmd == "get out" then
+	  "escape", "jump"].indexOf(words[0]) != null or
+	  (words[0] == "get" and words.len > 1 and ["out", "off", "up"].indexOf(words[1]) != null) or
+	  (["pull", "push", "remove", "break", "bend", "move"].indexOf(words[0]) != null and
+	  words.len > 1 and ["spikes", "spike", "off", "out"].indexOf(words[-1]) != null) then
 		printWrap "Impaled as you are, you aren't going anywhere.  There seems to be no way out."
 		return true
 	end if
@@ -2917,8 +2927,24 @@ scotty.dontKnow = function(topic)
 	printWrap """Couldnae say, sir,"" says the voice."
 end function
 // What you say that asks for beaming isn't a topic: see listen.
+// He also takes a bare "back down" or "home", which elsewhere isn't a request.
+scotty.request = function(said)
+	req = transporter.request(said)
+	if req != null then return req
+	home = false
+	for w in plainWords(said).split
+		if ["down", "back", "home", "ground", "planet"].indexOf(w) != null then
+			home = true
+		else if ["to", "me", "us", "please", "aye", "yes", "go", "sir", "scotty", "i",
+		  "want", "just", "ok", "okay", "lets"].indexOf(w) == null then
+			return null
+		end if
+	end for
+	if home then return "down"
+	return null
+end function
 scotty.topicIn = function(text)
-	if transporter.request(text) != null then return null
+	if self.request(text) != null then return null
 	return super.topicIn(text)
 end function
 scotty.talk = function(said=null)
@@ -2930,7 +2956,7 @@ scotty.hear = function(said)
 end function
 scotty.listen = function(said)
 	if transporter.lastTurn == state.turns then return
-	req = transporter.request(said)
+	req = self.request(said)
 	if req == "mountain" then
 		transporter.beam mountainTop, strings.beamToMountain
 		if Player.location == mountainTop then
@@ -3610,6 +3636,10 @@ vine.handleCommand = function(cmd, pass)
 				end if
 			end for
 		end for
+		if (["make", "build"].indexOf(words[0]) != null and words.indexOf("bridge") != null) or cmd == "bridge" then
+			self.throwAt "slowsand"
+			return true
+		end if
 		objs = matchPrep("bridge", "with", cmd)
 		if (objs and self.isCalled(objs[1])) or (words[0] == "bridge" and slowsand.isCalled(words[1:].join)) then
 			self.throwAt "slowsand"
@@ -3801,6 +3831,10 @@ treeDragon.contain = @treeHole.contain
 
 inTree.handleCommand = function(cmd, pass)
 	words = cmd.split
+	if words.len > 2 and words[1] == "through" and ["drop", "push", "put", "dump", "lower", "throw", "toss"].indexOf(words[0]) != null then
+		printWrap words[0][0].upper + words[0][1:] + " what through the hole?"
+		return true
+	end if
 	p = throwParse(cmd, throwVerbs + ["drop", "push", "put", "dump", "lower", "give"])
 	if p and ((p[1] and (treeHole.isCalled(p[1]) or treeDragon.isCalled(p[1]))) or
 	  (p[1] == null and throwVerbs.indexOf(words[0]) != null)) then
@@ -4374,8 +4408,14 @@ hotelRoom.handleCommand = function(cmd, pass)
 	if ["come out", "get out", "get up", "stand", "stand up", "unhide",
 	  "emerge", "come out from under bed", "get out from under bed",
 	  "leave bed", "exit"].indexOf(cmd) != null then
-		if self.hidden then self.comeOut else printWrap "You're not hiding."
-		return true
+		if self.hidden then
+			self.comeOut
+			return true
+		end if
+		if cmd != "exit" and cmd != "get out" then
+			printWrap "You're not hiding."
+			return true
+		end if
 	end if
 	if cmd == "look under bed" then
 		if self.hidden then
@@ -4640,6 +4680,21 @@ for buyer in [bartender, wizard, ian, proprietor]
 	end function
 end for
 
+// Asked about you ("ask X about me", or "about the skeleton"): each has a
+// line of their own (NAMEAboutYou in strings.txt, and one for once you're
+// alive), or else the general one.
+for word in ["skeleton", "skeletons", "bones", "zombie"]
+	playerTopics.push word
+end for
+Character.aboutPlayer = function
+	if goals.alive then suffix = "AboutYouAlive" else suffix = "AboutYou"
+	key = self.name.lower.replace(" ", "") + suffix
+	if not strings.hasIndex(key) then key = "somebody" + suffix
+	return guard.named(strings[key]).replace("{Name}", self.capName)
+end function
+wizard.aboutPlayer = function
+	return self.plan
+end function
 // Once you're alive, each townsperson welcomes you back, the first
 // time you're in the same place (one a turn).
 welcome = {}
@@ -4882,6 +4937,14 @@ end function
 clerk.noStock = function(objStr)
 	self.talk
 end function
+
+// Asked about you, these have only their usual reply (see Character.aboutPlayer)
+for c in [serpent, dragon, warriors, tribespeople, gnomes, hotelMan, hotelWoman, clerk, chief]
+	c.aboutPlayer = function
+		if refEquals(self, chief) then self.dontKnow "you" else self.talk
+		return ""
+	end function
+end for
 
 // The forest (23-25, 29)
 nameExit edgeOfForest, "north", ["shack", "run-down shack"], strings.shackOutsideDesc

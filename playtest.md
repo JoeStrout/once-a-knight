@@ -58,74 +58,76 @@ the trash, rat and shackles; Hans frees, talks and follows.
 
 From the second playtest:
 
-- [ ] `exit`, `leave` with no direction (Ron Company, Umbrella Shop,
+- [x] `exit`, `leave` with no direction (Ron Company, Umbrella Shop,
       Happy Hotel; also Tribal Village, Base of a Cliff, Hills,
       Foothills): "I don't understand that."  In a room with only
       one obvious exit, take it; otherwise ask "Which way?"
-- [ ] `shout look, a skeleton over there!` (Castle Gate): the parser
+- [x] `shout look, a skeleton over there!` (Castle Gate): the parser
       splits at the comma, so the shout is "look" and the alarm never
       happens ("You don't see any look here.").  Perhaps don't split
       after SHOUT/YELL/SAY, as with quoted text.
-- [ ] `order fries` (McSlop): "I don't know the word "order"."  Make
+- [x] `order fries` (McSlop): "I don't know the word "order"."  Make
       ORDER a synonym for BUY.
 - [x] `speak to gnomes`: SPEAK TO already worked; the gnomes were
       missing.  Now they're there (`tests/gnomes.cmds`).
 - [x] `hide under bed` (Happy Hotel): HIDE, GO/GET/LIE UNDER (or
       BENEATH) BED and the like now hide you (`tests/desire.cmds`).
-- [ ] `give coin to evangelist`: "I don't know what coin you mean."
+- [x] `give coin to evangelist`: "I don't know what coin you mean."
       A singular "coin" or "gold piece" should mean 1 gold piece.
       `give 2 coins to X` fails the same way.
-- [ ] `pay 1 gold to evangelist`, `donate 2 gold to evangelist`: "You
+- [x] `pay 1 gold to evangelist`, `donate 2 gold to evangelist`: "You
       don't see any 1 gold here."  PAY and DONATE should take an amount
       the way GIVE does.
 
 From ChatGPT's run:
 
-- [ ] `show brooch to hans` (AI): "That's not something you can show."
+- [x] `show brooch to hans` (AI): "That's not something you can show."
       Add SHOW X TO Y to the library: a `showTo` hook, answering by
       default from Y's topic for X, if any (so buyers and Cliff react
       to the brooch), else "Hans isn't interested in the brooch."
       SHOW NOTE TO WIZARD must keep working.
-- [ ] `yell` (AI, in the pit): "I don't understand that."  SHOUT alone
+- [x] `yell` (AI, in the pit): "I don't understand that."  SHOUT alone
       fails too.  With nothing to shout, just yell: "You yell.  It
       doesn't help, but you feel a little better."
-- [ ] `get off spikes` (AI): "You don't see any off spikes here."
+- [x] `get off spikes` (AI): "You don't see any off spikes here."
       GET OFF X, and GET OUT (OF X), should mean leaving, not taking.
       In the pit, give the "Impaled as you are" line.
-- [ ] `pull spikes` (AI): "That's not something you can pull."  Same
+- [x] `pull spikes` (AI): "That's not something you can pull."  Same
       line, for PULL, PUSH, REMOVE, BREAK.
-- [ ] `ask bartender for whisky` (AI): "has nothing to say about that."
+- [x] `ask bartender for whisky` (AI): "has nothing to say about that."
       ASK X FOR Y is treated as ASK ABOUT, so even `ask bartender for
       beer` only gets the sales talk.  If X sells Y, make it BUY Y FROM
       X; otherwise fall back to the topic (Ugo's rocks rely on that).
-- [ ] `ask bartender about drinks` (AI) fails, though "drink" is a
+- [x] `ask bartender about drinks` (AI) fails, though "drink" is a
       topic.  Let topics match a plural or singular of themselves.
-- [ ] `order whisky` (AI): "I don't know the word "order"."  A second
+- [x] `order whisky` (AI): "I don't know the word "order"."  A second
       vote for ORDER, above.
-- [ ] `follow nilrem`: "I don't know the word "follow"."  He's the way
+- [x] `follow nilrem`: "I don't know the word "follow"."  He's the way
       to the wizard, so it's worth having: go the way he went, if he
       left this turn or last; otherwise "You've lost sight of him."
 
 From Joe's log (2026-12-23):
 
-- [ ] `say can you do it` (Gnome Shaft): comes out as "can you do
+- [x] `say can you do it` (Gnome Shaft): comes out as "can you do
       gauntlets".  Don't replace "it" in what follows SAY (or ASK,
       TELL, SHOUT and the like).
-- [ ] `say "back down"` (Transporter Room): ignored, since Scotty wants
+- [x] `say "back down"` (Transporter Room): ignored, since Scotty wants
       a verb like "beam".  Said to him there, "down", "back" or "home"
       should be enough.
-- [ ] `ask bartender about me`: "has nothing to say about that."  Every
+- [x] `ask bartender about me`: "has nothing to say about that."  Every
       character should have something to say about you, and something
       else once you're alive.  Treat "me", "myself" and "skeleton" as
       one topic, with a general answer as the default.
-- [ ] `greet ron`: "I don't know the word "greet"."  GREET X should be
+- [x] `greet ron`: "I don't know the word "greet"."  GREET X should be
       TALK TO X.
-- [ ] `drop through hole` (In the Tree): "You don't see any through hole
+- [x] `drop through hole` (In the Tree): "You don't see any through hole
       here."  Ask "Drop what through the hole?"
-- [ ] `make bridge` (Jungle Path): "I don't know the word "make"."
+- [x] `make bridge` (Jungle Path): "I don't know the word "make"."
       BRIDGE is a verb already; have MAKE and BUILD BRIDGE do the same.
-- [ ] `yes` (Castle Gate): "I don't know the word "yes"."  YES and NO
+- [x] `yes` (Castle Gate): "I don't know the word "yes"."  YES and NO
       deserve a reply: "That was a rhetorical question", perhaps.
+
+All of the above are fixed (`tests/phrases.cmds`, `tests/phrases2.cmds`).
 
 ## Missing scenery
 

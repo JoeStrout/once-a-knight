@@ -1,0 +1,85 @@
+# game: game.ms
+# Phrasings that playtesters tried, in the castle and the town: SHOUT with
+# a comma, GREET, YES, EXIT with one way out or several, ORDER, ASK FOR,
+# plural topics, SHOW, "about me", GIVE and PAY with "coin" or the person
+# first, "it" in speech, MAKE, and FOLLOW.  (See also phrases2.)
+
+greet man
+ask man about me
+make widget
+yes
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+search trash
+get brooch
+w
+n
+shout look, a skeleton over there!
+greet guard
+ask guard about me
+show brooch to guard
+show guard the umbrella
+yes
+no
+exit
+n
+e
+greet ron
+ask ron about me
+show brooch to ron
+exit
+w
+z
+z
+z
+z
+follow nilrem
+follow nilrem
+follow nilrem
+follow nilrem
+e
+e
+s
+w
+order
+beer
+follow nilrem
+ask bartender about drinks
+ask for beer
+ask bartender for whisky
+order whisky
+ask bartender about me
+ask bartender about the skeleton
+show bartender the brooch
+give 1 gold to bartender
+sell brooch
+order beer
+follow bartender
+e
+n
+n
+give coin to evangelist
+pay 1 gold to evangelist
+pay evangelist a gold piece
+donate 500 gold to evangelist
+ask evangelist about me
+show key to evangelist
+say can you do it
+shout
+yell at the evangelist
+follow evangelist
+follow zeus
+e
+order fries
+leave mcslop
+leave key
+order
+hand key to evangelist

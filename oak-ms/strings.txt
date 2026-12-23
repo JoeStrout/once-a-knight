@@ -2375,3 +2375,95 @@ in."
 
 guardsTalkExpecting: "You're on the list," says the captain.  "Go right in.
 We never had a list before."  The other guard nods proudly.
+
+#----------------------------------------------------------------------
+# Asked about you (new; see Character.aboutPlayer in game.ms)
+#----------------------------------------------------------------------
+
+somebodyAboutYou: {Name} looks you up and down, and seems to be at a loss
+for words.
+
+somebodyAboutYouAlive: {Name} looks you up and down, and nods, as if to say
+that you've looked worse.
+
+bartenderAboutYou: "You?" says the bartender.  "Never seen you before.
+You're a bit on the thin side.  You ought to eat something."
+
+bartenderAboutYouAlive: "You were dead, and now you're not," says the
+bartender.  "Most of my customers go the other way."
+
+guardAboutYou: Cliff looks you over.  "You?  You're all covered up, and
+you rattle when you walk.  If I were a suspicious man..."  He thinks it
+over.  "No.  It's gone."
+
+guardAboutYouAlive: "You've got the look of somebody," says Cliff.
+
+guardBrooch: Cliff frowns at the thought of it.  "Gold sun, is it?  That's
+the castle's sun, that is.  It's on all the banners.  Haven't seen one of
+those in years."
+
+hansAboutYou: "You are ze skinniest man I haff ever seen," Hans says.  "But
+zis is a dungeon.  I am not asking questions."
+
+hansAboutYouAlive: "You look goot!" says Hans.  "Before, you vere looking
+like ze soup, after ze soup is gone."
+
+ronAboutYou: "You look like a fellow who could use a gadget!" says Ron.  He
+hasn't really looked.
+
+ronAboutYouAlive: "New and improved!" cries Ron.  "Now with thirty percent
+more body!"
+
+ianAboutYou: "You?" says Ian.  "You're a customer.  I'd know one anywhere.
+I've seen pictures."
+
+ianAboutYouAlive: "You've got a lovely color," says Ian.  "It'll run, if you
+get wet.  Mind how you go."
+
+proprietorAboutYou: "A person of taste," says the proprietor, without
+opening his eyes.  "And, if I may say so, of very little else."
+
+proprietorAboutYouAlive: "A person of taste," says the proprietor.  "And
+such skin!  One of ours?"
+
+evangelistAboutYou: "You are a SINNER, Brother!" cries the evangelist.  "A
+very THIN one!  But for a few COINS, Zeus will overlook it!"
+
+evangelistAboutYouAlive: "You are a MIRACLE, Brother!" cries the evangelist.
+"I have been telling EVERYONE it was my idea!"
+
+buffAboutYou: "You're, like, really skinny," says Buff.  "Is it a diet?  Is
+it our food?"
+
+buffAboutYouAlive: "You look way better," says Buff.  "You had kind of a
+skull thing going on."
+
+nilremAboutYou: Nilrem peers at you.  "You're under some sort of spell," he
+says.  "A strong one.  It isn't one of mine, or you'd have fallen over by
+now."
+
+gnolanAboutYou: "Interesting construction," says Gnolan, tilting his head at
+you.  "Nothing holding it up at all.  I'd have used a bracket."
+
+captainAboutYou: "Tall," says the captain, with some disapproval.
+
+gnomeguardAboutYou: "Tall," says the guard, and looks to the captain to see
+if that was right.
+
+ugoAboutYou: Ugo pokes you in the ribs, and his finger goes right through.
+"Need eat," he says.
+
+ugoAboutYouAlive: Ugo pokes you in the ribs, and you say "Ow."  He nods,
+satisfied.
+
+snowmanAboutYou: "You?" says the snowman.  "You've no heart at all.  You
+don't know how lucky you are."
+
+snowmanAboutYouAlive: "You've got a warm heart," says the snowman, edging
+away.  "No offense."
+
+scottyAboutYou: "Ye're a puzzle, sir," says the voice.  "The scanner says
+there's nobody there, but it's nobody with a hat size."
+
+scottyAboutYouAlive: "One life form, sir," says the voice.  "Human.  That's
+a change for the better."

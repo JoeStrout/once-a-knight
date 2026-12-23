@@ -1,0 +1,59 @@
+# game: game.ms
+# Phrasings that playtesters tried, beyond the town: getting off the
+# spikes, SHOW to Hans, MAKE BRIDGE, DROP THROUGH HOLE, and "back down"
+# to Scotty.
+
+w
+w
+get key
+e
+e
+free hans
+order hans to wait
+hans, follow me
+show key to hans
+ask hans about me
+ask hans for key
+unlock door
+n
+get sandwich
+w
+w
+s
+s
+se
+e
+se
+yell
+get off spikes
+get out
+pull spikes
+break spikes
+follow hans
+pray
+e
+se
+e
+search
+throw vine to hans
+make bridge
+s
+exit
+w
+u
+drop through hole
+drop
+get out
+d
+e
+n
+nw
+e
+say "E = mc^2"
+get ornament
+open it
+say beam me up
+say look, a tribe
+say "back down"
+say beam me up
+say home

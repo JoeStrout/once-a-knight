@@ -126,6 +126,8 @@ is wry and jokey, Infocom-style.
   extra names for its exit, so EXAMINE and ENTER both work.  Most are in
   the "More scenery" section of `game.ms`; `tests/scenery.cmds`
   and `tests/wilds.cmds` try them.
+- `tests/phrases.cmds` and `tests/phrases2.cmds` collect wordings that
+  playtesters tried; add new ones there.
 - `Character`: a person.  Not listed in "all"; first sight shows `desc`
   (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
   `hear` calls it on "hello" or its name), `contain` (given something),
@@ -153,6 +155,19 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   `X.order(Y)`; by default it answers a topic it knows in Y, or "pays
   no attention".  (`tell X about Y` is `ask`.)  A bare name asks "What
   do you want to tell X?"
+- `ask X for Y` buys Y if X sells it, else asks about it.  `show X to Y`
+  calls `Y.showTo(X)` (default: offer to buy it, or answer a topic that
+  names it).  `ask X about me` (or any of `playerTopics`) uses
+  `X.aboutPlayer`; in the game that's `strings.NAMEAboutYou` and
+  `NAMEAboutYouAlive`, else `somebodyAboutYou`.  Topics also match with a
+  plural "s" added or dropped.
+- `reword(cmd)` turns other ways of saying a command into the usual one
+  before anything handles it (GREET X, ORDER X, HAND/PAY/DONATE X TO Y,
+  GIVE BOB X), so handlers needn't know them.  Speech verbs (SAY, SHOUT,
+  YELL...) keep their commas, articles and "it".
+- `exit`/`leave`/`get out` take the only obvious exit, or ask "Which way?".
+  `follow X` goes after someone who has just left by `walkTo`
+  (`state.departed`).
 - Blindness: a game overrides `Player.canSee`; while it's false,
   `look` prints only `Player.blindMsg`, and `Player.blindRefusal(cmd)`
   turns away looking and walking (still taking a turn).  `flee` (or
