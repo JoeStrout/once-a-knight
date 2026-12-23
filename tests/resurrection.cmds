@@ -8,7 +8,7 @@
 # and you're alive (the false ending).  Then goals, diagnose, the
 # townspeople's welcomes (and the free beer), and the gate guard, who no longer cares.
 # Then Act 4's clues and Cliff's quiz: the statuette recalls Biscuit,
-# the bartender shows the broach (Constance); Cliff's questions, with
+# the bartender shows the brooch (Constance); Cliff's questions, with
 # wrong answers, SAY, ANSWER and bare answers, and resuming (by
 # asking, ordering, greeting or answering him); the steel
 # key (50).  Then the end of the game: Cliff blocks the castle gate
@@ -22,7 +22,7 @@
 # order; leaving at once; and most of the topics, then fleeing.
 
 search trash
-get broach
+get brooch
 w
 w
 wear robe
@@ -44,7 +44,10 @@ yell there is a skeleton behind you!
 get flask
 n
 w
-sell broach
+sell brooch
+# (a coin for the beer, so there's still enough for the brain)
+cheat 1
+buy beer
 get glasses
 e
 e
@@ -210,6 +213,8 @@ w
 w
 w
 cork bottle
+remove robe
+remove gauntlets
 wear suit
 open umbrella
 get ember
@@ -218,6 +223,8 @@ d
 w
 w
 remove suit
+wear robe
+wear gauntlets
 ne
 n
 give toothbrush to ugo
@@ -245,6 +252,12 @@ ask wizard about resurrection
 ask wizard about fission
 show note to wizard
 get note
+read note
+# what you leave in the shack still counts on the checklist
+drop elixir
+e
+goals
+w
 save shack
 ask wizard about resurrection
 ask wizard about fission
@@ -257,6 +270,7 @@ show the wizard the note
 i
 goals
 diagnose
+x me
 talk to wizard
 show note to wizard
 ask wizard about resurrection
@@ -271,8 +285,13 @@ e
 s
 w
 ask bartender about beer
+# he swaps the stale beer you've been carrying; then you lose one
 buy beer
 drink beer
+buy beer
+e
+drop beer
+w
 buy beer
 ask bartender about beer
 remove robe
@@ -306,8 +325,12 @@ ask cliff about pay
 s
 x gate
 x fountain
+x cobwebs
+x great doors
 s
 x banners
+x rafters
+x archway
 e
 open vault door
 s
@@ -333,6 +356,7 @@ x display
 hans, open the door
 w
 s
+x me
 x steel door
 unlock steel door with key
 unlock door

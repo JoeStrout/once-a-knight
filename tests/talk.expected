@@ -13,7 +13,8 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -61,16 +62,16 @@ Constance, day and night: / Once a knight, forever your knight."
 
 >
 search trash
-You find a broach!
+You find a brooch!
 
 >
-get broach
-You get a broach.
+get brooch
+You get a brooch.
 The rat in the corner twitches its whiskers at you.
 
 >
 read broach
-It's a gold broach in the shape of a sun, with a magnificent gold corona and a
+It's a gold brooch in the shape of a sun, with a magnificent gold corona and a
 red ruby at the center.  On the back, worn almost smooth, is an inscription:
 "...ever yours, C-nst--ce."
 
@@ -171,8 +172,8 @@ ask guard about the castle
 "Castle's closed," says the guard.  "Has been since the old Baron passed on,
 thirty years back.  Nobody goes in, and nothing comes out."  He squints past
 you at the gate.  "Nothing."
-Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
-his lips.  He gives the flask a shake, frowns at it, and sets it on the
+The guard unhooks a battered tin flask from his belt, takes a long swig, and
+smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
 gatepost.
 
 >
@@ -197,8 +198,8 @@ The guard grunts, and goes back to watching the road.
 
 >
 ask guard about the baron
-"The old Baron hired me," says Cliff.  "Never fired me, either.  Then he died,
-and the young Baroness went off somewhere, and nobody's said a word to me
+"The old Baron hired me," says the guard.  "Never fired me, either.  Then he
+died, and the young Baroness went off somewhere, and nobody's said a word to me
 since."  He straightens up.  "So I keep the gate."
 
 >
@@ -355,16 +356,16 @@ You say, "I'd like a beer"
 One gold piece."
 
 >
-ask bartender about the broach
-"Broach?  What broach?"
+ask bartender about the brooch
+"Brooch?  What brooch?"
 
 >
-sell broach
+sell brooch
 "Good deal," says the bartender, handing you 45 gold pieces for it.
 
 >
-ask bartender about the broach
-The bartender fishes out the broach and holds it up for you to see, though not
+ask bartender about the brooch
+The bartender fishes out the brooch and holds it up for you to see, though not
 to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
 C-nst--ce."
 

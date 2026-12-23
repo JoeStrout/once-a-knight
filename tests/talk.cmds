@@ -1,7 +1,7 @@
 # game: game.ms
 # Conversation: ASK X ABOUT Y, topics found in SAY, addressing someone
 # by name, and greetings.  Also the quiz's clues as a skeleton: the
-# verse on the dungeon wall, the broach's inscription, and the buyer
+# verse on the dungeon wall, the brooch's inscription, and the buyer
 # who shows it; Cliff's knight and door topics, and his castle gate.
 
 ask
@@ -12,7 +12,7 @@ x wall
 read scratches
 x verse
 search trash
-get broach
+get brooch
 read broach
 # the disguise the gate guard demands
 w
@@ -61,9 +61,9 @@ ask bartender about the guard
 ask bartender about the castle
 ask bartender about the baroness
 say "I'd like a beer"
-ask bartender about the broach
-sell broach
-ask bartender about the broach
+ask bartender about the brooch
+sell brooch
+ask bartender about the brooch
 # the wizard's two answers alternate; a restore puts them back in order
 ask bartender about wizards
 save

@@ -18,6 +18,7 @@ is wry and jokey, Infocom-style.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
   demo puzzle; kept as a regression test.
 - `play.sh` -- play a game one turn at a time (see below).
+- `ai_play.py` -- have an OpenAI model playtest the game (see below).
 - `run_tests.sh`, `tests/*.cmds`, `tests/*.expected` -- walkthrough tests.
 - `reference/Once a Knight — Design Doc.md` -- map, characters, objects,
   puzzles with solutions, original engine notes, gaps.  Start here for
@@ -51,6 +52,18 @@ is wry and jokey, Infocom-style.
   into `playtest.md` as checklist items, with a suggested fix, then
   delete the log.  When fixing an item, check it off and add the
   command to a test walkthrough.
+- AI playtests: `./ai_play.py [--model NAME] [--seed N] [--turns N]` lets an
+  OpenAI model play, over the API, as an independent tester.  It sees
+  only what the game prints; keep it that way (no hints or design notes
+  in its prompt), and CHEAT is blocked.  Each run's transcript, commands,
+  game log and review go in `playtests/DATE-seedN/` (git-ignored); triage
+  its `log.txt` like the playtest log.  `--brooch-value N` sets what the
+  brooch sells for (`broochValue` in `game.ms`, by way of
+  `OAK_BROOCH_VALUE`); the default 45 can't win without CHEAT, but 60
+  can.  `--resume [FOLDER]` replays a stopped run and carries on; it
+  refuses if a game change makes the replay end differently.  Joe runs
+  it: it costs money and needs his API key.  It finds the end of a turn by the `>` prompt or
+  "[Press Return.]", so tell it about any new kind of prompt.
 - Tests: `./run_tests.sh` replays each `tests/*.cmds` (first line
   `# game: FILE`) and diffs against `tests/*.expected`.  After an
   intended change, check the new `tests/*.out` by eye, then
@@ -108,6 +121,11 @@ is wry and jokey, Infocom-style.
   be an object, with `salient = false`, so the player can refer to it.
   A listed thing you can't take (the -R-Us shelves) sets `fixed = true`
   so "get all" skips it.
+- In the game, `makeScenery` makes a piece of scenery, and `nameExit room,
+  dir, names, desc` gives a visible place you can walk to ("tavern") as
+  extra names for its exit, so EXAMINE and ENTER both work.  Most are in
+  the "More scenery" section of `game.ms`; `tests/scenery.cmds`
+  and `tests/wilds.cmds` try them.
 - `Character`: a person.  Not listed in "all"; first sight shows `desc`
   (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
   `hear` calls it on "hello" or its name), `contain` (given something),
@@ -201,6 +219,8 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   `strings.someKey` (keys: `roomDesc`, `thingDesc`, `thingInRoom`,
   `thingNoGet`, or a short name for a message).  Short one-liners
   (exit descriptions, brief replies) can stay in `game.ms`.
+- Text about the gate guard says "Cliff"; print it with `guard.named(s)`,
+  which makes it "the guard" until the player knows his name.
 - Quote speech (and signs, labels, etc.) with double quotes, never
   single.  In strings.txt just type `"`; in a MiniScript literal,
   double it: `"Bob says, ""Hi."""`.
@@ -238,14 +258,14 @@ Done: library cleanup and parser; the whole map (rooms and plain paths;
 `tests/map.cmds` walks it); locked doors and keys;
 containers; countables; lighting; daemons; tests; searching and hidden
 things; USE X ON Y; auto-opening doors; Hans (free, talk, follow).
-Characters and money; the town (`tests/town.cmds`): selling the broach,
+Characters and money; the town (`tests/town.cmds`): selling the brooch,
 buying, the -R-Us store's rotation, the bartender, Nilrem's walk to the
 palace and his chant, which calms the gale at 21 for one turn, Ron, Ian,
 the proprietor, the evangelist's hints, and Buff.  Score, with the
 original's awards so far: Hans out of the castle (5), the gate (15),
 the wizard (8, once, fixing the original's repeat), the brain (12),
 the gnome guards (10), your flesh (25), the elixir (15).  Wearing; the gate
-guard (wear the robe and gauntlets or die); death; save, restore and
+guard (wear the robe and gauntlets, or the ship's suit, or die); death; save, restore and
 restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
 `say` (`tests/talk.cmds`); the guard and the bartender have topics
 (the bartender's gossip about the wizard is the first goal clue).
@@ -254,8 +274,9 @@ The wizard (`tests/wizard.cmds`): lays out the plan a step at a time
 answers topics.  Nilrem's round trip: ten turns at the wizard's, then
 back to the tavern, and he sets out again next time you're there.
 The gnomes (`tests/gnomes.cmds`): the guards take the Veg-O-Matic and
-let you by for two turns; Gnolan, told the wizard sent you, regrows
-your flesh (the wizard and Nilrem then vanish and the note appears);
+let you by for two turns; Gnolan, told the wizard sent you, sends you
+for a brain if you have none (`gnolan.expecting`: the guards then let you
+back in), and regrows your flesh (the wizard and Nilrem then vanish and the note appears);
 the skin fits only after that; the gate guard reacts to flesh.  The
 map and town tests start by fetching the disguise.  The spike pit
 (`tests/pit.cmds`): PRAY there and Mercury heals you, gives you the
@@ -283,7 +304,7 @@ The volcano and the snowman (`tests/ember.cmds`): walk into the gale
 (21) with the open umbrella, or open it there, and fly to the volcano
 (10; fatal without the suit; not with a rock; Hans stays behind); the
 ember (`heat` daemon: held bare it burns a carried `burns` thing now
-and then, or kills you without the suit; so does losing the suit in
+and then (never the robe or gauntlets), or kills you without the suit; so does losing the suit in
 the volcano or magma); the box carries it, but not with anything that
 burns; out through the magma to the fissure (42).  On the Mountain
 Top, give the charm to the snowman for the Heart of Ice (15), which
@@ -319,14 +340,16 @@ Then each townsperson welcomes you once (`welcome` daemon), your
 first beer is free (`bartender.sell`), and Cliff no longer needs the
 disguise.
 Cliff's quiz (the end of `tests/resurrection.cmds`): the clues are the
-broach's worn inscription (whoever bought it keeps it, and shows it
+brooch's worn inscription (whoever bought it keeps it, and shows it
 again if asked; it answers the first and third questions), and the
 statuette, which names Biscuit once you're alive.  Once alive,
 anything said to Cliff (TALK, SAY, ASK, orders, ANSWER) starts the
 quiz, or resumes it at the question you missed (`guard.wantsQuiz`);
 while he waits, anything said to him is the answer, bare ones too.  Passing gives the steel key (50), which
 unlocks the steel door between the Guard Room and the Castle Hall.
-The bathroom mirror shows what you are.  The inner castle (the end of
+The bathroom mirror shows what you are; EXAMINE ME (`Player.desc`) does
+too, if a thing with `showsPlayer` is in the room, and otherwise says what
+you see by looking down.  The inner castle (the end of
 the same test): Cliff blocks the castle gate (`castleGateway`) until
 you pass; the Castle Courtyard (56), the Castle Hall (57), the
 Mechanical Room (58), whose controls are red herrings (`contraption`:
@@ -339,7 +362,7 @@ carved with her answer to the verse on the dungeon wall.  The ending
 (`ending`; same test, four ways from one save): saying the promise there
 ("once a knight, forever your knight", or RECITE VERSE once you've read
 the wall) wakes her, and `sleepChamber.intercept` runs the scene, a step
-a turn (broach, Biscuit, what it means, close).  A word in
+a turn (brooch, Biscuit, what it means, close).  A word in
 `ending.topics` gets its answer instead (once each); anything else plays
 the next step; leaving goes to the close.  50 points, and `win`.
 

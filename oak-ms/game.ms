@@ -30,6 +30,11 @@ addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "f
 // this to false to turn it off.
 cheatsEnabled = true
 
+// What the brooch sells for, in gold pieces.  The OAK_BROOCH_VALUE
+// environment variable overrides it: 45 isn't quite enough to win until
+// the McSlop mini-game exists, so ai_play.py can raise it.
+broochValue = val(env.get("OAK_BROOCH_VALUE", "45"))
+
 // failed commands and "*" comments go to playtest-log.txt in the project
 enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
 
@@ -222,7 +227,7 @@ gauntlets.coversEyes = true
 
 sandwich = makeThing("sandwich", [], strings.sandwichDesc, guardRoom)
 
-// the broach starts out hidden in the trash, until you search it
+// the brooch starts out hidden in the trash, until you search it
 trash = makeThing("pile of trash", ["trash", "pile", "filth", "garbage",
   "refuse", "straw"], strings.trashDesc, dungeon)
 trash.canGet = function
@@ -230,20 +235,20 @@ trash.canGet = function
 	return false
 end function
 
-broach = makeThing("broach", ["brooch", "sun", "gold broach"], strings.broachDesc, null)
-broach.descInRoom = strings.broachInRoom
-broach.desc = function
-	if goals.alive then return strings.broachDesc + "  " + strings.broachRecall
-	return strings.broachDesc
+brooch = makeThing("brooch", ["broach", "sun", "gold brooch", "gold broach"], strings.broochDesc, null)
+brooch.descInRoom = strings.broochInRoom
+brooch.desc = function
+	if goals.alive then return strings.broochDesc + "  " + strings.broochRecall
+	return strings.broochDesc
 end function
-broach.handleCommand = function(cmd, pass)
+brooch.handleCommand = function(cmd, pass)
 	if self.matches("read", cmd) then
 		self.describe
 		return true
 	end if
 	return super.handleCommand(cmd, pass)
 end function
-trash.hide broach
+trash.hide brooch
 
 // The knight's verse, scratched into the wall under the grime: its
 // last line is the promise the Baroness is waiting to hear.
@@ -340,6 +345,7 @@ hans.free = function(tool)
 		if tool == null then printWrap "(with the key)"
 		self.isFree = true
 		self.following = true
+		self.spoken = true   // (too late to be startled by you)
 		printWrap strings.hansFreed
 	end if
 end function
@@ -355,6 +361,7 @@ end function
 
 // "free hans", "unlock hans", "unlock shackles with key", etc.
 freeHandler = function(cmd, pass)
+	if self == hans and self.partCommand(cmd) then return true
 	for verb in ["free", "release", "unchain", "unlock", "open"]
 		objs = matchPrep(verb, "with", cmd)
 		if objs and self.isCalled(objs[0]) then
@@ -374,6 +381,30 @@ freeHandler = function(cmd, pass)
 		return true
 	end if
 	return super.handleCommand(cmd, pass)
+end function
+// Hans's hat and beard, which go where he goes
+hans.partCommand = function(cmd)
+	parts = {"hat":"hat", "ratty hat":"hat", "old hat":"hat", "ratty old hat":"hat",
+	  "beard":"beard", "tangled beard":"beard"}
+	for verb in ["examine", "look at", "look", "search", "get", "take", "pick up", "pull"]
+		objStr = match(verb, cmd)
+		if objStr == null then continue
+		part = parts.get(plainWords(objStr).replace("hanss ", "").replace("hans ", ""), null)
+		if part == null then return false
+		state.it = part
+		looking = ["examine", "look at", "look", "search"].indexOf(verb) != null
+		if part == "hat" and looking then
+			printWrap strings.hansHatDesc
+		else if part == "hat" then
+			printWrap "Hans claps a hand on top of his hat.  ""Zis is mein hat!"""
+		else if looking then
+			printWrap strings.hansBeardDesc
+		else
+			printWrap "It's attached to Hans, and Hans is attached to it."
+		end if
+		return true
+	end for
+	return false
 end function
 hans.handleCommand = @freeHandler
 shackles.handleCommand = @freeHandler
@@ -438,9 +469,9 @@ hans.distract = function
 	else if guard.location != self.location then
 		printWrap """Vat guard?"" says Hans, looking around."
 	else if self.distracting then
-		printWrap "Hans is already giving Cliff a piece of his mind."
+		printWrap guard.named("Hans is already giving Cliff a piece of his mind.")
 	else
-		printWrap strings.hansDistracts
+		printWrap guard.named(strings.hansDistracts)
 		self.distracting = true
 		guard.distractedUntil = state.turns + 3
 	end if
@@ -474,6 +505,24 @@ addDaemon hans
 
 guard = makeThing("guard", ["surly guard", "polearm", "cliff"], strings.guardDesc, castleGate, Character)
 guard.distractedUntil = 0   // the last turn he's looking the other way
+guard.nameKnown = false     // has anyone told you he's called Cliff?
+guard.sawSuit = false       // has he remarked on the suit?
+// Text about him calls him Cliff; until you know that, make it "the
+// guard" (two spaces before it mean it starts a sentence).
+guard.named = function(s)
+	if self.nameKnown then return s
+	if s[:5] == "Cliff" then s = "The guard" + s[5:]
+	return s.replace("  Cliff", "  The guard").replace("Cliff", "the guard")
+end function
+guard.addSpeech = function(topics, responses)
+	if @responses isa string and responses.indexOf("Cliff") != null then
+		super.addSpeech topics, function
+			return guard.named(responses)
+		end function
+	else
+		super.addSpeech topics, @responses
+	end if
+end function
 guard.cryWolf = 0           // how often you've fooled him
 guard.desc = function
 	s = strings.guardDesc
@@ -492,7 +541,7 @@ end function
 // Whenever you chat with him, he takes a swig and sets his flask down.
 guard.swig = function
 	if flask.stolen or flask.onPost or self.distracted then return
-	printWrap strings.guardSwig
+	printWrap guard.named(strings.guardSwig)
 	flask.onPost = true
 	flask.salient = true
 end function
@@ -564,19 +613,19 @@ end function
 // if it's the answer to the question he's on, he takes it).
 guard.quiz = function(said=null)
 	if self.quizPassed then
-		printWrap strings.guardAfterQuiz
+		printWrap guard.named(strings.guardAfterQuiz)
 		return
 	end if
 	if not self.quizAsking then
 		if self.quizStarted then
-			printWrap strings.guardQuizResume
+			printWrap guard.named(strings.guardQuizResume)
 			if said != null and self.isRightAnswer(self.quizStep, said) then
 				self.quizAsking = true
 				self.answer said
 				return
 			end if
 		else
-			printWrap strings.guardQuizStart
+			printWrap guard.named(strings.guardQuizStart)
 			self.quizStarted = true
 		end if
 	end if
@@ -588,7 +637,7 @@ guard.isRightAnswer = function(n, said)
 	words = " " + plainWords(said) + " "
 	if n == 0 then return words.indexOf(" constance ") != null
 	if n == 1 then return words.indexOf(" biscuit ") != null or words.indexOf(" biscuits ") != null
-	for w in ["broach", "brooch", "sun", "pin", "jewel", "jewelry"]
+	for w in ["brooch", "broach", "sun", "pin", "jewel", "jewelry"]
 		if words.indexOf(" " + w + " ") != null then return true
 	end for
 	return false
@@ -599,34 +648,35 @@ guard.answer = function(said)
 		return
 	end if
 	if not self.quizAsking then
-		printWrap "Cliff hasn't asked you anything."
+		printWrap guard.named("Cliff hasn't asked you anything.")
 		return
 	end if
 	if not self.isRightAnswer(self.quizStep, said) then
 		self.quizAsking = false
-		printWrap strings.guardQuizWrong
+		printWrap guard.named(strings.guardQuizWrong)
 		return
 	end if
 	self.quizStep += 1
 	if not self.quizPassed then
-		printWrap strings.guardQuizRight
+		printWrap guard.named(strings.guardQuizRight)
 		printWrap strings[self.quizQuestions[self.quizStep]]
 		return
 	end if
 	self.quizAsking = false
-	printWrap strings.guardQuizBroach
-	printWrap strings.guardQuizPass
+	printWrap guard.named(strings.guardQuizBrooch)
+	printWrap guard.named(strings.guardQuizPass)
 	steelKey.moveTo Player
 	scoring.awardOnce "quiz", 50, "remembering who you were"
 end function
 guard.alarm = function
-	if self.cryWolf then printWrap strings.guardAlarmAgain else printWrap strings.guardAlarm
+	if self.cryWolf then printWrap guard.named(strings.guardAlarmAgain) else printWrap guard.named(strings.guardAlarm)
 	self.cryWolf += 1
 	self.distractedUntil = state.turns + 1
 end function
 guard.handleCommand = function(cmd, pass)
 	words = cmd.split
-	// a bare answer: "constance", or "a broach, shaped like a
+	if words.indexOf("cliff") != null then self.nameKnown = true   // (you've played before)
+	// a bare answer: "constance", or "a brooch, shaped like a
 	// sun" (the parser can make "tell X to Y" of an answer with a comma)
 	if self.quizAsking then
 		if pass == 2 and not isVerb(words[0]) and not isQuoted(words[0]) then
@@ -646,7 +696,7 @@ guard.handleCommand = function(cmd, pass)
 			rest = rest[1:]
 		end while
 		if not rest then
-			if self.quizAsking then printWrap "What's your answer?" else printWrap "Cliff hasn't asked you anything."
+			if self.quizAsking then printWrap "What's your answer?" else printWrap guard.named("Cliff hasn't asked you anything.")
 		else
 			self.answer rest.join
 		end if
@@ -662,20 +712,23 @@ end function
 guard.addSpeech ["castle", "dungeon"], strings.guardCastle
 guard.addSpeech ["pay", "back pay", "wages", "money", "job", "work"], strings.guardPay
 guard.addSpeech ["baron", "baroness", "orders"], strings.guardBaron
-guard.addSpeech ["name"], """Cliff,"" says the guard.  ""Gate guard.  Thirty-one years, come spring."""
+guard.addSpeech ["name"], function
+	guard.nameKnown = true
+	return """Cliff,"" says the guard.  ""Gate guard.  Thirty-one years, come spring."""
+end function
 guard.addSpeech ["skeleton", "skeletons", "bones", "bone", "undead"], strings.guardSkeletons
 guard.addSpeech ["town", "tavern"], """Town's north.  Tavern's on the west side of it.  Don't tell my sergeant I told you."""
 guard.addSpeech ["flask", "drink", "whisky", "belt"], function
-	if flask.stolen then return """My flask?  Had it a minute ago,"" says Cliff.  He pats his belt, and looks all around the gatepost."
-	return """Medicinal,"" says Cliff, and winks."
+	if flask.stolen then return guard.named("""My flask?  Had it a minute ago,"" says Cliff.  He pats his belt, and looks all around the gatepost.")
+	return guard.named("""Medicinal,"" says Cliff, and winks.")
 end function
 guard.addSpeech ["knight", "knights", "orders", "constance", "ossian", "sir ossian"], function
-	if guard.quizPassed then return strings.guardAfterQuiz
-	return strings.guardKnight
+	if guard.quizPassed then return guard.named(strings.guardAfterQuiz)
+	return guard.named(strings.guardKnight)
 end function
 guard.addSpeech ["steel door", "door", "key", "steel key"], function
-	if guard.quizPassed then return strings.guardAfterQuiz
-	return strings.guardDoor
+	if guard.quizPassed then return guard.named(strings.guardAfterQuiz)
+	return guard.named(strings.guardDoor)
 end function
 guard.addSpeech ["wizard", "magic"], """Wizard?""  The guard spits.  ""I don't hold with magic.  Ask in the tavern."""
 guard.tick = function
@@ -694,12 +747,17 @@ guard.tick = function
 		self.distractedUntil = 0
 		if hans.distracting then
 			hans.distracting = false
-			printWrap strings.hansDoneDistracting
+			printWrap guard.named(strings.hansDoneDistracting)
 		else
-			printWrap strings.guardCalms
+			printWrap guard.named(strings.guardCalms)
 		end if
 	end if
 	if goals.alive or (robe.worn and gauntlets.worn) then return
+	if suit.worn then
+		if not self.sawSuit then printWrap guard.named(strings.guardSeesSuit)
+		self.sawSuit = true
+		return
+	end if
 	if gnolan.doneWorking then
 		printWrap strings.guardSeesFlesh
 	else if not robe.worn then
@@ -724,7 +782,7 @@ flask.onPost = false
 flask.stolen = false
 flask.capacity = 0
 flask.descInRoom = function
-	if self.onPost then return "Cliff's flask sits on the gatepost."
+	if self.onPost then return guard.named("Cliff's flask sits on the gatepost.")
 	return super.descInRoom
 end function
 flask.desc = function
@@ -739,11 +797,11 @@ end function
 flask.canGet = function
 	if self.stolen then return super.canGet
 	if not self.onPost then
-		printWrap "It's hooked on Cliff's belt, and he'd notice."
+		printWrap guard.named("It's hooked on Cliff's belt, and he'd notice.")
 		return false
 	end if
 	if not guard.distracted then
-		printWrap strings.guardFlaskSnatch
+		printWrap guard.named(strings.guardFlaskSnatch)
 		self.onPost = false
 		self.salient = false
 		return false
@@ -752,7 +810,7 @@ flask.canGet = function
 	self.onPost = false
 	self.salient = true
 	self.moveTo Player
-	printWrap strings.flaskStolen
+	printWrap guard.named(strings.flaskStolen)
 	return false
 end function
 flask.contain = function(obj)
@@ -762,9 +820,9 @@ end function
 flask.handleCommand = function(cmd, pass)
 	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
 		if self.stolen then
-			printWrap "It's empty.  Cliff saw to that."
+			printWrap guard.named("It's empty.  Cliff saw to that.")
 		else
-			printWrap "That's Cliff's.  He's not the sharing sort."
+			printWrap guard.named("That's Cliff's.  He's not the sharing sort.")
 		end if
 		return true
 	end if
@@ -787,7 +845,7 @@ end function
 Money.name = "gold piece"
 Money.altNames = ["gold", "gold pieces", "piece", "coin", "money", "cash", "gp"]
 
-broach.value = 45   // the only thing you can sell; it pays for the rest
+brooch.value = broochValue   // the only thing you can sell; it pays for the rest
 
 // Make a townsperson.
 makePerson = function(name, altNames, desc, location)
@@ -850,7 +908,10 @@ bartender.addSpeech ["palace"], strings.barPalace
 bartender.addSpeech ["wind", "gale"], strings.barWind
 bartender.addSpeech ["castle"], strings.barCastle
 bartender.addSpeech ["baron", "baroness", "daughter"], strings.barBaron
-bartender.addSpeech ["guard", "cliff"], """Oh, that's Cliff,"" says the bartender.  ""He just keeps showing up for work."""
+bartender.addSpeech ["guard", "cliff"], function
+	guard.nameKnown = true
+	return """Oh, that's Cliff,"" says the bartender.  ""He just keeps showing up for work."""
+end function
 bartender.addSpeech ["beer", "ale", "drink"], function
 	if goals.alive and not bartender.freeBeerGiven then
 		return """For you, my resurrected friend, the first one's on the house,"" says the bartender."
@@ -870,6 +931,17 @@ bartender.sell = function(item)
 	end if
 	super.sell item
 end function
+// Asked for a beer when he hasn't got it (it's an old one of yours, left
+// somewhere): there's plenty more where that came from.
+bartender.noStock = function(objStr)
+	if not beer.isCalled(objStr) then
+		super.noStock objStr
+		return
+	end if
+	beer.moveTo self
+	beer.bought = false
+	self.sell beer
+end function
 bartender.addSpeech ["nilrem", "magician", "young man"], function
 	if nilrem.location == tavern then return strings.barNilremHere
 	return strings.barNilremGone
@@ -878,6 +950,15 @@ end function
 beer = makeWares("beer", ["mug", "mug of beer", "ale"], strings.beerDesc, bartender, 1)
 beer.a = "a mug of"
 beer.handleCommand = function(cmd, pass)
+	// your free beer, when you still have an old one: he swaps it
+	objs = matchPrep(["buy", "purchase"], "from", cmd)
+	if Player.has(self) and Player.location == tavern and goals.alive and
+	  not bartender.freeBeerGiven and (self.matches(["buy", "purchase"], cmd) or
+	  (objs and self.isCalled(objs[0]) and bartender.isCalled(objs[1]))) then
+		bartender.freeBeerGiven = true
+		printWrap strings.beerSwapped
+		return true
+	end if
 	if self.matches(["drink", "quaff", "sip", "taste"], cmd) then
 		if self.location != Player then
 			printWrap "You'll have to buy it first."
@@ -1196,7 +1277,7 @@ makeScenery "shelves", ["shelf", "gadgets", "contraptions", "merchandise",
 
 // The umbrella shop (11)
 
-ian = makePerson("Ian", ["ian", "salesman", "umbrella salesman", "nametag"],
+ian = makePerson("Ian", ["ian", "salesman", "umbrella salesman"],
   strings.ianDesc, umbrellaShop)
 ian.a = ""
 ian.buys = true
@@ -1210,6 +1291,8 @@ end function
 ian.noStock = function(objStr)
 	if objStr.indexOf("umbrella") != null and umbrella.bought then
 		printWrap strings.ianOneOnly
+	else if objStr.indexOf("umbrella") != null and umbrella.location == self then
+		self.sell umbrella   // ("buy red umbrella": he picks the color)
 	else
 		super.noStock objStr
 	end if
@@ -1245,7 +1328,12 @@ umbrella.handleCommand = function(cmd, pass)
 	return super.handleCommand(cmd, pass)
 end function
 
-makeScenery "racks", ["rack", "umbrellas"], "Racks and racks of " +
+umbrellaNames = ["rack", "umbrellas"]
+for color in ["blue", "red", "green", "clear", "clearly blue"]
+	umbrellaNames.push color + " umbrella"
+	umbrellaNames.push color + " umbrellas"
+end for
+makeScenery "racks", umbrellaNames, "Racks and racks of " +
   "umbrellas: blue, red, green, clear, and clearly blue.", umbrellaShop,
   "Ian clears his throat.  ""If you'd like an umbrella, just ask!"""
 
@@ -1259,6 +1347,12 @@ proprietor.talkMsgs = [
   """Don't see what you want?"" the proprietor asks.  ""Step outside and come back in!  We restock constantly!""",
   "The proprietor smiles his etched-on smile.  ""A discerning customer!  I can always tell."""]
 proprietor.noStock = function(objStr)
+	// "buy charms": one will have to do
+	item = rusShop.stock[rusShop.current]
+	if objStr == rusShop.plurals[rusShop.current] and item.location == self then
+		self.sell item
+		return
+	end if
 	for item in rusShop.stock
 		if item.isCalled(objStr) and item.bought then
 			printWrap strings.proprietorSoldOut
@@ -1299,6 +1393,9 @@ addDaemon rusShop
 
 shelves = makeThing("shelves", ["shelf", "sign", "stock"], "", rusShop)
 shelves.a = "the"
+shelves.isCalled = function(s)
+	return super.isCalled(s) or s == rusShop.plurals[rusShop.current]
+end function
 shelves.fixed = true   // listed (so you see the stock), but not for "get all"
 shelves.desc = function
 	return strings.rusShelves.replace("{stock}", rusShop.plurals[rusShop.current])
@@ -1379,8 +1476,7 @@ end function
 
 // McSlop (14): Buff
 
-buff = makePerson("Buff", ["buff", "girl", "counter girl", "teenager",
-  "nametag"], strings.buffDesc, mcSlop)
+buff = makePerson("Buff", ["buff", "girl", "counter girl", "teenager"], strings.buffDesc, mcSlop)
 buff.a = ""
 buff.talkMsgs = [
   """Hi!  Welcome to McSlop!"" says Buff brightly.  ""Can I take your order?""",
@@ -1431,7 +1527,12 @@ mirror.desc = function
 	if gnolan.doneWorking then return strings.mirrorZombie
 	return strings.mirrorBones
 end function
+mirror.showsPlayer = true
 mirror.handleCommand = function(cmd, pass)
+	// ("look at myself in the mirror" is the same as "look in mirror")
+	for me in [" me", " myself", " self", " yourself"]
+		cmd = cmd.replace(me + " in ", " in ").replace("look at in ", "look in ").replace("examine in ", "look in ")
+	end for
 	if self.matches(["look in", "look into", "check"], cmd) then
 		self.describe
 		return true
@@ -1542,8 +1643,10 @@ gale.tick = function
 end function
 addDaemon gale
 
+palaceNames = ["palace", "magnificent palace", "wizards palace", "tower", "towers"]
 palaceWay = Exit.oneWay(grasslandsNearPalace, "w", wizardsShack)
-palaceWay.altNames = ["palace"]
+palaceWay.altNames = palaceNames
+palaceWay.desc = strings.palaceDescNear
 palaceWay.invoke = function
 	if gale.calm == 3 then return super.invoke
 	if Player.heavyLoad then
@@ -1596,7 +1699,7 @@ end for
 castleGateway[0].altNames = castleGateway[0].altNames + ["castle"]
 castleGateway[0].blocked = function
 	if guard.quizPassed then return false
-	if goals.alive then printWrap strings.gateKnightOnly else printWrap strings.gateClosed
+	if goals.alive then printWrap guard.named(strings.gateKnightOnly) else printWrap guard.named(strings.gateClosed)
 	return true
 end function
 castleGateway[0].invoke = function
@@ -1604,7 +1707,7 @@ castleGateway[0].invoke = function
 end function
 castleGateway[0].handleCommand = function(cmd, pass)
 	if self.matches(["open", "unlock"], cmd) then
-		if not self.blocked then printWrap "It's open.  Cliff is holding it for you."
+		if not self.blocked then printWrap guard.named("It's open.  Cliff is holding it for you.")
 		return true
 	end if
 	return super.handleCommand(cmd, pass)
@@ -1614,8 +1717,8 @@ end function
 makeDoor castleHall, "south", guardRoom, "steel door", ["steel door", "steel"],
   strings.steelDoorDesc, steelKey
 
-makeScenery "fountain", ["dolphin", "stone dolphin", "basin"], strings.fountainDesc,
-  courtyard, "It's carved out of one block of stone, and it's staying put."
+fountain = makeScenery("fountain", ["dolphin", "stone dolphin", "basin"], strings.fountainDesc,
+  courtyard, "It's carved out of one block of stone, and it's staying put.")
 makeScenery "weeds", ["weed", "flagstones", "flagstone"],
   "Dandelions, mostly, and some thistles with ambitions.", courtyard,
   "You pull up a weed.  Thirty more wave at you mockingly, so you put it back."
@@ -1839,7 +1942,7 @@ end function
 //----------------------------------------------------------------------
 // The ending.  In the Sleep Chamber, say the promise ("once a knight,
 // forever your knight") and the Baroness wakes.  Then a scene plays, a
-// step a turn: the broach, Biscuit, what it means, and the close.  It's
+// step a turn: the brooch, Biscuit, what it means, and the close.  It's
 // interactive, but not a puzzle: mention something we know (see
 // ending.topics) and she answers that instead; anything else plays the
 // next step that hasn't happened; leaving goes straight to the close.
@@ -1853,16 +1956,16 @@ ending.holdingHands = false
 ending.tell = function(keys)
 	for i in keys.indexes
 		if i > 0 then print
-		printWrap strings[keys[i]]
+		printWrap guard.named(strings[keys[i]])
 	end for
 end function
 
 // Things to talk about, in the order we look for them: [key, words].
-// "broach" and "biscuit" are steps in the script; the rest each have
+// "brooch" and "biscuit" are steps in the script; the rest each have
 // a string named "ending" + the key, and are answered once.
 ending.topics = [
   ["Biscuit", ["biscuit", "biscuits", "horse", "statuette", "statue", "bookend"]],
-  ["Broach", ["broach", "brooch", "sold", "sell", "pawn", "pawned", "lost", "gift", "token", "brain"]],
+  ["Brooch", ["brooch", "broach", "sold", "sell", "pawn", "pawned", "lost", "gift", "token", "brain"]],
   ["Biscuit", ["gift", "token"]],
   ["Kiss", ["kiss", "kissing"]],
   ["Marry", ["marry", "married", "marriage", "wedding", "wife", "husband", "propose"]],
@@ -1922,15 +2025,15 @@ ending.wake = function
 end function
 
 // The steps of the script
-ending.broach = function(raised)
-	self.done.Broach = true
+ending.brooch = function(raised)
+	self.done.Brooch = true
 	if raised then
-		self.tell ["endingBroachRaised", "endingBroachLaugh"]
+		self.tell ["endingBroochRaised", "endingBroochLaugh"]
 		return
 	end if
 	self.holdingHands = true
-	if self.done.hasIndex("Biscuit") then first = "endingBroachAfterBiscuit" else first = "endingBroachAsked"
-	self.tell [first, "endingBroachSold", "endingBroachLaugh"]
+	if self.done.hasIndex("Biscuit") then first = "endingBroochAfterBiscuit" else first = "endingBroochAsked"
+	self.tell [first, "endingBroochSold", "endingBroochLaugh"]
 end function
 ending.biscuit = function(raised)
 	self.done.Biscuit = true
@@ -1963,8 +2066,8 @@ ending.close = function(leaving)
 	win
 end function
 ending.nextStep = function
-	if not self.done.hasIndex("Broach") then
-		self.broach false
+	if not self.done.hasIndex("Brooch") then
+		self.brooch false
 	else if not self.done.hasIndex("Biscuit") then
 		self.biscuit false
 	else if not self.done.hasIndex("Meaning") then
@@ -1995,8 +2098,8 @@ sleepChamber.intercept = function(cmd)
 		return true
 	end if
 	topic = ending.topicIn(cmd)
-	if topic == "Broach" then
-		ending.broach true
+	if topic == "Brooch" then
+		ending.brooch true
 	else if topic == "Biscuit" then
 		ending.biscuit true
 	else if topic != null then
@@ -2096,6 +2199,39 @@ prayer.pray = function(rest)
 end function
 prayer.healedTurn = -100
 
+// How you look ("examine me"): what a mirror here shows (a thing with
+// showsPlayer set), or else what you can see by looking down.
+Thing.showsPlayer = false
+Player.desc = function
+	if self.location == pit then return strings.selfImpaled
+	if not (self.location == hotelRoom and hotelRoom.hidden) then
+		for item in self.location.contents
+			if item isa Thing and item.showsPlayer then return item.desc
+		end for
+	end if
+	if suit.worn then return strings.selfSuit
+	if guard.quizPassed then
+		s = strings.selfOssian
+	else if goals.alive then
+		s = strings.selfAlive
+	else if self.hasSkin then
+		s = strings.selfSkin
+	else if gnolan.doneWorking then
+		s = strings.selfZombie
+	else
+		s = strings.selfBones
+	end if
+	// (the skin, worn before your flesh is back, just hangs on you)
+	clothes = []
+	for item in [robe, skin, gauntlets]
+		if item.worn then clothes.push item.name
+	end for
+	if not clothes then return s.replace("{Looking}", "Looking down at yourself")
+	last = clothes.pop
+	if clothes then last = clothes.join(", ") + " and " + last
+	return s.replace("{Looking}", "Peeking under your " + last)
+end function
+
 // How you feel
 Player.diagnose = function
 	if self.location == pit then
@@ -2176,11 +2312,10 @@ serpent.tick = function
 	else if not glasses.worn then
 		printWrap strings.serpentBlinds
 		self.blinded = true
-	else if saliva.location == glasses then
-		printWrap strings.serpentSpitsAgain
 	else
 		printWrap strings.serpentSpitsInGlasses
 		saliva.moveTo glasses
+		glasses.takeOff   // (full, they come down by themselves)
 		scoring.awardOnce "saliva", 14, "catching the serpent's saliva"
 	end if
 end function
@@ -2857,6 +2992,27 @@ suit.descInRoom = function
 end function
 suit.wearable = true
 suit.size = 3
+// It won't go on over the robe or the gauntlets, nor they over it.
+suit.wear = function
+	inWay = []
+	for item in [robe, gauntlets]
+		if item.worn then inWay.push item.name
+	end for
+	if inWay then
+		printWrap "You're holding the suit, but it won't go on over the " + inWay.join(" and ") + ".  You'll have to take that off first.".replace("that", ["that", "those"][inWay.len > 1 or gauntlets.worn])
+		return
+	end if
+	super.wear
+end function
+for item in [robe, gauntlets]
+	item.wear = function
+		if suit.worn then
+			printWrap "You're holding the " + self.name + ", but " + ["it", "they"][self.plural] + " won't go on over the suit."
+			return
+		end if
+		super.wear
+	end function
+end for
 box = makeThing("box", ["metal box", "grey box", "gray box", "lunch box",
   "lunchbox"], strings.boxDesc, locker, Container)
 box.capacity = 7
@@ -2868,7 +3024,8 @@ box.size = 3
 // wind carries you off to the volcano (10 points); without the suit on,
 // you fry.  Hans stays where he was.  The umbrella survives, battered.
 // The volcano's ember burns: held bare, it kills you without the suit,
-// and with the suit it burns what else you carry (not what you wear),
+// and with the suit it burns what else you carry (not what you wear,
+// nor the robe and gauntlets),
 // one thing at a time; the ship's box carries it safely.  Down through the magma, west, west,
 // and you climb out of the steaming fissure in the hills (42).
 //----------------------------------------------------------------------
@@ -2879,6 +3036,10 @@ for thing in [robe, gauntlets, sandwich, beer, umbrella, charm, brain,
   skin, vegOMatic, toothbrush]   // (and the note, below)
 	thing.burns = true
 end for
+// ...but never your disguise, though it still can't share the box with it
+Thing.spared = false
+robe.spared = true
+gauntlets.spared = true
 
 umbrella.battered = false
 umbrella.desc = function
@@ -3007,7 +3168,7 @@ heat.tick = function
 	if rnd < 0.5 then return
 	burnable = []
 	for item in Player.contents
-		if item.burns and not item.worn then burnable.push item
+		if item.burns and not item.spared and not item.worn then burnable.push item
 	end for
 	if not burnable then return
 	item = burnable[floor(rnd * burnable.len)]
@@ -3815,6 +3976,8 @@ gnomeGuard.contain = @guardsContain
 guardsTalk = function(said=null)
 	if captain.busy then
 		printWrap "The guards don't even look up from the Veg-O-Matic."
+	else if gnolan.expecting then
+		printWrap strings.guardsTalkExpecting
 	else if vegOMatic.location == captain then
 		printWrap """Thanks again for the gadget,"" says the captain.  ""Still can't let you in, mind.  Orders."""
 	else
@@ -3825,8 +3988,10 @@ captain.talk = @guardsTalk
 gnomeGuard.talk = @guardsTalk
 
 for g in [captain, gnomeGuard]
-	g.addSpeech ["gnolan", "wizard", "flesh"],
-	  """Gnolan's busy,"" says the captain.  ""Gnolan's always busy.  Nobody goes in."""
+	g.addSpeech ["gnolan", "wizard", "flesh"], function
+		if gnolan.expecting then return strings.guardsTalkExpecting
+		return """Gnolan's busy,"" says the captain.  ""Gnolan's always busy.  Nobody goes in."""
+	end function
 	g.addSpeech ["gadget", "gadgets", "contraption", "veg-o-matic", "vegomatic"],
 	  "The guards' eyes go a little misty.  ""We're not supposed to accept gifts,"" the captain says, in the tone of one who hopes very much to be offered one."
 	g.addSpeech ["gun", "guns"],
@@ -3864,6 +4029,12 @@ addDaemon captain
 shaftWay = Exit.oneWay(caveEntrance, "e", gnomeShaft)
 shaftWay.altNames = ["cave", "shaft", "entrance", "cave mouth"]
 shaftWay.invoke = function
+	if gnolan.expecting and not captain.busy then
+		printWrap strings.guardsExpecting
+		print
+		super.invoke
+		return
+	end if
 	if not captain.busy then
 		printWrap "The gnome guards very politely beg you not to enter, lest they have to blow your head off."
 		return
@@ -3898,6 +4069,7 @@ gnolan = makePerson("Gnolan", ["gnolan", "inventor", "staff", "gizmo"],
 gnolan.a = ""
 gnolan.seen = true      // he introduces himself when he hustles up
 gnolan.treatment = 0
+gnolan.expecting = false // sent you off for a brain; the guards will let you back in
 gnolan.shooed = 0       // how many times he's told you he's busy
 gnolan.doneWorking = function
 	return self.treatment >= 10
@@ -3910,7 +4082,9 @@ gnolan.descInRoom = function
 end function
 
 gnolan.talk = function(said=null)
-	if self.treatment == 0 then
+	if self.expecting then
+		self.startTreatment
+	else if self.treatment == 0 then
 		printWrap """Very busy today,"" says Gnolan, without stopping.  ""Come back tomorrow."""
 	else if self.doneWorking then
 		printWrap strings.gnolanAfter
@@ -3926,14 +4100,24 @@ gnolan.startTreatment = function
 	else if self.treatment > 0 then
 		printWrap """Yes, yes, the wizard,"" says Gnolan.  ""Hold still."""
 		return
+	else if not wizard.brainDone then
+		goals.learn "brain"
+		if self.expecting then printWrap strings.gnolanBrainFirst else printWrap strings.gnolanNoBrain
+		self.expecting = true
+		return
 	end if
+	if self.expecting then printWrap strings.gnolanBrainReady else printWrap strings.gnolanWizardSent
+	self.expecting = false
 	self.treatment = 1
-	printWrap strings.gnolanWizardSent
 end function
 gnolan.addSpeech ["wizard", "wizards", "wizard sent me", "old man"], function
 	gnolan.startTreatment
 end function
 gnolan.addSpeech ["flesh", "body", "bones", "help"], function
+	if gnolan.expecting then
+		gnolan.startTreatment
+		return null
+	end if
 	if gnolan.treatment == 0 then return """Flesh?  No time, no time,"" says Gnolan.  ""Come back tomorrow."""
 	if gnolan.doneWorking then return strings.gnolanAfter
 	return """All in good time,"" says Gnolan, poking a rib."
@@ -3941,7 +4125,7 @@ end function
 
 // Anything covering your bones gets in his way
 gnolan.inTheWay = function
-	for thing in [robe, skin, gauntlets]
+	for thing in [suit, robe, skin, gauntlets]
 		if thing.worn then return thing
 	end for
 	return null
@@ -3953,6 +4137,9 @@ gnolan.tick = function
 		if self.location != gnomeShaft then
 			self.moveTo gnomeShaft
 			printWrap strings.gnolanShoos
+		else if self.expecting then
+			// back with a brain: he gets straight to work
+			if wizard.brainDone then self.startTreatment
 		else
 			self.shooed += 1
 			if self.shooed % 3 == 0 then printWrap "Gnolan bustles past again.  ""Still here?  Very busy today.  Come back tomorrow."""
@@ -3994,7 +4181,7 @@ shaftExit.invoke = function
 		printWrap "Gnolan catches you by the elbow.  ""Not yet, not yet!  I'm not finished with you."""
 		return
 	end if
-	if gnolan.treatment == 0 and not self.warned then
+	if gnolan.treatment == 0 and not gnolan.expecting and not self.warned then
 		self.warned = true
 		printWrap strings.shaftWarning
 		return
@@ -4091,6 +4278,12 @@ hotelBed = makeScenery("bed", ["large bed", "spread", "mattress",
   "It's rather too big to take, and rather too occupied, or about to be.")
 hotelMirror = makeScenery("mirror", ["mirrored ceiling", "ceiling",
   "reflection"], strings.hotelMirrorDesc, hotelRoom, "It's on the ceiling.")
+hotelMirror.desc = function
+	if goals.alive then return strings.hotelMirrorAlive
+	return strings.hotelMirrorDesc
+end function
+hotelMirror.showsPlayer = true
+hotelMirror.handleCommand = @mirror.handleCommand
 hotelBathroom = makeScenery("bathroom", ["shower", "bath"],
   strings.hotelBathroomDesc, hotelRoom, "Hotels frown on that.")
 
@@ -4435,14 +4628,14 @@ wizard.handleCommand = function(cmd, pass)
 	return super.handleCommand(cmd, pass)
 end function
 
-// Whoever bought the broach shows it to you, if asked about it (but
+// Whoever bought the brooch shows it to you, if asked about it (but
 // you can never get it back).
 for buyer in [bartender, wizard, ian, proprietor]
-	buyer.addSpeech ["broach", "brooch", "sun", "inscription"], function
-		who = broach.location
-		if not (who isa Character) or who.location != Player.location then return strings.broachNotSold
-		s = strings.broachShown.replace("{Who}", who.capName)
-		if goals.alive then s += "  " + strings.broachRecall
+	buyer.addSpeech ["brooch", "broach", "sun", "inscription"], function
+		who = brooch.location
+		if not (who isa Character) or who.location != Player.location then return strings.broochNotSold
+		s = strings.broochShown.replace("{Who}", who.capName)
+		if goals.alive then s += "  " + strings.broochRecall
 		return s
 	end function
 end for
@@ -4476,6 +4669,409 @@ wizard.planTopic = function(reply)
 	end if
 	return reply
 end function
+
+//----------------------------------------------------------------------
+// More scenery: whatever the room text mentions that isn't defined with
+// its own puzzle.  A place you can walk to is an extra name for its exit
+// (so ENTER TAVERN works too); the rest are plain scenery.
+//----------------------------------------------------------------------
+
+// Give the exit from room in this direction more names, and a description.
+nameExit = function(room, dir, altNames, desc)
+	ex = exitOf(room, dir)
+	ex.altNames = ex.altNames + altNames
+	ex.desc = desc
+end function
+
+// Scenery with a plural name
+makePluralScenery = function(name, altNames, desc, location, noGetMsg)
+	thing = makeScenery(name, altNames, desc, location, noGetMsg)
+	thing.plural = true
+	thing.a = "some"
+	return thing
+end function
+
+// Dirty water, which you can try to drink
+makeWater = function(name, altNames, desc, location, drinkMsg)
+	thing = makeScenery(name, altNames, desc, location, "It runs out between your fingers.")
+	thing.a = "some"
+	thing.drinkMsg = drinkMsg
+	thing.handleCommand = function(cmd, pass)
+		if self.matches(["drink", "drink from", "quaff", "sip", "taste"], cmd) then
+			printWrap self.drinkMsg
+			return true
+		end if
+		return super.handleCommand(cmd, pass)
+	end function
+	return thing
+end function
+
+// Dungeon (1)
+makeWater "water", ["dirty water", "stream", "small stream"], strings.dungeonWaterDesc, dungeon,
+  "You're not that thirsty.  Nobody has ever been that thirsty."
+makeScenery "floor", ["filthy floor", "ground"], strings.dungeonFloorDesc, dungeon,
+  "It's the only one the dungeon has."
+eastGrate = makeScenery("east grate", ["small grate", "eastern grate", "other grate"],
+  strings.eastGrateDesc, dungeon, "It's set firmly into the wall.")
+eastGrate.handleCommand = function(cmd, pass)
+	if self.matches(["open", "enter", "go", "go in", "go into", "go through", "climb through",
+	  "climb", "crawl through", "crawl into"], cmd) then
+		printWrap "It's rusted shut, and much too small.  You'd have to go through it one bone at a time."
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
+makePluralScenery "grates", ["both grates"], strings.gratesDesc, dungeon,
+  "They're set firmly into the walls."
+
+// Guard Room (4)
+exitOf(guardRoom, "west").altNames = exitOf(guardRoom, "west").altNames + ["comfort station", "station"]
+makePluralScenery "stools", ["stool", "wooden stools", "wooden stool", "furniture"],
+  "Three-legged wooden stools, worn smooth by generations of guards sitting on the job.",
+  guardRoom, "It would only slow you down, and you've sat still for fifty years already."
+makePluralScenery "coffee tables", ["coffee table", "tables", "table"],
+  "Low, square tables, covered in rings from the coffee that isn't here.",
+  guardRoom, "They're no use to you without coffee."
+makeScenery "weapons rack", ["rack", "empty rack", "empty weapons rack", "weapons"],
+  strings.weaponsRackDesc, guardRoom, "It's bolted to the wall.  It's the only thing here nobody could walk off with."
+makePluralScenery "steps", ["step", "stairs", "flight of steps", "short flight of steps"],
+  "A short flight of stone steps, leading down to the dungeon door.",
+  guardRoom, "One step at a time?  No."
+
+// Bathroom (5)
+makeScenery "sink", ["porcelain sink", "basin", "faucet", "tap"], strings.sinkDesc,
+  bathroom, "They'd want everything but the kitchen sink, and this isn't one."
+stool = makeWater("stool", ["toilet", "water", "murky water", "lavatory", "toilet water", "bowl"],
+  strings.stoolDesc, bathroom, "No.  Some things are worse than death, and you'd know.")
+stool.a = "a"
+stool.noGetMsg = "It's plumbed in, and you'd rather not know to what."
+stool.search = function
+	printWrap strings.stoolSearch
+	return true
+end function
+makeScenery "wall", ["walls", "west wall"],
+  "Plaster, mostly, and mostly on the floor.", bathroom, "It's holding up the mirror."
+
+// West of Castle (2)
+makeScenery "castle", ["stone castle"], strings.castleWestDesc, westOfCastle,
+  "It's a little large for your pockets."
+makeWater "stream", ["water", "dirty water", "small stream", "small stream of dirty water"],
+  strings.outsideStreamDesc, westOfCastle, "You've seen where it's been."
+nameExit westOfCastle, "west", ["shack", "small shack", "run-down shack", "small run-down shack"], strings.shackOutsideDesc
+nameExit westOfCastle, "north", ["town", "small town"],
+  "A small town, just past the castle gate.  Smoke is rising from its chimneys, or possibly its tavern."
+nameExit westOfCastle, "south", ["forest", "trees", "woods"],
+  "It appears to be a forest.  It has the trees for it."
+
+// Run-Down Shack (3)
+makeScenery "gum", ["chewed gum", "chewing gum", "north wall"], strings.gumDesc, shack, strings.gumNoGet
+makePluralScenery "walls", ["wall", "wooden walls", "wooden wall", "boards", "spit", "sweat"],
+  "Weathered planks, held together with spit, sweat, and (on the north side) gum.",
+  shack, "One good tug, and you'd have a pile of boards and no shack."
+makeScenery "castle", [], "Through the crooked door you can see the castle, to the east.",
+  shack, "It's a little large for your pockets."
+nameExit shack, "south", ["forest", "trees", "woods"], "The forest starts just south of here."
+
+// Castle Gate (6)
+nameExit castleGate, "north", ["town", "street", "main street", "center street"],
+  "The town's one street runs north from here, with a tavern on it, and hardly anything else."
+nameExit castleGate, "west", ["fields", "field", "shack", "shacks", "run-down shack"],
+  "Some fields, long gone to weeds, with a run-down shack leaning at the far side of them."
+nameExit castleGate, "east", ["foothills", "hills", "mountains", "mountain", "mountain range", "rolling foothills"],
+  strings.mountainsDesc
+makeScenery "gatepost", ["post", "gate post"], strings.gatepostDesc, castleGate,
+  "It's holding up the gate."
+
+// South End of Town (8)
+nameExit southEnd, "west", ["tavern"], strings.tavernOutsideDesc
+nameExit southEnd, "east", ["ron company", "ron", "company", "shop", "store"],
+  "A narrow shop with a sign over the door that reads, ""Ron Company.""  The window is full of things with cranks on."
+nameExit southEnd, "north", ["shops", "more shops", "town"], "There are more shops up the street, to the north."
+nameExit southEnd, "south", ["castle gate", "gate", "castle"],
+  "The castle gate is at the south end of the street, with the castle glowering over it."
+
+// The street, wherever there is one
+for room in [southEnd, inTown, uptown, northEnd]
+	makeScenery "street", ["road", "main street"], strings.streetDesc, room,
+	  "The town only has the one."
+end for
+
+// Tavern (7)
+makeScenery "table", ["tables", "ladies table", "ladies' table"], strings.tavernTableDesc,
+  tavern, "It has a lot of beer on it, and most of a card game."
+tavernSticks = makePluralScenery("sticks", ["stick", "weeds", "weed", "sticks and weeds"], "",
+  tavern, "One of the ladies raps you on the knuckles.  ""Those are his.""")
+tavernSticks.desc = function
+	if nilrem.location == tavern then return strings.sticksDesc
+	return "He's left his sticks and weeds on the table.  Without him, they're just sticks and weeds."
+end function
+tavernFlower = makeScenery("flower", ["daisy"], "", tavern,
+  "One of the ladies puts a hand over it.  ""He made that for me,"" she says.")
+tavernFlower.desc = function
+	if nilrem.location == tavern then return "It's a small white daisy, a little bent from being up a sleeve."
+	return "The ladies have put it in an empty mug, where it's doing its best."
+end function
+makeScenery "smoke", ["gloom", "haze"], "It hangs in the air so thickly that you could lean on it.  Several people are.",
+  tavern, "It curls between your fingers and out the other side."
+makePluralScenery "lights", ["light", "flashes", "flash", "flashes of light", "little flashes", "sparks", "spells", "magic"],
+  "Little flashes of light, the sort that comes free with a book called ""Magic for Beginners.""",
+  tavern, "They're gone before you can close your hand."
+
+// In Town (10), and the palace, which looks different from each place
+nameExit inTown, "east", ["umbrella shop", "shop", "store"], strings.umbrellaShopOutsideDesc
+nameExit inTown, "west", palaceNames, strings.palaceDescTown
+nameExit grasslandsNearTown, "west", palaceNames, strings.palaceDescFar
+nameExit grasslandsBreeze, "west", palaceNames, strings.palaceDescBreeze
+nameExit grasslandsWind, "west", palaceNames, strings.palaceDescWind
+
+// Grasslands (18-21)
+nameExit grasslandsNearTown, "east", ["town"], "The town is just to the east, all one street of it."
+for room in [grasslandsNearTown, grasslandsBreeze, grasslandsWind, grasslandsNearPalace]
+	grass = makeScenery("grass", ["grasses", "short grasses", "short grass", "grasslands", "ground"],
+	  strings.grassDesc, room, "You pull up a blade of it.  The rest look on, appalled.")
+	if room == grasslandsWind or room == grasslandsNearPalace then grass.desc = strings.grassWindyDesc
+end for
+makeScenery "breeze", ["wind", "slight breeze", "air"], strings.breezeDesc, grasslandsBreeze,
+  "It slips through your fingers, and keeps going."
+makeScenery "wind", ["breeze", "air"], strings.strongWindDesc, grasslandsWind,
+  "It slips through your fingers, and nearly takes them with it."
+
+// Nametags (11, 14)
+makeScenery "nametag", ["name tag", "tag", "ian's nametag", "ian's name tag"], strings.ianNametagDesc,
+  umbrellaShop, "Ian needs it, in case he forgets."
+makeScenery "nametag", ["name tag", "tag", "buff's nametag", "buff's name tag"],
+  "It says ""Buff,"" and the dot she's added over the U is a little heart.",
+  mcSlop, "It's pinned to Buff, who wouldn't care for that."
+
+// The -R-Us store (12)
+makePluralScenery "furs", ["fur", "plush furs", "carpet", "rug", "floor"], strings.fursDesc,
+  rusShop, "The proprietor is standing on one end of them."
+makeScenery "ceiling fan", ["fan", "ceiling"], strings.fanDesc, rusShop,
+  "It's on the ceiling, and it's moving."
+makeScenery "music", ["light music", "speaker", "speakers"], strings.shopMusicDesc, rusShop,
+  "It's already stuck in your head.  That's as near as you'll get."
+
+// Uptown (13): the store answers to its name of the moment
+nameExit uptown, "east", ["mcslop", "restaurant", "mcslop restaurant", "eatery"], strings.mcSlopOutsideDesc
+nameExit uptown, "north", ["building", "one more building"],
+  "It's a tall, thin building at the end of the street.  From here, you can't read the sign."
+storeWay = exitOf(uptown, "west")
+storeWay.desc = function
+	return strings.rusOutsideDesc.replace("{store}", rusShop.name)
+end function
+storeWay.isCalled = function(s)
+	if super.isCalled(s) then return true
+	shop = rusShop.name.lower
+	return [shop, shop + " store", shop.split("-")[0], "store", "shop", "r-us", "-r-us",
+	  "-r-us store"].indexOf(s) != null
+end function
+zeus = makeScenery("Zeus", ["zeus", "sky", "god"], strings.zeusDesc, uptown,
+  "Better men than you have tried.  They're mostly constellations now.")
+zeus.a = ""
+
+// North End of Town (15): the hotel, and its clerk
+hotelDoor.altNames = hotelDoor.altNames + ["building"]
+clerk = makePerson("clerk", ["desk clerk", "hotel clerk"], strings.clerkDesc, northEnd)
+clerk.salient = false
+clerk.talk = function(said=null)
+	printWrap strings.clerkTalk
+end function
+clerk.dontKnow = function(topic)
+	self.talk
+end function
+clerk.noStock = function(objStr)
+	self.talk
+end function
+
+// The forest (23-25, 29)
+nameExit edgeOfForest, "north", ["shack", "run-down shack"], strings.shackOutsideDesc
+makePluralScenery "trees", ["tree", "forest", "woods", "darned trees"], strings.edgeTreesDesc,
+  edgeOfForest, "They were here first."
+makePluralScenery "trees", ["tree", "forest", "woods"], strings.pathTreesDesc,
+  forestPath, "They were here first."
+makePluralScenery "trees", ["tree", "forest", "woods"], strings.forkTreesDesc,
+  forkInPath, "They were here first."
+makePluralScenery "trees", ["tree", "forest", "woods", "gloom"], strings.gloomTreesDesc,
+  forestGloom, "They were here first, and by the look of them, they'll be here last."
+noPathMsg = "You can only take a path in a metaphorical sense."
+makeScenery "path", ["trail"], "It leads south, in among the trees.", edgeOfForest, noPathMsg
+makeScenery "path", ["trail"], "It's narrow but well worn, and curves from north to southeast.", forestPath, noPathMsg
+makeScenery "path", ["paths", "fork", "trail"], strings.forkDesc, forkInPath, noPathMsg
+makeScenery "path", ["trail"], "What you can see of it bends from west to southeast.", forestGloom, noPathMsg
+
+// Ugo's cave (54)
+nameExit cave, "south", ["entrance", "cave entrance", "opening", "hills"], "Through the cave mouth, to the south, you can see (you guessed it) hills."
+makePluralScenery "paintings", ["painting", "crude paintings", "cave paintings", "stick figures",
+  "stick figure", "figures", "walls", "wall", "beasts"], strings.paintingsDesc, cave,
+  "They're painted on the cave, and the cave is staying."
+makeScenery "fireplace", ["fire", "stone fireplace", "hearth"], strings.fireplaceDesc, cave,
+  "It's made of rock, and Ugo hasn't offered you that one."
+makeScenery "pyramid", ["beer can pyramid", "beer cans", "beer can", "cans", "can", "can pyramid"],
+  strings.pyramidDesc, cave, "Ugo growls, deep in his chest.  It must have taken him years."
+
+// The Wizard's Shack (22)
+makeScenery "shack", ["palace", "simple shack", "chimney", "room", "wall", "walls", "ceiling"],
+  strings.wizardsShackScenery, wizardsShack, "The wizard is using it."
+
+// Edge of World (17)
+edgeDrop.altNames = edgeDrop.altNames + ["edge of world", "world", "superstructure", "blue grid",
+  "glowing blue grid", "glowing grid", "ground"]
+edgeDrop.desc = strings.edgeOfWorldScenery
+
+// The jungle (26-29, 31-38, 55)
+makeJungle = function(room, desc)
+	return makePluralScenery("trees", ["tree", "jungle", "forest", "undergrowth"], desc, room, "They were here first.")
+end function
+jungleTrees = makeJungle(jungleVines, "They're as big around as... well, you've heard.  Vines hang from them, and strange plants crowd around their feet.")
+makePluralScenery "plants", ["plant", "exotic plants", "exotic plant"], strings.exoticPlantsDesc, jungleVines,
+  "The one you reach for leans away.  The one next to it leans closer."
+hangingVines = makePluralScenery("vines", ["vine", "hanging vines", "hanging vine"], strings.hangingVinesDesc, jungleVines,
+  "You give one a good tug.  It's fastened to something a long way up, and it stays fastened.")
+hangingVines.isCalled = function(s)
+	if s == "vine" and Player.has(vine) then return false   // (you mean yours)
+	return super.isCalled(s)
+end function
+makeJungle jungleNarrow, "They lean in close here, as though they were waiting to see what happens to you."
+makePluralScenery "birds", ["bird", "jungle birds", "beasts", "beast", "sounds"],
+  "You can hear them, but not see them.  They can probably see you.", jungleNarrow,
+  "You'd have to find one first."
+makeScenery "hissing", ["hiss", "low hissing", "dangerous hissing", "sound"],
+  "It comes from somewhere to the northwest.  It doesn't sound like a leaky pipe.", jungleNarrow,
+  "It's only a sound.  It's what's making it that you should worry about."
+monkey = makeScenery("monkey", ["small monkey", "blind monkey"],
+  "It's long gone, off to the northeast, by ear.", jungleNarrow, "It's long gone, off to the northeast.")
+monkey.isCalled = function(s)
+	return serpent.monkeyGone and super.isCalled(s)
+end function
+serpent.altNames = serpent.altNames + ["hissing"]
+makeJungle deadEnd, "They stand in a ring around the clearing, with no way through but the way you came."
+makeScenery "clearing", ["tiny clearing", "ground"], "It's tiny, and most of it is serpent.", deadEnd, "The serpent is using it."
+makePluralScenery "animals", ["animal"], "They've all gone very quiet.  They know something.", deadEnd, "They're hiding, and they're better at it than you."
+makeJungle grassyPath, "They stand well back from the grass, as if they'd been told to."
+makeScenery "grass", ["ground", "soft grass", "green grass", "turf"], strings.turfDesc, grassyPath,
+  "It would be a shame.  Somebody went to a lot of trouble."
+makeJungle anotherFork, "They're thick on every side, and every one of them seems to be keeping time with the drum."
+makeScenery "drum", ["drums", "booming", "drumbeat", "sounds", "jungle sounds"],
+  "You can't see it from here, but you can feel it in your ribs.  It's coming from the east.", anotherFork,
+  "You'd have to go east and find it."
+makePluralScenery "trees", ["jungle", "forest"], "They stand shoulder to shoulder between the huts.  Nothing's getting through there.",
+  village, "They were here first."
+makeScenery "bonfire", ["fire", "flames"], strings.bonfireDesc, village, "It's hot, it's busy, and it's theirs."
+makePluralScenery "huts", ["hut", "grass huts", "grass hut", "village"], strings.hutsDesc, village,
+  "Somebody lives there."
+makeScenery "clearing", ["ground"], "It's been stamped flat by a great deal of dancing.", village, "The warriors are dancing on it."
+makeScenery "drum", ["drums"], "It's going somewhere behind the huts, steadily and not very well.", village,
+  "It's behind the huts, and so is whoever's playing it."
+makeJungle thickJungle, "They go up, and up, and then they go up some more.  You get dizzy just looking."
+makePluralScenery "ferns", ["fern", "giant ferns", "giant fern"],
+  "They're ferns, but nobody seems to have told them when to stop.", thickJungle, "It's bigger than you are."
+makeScenery "flower", ["giant flower", "huge flower", "petals"], strings.giantFlowerDesc, flowerPath,
+  "You'd need a wheelbarrow."
+makePluralScenery "bees", ["bee"], "There aren't any about, and you've decided not to wait.", flowerPath,
+  "Imagining them was quite enough."
+makeJungle flowerPath, "Next to that flower, they look almost ordinary."
+makeScenery "tree", ["gargantuan tree", "huge tree", "trunk"], strings.gargantuanTreeDesc, treeBase, "It's rather attached to the place."
+makeScenery "bark", ["claw marks", "marks", "scratches", "rough bark"], strings.clawedBarkDesc, treeBase,
+  "You'd need claws like the ones that got here first."
+makePluralScenery "noises", ["noise", "sounds", "faint noises"],
+  "It's something between a snore and a growl, and it's coming from the cave.", treeBase, "They're only noises.  So far."
+nameExit treeBase, "north", ["cave", "tree cave", "opening", "hollow", "blackness"],
+  "You peer into the opening.  It's as black as a boot in there, and it smells like one that's been on fire."
+makeScenery "limb", ["branch", "tree", "bark", "rough bark"], "It's as wide as a carriage seat, and about as comfortable.",
+  inTree, "You're sitting on it."
+makeScenery "bed", ["earth", "leaves", "mattresses", "mattress", "posturpedic mattresses", "soft bed", "floor"],
+  strings.denBedDesc, dragonsDen, "The dragon is particular about its bedding."
+makeScenery "smoke", ["air", "cave"], "It hangs in the air like smoke.  You were warned.", dragonsDen,
+  "It curls between your fingers and out the other side."
+
+// The paths, wherever they aren't an exit's name
+for info in [
+  [jungleVines, "It's not much of a path.  It heads north and southwest."],
+  [jungleNarrow, "It gets narrower as it goes, as if it were having second thoughts."],
+  [deadEnd, "It ends here.  It's in good company."],
+  [grassyPath, "It runs northwest and east, over the smoothest grass you've ever walked on."],
+  [anotherFork, "It goes east, southeast, and west.  The drumming is to the east."],
+  [thickJungle, "There's a path to the northwest, at least."],
+  [flowerPath, "It's a small path, running west."],
+  [treeBase, "It leads away to the east, which seems like a sound idea."],
+  [foothills, "Paths wind off between the hills to the northeast and the east."],
+  [midHills, "It winds between the hills, north and southwest."],
+  [cliffBase, "One path goes west, toward town, and the other southwest."],
+  [caveEntrance, "It leads back down the mountain."]]
+	makeScenery "path", ["paths", "trail"], info[1], info[0], noPathMsg
+end for
+
+// The hills (39-45)
+noHillsMsg = "You're strong, for a man of your build, but not that strong."
+makePluralScenery "hills", ["hill", "foothills", "terrain", "ground"],
+  "They go up and down and... no.  You'd better not look again.", foothills, noHillsMsg
+makePluralScenery "mountains", ["mountain", "mountain range"], strings.mountainsDesc, foothills, noHillsMsg
+nameExit foothills, "west", ["castle", "castle gate", "flatter ground"], "The castle stands on the flatter ground to the west."
+makePluralScenery "hills", ["hill", "foothills"], "They crowd up against the foot of the mountains, like children around a schoolteacher.",
+  hillsBelowCave, noHillsMsg
+makePluralScenery "mountains", ["mountain", "mountain range"], "This close, you can't see the top.  You can't see much else, either.",
+  hillsBelowCave, noHillsMsg
+makeScenery "sun", ["sky", "eastern sky"], "It's behind the mountains, and hasn't moved all day.  It's a wonder it gets paid.",
+  hillsBelowCave, "It's the wrong size, and the wrong temperature."
+nameExit hillsBelowCave, "up", ["cave", "largish cave", "trail", "path"],
+  "A trail climbs up to a largish cave in the mountainside.  A faint clanking drifts down from it."
+makePluralScenery "hills", ["hill", "foothills", "mountains", "mountain"], "You're in the middle of them.  There are hills in every direction, and more behind those.",
+  midHills, noHillsMsg
+makePluralScenery "hills", ["hill"], "They're ordinary hills, but for the crack in them.", fissure, noHillsMsg
+makeScenery "mountain", ["mountains"], strings.fissureMountainDesc, fissure, noHillsMsg
+makeScenery "cliff", ["cliff face", "rock", "rock face"], "It looms.  It's very good at it.", cliffBase, noHillsMsg
+nameExit cliffBase, "north", ["cave", "small cave"], "It's a small cave, set into the cliff.  A little smoke drifts out of it, and a smell of beer."
+nameExit cliffBase, "west", ["town"], "You can't see the town from here, only the path that leads to it."
+nameExit cliffBase, "southwest", ["fissure", "steaming fissure"], "You can see a wisp of its steam, off to the southwest."
+makePluralScenery "hills", ["hill", "knoll", "heady knoll"], "It's a very heady knoll.  You feel a little giddy.", hotelBack, noHillsMsg
+nameExit hotelBack, "west", ["hotel", "happy hotel", "window"], strings.hotelBackScenery
+nameExit hotelRoom, "east", ["fire escape", "window"], "The window opens onto the fire escape."
+nameExit hotelRoom, "west", ["door"], "It leads out through the hotel, to the street."
+
+// The gnomes' cave (45, 46)
+makePluralScenery "mountains", ["mountain", "peak", "crystal", "ice"], strings.icyPeakDesc, caveEntrance, noHillsMsg
+makePluralScenery "contraptions", ["contraption", "odd contraptions", "machinery", "sounds"],
+  "From out here you catch only glimpses: a wheel, a spark, something going up that ought to be going down.",
+  caveEntrance, "They're inside, and the guards aren't."
+makePluralScenery "little people", ["people"], "They seem to be gnomes, and they seem to be in a hurry.", caveEntrance,
+  "They're inside, and the guards aren't."
+shaftWay.desc = "It's a large cave, and a noisy one.  Two guards stand in front of it."
+captain.altNames = captain.altNames + ["coat", "red coat", "bright red coat", "buttons", "metal buttons"]
+gnolan.altNames = gnolan.altNames + ["overalls"]
+makeScenery "shaft", ["cave", "sunlight", "top", "open top", "sky"], strings.shaftDesc, gnomeShaft, "It's mostly made of nothing."
+makePluralScenery "blueprints", ["blueprint", "buckets", "bucket", "cranks", "crank"],
+  "They go by too fast to get a good look at.", gnomeShaft, "The gnome who has it isn't about to stop."
+
+// The Mountain Top (50) and the ship (51-53)
+snowman.altNames = snowman.altNames + ["fangs", "claws"]
+makeScenery "ship", ["metal ship", "spaceship", "orbit"], strings.orbitingShipDesc, mountainTop,
+  "Your arms are long, but it's a good deal farther than that."
+makeScenery "mountain", ["top", "peak", "snow", "snowdrift", "drift"],
+  "It's all ice and snow, and it's all downhill from here.", mountainTop, "It would only melt, and you'd only be sorry."
+exitOf(mountainTop, "down").desc = "A smooth chute of ice, curling away down the mountain to the hills."
+makeScenery "locker", ["equipment locker", "wall", "walls", "equipment"],
+  "It's made of dull grey metal, and it's just your size.", locker, "You're in it."
+nameExit locker, "east", ["door", "corridor"], "The door leads out to the corridor."
+nameExit corridor, "west", ["door", "locker"], "The door is marked ""Equipment."""
+nameExit corridor, "east", ["transporter room"], "The transporter room is just across the corridor."
+nameExit transporterRoom, "west", ["door", "corridor"], "It leads out to the corridor."
+makeScenery "walls", ["wall", "metal", "grey metal", "room"], strings.shipMetalDesc, transporterRoom,
+  "It's holding the outside out."
+
+// The inner castle (56-59)
+fountain.altNames = fountain.altNames + ["cobwebs", "cobweb"]
+nameExit courtyard, "south", ["hall", "castle hall", "castle", "doors", "great doors"],
+  "The great oak doors of the castle hall stand ajar.  They've been waiting for somebody to come in, or somebody to come out."
+makeScenery "courtyard", ["square"], "It's a broad square, open to the sky, and very quiet.", courtyard, "It's staying right here."
+nameExit castleHall, "north", ["courtyard"], "Daylight slants in from the courtyard."
+nameExit castleHall, "east", ["archway", "machinery"],
+  "Through the archway comes a faint clanking and hissing, and now and then a small puff of steam."
+makePluralScenery "rafters", ["rafter", "ceiling"], "They're great oak beams, black with old smoke, and hung with banners.",
+  castleHall, "They're holding up the roof."
+display.altNames = display.altNames + ["glass displays", "glass display"]
+nameExit mechRoom, "west", ["hall", "castle hall"], "The hall is back that way, where it's quieter."
+makePluralScenery "walls", ["wall", "chamber"], "Smooth, round, and pale, with a sconce every few feet.", sleepChamber,
+  "They're keeping the noise out."
 
 //----------------------------------------------------------------------
 // Scoring (points as in the original, which awards them for these)
@@ -4544,6 +5140,8 @@ goals.nextSteps = function
 		if not self.knows("note") then steps.push "Go back to the wizard and show him how you turned out."
 	else if gnolan.treatment > 0 then
 		steps.push "Hold still and let Gnolan work."
+	else if gnolan.expecting and not wizard.brainDone then
+		steps.push "Bring the wizard a brain, then go back to Gnolan."
 	else if self.knows("gnolan") then
 		steps.push "Find Gnolan, the gnome inventor in the hills east of the castle, and get him to regrow your flesh."
 	else if wizard.brainDone then
@@ -4571,16 +5169,16 @@ goals.stuck = function
 	end for
 	if sandwich.burnt and not dragon.coma then return true
 	if gnolan.doneWorking then return false
-	if gnolan.treatment == 0 and vegOMatic.location == captain and
+	if gnolan.treatment == 0 and not gnolan.expecting and vegOMatic.location == captain and
 	  not captain.busy and Player.location != gnomeShaft then return true
 	need = 0
 	if not wizard.brainDone and not brain.bought then need += brain.price
 	if not vegOMatic.bought then need += vegOMatic.price
 	if not skin.bought then need += skin.price
 	have = Player.cash
-	if broach.location != null and not (broach.location isa Character) then have += broach.value
+	if brooch.location != null and not (brooch.location isa Character) then have += brooch.value
 	for thing in trash.hiddenThings
-		if refEquals(thing, broach) then have += broach.value
+		if refEquals(thing, brooch) then have += brooch.value
 	end for
 	return have < need
 end function
@@ -4603,7 +5201,7 @@ Player.showGoals = function
 		printWrap "Gather what the wizard's note asks for:"
 		for item in goals.ingredients
 			mark = char(9744)
-			if item[1] != null and Player.has(item[1]) then mark = char(9745)
+			if item[1] != null and (Player.has(item[1]) or inShack(item[1])) then mark = char(9745)
 			print "   " + mark + " " + item[0]
 		end for
 		if not Player.hasSkin then printWrap "And get some skin to cover your flesh."

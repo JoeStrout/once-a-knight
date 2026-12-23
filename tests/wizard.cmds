@@ -4,7 +4,7 @@
 # wizard's, then back to the tavern, where he sets out again.
 
 search trash
-get broach
+get brooch
 # the disguise the gate guard demands
 w
 w

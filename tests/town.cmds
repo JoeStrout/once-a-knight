@@ -4,7 +4,7 @@
 # walk to the palace, where his chant calms the gale.
 
 search trash
-get broach
+get brooch
 # the disguise the gate guard demands
 w
 w
@@ -22,7 +22,7 @@ n
 w
 x nilrem
 buy beer
-sell broach
+sell brooch
 i
 e
 n

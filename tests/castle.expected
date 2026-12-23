@@ -13,7 +13,8 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -23,6 +24,18 @@ goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
 Next: Get out of this dungeon.
+
+>
+
+I beg your pardon?
+
+>
+   
+I beg your pardon?
+
+>
+...
+I beg your pardon?
 
 >
 x hans
@@ -69,27 +82,32 @@ It's a fat grey rat with beady eyes and a twitchy nose.  It seems to be eyeing
 your bones with professional interest.
 
 >
-x shackles
-Rusty iron shackles hold Hans to the wall.  Each has a keyhole.
+x me
+Looking down at yourself, you see nothing but bones.  It's unclear what's
+holding them together, much less making them move.
 The rat in the corner twitches its whiskers at you.
 
 >
-get the broach
-You don't see any broach here.
+x shackles
+Rusty iron shackles hold Hans to the wall.  Each has a keyhole.
+
+>
+get the brooch
+You don't see any brooch here.
 
 >
 search trash
-You find a broach!
+You find a brooch!
 
 >
 get it
-You get a broach.
+You get a brooch.
+The rat in the corner twitches its whiskers at you.
 
 >
 get trash
 You'd need a shovel and a strong stomach.  You don't have a shovel, and come to
 think of it, you don't have a stomach either.
-The rat in the corner twitches its whiskers at you.
 
 >
 search
@@ -102,11 +120,11 @@ Constance, day and night: / Once a knight, forever your knight."
 >
 open door
 The heavy wooden door to the north is locked.
+The rat in the corner twitches its whiskers at you.
 
 >
 unlock door
 You don't have the key.
-The rat in the corner twitches its whiskers at you.
 
 >
 free hans
@@ -150,7 +168,7 @@ That's not something you can open.
 >
 i
 You are carrying:
-   - a broach
+   - a brooch
    - a key
    - a toothbrush
    - a robe
@@ -193,11 +211,11 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
 
 >
 unlock door with toothbrush
 You don't have any toothbrush.
-The rat in the corner twitches its whiskers at you.
 
 >
 use key
@@ -212,11 +230,11 @@ unlock hans
 (with the key)
 The skeleton key fits the shackles too; it must be a master key.  They fall
 open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The rat in the corner twitches its whiskers at you.
 
 >
 free hans
 Hans is already free.
-The rat in the corner twitches its whiskers at you.
 
 >
 x shackles
@@ -226,6 +244,7 @@ The empty shackles dangle from the wall.
 say "Guten Tag"
 You say, "Guten Tag"
 "Ja, ja," Hans mumbles, nodding vaguely.
+The rat in the corner twitches its whiskers at you.
 
 >
 north
@@ -268,6 +287,18 @@ you're grinning at it.  You have looked better.  You have, presumably, looked
 worse, though you can't remember when.
 
 >
+x myself
+A skull grins back at you from the cracked mirror, which is only fair, since
+you're grinning at it.  You have looked better.  You have, presumably, looked
+worse, though you can't remember when.
+
+>
+look at myself in the mirror
+A skull grins back at you from the cracked mirror, which is only fair, since
+you're grinning at it.  You have looked better.  You have, presumably, looked
+worse, though you can't remember when.
+
+>
 get mirror
 It's screwed to the wall, and seven more years of bad luck is the last thing
 you need.
@@ -302,7 +333,6 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 Hans exclaims, "Hey- dat graten's too shmall for mein boden!"
-The rat in the corner twitches its whiskers at you.
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -319,11 +349,11 @@ I don't know the word "xyzzy".
 >
 wait
 Time passes.
+The rat in the corner twitches its whiskers at you.
 
 >
 g
 Time passes.
-The rat in the corner twitches its whiskers at you.
 
 >
 score
@@ -364,8 +394,8 @@ Common commands:
    flee -- run away (in no particular direction)
    again (or g) -- repeat your last command
    quit -- quit the game
+The rat in the corner twitches its whiskers at you.
 
 >
 quit
 Quitting game.
-The rat in the corner twitches its whiskers at you.

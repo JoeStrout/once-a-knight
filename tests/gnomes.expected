@@ -13,18 +13,19 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 search trash
-You find a broach!
+You find a brooch!
 
 >
-get broach
-You get a broach.
+get brooch
+You get a brooch.
 
 >
 w
@@ -142,7 +143,7 @@ sticks and weeds lies on the table.  Finally, he manages to produce a flower
 for his audience, who clap appreciatively.
 
 >
-sell broach
+sell brooch
 "Good deal," says the bartender, handing you 45 gold pieces for it.
 
 >
@@ -246,6 +247,10 @@ The shelves are lined with a variety of brains in all shapes and sizes.  A sign
 proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
+buy brain
+"Good deal," the proprietor says, taking your money.
+
+>
 e
 In Town
 The evangelist is here.
@@ -265,6 +270,11 @@ buy skin
 wear skin
 The skin just sort of hangs loosely on your frame, and doesn't fit well at all.
 After all, you're just skin and bones!
+
+>
+x me
+Peeking under your robe, skin and gauntlets, you see nothing but bones.  It's
+unclear what's holding them together, much less making them move.
 
 >
 goals
@@ -457,9 +467,183 @@ tomorrow."
 say the wizard sent me
 You say, "wizard sent me"
 "Oh, the wizard sent you?" Gnolan asks.  "Well, that's different then!"  He
-listens attentively as you describe your plight.  "Regrow flesh!" he finally
-says.  "Unusual, but... yes, I think I can."
-"Please disrobe, so I may study your bones for a moment."
+listens attentively as you describe your plight.  Then he reaches up with his
+staff and raps on your skull: tok, tok.  It echoes.  "Nobody home!" he says.
+"I can't put flesh on that.  Who'd work the arms?  You want a brain in there
+first, and brains are the wizard's department.  Off you go and see him.  I'll
+tell the guards you're expected back."
+
+>
+goals
+You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
+man again.
+Next: Bring the wizard a brain, then go back to Gnolan.
+
+>
+ask gnolan about flesh
+"Brain first!" says Gnolan, tapping his own head.  "The wizard will see to it.
+Then come straight back; the guards know to let you in."
+
+>
+z
+Time passes.
+
+>
+w
+Cave Entrance
+The gnome captain stands guard at the cave mouth.
+The other gnome guard puffs out his chest at you.
+
+>
+talk to captain
+"You're on the list," says the captain.  "Go right in.  We never had a list
+before."  The other guard nods proudly.
+
+>
+d
+Hills
+
+>
+w
+Foothills
+
+>
+w
+Castle Gate
+The guard is here.
+
+>
+n
+South End of Town
+
+>
+n
+In Town
+
+>
+w
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+
+>
+w
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Grasslands Near Palace
+A gale force wind whips at your body so hard you have to lean towards the
+palace to keep from being blown over like a beach umbrella.  The wind in your
+eyes makes the palace look almost transparent.
+
+>
+say "Frippin on the jim jam. Footen on the wazza."
+You say, "Frippin on the jim jam. Footen on the wazza."
+You feel power bubbling forth as you form the words...
+Suddenly, the air is calm!
+
+>
+w
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see rows of bottles, ingredients, and ancient books.  A glowing ball of light
+was in the middle of the room when you entered, but quickly ducked out of sight
+behind a bookcase.
+A white-bearded old man is batting at a gruesome little demon clinging to his
+blue robes.  The creature seems to be trying to eat the tip of his beard; you
+can understand how that could be distracting.  The wizard has an absent air
+about him, giving the impression that if you said "Hello" his reply would be,
+"Yes, isn't it?"
+[Your score just went up by 8 points.]
+
+>
+x shack
+From the inside, it's all shack: four crooked walls, a crooked chimney, and a
+roof that's mostly good intentions.  You have to admire the palace, all the
+same.
+
+>
+give brain to wizard
+The wizard takes the brain, examines it critically, and finally nods in
+satisfaction.  A word and gesture sends you into blackness, and when you wake
+up, you have a new brain!
+"There," says the wizard, as you blink yourself awake.  "Much better.  Now you
+can worry properly."
+"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
+"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
+post.  He's a gnome, an inventor, in the caves up in the hills east of the
+castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
+Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+[Your score just went up by 12 points.]
+
+>
+e
+Grasslands Near Palace
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+e
+Foothills
+
+>
+e
+Hills
+
+>
+u
+Cave Entrance
+The gnome captain stands guard at the cave mouth.
+The other gnome guard puffs out his chest at you.
+
+>
+e
+The captain checks a list, runs a finger down it to the only name there, and
+salutes.  "Skeleton, one.  You're expected.  Go on in."
+
+Gnome Shaft
+Gnolan bustles about, looking very busy.
+Gnolan hustles up, raps on your skull with his staff, and cocks an ear.  Thunk.
+"Ah!  Somebody's home!" he says.  "Now, then.  Regrow flesh!  Unusual, but...
+yes, I think I can."
 
 >
 w
@@ -535,8 +719,8 @@ Gnolan continues to make notes and poke at your bones.
 
 >
 score
-You have 25 points, out of 400 possible.  Most recently, you got 10 points for
-getting past the gnome guards.
+You have 45 points, out of 400 possible.  Most recently, you got 12 points for
+getting a new brain.
 Finally, Gnolan sets to work.  Gnolan signals an underling, who brings him a
 large bucket of thick paste.  This he applies generously to your bones.  Then
 he carefully hooks you up with two wires to an electrical device, and pulls a
@@ -549,9 +733,19 @@ how you turned out."
 [Your score just went up by 25 points.]
 
 >
+x me
+Looking down at yourself, you see a good deal of raw, grey flesh, holding your
+bones together at last.  It was somehow less alarming when nothing was.
+
+>
 wear skin
 The skin stretches over your flesh snugly, and closes permanently without a
 seam!
+
+>
+x me
+Looking down at yourself, you see smooth tan skin, without a seam anywhere.
+It's a very nice skin.  It just isn't, strictly speaking, yours.
 
 >
 goals
@@ -566,7 +760,7 @@ You are carrying:
    - a key
    - a toothbrush
    - a pair of gauntlets
-   - 21 gold pieces
+   - 2 gold pieces
 
 >
 talk to gnolan
@@ -610,8 +804,8 @@ his polearm at your skull...
 
     (And this time you're not waking up in 50 years!)
 
-Before your untimely demise, you managed to achieve a score of, well, 50 out of
-a possible 400, in 75 turns.
+Before your untimely demise, you managed to achieve a score of, well, 70 out of
+a possible 400, in 107 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -669,32 +863,18 @@ In Town
 >
 w
 Grasslands Near Town
-The terrain here is pretty flat and covered with short grasses.  There's really
-not much more that can be said for it, but I'm sure the grasses in question
-feel very strongly about the area.  Anyway, you can either go back into town to
-the east, or head for the palace to the west.
 
 >
 w
 Grasslands
-The terrain here is very identical to the terrain you just left, so there's
-really not much point in describing it, right?  You do notice a slight breeze,
-though.
 
 >
 w
 Grasslands
-The wind is stronger here, and seems to blow from the direction of the palace.
-As you peer at it, the palace seems to waver a bit, and gives the impression
-that if you don't watch it like a hawk it will get up and go for a quick jaunt
-at the tavern or perhaps the Happy Hotel.
 
 >
 w
 Grasslands Near Palace
-A gale force wind whips at your body so hard you have to lean towards the
-palace to keep from being blown over like a beach umbrella.  The wind in your
-eyes makes the palace look almost transparent.
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -705,13 +885,7 @@ Suddenly, the air is calm!
 >
 w
 Wizard's Shack
-What you thought was a palace is actually, under closer inspection, a simple
-shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
 A note lies in the middle of the floor, weighted down with a bottle.
-[Your score just went up by 8 points.]
 
 >
 look

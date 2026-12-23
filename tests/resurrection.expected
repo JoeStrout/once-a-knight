@@ -13,18 +13,19 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 search trash
-You find a broach!
+You find a brooch!
 
 >
-get broach
-You get a broach.
+get brooch
+You get a brooch.
 
 >
 w
@@ -137,19 +138,19 @@ The guard is here.
 >
 talk to guard
 The guard grunts, and goes back to watching the road.
-Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
-his lips.  He gives the flask a shake, frowns at it, and sets it on the
+The guard unhooks a battered tin flask from his belt, takes a long swig, and
+smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
 gatepost.
 
 >
 yell there is a skeleton behind you!
-Cliff whirls around, polearm leveled, and glares down the road.  "Where?
+The guard whirls around, polearm leveled, and glares down the road.  "Where?
 WHERE?"
 
 >
 get flask
-While Cliff's back is turned, you palm the flask and tuck it out of sight.
-Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+While the guard's back is turned, you palm the flask and tuck it out of sight.
+The guard lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
 turns back to his post.
 
 >
@@ -173,16 +174,28 @@ sticks and weeds lies on the table.  Finally, he manages to produce a flower
 for his audience, who clap appreciatively.
 
 >
-sell broach
+sell brooch
 "Good deal," says the bartender, handing you 45 gold pieces for it.
+
+>
+cheat 1
+[Cheat: you now have 46 gold pieces.]
+
+>
+buy beer
+"Good deal," the bartender says, taking your money.
 
 >
 get glasses
 You get two shot glasses.
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.
 
 >
 e
 South End of Town
+Nilrem is here.
+Nilrem saunters off to the north.
 
 >
 e
@@ -289,6 +302,7 @@ You are carrying:
    - a pair of gauntlets (being worn)
    - a sandwich
    - a tin flask
+   - a mug of beer
    - two shot glasses
    - a Veg-O-Matic
    - a charm
@@ -329,6 +343,7 @@ expense."
 >
 w
 In Town
+Nilrem comes in from the grasslands and heads south.
 
 >
 w
@@ -337,7 +352,6 @@ The terrain here is pretty flat and covered with short grasses.  There's really
 not much more that can be said for it, but I'm sure the grasses in question
 feel very strongly about the area.  Anyway, you can either go back into town to
 the east, or head for the palace to the west.
-Nilrem comes along from the west, heading for town.
 
 >
 w
@@ -962,7 +976,8 @@ ne
 Base of a Cliff
 A cliff face looms menacingly over you, as cliff faces often do when you stand
 too close.  Set into the cliff to the north is a small cave.  There's also a
-path to the west, heading towards town.
+path to the west, heading towards town, and another southwest, back to the
+steaming fissure.
 
 >
 w
@@ -1100,6 +1115,7 @@ see is the ten-foot-high serpent making it.
 SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva sstraight
 into the glasssess sshielding your eyess.  SSaid sserpent is sstruck
 sspeechless, ass it sseess you sstill sstanding.
+You lower the glasses carefully, keeping the saliva from slopping out.
 [Your score just went up by 14 points.]
 
 >
@@ -1108,7 +1124,7 @@ Jungle Path
 
 >
 remove glasses
-You lower the glasses carefully, keeping the saliva from slopping out.
+You're not wearing that.
 
 >
 ne
@@ -1218,6 +1234,14 @@ tugs westward.
 [Your score just went up by 12 points.]
 
 >
+remove robe
+Okay, you're no longer wearing the robe.
+
+>
+remove gauntlets
+Okay, you're no longer wearing the gauntlets.
+
+>
 wear suit
 Okay, you're now wearing the suit.
 
@@ -1284,6 +1308,14 @@ remove suit
 Okay, you're no longer wearing the suit.
 
 >
+wear robe
+Okay, you're now wearing the robe.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
 ne
 Base of a Cliff
 
@@ -1292,9 +1324,10 @@ n
 Cave
 Except for the crude paintings on the walls of stick figures engaged in
 exciting pursuit of wild beasts and other stick figures, the rough stone
-fireplace by the door, the beer can pyramid in the back, and the furniture (all
-of it rocks), this looks like a wholly unremarkable cave.  The aforementioned
-door is to the south, where you can see some (can you guess?) hills.
+fireplace by the entrance, the beer can pyramid in the back, and the furniture
+(all of it rocks), this looks like a wholly unremarkable cave.  The
+aforementioned entrance is to the south, where you can see some (can you
+guess?) hills.
 A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
 has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
 and you wish he hadn't.  His teeth are green and furry, like cheese left too
@@ -1322,6 +1355,7 @@ You are carrying:
    - a key
    - a pair of gauntlets (being worn)
    - a tin flask of Desire
+   - a mug of beer
    - two shot glasses
    - 11 gold pieces
    - an umbrella
@@ -1465,6 +1499,46 @@ get note
 You get a note.
 
 >
+read note
+I've gone fission; but if you got your flesh and skin put on, you're now at
+zombie status.  The next step is resurrection; and there's a few little things
+I'll need for that.  Mainly, I need (1) 1 pt. Healing Elixir, (2) 1 Heart of
+Ice, (3) 1 Flame 560 deg., (4) 1 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask
+Desire, (7) 3 drops Poison Saliva, and (8) Navel Lint from a Green Dragon.
+Some substitution may be acceptabobble.
+
+>
+drop elixir
+You drop a flask of healing elixir.
+
+>
+e
+You lug the bed rock east.
+Grasslands Near Palace
+
+>
+goals
+You're a zombie now, which is progress.  Your goal is still to be a real,
+living man again.
+Gather what the wizard's note asks for:
+   ☑ 1 pt. Healing Elixir
+   ☑ 1 Heart of Ice
+   ☑ 1 Flame 560 deg.
+   ☑ 1 lb. Bedrock
+   ☑ 1 qt. West Wind
+   ☑ 1 flask Desire
+   ☑ 3 drops Poison Saliva
+   ☑ Navel Lint from a Green Dragon
+
+>
+w
+The gale howls and tugs at you, but for once, the wind can't budge you.
+You lug the bed rock west.
+Wizard's Shack
+The wizard is here.
+You see a flask of healing elixir here.
+
+>
 save shack
 Game saved as "shack".
 
@@ -1495,6 +1569,7 @@ The gale howls and tugs at you, but for once, the wind can't budge you.
 You lug the bed rock west.
 Wizard's Shack
 The wizard is here.
+You see a flask of healing elixir here.
 
 >
 show note to wizard
@@ -1513,6 +1588,7 @@ see rows of bottles, ingredients, and ancient books.  A glowing ball of light
 was in the middle of the room when you entered, but quickly ducked out of sight
 behind a bookcase.
 The wizard is here.
+You see a flask of healing elixir here.
 
 >
 show the wizard the note
@@ -1534,7 +1610,7 @@ first in fifty years, and sneeze.  You're alive!
 
       *** Congratulations! ***
 
-You are a living man again.  You have scored 257 out of 400 points, in 224
+You are a living man again.  You have scored 257 out of 400 points, in 234
 turns.
 
 >
@@ -1544,6 +1620,7 @@ You are carrying:
    - a key
    - a pair of gauntlets (being worn)
    - a tin flask
+   - a mug of beer
    - two shot glasses
    - 11 gold pieces
    - an umbrella
@@ -1561,6 +1638,12 @@ You are a living knight again.  What more could you want?
 >
 diagnose
 You feel alive.  Gloriously, ordinarily alive, with a pulse and everything.
+
+>
+x me
+Peeking under your robe and gauntlets, you see two arms, two legs, and a chest
+going gently up and down without being told to.  You watch it for a while, in
+case it stops.
 
 >
 talk to wizard
@@ -1637,14 +1720,33 @@ bartender.
 
 >
 buy beer
-The bartender slides a foaming mug across the bar, and waves away your money.
-"On the house.  It's not every day a fellow comes back from the dead."
+The bartender takes your mug, sniffs it, and winces.  "How long have you been
+carrying this?"  He empties it into a bucket, fills it to the brim, and waves
+away your money.  "On the house.  It's not every day a fellow comes back from
+the dead."
 
 >
 drink beer
 You raise the mug and take a long, satisfying pull: the first beer you've
 tasted in fifty years.  It's cold, it's bitter, and it stays inside you, where
 it belongs.  Being alive has its points.
+
+>
+buy beer
+"Good deal," the bartender says, taking your money.
+
+>
+e
+South End of Town
+
+>
+drop beer
+You drop a mug of beer.
+
+>
+w
+Tavern
+The bartender is here.
 
 >
 buy beer
@@ -1665,7 +1767,7 @@ Okay, you're no longer wearing the gauntlets.
 
 >
 ask bartender about broach
-The bartender fishes out the broach and holds it up for you to see, though not
+The bartender fishes out the brooch and holds it up for you to see, though not
 to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
 C-nst--ce."  Your heart (you have one again) gives a thump.  Constance.  Her
 name was Constance.
@@ -1681,16 +1783,16 @@ The guard is here.
 
 >
 s
-Cliff's polearm swings down across the gateway.  "Not so fast.  Orders.  The
-Baroness's knight goes in, and nobody else."  He squints at you.  "You're not
-him, are you?"
+The guard's polearm swings down across the gateway.  "Not so fast.  Orders.
+The Baroness's knight goes in, and nobody else."  He squints at you.  "You're
+not him, are you?"
 
 >
 ask guard about knight
-Cliff looks you up and down, then up again, and his eyes narrow.  "Flesh and
-blood, and walking out of that castle.  You've got the look of somebody."  He
-leans on his polearm.  "Before she went off, the young Baroness gave me a key
-and my orders: let her knight into the castle, give him the key, and nobody
+The guard looks you up and down, then up again, and his eyes narrow.  "Flesh
+and blood, and walking out of that castle.  You've got the look of somebody."
+He leans on his polearm.  "Before she went off, the young Baroness gave me a
+key and my orders: let her knight into the castle, give him the key, and nobody
 else.  Well, anybody could say he's the knight.  So I'll ask you three things
 only he would know."
 "First: what was the lady's name?"
@@ -1698,7 +1800,7 @@ only he would know."
 >
 say Connie
 You say, "connie"
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
+"Hmm.  No."  The guard shakes his head.  "Come back when you've remembered
 yourself."
 
 >
@@ -1777,7 +1879,7 @@ cliff, hello
 
 >
 a gold broach
-"A gold broach, that's right," says Cliff.  "Still got it, have you?"  There is
+"A gold brooch, that's right," says Cliff.  "Still got it, have you?"  There is
 an awkward pause.  "...None of my business."
 Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.  "It's you!
 She said you'd come back.  She never said it'd take fifty years."  He digs in
@@ -1831,6 +1933,16 @@ A stone dolphin balanced on its tail in a dry stone basin.  It looks like it
 misses the water.
 
 >
+x cobwebs
+A stone dolphin balanced on its tail in a dry stone basin.  It looks like it
+misses the water.
+
+>
+x great doors
+The great oak doors of the castle hall stand ajar.  They've been waiting for
+somebody to come in, or somebody to come out.
+
+>
 s
 Castle Hall
 This was once a grand hall.  Faded banners hang from the rafters, a long oak
@@ -1842,7 +1954,16 @@ comes a faint clanking and hissing, as of machinery thinking to itself.
 >
 x banners
 Faded banners in blue and silver, with a sun on each one, a gold sun just like
-the one on the broach.
+the one on the brooch.
+
+>
+x rafters
+They're great oak beams, black with old smoke, and hung with banners.
+
+>
+x archway
+Through the archway comes a faint clanking and hissing, and now and then a
+small puff of steam.
 
 >
 e
@@ -1982,6 +2103,11 @@ s
 The steel door to the south is locked.
 
 >
+x me
+Looking down at yourself, you see the arms and legs of Sir Ossian.  They're a
+bit out of practice, but they seem to remember whose they are.
+
+>
 x steel door
 It's a door of solid steel, with a keyhole the skeleton key would rattle around
 in.
@@ -2083,10 +2209,7 @@ LEVERSTICKEN: KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
 >
 say hello
 You say, "hello"
-Hans' head snaps up to look at you, causing his hat to do a little flip in its
-surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
-intelligently.
+Hans gives you a wobbly smile and edges a little farther away.
 
 >
 say what do you make of this mechanism?
@@ -2136,7 +2259,7 @@ say hello, Constance
 You say, "hello constance"
 You say her name, softly, and then not so softly.  She sleeps on.  Whatever
 spell holds her, it isn't going to break for that.
-Hans gives you a wobbly smile and edges a little farther away.
+"Ja, ja," Hans mumbles, nodding vaguely.
 
 >
 get baroness
@@ -2251,7 +2374,7 @@ to you, and stay there.
 >
 look
 She takes your hand, turns it over, and looks you up and down as if checking an
-inventory.  "Where's my broach?" she asks.
+inventory.  "Where's my brooch?" she asks.
 
 There's no good way to say it, so you say it the short way.  You sold it to buy
 a brain.
@@ -2293,7 +2416,7 @@ You are carrying:
    - a pair of gauntlets
    - a tin flask
    - two shot glasses
-   - 10 gold pieces
+   - 9 gold pieces
    - an umbrella
    - a communicator
    - a suit
@@ -2310,7 +2433,7 @@ Constance swings her feet to the floor, stands, wobbles, and takes your arm.
 "Come on," she says.  "I haven't had breakfast in thirty years."
 
 You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
 only gold, and somewhere a bronze horse is only holding up books.  None of them
 ever waited for anybody.  You two did.
 
@@ -2324,7 +2447,7 @@ Once a knight, forever her knight.
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 348 turns.
+You finished the game with a score of 357 out of a possible 400, in 368 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -2382,7 +2505,7 @@ carved into the furniture."
 z
 She takes your hand, turns it over, and looks you up and down as if checking an
 inventory.  "Well, that's my confession," she says.  "Now yours.  Where's my
-broach?"
+brooch?"
 
 There's no good way to say it, so you say it the short way.  You sold it to buy
 a brain.
@@ -2422,7 +2545,7 @@ Constance swings her feet to the floor, stands, wobbles, and takes your arm.
 "Come on," she says.  "I haven't had breakfast in thirty years."
 
 You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
 only gold, and somewhere a bronze horse is only holding up books.  None of them
 ever waited for anybody.  You two did.
 
@@ -2433,7 +2556,7 @@ Once a knight, forever her knight.
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 352 turns.
+You finished the game with a score of 357 out of a possible 400, in 372 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -2468,7 +2591,7 @@ arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
 tell each other, we can tell each other on the way."
 
 You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
 only gold, and somewhere a bronze horse is only holding up books.  None of them
 ever waited for anybody.  You two did.
 
@@ -2482,7 +2605,7 @@ Once a knight, forever her knight.
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 344 turns.
+You finished the game with a score of 357 out of a possible 400, in 364 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -2512,7 +2635,7 @@ to you, and stay there.
 
 >
 tell constance I sold the broach to buy a brain
-You tell her about the broach: that you kept it all through the dungeon, and
+You tell her about the brooch: that you kept it all through the dungeon, and
 past the end of you, and then sold it to buy a brain.
 
 Constance stares at you.  Then she laughs until she has to hold on to the
@@ -2611,7 +2734,7 @@ arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
 tell each other, we can tell each other on the way."
 
 You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the broach is
+sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
 only gold, and somewhere a bronze horse is only holding up books.  None of them
 ever waited for anybody.  You two did.
 
@@ -2625,7 +2748,7 @@ Once a knight, forever her knight.
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 356 turns.
+You finished the game with a score of 357 out of a possible 400, in 376 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?

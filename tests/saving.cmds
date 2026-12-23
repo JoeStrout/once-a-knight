@@ -10,7 +10,7 @@ restore
 restart
 
 search trash
-get broach
+get brooch
 save
 restore nothing
 save "bad name!"
@@ -51,7 +51,7 @@ n
 score
 n
 w
-sell broach
+sell brooch
 save town
 buy beer
 drink beer

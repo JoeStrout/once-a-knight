@@ -7,6 +7,9 @@
 # playtest log (failed commands and "*" comments; triage into playtest.md)
 playtest-log.txt
 
+# AI playtest runs (ai_play.py)
+playtests/
+
 # saved games
 saves/
 

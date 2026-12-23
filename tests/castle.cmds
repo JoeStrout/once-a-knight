@@ -19,8 +19,9 @@ say hello
 hello, Hans
 get rat
 x rat
+x me
 x shackles
-get the broach
+get the brooch
 search trash
 get it
 get trash
@@ -54,6 +55,8 @@ get gauntlets and sandwich
 open door
 w
 look in mirror
+x myself
+look at myself in the mirror
 get mirror
 x window
 list obvious exits

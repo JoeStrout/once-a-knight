@@ -1,0 +1,162 @@
+# game: game.ms
+# Scenery: things the room text mentions, by the names players try,
+# room by room (the castle, the town, the grasslands, the forest and
+# Ugo's cave), and places you can enter by name.
+
+x small grate
+open east grate
+go east grate
+x grates
+x water
+drink water
+search stream
+x floor
+x hat
+get hat
+x hans's beard
+x beard
+get key
+w
+x castle
+x stream
+x shack
+x town
+x forest
+enter shack
+wear robe
+get key
+x gum
+get gum
+x walls
+x castle
+e
+e
+unlock door
+n
+x stools
+x coffee tables
+x weapons rack
+x steps
+x comfort station
+wear gauntlets
+enter comfort station
+x sink
+x stool
+search toilet
+drink water
+x wall
+w
+n
+x street
+x fields
+x shack
+x mountains
+x foothills
+x castle
+x gatepost
+n
+x tavern
+x ron company
+x shops
+x street
+x gate
+enter tavern
+x table
+x sticks
+get weeds
+x flower
+x smoke
+x lights
+x music
+e
+n
+x palace
+x umbrella shop
+x street
+enter umbrella shop
+x red umbrella
+get blue umbrella
+x nametag
+x ian's nametag
+buy clear umbrella
+w
+enter palace
+x palace
+x grass
+x town
+w
+x palace
+x grass
+x breeze
+w
+x palace
+x wind
+x grass
+w
+x palace
+x grass
+e
+e
+e
+e
+n
+x mcslop
+x store
+x charmz-r-us
+x building
+x street
+x zeus
+enter restaurant
+x nametag
+w
+enter store
+x charms
+get charms
+buy charms
+x brains
+x furs
+x fan
+x music
+e
+x brainz-r-us
+n
+x building
+x clerk
+talk to clerk
+ask clerk about vacancy
+enter building
+s
+s
+s
+s
+sw
+s
+x forest
+x trees
+x path
+s
+x trees
+x path
+se
+x trees
+x path
+e
+x trees
+x path
+w
+nw
+n
+ne
+n
+e
+ne
+n
+ne
+look
+n
+x paintings
+x fireplace
+x pyramid
+get beer can
+x entrance
+look

@@ -1,0 +1,914 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+get key
+You get a key.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+get sandwich
+You get a sandwich.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+The rat in the corner twitches its whiskers at you.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+[Your score just went up by 15 points.]
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+n
+In Town
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
+north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
+
+>
+n
+North End of Town
+The only building here, the "Happy Hotel", is to the east.  There is nothing
+interesting to the north; south lies the rest of this bustling metropolis.
+
+>
+n
+Edge of World
+Boy, if Christopher Columbus could only see this!  After walking for a while
+you've stumbled across, well, the edge of the world!  No, really!  It just
+stops, and all is blackness underneath!  You can see the superstructure and the
+glowing blue grid supporting the ground.  It's as if the creator never got
+around to finishing this part of the world.  The only way you can move is
+south.
+Just below the edge, a corked bottle is wedged in the glowing grid, as if it
+had washed up there.
+
+>
+x superstructure
+The ground stops as if it had been cut with a knife.  Beyond it, the
+superstructure goes on for a while, girder after girder and a glowing blue
+grid, and then that stops too.
+
+>
+x blue grid
+The ground stops as if it had been cut with a knife.  Beyond it, the
+superstructure goes on for a while, girder after girder and a glowing blue
+grid, and then that stops too.
+
+>
+s
+North End of Town
+
+>
+s
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+s
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+sw
+West of Castle
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+
+>
+s
+Jungle Path
+With vines hanging from and exotic plants growing under trees as big around as
+Dolly Parton's, er, hands, this section of the forest is more aptly described
+as "jungle."  The path, such as it is, heads north and southwest.
+
+>
+x vines
+They hang down from high in the trees, every one of them firmly rooted at the
+top.  What you'd want is one that's already come down.
+
+>
+get vine
+You give one a good tug.  It's fastened to something a long way up, and it
+stays fastened.
+
+>
+x exotic plants
+There are big ones, spotted ones, and one that seems to have eaten something
+recently.
+
+>
+x trees
+They're as big around as... well, you've heard.  Vines hang from them, and
+strange plants crowd around their feet.
+
+>
+x path
+It's not much of a path.  It heads north and southwest.
+
+>
+sw
+Jungle Path
+The path seems to be growing smaller and less worn, while the sounds of jungle
+birds and other beasts grow louder and closer.  From somewhere to the northwest
+comes a low, dangerous hissing.  You can only go northeast or northwest.
+A small monkey comes crashing out of the undergrowth to the northwest,
+squealing and rubbing furiously at its eyes.  It runs smack into a tree, picks
+itself up, and staggers off to the northeast, still rubbing.
+
+>
+x birds
+You can hear them, but not see them.  They can probably see you.
+
+>
+x hissing
+It comes from somewhere to the northwest.  It doesn't sound like a leaky pipe.
+
+>
+x monkey
+It's long gone, off to the northeast, by ear.
+
+>
+x path
+It gets narrower as it goes, as if it were having second thoughts.
+
+>
+nw
+Dead End
+The path comes to a dead end here, and it looks possible you will too.  As you
+blunder into this tiny clearing, the animals you've grown used to hearing
+freeze.  The only thing you hear is a dangerous hissing, and the only thing you
+see is the ten-foot-high serpent making it.
+The sserpent sslitherss closser, hisssing all the way.  SSuddenly, it sstrikes,
+ssucceeding in sspurting ssaliva which ssinkss in like a sstiletto.  You've
+losst your ssight, I'm ssorry to ssay.
+
+>
+flee
+You turn and flee blindly!
+You can't see anything.
+Blinking furiously, you find your sight slowly coming back.
+Jungle Path
+
+>
+ne
+Jungle Path
+
+>
+n
+Fork in Path
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+
+>
+se
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+
+>
+x grass
+It's as smooth as a bowling green.  You can't even see where the pit was.
+
+>
+x path
+It runs northwest and east, over the smoothest grass you've ever walked on.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+
+>
+x drum
+You can't see it from here, but you can feel it in your ribs.  It's coming from
+the east.
+
+>
+x trees
+They're thick on every side, and every one of them seems to be keeping time
+with the drum.
+
+>
+se
+Jungle Path
+You're in the thickest part of the jungle now.  Ferns as big as trees surround
+trees that would give an Ewok vertigo.  There is a large pit of slowsand
+blocking your southern progress, but you can still go east or northwest.
+
+>
+x ferns
+They're ferns, but nobody seems to have told them when to stop.
+
+>
+x trees
+They go up, and up, and then they go up some more.  You get dizzy just looking.
+
+>
+x persontrap
+You don't see any persontrap here.
+
+>
+x path
+There's a path to the northwest, at least.
+
+>
+e
+You take one step east, and the ground gives way beneath your feet!
+Persontrap
+Since "mantrap" is a term used only by male chauvinist swine, we'd better call
+what you've fallen into a "persontrap."  More specifically, you're stuck
+(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
+is ankle deep in dead leaves, and high above you a gnarled root pokes out just
+below the rim.
+
+>
+search
+You find a length of vine!
+
+>
+throw vine
+(first picking up the vine)
+You miss by a mile.  This looks like a skill that needs practice.
+
+>
+g
+Closer.  Well, a little closer.  The vine slithers back down onto your head.
+
+>
+g
+You're clearly getting better.  That one nearly reached the rim.
+
+>
+g
+That one was worse.  Perhaps it's hopeless after all.
+
+>
+g
+The vine sails up, catches on the root... and slips off again.  So close!
+
+>
+g
+You wind up like a cowboy at a rodeo, and lasso your own foot.
+
+>
+g
+Not bad!  Not good, either, but not bad.
+
+>
+g
+That was your best throw yet, if you don't count where it landed.
+
+>
+g
+You can almost feel it now.  Almost.
+
+>
+g
+The vine sails up in a perfect arc, loops around the root, and pulls tight.
+Practice makes perfect!  Or at least good enough.
+Hand over hand, you haul yourself up the vine and over the rim.
+
+[Your score just went up by 8 points.]
+
+Jungle Path
+
+>
+x persontrap
+It's a hole ten feet deep, cleverly hidden under leaves.  You know that now.
+
+>
+put vine across slowsand
+You tie one end of the vine to the trunk of a giant fern and, with all that
+practice behind you, lasso a tree on the far side on the very first throw.  The
+vine stretches across the slowsand: a fine, if wobbly, bridge.
+
+[Your score just went up by 7 points.]
+
+>
+s
+Jungle Path
+There's a flower here bigger than Hans' beer gut; imagine what the bees must be
+like!  To the north is the pit of slowsand, bridged with the vine, and a small
+path runs west.
+
+>
+x flower
+It's red, it's yellow in the middle, and you could take a bath in it.  It
+smells faintly of soap, so perhaps somebody has.
+
+>
+x bees
+There aren't any about, and you've decided not to wait.
+
+>
+w
+Base of Tree Cave
+Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
+the base.  You can't see far into the blackness of the tree cave, but the faint
+noises therein tell you you probably wouldn't want to anyway.  The bark is very
+rough and torn, as if a large beast had sharpened its claws there.  (Hint,
+hint.)  The cave is to the north, and the path goes off to the east.
+
+>
+x tree
+It goes up into the gloom, as big around as a house, and hollow at the bottom.
+The bark looks rough enough to climb.
+
+>
+x bark
+Something has raked long, deep grooves in the bark, higher up than you can
+reach.  They'd make good handholds, if you didn't think about it.
+
+>
+x cave
+You peer into the opening.  It's as black as a boot in there, and it smells
+like one that's been on fire.
+
+>
+x noises
+It's something between a snore and a growl, and it's coming from the cave.
+
+>
+climb tree
+In the Tree
+After climbing up the rough bark, you come to rest on a limb as wide as a
+carriage seat.  There is another hole here, and through it you can see a green
+dragon snoozing lightly.  You can climb down the way you got up, or, if you so
+choose, jump through the hole into the dragon's den.
+
+>
+x limb
+It's as wide as a carriage seat, and about as comfortable.
+
+>
+drop sandwich through hole
+The sandwich drops through the hole and lands right under the dragon's nose.
+One nostril twitches.  Then the other.  In a single gulp, the sandwich is gone.
+The dragon's eyes cross, its stomach makes a noise like a collapsing mine, and
+with a groan it rolls over onto its back, legs in the air, in a deep food coma.
+
+>
+jump
+You take a deep breath you don't strictly need, and jump.
+
+Dragon's Den
+You find yourself lying on a soft bed of earth, leaves, and Posturpedic
+mattresses.  The cave is small but dark with smoke that hangs in the air
+like... well, like smoke.  Actually, you don't know this, but in a parallel
+dimension this area is industrial London and the air looks much the same.
+A green dragon lies here on its back, belly up and snoring.  In its navel is a
+wad of lint the size of a hen's egg.
+
+>
+x mattresses
+It's earth and leaves, with several mattresses on top.  When you're that size,
+you need the support.
+
+>
+x smoke
+It hangs in the air like smoke.  You were warned.
+
+>
+s
+Base of Tree Cave
+
+>
+e
+Jungle Path
+
+>
+n
+Jungle Path
+
+>
+nw
+Another Fork
+
+>
+e
+Tribal Village
+In the middle of a large clearing is a bonfire, and around the perimeter is a
+circle of grass huts.  Dominating the village is a huge oak tree, its trunk
+carved all over on the side facing the clearing.  The trees between the huts
+are thick and tall, blocking off any movement but west.
+One man sits in a tree which through persuasion of axes and saws has been
+shaped into a simple throne, much to the tree's chagrin.  He wears colored
+beads around his neck, leaf rings on his ankles and wrists, and shades on his
+head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
+(1))," and quite feelingly, too.  Besides the chief, there are six or seven
+armed warriors dancing around a bonfire, and numerous other tribespeople
+lounging about the clearing.  They watch you with various states of interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
+position (and because I'm telling you), you can assume it is some sort of
+tribal ornament.
+
+>
+x bonfire
+It crackles away in the middle of the clearing, with the warriors dancing
+around it.  Nothing seems to be cooking, which you decide to take as good news.
+
+>
+x huts
+They're made of grass, all in a circle, with their doors facing the fire.
+Every one has a few equations scratched over the door.
+
+>
+x trees
+They stand shoulder to shoulder between the huts.  Nothing's getting through
+there.
+
+>
+x drum
+It's going somewhere behind the huts, steadily and not very well.
+
+>
+say "E = mc^2"
+You say, "E = mc^2"
+The tribespeople all stop what they're doing and stare at you.  Then, just as
+suddenly, they all begin to talk at once.
+[Your score just went up by 10 points.]
+
+>
+get ornament
+The tribe is so busy arguing about the new formula that they fail to even
+notice you've taken it.  (I wouldn't press my luck too long, though!)  Up
+close, the ornament turns out to be no trinket at all, but some sort of
+communications device.
+The tribespeople's discussion is becoming quite heated.
+
+>
+w
+Another Fork
+
+>
+open communicator
+The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
+sir."
+
+>
+say beam me up
+You say, "beam me up"
+Your stomach does flip-flops as the scenery fades around you...
+
+Transporter Room
+This room is made of the same dull grey metal of which all movie spaceships are
+made.  For the sake of simplicity, let's call the direction towards the door
+west; this would put the quietly humming platform to the north.  A voice from
+nowhere is calling, "Alert!  Security to transporter room, el pronto!"
+[Your score just went up by 12 points.]
+
+>
+x walls
+It's dull, grey, and riveted.  Somewhere behind it, something hums, and
+something else is probably about to go wrong.
+
+>
+x door
+It leads out to the corridor.
+
+>
+w
+Corridor
+This is the north end of a short corridor.  From around the bend, you hear
+footsteps.  Luckily, there is a door to the west, opposite the transporter
+room.  Beside it, a small round viewport looks down on the world.
+
+>
+x door
+The door is marked "Equipment."
+
+>
+x transporter room
+The transporter room is just across the corridor.
+
+>
+w
+Locker
+As fate would have it, this is a sparsely equipped equipment locker.  As fate
+would also have it, there is just enough room for your whole body to fit
+inside, and still allow the door to close.  Appreciate it; you can't imagine
+how annoying it is when you have to leave an arm or leg outside!
+There's a metallic suit here which would cover a body from head to toe.  And if
+that's not astonishing enough, it looks just the right size to fit you.  You
+figure it out.
+You see a box here.
+
+>
+x locker
+It's made of dull grey metal, and it's just your size.
+
+>
+x door
+The door leads out to the corridor.
+
+>
+e
+Corridor
+
+>
+e
+Transporter Room
+
+>
+say beam me to the mountain
+You say, "beam me to mountain"
+"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
+flip-flops as the room fades around you...
+
+Mountain Top
+From your vantage point on the icy top of the mountain, you feel that you are
+now the highest man in the world, and that nothing can reach you.  Until, of
+course, you notice in the distance a sort of metal ship sailing in a
+geosynchronous orbit.  You also notice an ice slide that will return you to the
+lower hills with ease.
+Sitting in a snowdrift, his chin in his enormous hands, is an Abominable
+Snowman: eight feet of shaggy white fur, fangs and claws.  He is sighing fit to
+start an avalanche.
+[Your score just went up by 5 points.]
+
+>
+x ship
+It's a metal ship, hanging in the sky far above you, and going exactly nowhere.
+You wonder how anyone would get up there.
+
+>
+x mountain
+It's all ice and snow, and it's all downhill from here.
+
+>
+x ice slide
+A smooth chute of ice, curling away down the mountain to the hills.
+
+>
+d
+Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap
+at the bottom.
+Hills
+You're in the middle of the hills.  You can go north or southwest.
+
+>
+x hills
+You're in the middle of them.  There are hills in every direction, and more
+behind those.
+
+>
+x path
+It winds between the hills, north and southwest.
+
+>
+sw
+Foothills
+As you look out over the terrain, you see that it goes up and down and up and
+down and up and down, and you promptly fall over with dizziness.  Flatter
+ground can be found to the west, and paths between the hills also lead
+northeast and east.
+
+>
+x hills
+They go up and down and... no.  You'd better not look again.
+
+>
+x mountains
+Rolling foothills climb to a range of mountains in the east.  One of the peaks
+is tipped with ice, and another is smoking, which seems like a bad habit in a
+mountain.
+
+>
+x castle
+The castle stands on the flatter ground to the west.
+
+>
+e
+Hills
+Standing among the hills at the base of a tall mountain range effectively
+blocks your view of the sun which, for some unknown reason, has slouched about
+in the eastern sky all day.  (Perhaps it has a hangover.)  Anyway, you can go
+back to the west or climb up a trail to a largish cave.
+
+>
+x mountains
+This close, you can't see the top.  You can't see much else, either.
+
+>
+x sun
+It's behind the mountains, and hasn't moved all day.  It's a wonder it gets
+paid.
+
+>
+x cave
+A trail climbs up to a largish cave in the mountainside.  A faint clanking
+drifts down from it.
+
+>
+enter cave
+Cave Entrance
+The path leads to a large cave entrance, through which sounds of machinery and
+glimpses of odd contraptions and many little people reach your senses.  Looking
+up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
+can go back down, or east into the cave (if the guards will let you!).
+Standing rigidly in front of the cave mouth is a tall (three feet tall) gnome.
+His bright red coat is adorned with shiny metal buttons, and a badge
+designating him a captain.  He wears a bulky gun.
+On the other side of the entrance is a gnome almost as tall as the first.  He
+doesn't wear the captain's insignia, but his coat is just as bright and his
+buttons as shiny.  He looks up at you, and puffs his chest out a bit more.
+
+>
+x peak
+It's a breathtaking peak, tipped with ice like crystal.  There's no way up it
+from here that you can see.
+
+>
+x contraptions
+From out here you catch only glimpses: a wheel, a spark, something going up
+that ought to be going down.
+
+>
+x little people
+They seem to be gnomes, and they seem to be in a hurry.
+
+>
+x cave
+It's a large cave, and a noisy one.  Two guards stand in front of it.
+
+>
+x coat
+Standing rigidly in front of the cave mouth is a tall (three feet tall) gnome.
+His bright red coat is adorned with shiny metal buttons, and a badge
+designating him a captain.  He wears a bulky gun.
+
+>
+d
+Hills
+
+>
+w
+Foothills
+
+>
+ne
+Hills
+
+>
+n
+Hills
+You're in the hills, which are broken here by a steaming fissure at the base of
+a mountain.  You can't do anything with it, though, so don't get any ideas.
+What you CAN do is go south or northeast.
+
+>
+x hills
+They're ordinary hills, but for the crack in them.
+
+>
+x mountain
+It goes up from here, very steeply, and there's smoke at the top.  The ground
+is warm under your feet.
+
+>
+ne
+Base of a Cliff
+A cliff face looms menacingly over you, as cliff faces often do when you stand
+too close.  Set into the cliff to the north is a small cave.  There's also a
+path to the west, heading towards town, and another southwest, back to the
+steaming fissure.
+
+>
+x cliff
+It looms.  It's very good at it.
+
+>
+x cave
+It's a small cave, set into the cliff.  A little smoke drifts out of it, and a
+smell of beer.
+
+>
+x town
+You can't see the town from here, only the path that leads to it.
+
+>
+x fissure
+You can see a wisp of its steam, off to the southwest.
+
+>
+x path
+One path goes west, toward town, and the other southwest.
+
+>
+w
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+
+>
+x hotel
+It's the back of the Happy Hotel, which it doesn't expect anyone to look at.
+The fire escape climbs to a window on the second floor.
+
+>
+x knoll
+It's a very heady knoll.  You feel a little giddy.
+
+>
+enter hotel
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Out in the hall you hear footsteps coming this way, and a giggle.
+
+>
+hide under bed
+You duck out of sight under the bed.
+The door opens, and a young couple come in, giggling softly.  They close the
+door behind them, and pause a moment in a kiss...
+
+>
+x window
+The window opens onto the fire escape.
+The couple move to the bed.
+
+>
+x door
+It leads out through the hotel, to the street.
+You can no longer see what's happening, but it sounds interesting.
+
+>

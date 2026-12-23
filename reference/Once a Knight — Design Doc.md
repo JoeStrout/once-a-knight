@@ -79,20 +79,20 @@ The original never said why the knight is in the dungeon. Decided:
   > *To hear the promise of my knight.*
 
 - **Cliff's orders.** Before her sleep, Constance gave Cliff the steel door's key and orders to let her knight into the castle and give him the key, and no one else, without saying why. Cliff believes she "went off somewhere" (as he already says in the game), and has no idea why the door matters; he just keeps the key, as he keeps the gate. Fifty years is a long time and anyone could claim to be the knight, so he asks three questions only the knight would know (see Act 4). Cliff also carries a flask, which he swigs from while chatting, and is forever searching for something he knows he's forgotten (the orders, mostly; later, his flask too).
-- The broach is a nod to *The Gift of the Magi*. A faint inscription on the back reads "...ever yours, C—nst—ce", readable from the start; whoever buys it will show it to you again if asked about it, but you can never get it back. It was her token of love to the knight, and his most treasured possession in the dungeon; he has to pawn it to be rebuilt. She, in turn, gave up a token of his to be reunited with him: a small bronze statuette of his warhorse. She paid the wizard with it for the sleep spell, and he decided it made a good bookend for his shelf. It's in the Wizard's Shack, not listed; you spot it by examining the bookcase. (Done, as scenery the wizard won't let you take; once you have your brain, examining it stirs a memory.) The moral: tokens of love matter less than deeds, and being together.
+- The brooch is a nod to *The Gift of the Magi*. A faint inscription on the back reads "...ever yours, C—nst—ce", readable from the start; whoever buys it will show it to you again if asked about it, but you can never get it back. It was her token of love to the knight, and his most treasured possession in the dungeon; he has to pawn it to be rebuilt. She, in turn, gave up a token of his to be reunited with him: a small bronze statuette of his warhorse. She paid the wizard with it for the sleep spell, and he decided it made a good bookend for his shelf. It's in the Wizard's Shack, not listed; you spot it by examining the bookcase. (Done, as scenery the wizard won't let you take; once you have your brain, examining it stirs a memory.) The moral: tokens of love matter less than deeds, and being together.
 
 Details already in the game that fit:
 
 - The guard kills any skeleton on sight. Suggestion: it's the old Baron's standing order (he learned of the spell), and nobody ever cancelled it.
 - The steel door in the Guard Room is "locked for some unfathomable reason". It leads to the castle hall, and on to the Baroness.
-- The gold broach "looking very out of place" in the dungeon trash: her token, which the player has to sell for the brain money.
+- The gold brooch "looking very out of place" in the dungeon trash: her token, which the player has to sell for the brain money.
 - The dungeon's budget cutbacks: nobody has paid for anything in 30 years.
 
 ### The ending (new in the remake)
 
 - **False ending.** When the resurrection makes you a living man, the game prints "Congratulations!" and your score (at most 300 by then), but doesn't end: you're still at the prompt. You can walk around, and the townspeople congratulate you and welcome you back. The player has to realize the game isn't really over.
 - **Real ending.** Getting into the inner castle, and through the vault door to the Sleep Chamber, is the last puzzle. Wake the Baroness, now 38 (she was 18 when they met): 100 points in all (50 for Cliff's quiz, 50 for the ending) and the real ending.
-- **Remember who you were.** Once you're alive, talking to Cliff starts his quiz: her name, your horse's name, and what she gave you to remember her by. Each memory comes back from something you can examine (the broach, the statuette). Pass, and he hails you as Sir Ossian and hands over the steel key. See Act 4.
+- **Remember who you were.** Once you're alive, talking to Cliff starts his quiz: her name, your horse's name, and what she gave you to remember her by. Each memory comes back from something you can examine (the brooch, the statuette). Pass, and he hails you as Sir Ossian and hands over the steel key. See Act 4.
 - **Hans solves it.** In the Mechanical Room is a horrendously complicated-looking contraption, a piece of German engineering with its instructions in German, around a vault door with no handle. Hans says "Oh ya, ve yust do zis" and solves it instantly. The German is the clue to go and fetch Hans if he isn't with you. So you need Hans at the end: let him follow you the whole game, leave him somewhere with WAIT and fetch him with FOLLOW, or leave him in the dungeon at the start and rescue him at the end through the steel door (then you miss his help with Cliff's flask and the persontrap, and his comic relief).
 - **Hans can never be lost for good.** Where the player goes somewhere Hans can't follow, he's waiting afterwards:
   - **The transporter:** Hans is left behind when you beam up to the ship, and is there when you beam back down.
@@ -100,7 +100,7 @@ Details already in the game that fit:
   - **The spike pit:** Hans falls in too, but somehow avoids the spikes; he's trapped with you. When you pray, Mercury saves him as well.
   - **The persontrap:** Hans senses it and lags behind, so he's at the rim to pull you out (see the Navel Lint).
   - **The Mountain Top:** like the ship, he waits wherever you first beamed up from.
-- **The broach pays off** with the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more.
+- **The brooch pays off** with the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more.
 - So everything before the resurrection is worth at most 300 points, and Act 4 the last 100.
 
 ## Map
@@ -112,14 +112,14 @@ Exit notation: a negative exit is a secret door found by `LOOK`; 100–199 is a 
 | # | Room | Exits | Notes |
 | --- | --- | --- | --- |
 | **Castle** |  |  |  |
-| 1 | Dungeon | N (locked), W (secret grate) | Start. Hans chained here; broach hidden in the filth; the verse under the grime on the wall |
+| 1 | Dungeon | N (locked), W (secret grate) | Start. Hans chained here; brooch hidden in the filth; the verse under the grime on the wall |
 | 4 | Guard Room | S 1, W 5, N 57 (steel door, locked) | Gauntlets, sandwich; the steel door opens with Cliff's steel key |
 | 5 | Bathroom | E 4, W 2 | Window is missing: the way out |
 | 2 | West of Castle | N 6, E 1, S 23, W 3, NE 6, SW 23 | Grate back into the dungeon (too small for Hans) |
 | 3 | Run-Down Shack | E 2, S 23 | Key, toothbrush, robe |
 | 6 | Castle Gate | N 8, E 39, W 2, NE 41, SW 2, NW 19, S 56 | Cliff the guard kills a visible skeleton; his flask. He blocks the castle gate (S, new) until you pass his quiz |
 | 56 | Castle Courtyard | N 6, S 57 | New. Dry fountain, weeds |
-| 57 | Castle Hall | N 56, E 58, S 4 (steel door) | New. Banners with the sun from the broach, the banquet table, the chandelier |
+| 57 | Castle Hall | N 56, E 58, S 4 (steel door) | New. Banners with the sun from the brooch, the banquet table, the chandelier |
 | 58 | Mechanical Room | W 57, S 59 (vault door) | New. The contraption: red-herring controls, the German plate, the vault door only Hans can open |
 | 59 | Sleep Chamber | N 58 | New. The Baroness asleep |
 | **Town** |  |  |  |
@@ -183,7 +183,7 @@ The original has 22 characters; 23-25 are new in the remake. Hostile ones (the s
 | --- | --- | --- | --- |
 | 1 | Hans | Dungeon (chained) | Fellow prisoner in jail for a speeding ticket (in the wrong barony); German-accented comic sidekick who follows you once freed; can distract Cliff, pulls you out of the persontrap, and solves the final puzzle |
 | 2 | Bartender | Tavern | Buys items |
-| 3 | Guard (Cliff) | Castle Gate | Kills you if he sees bone (wear robe and gauntlets); his flask holds the Desire; quizzes you for the steel key |
+| 3 | Guard (Cliff) | Castle Gate | Kills you if he sees bone (wear robe and gauntlets, or the ship's suit); his flask holds the Desire; quizzes you for the steel key |
 | 4 | Nilrem | Tavern | Young show-off magician; walks to the palace and speaks the wind-calming chant |
 | 5 | Ron | Ron Company | Sells the Veg-O-Matic |
 | 6 | Ian | Umbrella Shop | Sells the umbrella |
@@ -208,11 +208,11 @@ The original has 22 characters; 23-25 are new in the remake. Hostile ones (the s
 
 ## Objects
 
-There are 26 objects. Prices are in gold pieces (G.P.); the broach is the main source of money (sell it for 45). Several objects start nowhere (location 0) and appear when a puzzle is solved.
+There are 26 objects. Prices are in gold pieces (G.P.); the brooch is the main source of money (sell it for 45). Several objects start nowhere (location 0) and appear when a puzzle is solved.
 
 | # | Object | Starts | Price | Use |
 | --- | --- | --- | --- | --- |
-| 1 | Broach | Dungeon, hidden | sells for 45 | Starting cash; its faint inscription names Constance (quiz answer 1) |
+| 1 | Brooch | Dungeon, hidden | sells for 45 | Starting cash; its faint inscription names Constance (quiz answer 1) |
 | 2 | Key | Shack |  | Unlocks the dungeon door and Hans' shackles |
 | 3 | Toothbrush | Shack |  | Gift for Ugo, who trades the bed rock for it |
 | 4 | Robe | Shack |  | Hides your bones from the guard; raises carry limit from 5 to 10 |
@@ -262,10 +262,10 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 ### Act 1: the skeleton
 
-**1. Get out of the dungeon.** `SEARCH TRASH` finds the broach. Go `WEST` through the grate, then `WEST` to the shack for the key, robe and toothbrush. Come back and `UNLOCK DOOR`.
+**1. Get out of the dungeon.** `SEARCH TRASH` finds the brooch. Go `WEST` through the grate, then `WEST` to the shack for the key, robe and toothbrush. Come back and `UNLOCK DOOR`.
 
 - Clues: the dungeon text points out the grate and the filthy floor. The door is plainly locked, and the shack's key is a "skeleton key". In the original, `LOOK` found the grate as a secret door; in the remake it's in plain sight.
-- Remake: done. To add: `EXAMINE WALL` (or `SEARCH WALL`) scrapes the grime off the verse, and examining the broach shows its faint inscription. Neither matters until Act 4.
+- Remake: done. To add: `EXAMINE WALL` (or `SEARCH WALL`) scrapes the grime off the verse, and examining the brooch shows its faint inscription. Neither matters until Act 4.
 
 **2. Free Hans (5 points, when he reaches West of Castle with you).** `FREE HANS` with the key, then `NORTH`, `WEST` into the bathroom and `WEST` out of the missing window. Hans follows.
 
@@ -277,14 +277,14 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 - Clues: you learn by dying. The death message names what gave you away: your skeletal form without the robe, your bony hands without the gauntlets. The robe has a hood.
 - Missing: any warning before the first death. From West of Castle you could see the guard eyeing everything that comes up the road, or the first meeting could just send you fleeing.
-- Remake: done: WEAR and REMOVE, and the guard, who kills you with the original's text (no zombie-flesh case yet).
+- Remake: done: WEAR and REMOVE, and the guard, who kills you with the original's text (no zombie-flesh case yet). The ship's suit is a disguise too (he remarks on it once); it can't be worn along with the robe or gauntlets. The text calls him "the guard" until you learn that he's Cliff (from him, from the bartender, or by calling him that).
 
-**4. Raise money.** `SELL BROACH` to the bartender, Ian, the proprietor (or later the wizard, captain or Gnolan) for 45 gold pieces.
+**4. Raise money.** `SELL BROOCH` to the bartender, Ian, the proprietor (or later the wizard, captain or Gnolan) for 45 gold pieces.
 
-- Clues: the broach is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
+- Clues: the brooch is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
 - Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) or the store flame (7) makes the game unwinnable without playing the mini-game.
-- Missing: a McSlop cooking mini-game, with which you can earn up to 15 extra G.P. It's now needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the broach brings. (It will come with the move to Mini Micro; meanwhile the testing command `CHEAT` gives money.)
-- Whoever buys the broach keeps it. Asked about it later, they show it to you briefly (for the inscription), but never sell it back. So Gnolan and the captain, who can't both be revisited, won't buy it: "We deal in gadgets, not jewelry." That leaves the bartender, Ian, the proprietor and the wizard (who is back by Act 4).
+- Missing: a McSlop cooking mini-game, with which you can earn up to 15 extra G.P. It's now needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the brooch brings. (It will come with the move to Mini Micro; meanwhile the testing command `CHEAT` gives money.)
+- Whoever buys the brooch keeps it. Asked about it later, they show it to you briefly (for the inscription), but never sell it back. So Gnolan and the captain, who can't both be revisited, won't buy it: "We deal in gadgets, not jewelry." That leaves the bartender, Ian, the proprietor and the wizard (who is back by Act 4).
 - Remake: done.
 
 ### Act 2: rebuilding
@@ -319,7 +319,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 - Clues: Gnolan's "Very busy today; come back tomorrow" repeats each turn until you name-drop. He asks plainly for the robe to come off.
 - Missing: the name to drop. The wizard should say "Tell Gnolan I sent you."
 - Side effects: the wizard and Nilrem leave the shack and the note appears there. Put the robe back on before the gate: the guard reacts to zombie flesh too.
-- Remake: done, with the original's text and turn count (about ten turns from the name-drop). Gnolan wants anything off your bones, robe, gauntlets or skin, and names it. Two traps softened: once he has begun, he won't let you leave until he's done; before that, your first try to leave warns you the guards won't let you back in. He finishes by sending you to the wizard. The wizard, Nilrem and the demon vanish, the note appears, and the shack's bottles, books and statuette are still not to be taken ("wizards have a way of noticing"). The gate guard now gasps at your flesh.
+- Remake: done, with the original's text and turn count (about ten turns from the name-drop). Gnolan wants anything off your bones, suit, robe, gauntlets or skin, and names it. Two traps softened: once he has begun, he won't let you leave until he's done; before that, your first try to leave warns you the guards won't let you back in. New: he won't start without a brain. He raps on your skull, hears the echo, and sends you to the wizard (`goals` says so), and the guards are told to let you back in, since they have your only gadget; when you return with a brain he starts at once. He finishes by sending you to the wizard. The wizard, Nilrem and the demon vanish, the note appears, and the shack's bottles, books and statuette are still not to be taken ("wizards have a way of noticing"). The gate guard now gasps at your flesh.
 
 **10. Put on skin.** At Skinz-R-Us, `BUY SKIN` (9), then `WEAR SKIN` once your flesh is back: "zombie status".
 
@@ -356,7 +356,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 - Remake: steps 1 and 2 are done (`tests/tribe.cmds`), and steps 3 to 5 (`tests/ember.cmds`):
   - The flight: walking into the gale (from 20, or out of the wizard's shack) with the open umbrella, or opening it in the gale, unless Nilrem's chant has calmed it. Without the suit you die on landing. With one of Ugo's rocks you stay on the ground. Hans stays where he was. The umbrella lands closed, "a little battered and singed".
   - The volcano's text now says the only way out is down. Taking off the suit in the volcano or the magma is fatal.
-  - The ember: too hot to pick up without the suit on. Once you hold it bare, after one safe turn, each turn has an even chance of burning one thing you carry that burns (the robe, gauntlets, sandwich, beer, umbrella, charm, brain, skin, Veg-O-Matic, note or toothbrush; never what you wear). Taking the suit off while holding it is fatal. The robe's pocket refuses it.
+  - The ember: too hot to pick up without the suit on. Once you hold it bare, after one safe turn, each turn has an even chance of burning one thing you carry that burns (the sandwich, beer, umbrella, charm, brain, skin, Veg-O-Matic, note or toothbrush; never what you wear, nor the robe and gauntlets, since you have to take them off to put on the suit). Taking the suit off while holding it is fatal. The robe's pocket refuses it.
   - The box holds the ember, but not alongside anything that burns ("It would go up in flames"), either way round.
   - Burning the umbrella, charm, brain, skin or Veg-O-Matic makes `goals` say you've missed your chance. Climbing out of 49 W into the fissure has its own message, and the fissure is scenery.
   - The ember checks off "Flame 560 deg." in `goals`. No points for the ember itself; bringing it to the Wizard's Shack is worth 10 (`tests/resurrection.cmds`).
@@ -371,7 +371,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 - Clues: covering your eyes with the robe or suit leaves you unable to see, so the cover must be something you can see through (a nod to the towel in *Hitchhiker's Guide*, with a twist: the cover also has to catch the saliva). Without cover, the serpent blinds you, and you can't move blind, so it bites you next turn: death teaches the spitting. New in the remake: the narrow path (27) has "a low, dangerous hissing" from the northwest, and the first time you're there a blinded monkey stumbles out of the Dead End, rubbing its eyes.
 - Missing: a warning before the first visit, such as hissing heard from the narrow path, or a blinded animal stumbling past.
-- Remake: done (`tests/serpent.cmds`). `COVER EYES WITH GLASSES`, `WEAR GLASSES` and `PUT GLASSES OVER EYES` all work (`UNCOVER EYES` or `REMOVE GLASSES` undoes it). The robe (its hood), the gauntlets, or your hands while wearing the gauntlets cover your eyes too, but then you can't see: `LOOK`, `EXAMINE` and the like get "You can't see anything", and walking gets "You can't see where you're going", until you `UNCOVER EYES` (or remove what covers them). Bare bony fingers are "mostly gaps". Walking into the Dead End blind (only possible with `FLEE`) gets you bitten at once, as in the original. `FLEE` (or `RUN AWAY`) takes a random obvious exit, even blind; fleeing the Dead End after the serpent blinds you saves you, and your sight comes back once you're out. The saliva sits in the glasses (you can't pick it up or wear the full glasses), and the note's checklist ticks it off. Any command in the Dead End takes a turn, `INVENTORY` included, so the serpent bites if you linger. Coming back with the full glasses on gets a fresh spit ("already full") and then the bite, the same as staying; coming back without them gets you blinded again.
+- Remake: done (`tests/serpent.cmds`). `COVER EYES WITH GLASSES`, `WEAR GLASSES` and `PUT GLASSES OVER EYES` all work (`UNCOVER EYES` or `REMOVE GLASSES` undoes it). The robe (its hood), the gauntlets, or your hands while wearing the gauntlets cover your eyes too, but then you can't see: `LOOK`, `EXAMINE` and the like get "You can't see anything", and walking gets "You can't see where you're going", until you `UNCOVER EYES` (or remove what covers them). Bare bony fingers are "mostly gaps". Walking into the Dead End blind (only possible with `FLEE`) gets you bitten at once, as in the original. `FLEE` (or `RUN AWAY`) takes a random obvious exit, even blind; fleeing the Dead End after the serpent blinds you saves you, and your sight comes back once you're out. The saliva sits in the glasses (you can't pick it up or wear the full glasses), and the note's checklist ticks it off. Any command in the Dead End takes a turn, `INVENTORY` included, so the serpent bites if you linger. Once the serpent has spat, the full glasses come down from your eyes by themselves, so if you come back, it blinds you again.
 
 **Desire.** First get a flask. Chat with Cliff at the gate (in disguise): he takes a swig from his flask and sets it on the gatepost. `SAY "LOOK, A SKELETON!"` and he whirls around, polearm ready, scanning the road for a turn; `GET FLASK` on that turn. Then, from the hills behind the hotel (44), go `WEST` up the fire escape into the hotel room, and `HIDE` on the very next turn. The couple come in, and Desire appears on the floor four or five turns after you arrived: `PUT DESIRE IN FLASK` before it fades. Leave once they're snoring.
 
@@ -448,20 +448,20 @@ New in the remake; never written in the original.
 
 **Remember who you were.** Once you're alive, talking to Cliff starts his quiz. He has the Baroness's orders to admit her knight and no one else, but anyone could claim to be the knight. He asks three questions:
 
-1. "What was the lady's name?" Constance: the broach's inscription. Examine it at the start of the game, or ask whoever bought it about it and they show it to you briefly.
+1. "What was the lady's name?" Constance: the brooch's inscription. Examine it at the start of the game, or ask whoever bought it about it and they show it to you briefly.
 2. "What did the knight call his horse?" Biscuit: once you're alive, examining the statuette on the wizard's bookcase brings the memory back in full.
-3. "What did she give you to remember her by?" The broach (or brooch, sun, pin, jewel). Cliff: "Still got it, have you?" and an awkward pause. It sets up the Gift of the Magi exchange. (It used to be the end of the verse, which is now saved for waking the Baroness.)
+3. "What did she give you to remember her by?" The brooch (or broach, sun, pin, jewel). Cliff: "Still got it, have you?" and an awkward pause. It sets up the Gift of the Magi exchange. (It used to be the end of the verse, which is now saved for waking the Baroness.)
 
 A wrong answer: "Hmm. No. Come back when you've remembered yourself." Go and jog your memory, then talk to him again; there's no limit on tries. Pass, and Cliff cries "Sir Ossian!", the first time the game uses your name, and hands over the steel key (with a word about his back pay): 50 points. The bathroom mirror then shows "Sir Ossian, more or less."
 
 - Why this is a real puzzle: your brain came from Brainz-R-Us, so you don't know the answers either, and the clues are scattered over the whole game, some of them seen in the very first room.
 - Remake: done (the end of `tests/resurrection.cmds`; the skeleton-era clues in `tests/talk.cmds`):
-  - **The broach**: its description includes the worn inscription "...ever yours, C-nst--ce." (also `READ BROACH`). Whoever buys it keeps it (the library's `buy` now moves a sold thing into the buyer); ask that buyer (the bartender, wizard, Ian or the proprietor) about the broach and they hold it up for you to read, but won't give it back; anyone else says "Broach?  What broach?"  Once you're alive, the inscription adds "Constance.  Her name was Constance."
+  - **The brooch**: its description includes the worn inscription "...ever yours, C-nst--ce." (also `READ BROOCH`). Whoever buys it keeps it (the library's `buy` now moves a sold thing into the buyer); ask that buyer (the bartender, wizard, Ian or the proprietor) about the brooch and they hold it up for you to read, but won't give it back; anyone else says "Brooch?  What brooch?"  Once you're alive, the inscription adds "Constance.  Her name was Constance."
   - **The verse**: the dungeon wall (scenery) shows scratches under the grime; `READ`, `CLEAN`, `RUB` or `SEARCH` the wall (bare `SEARCH` there too), or examine the scratches or verse, rubs the grime away and shows the verse. Once you're alive, you remember writing it.
   - **The statuette**: once you're alive, it names Biscuit.
-  - **Cliff**: before you're alive, asked about the knight or orders he says the Baroness told him to let her knight in and nobody else; about the door or key, he pats a pocket. Once you're alive, anything you say to him starts the quiz (an introduction, then the first question). Answers come by `SAY`, `ANSWER`/`REPLY` (with or without "to Cliff"), `ASK`/`TELL` him, or bare ("constance", "a gold broach"): while he waits for an answer, anything you say to him is your answer. Constance; Biscuit (or biscuits); the broach (or brooch, sun, pin, jewel). A wrong answer: "Hmm.  No." and the quiz stops; leaving the gate stops it too. Then anything you say to him (TALK TO CLIFF, "Cliff, hello", "Cliff, give me the key", ASK CLIFF ABOUT or FOR anything, SAY or ANSWER anything) resumes it from the same question ("Where were we?"); if what you said answers that question, he takes it. Passing: "Sir Ossian!", the steel key, 50 points (`scoring` key "quiz"). Afterwards he points you to the steel door, and `goals` says "You are Sir Ossian, a living knight again."
+  - **Cliff**: before you're alive, asked about the knight or orders he says the Baroness told him to let her knight in and nobody else; about the door or key, he pats a pocket. Once you're alive, anything you say to him starts the quiz (an introduction, then the first question). Answers come by `SAY`, `ANSWER`/`REPLY` (with or without "to Cliff"), `ASK`/`TELL` him, or bare ("constance", "a gold brooch"): while he waits for an answer, anything you say to him is your answer. Constance; Biscuit (or biscuits); the brooch (or broach, sun, pin, jewel). A wrong answer: "Hmm.  No." and the quiz stops; leaving the gate stops it too. Then anything you say to him (TALK TO CLIFF, "Cliff, hello", "Cliff, give me the key", ASK CLIFF ABOUT or FOR anything, SAY or ANSWER anything) resumes it from the same question ("Where were we?"); if what you said answers that question, he takes it. Passing: "Sir Ossian!", the steel key, 50 points (`scoring` key "quiz"). Afterwards he points you to the steel door, and `goals` says "You are Sir Ossian, a living knight again."
   - **The steel door**: between the Guard Room (north) and the Castle Hall (south), locked with the steel key from either side (the skeleton key doesn't fit). ("Open door" in the Guard Room prefers the unlocked west door.)
-  - **The mirror** in the bathroom (`LOOK IN MIRROR`) shows a skull, a zombie, someone vaguely human (with skin), a living man, and, after the quiz, Sir Ossian, more or less.
+  - **The mirror** in the bathroom (`LOOK IN MIRROR`) shows a skull, a zombie, someone vaguely human (with skin), a living man, and, after the quiz, Sir Ossian, more or less. Without a mirror, `EXAMINE ME` says what you can see by looking down (under whatever you're wearing): bones, raw flesh, somebody else's skin, a living body, Sir Ossian's arms and legs, the spikes in the pit, or just the suit. With one in the room (including the hotel's ceiling), it says what the mirror shows.
   - Also: the grate's message no longer calls you bony once you have flesh.
 
 **The inner castle and the Baroness.** Once you pass the quiz, Cliff lets you through the castle gate (south from the Castle Gate) into the Castle Courtyard (56), and on to the Castle Hall (57). South of the hall, the steel door leads to the Guard Room (Cliff's steel key unlocks it), so you can rescue Hans from the dungeon now if you left him there. East is the Mechanical Room (58): a horrendously complicated-looking contraption of dials, switches, gauges, pipes and levers around a vault door with no handle, and a brass plate of instructions in German. None of the controls does anything (they're red herrings: play with them long enough and a fish appears on a display, then turns red, then the narrator says so). Hans says "Oh ya, ve yust do zis" and opens the vault; if he isn't with you, the German is the clue to go and fetch him. South of the vault is the Sleep Chamber (59), where Constance lies in her enchanted sleep. Say the promise and she wakes; then comes the Gift of the Magi exchange: each gave up the other's token, and the ending says what matters more. 50 points and the real ending.
@@ -473,8 +473,8 @@ A wrong answer: "Hmm. No. Come back when you've remembered yourself." Go and jog
   - The Baroness: first sight describes her (38 now, and for thirty years); talking, waking, shaking: she sleeps on; `KISS BARONESS`: "Dude!..."; `GET BARONESS`: "Better not."
   - The headboard (scenery; `EXAMINE` or `READ`) shows her answer to your verse, and adds that she's answering you if you've read the dungeon wall, or that it reads like an answer to something if you haven't.
 - Remake: the ending is done (`ending` in `game.ms`; text in `strings.txt`, keys `ending...`). In the Sleep Chamber, anything with "once a knight" or "forever your knight" (or `RECITE VERSE`, once you've read the dungeon wall) wakes her: "You're late." The scene that follows is interactive but not a puzzle:
-  - The script's steps, one a turn: the broach ("Where's my broach?"), Biscuit (her confession), what it means (Hans blows his nose, if he's there), and the close. Anything we don't recognize, waiting included, plays the next step not yet played.
-  - Mention the broach or Biscuit first and that step plays then, in another version. What it means waits for both.
+  - The script's steps, one a turn: the brooch ("Where's my brooch?"), Biscuit (her confession), what it means (Hans blows his nose, if he's there), and the close. Anything we don't recognize, waiting included, plays the next step not yet played.
+  - Mention the brooch or Biscuit first and that step plays then, in another version. What it means waits for both.
   - Side topics get one answer each, and the script holds for that turn: a kiss, marriage, love, Hans, Cliff and his pay, her father, the verse, the wizard, being dead, being late, her age, hello, and giving her things. The second time counts as unrecognized.
   - Leaving (any direction, `FLEE`, "let's go", or beaming up) skips to the close, still for the full 50 points.
   - Then "THE END", 50 points, the final score, and restore, restart or quit.
@@ -491,7 +491,7 @@ The engine is a data-driven sentence parser over a small world model, with every
 1. **Normalise** (400): commas and periods become `AND`, extra spaces collapse. One input line can hold several commands: `GET KEY. GO WEST`.
 2. **Classify words** (300): each word is looked up in the vocabulary, then the object names, then the character names.
 3. **Parse a clause** (1040–1130): verb, then direct object, then an optional preposition and indirect object. If no preposition follows the object, it scans ahead for one later in the clause.
-4. **Resolve** : `IT` means the last object mentioned; `G` or `AGAIN` repeats the last command; a missing object prompts (`GET WHAT?`, `GIVE BROACH TO WHOM?`).
+4. **Resolve** : `IT` means the last object mentioned; `G` or `AGAIN` repeats the last command; a missing object prompts (`GET WHAT?`, `GIVE BROOCH TO WHOM?`).
 5. **Dispatch** (1450): `ON V GOSUB` jumps to the verb's handler, numbered 2000–29000.
 6. **Tick** (1600): advance every timed event, update score and turn count on the status line, then parse the rest of the line.
 
@@ -533,7 +533,7 @@ A rough points budget for the 38 unassigned points before the resurrection (prop
 
 Designed (see the Walkthrough), not yet coded:
 
-- [x] **Memories and Cliff's quiz**: the broach inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key. (See Act 4.)
+- [x] **Memories and Cliff's quiz**: the brooch inscription (and buyers showing it), the dungeon wall verse, the statuette's memory, the mirror, the quiz, the steel key. (See Act 4.)
 
 - [x] **The ending**: the inner castle, the contraption, Hans opening the vault, the sleeping Baroness with the kiss joke, how she wakes, the reunion, the Gift of the Magi exchange. (See Act 4.)
 
@@ -579,6 +579,6 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - Decided: the Baroness was 18 during the courtship and is 38 now (20 years waiting, then the ageless sleep).
 - Decided: Hans reported to the wrong barony, and Cliff obligingly locked him up.
 - Decided: the names (Sir Ossian, Constance, Biscuit the horse) and the verse; see Backstory.
-- Decided: Gnolan and the captain won't buy the broach (they deal in gadgets, not jewelry), so whoever has it can always show it to you.
+- Decided: Gnolan and the captain won't buy the brooch (they deal in gadgets, not jewelry), so whoever has it can always show it to you.
 - Decided: the wizard went *fission*, not fishing, and comes home with a glowing isotope rod; opening the contraption wakes the Baroness (no kiss); you never get the statuette back; Act 4 is 50 points for Cliff's quiz and 50 for finishing.
 - How much of the 1980s humour (the hotel scene, "male chauvinist swine") to keep as-is?

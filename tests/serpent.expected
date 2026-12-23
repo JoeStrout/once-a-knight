@@ -13,7 +13,8 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -98,7 +99,8 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 Hans is sitting here, waiting for you.
 
@@ -388,6 +390,7 @@ see is the ten-foot-high serpent making it.
 SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva sstraight
 into the glasssess sshielding your eyess.  SSaid sserpent is sstruck
 sspeechless, ass it sseess you sstill sstanding.
+You lower the glasses carefully, keeping the saliva from slopping out.
 [Your score just went up by 14 points.]
 
 >
@@ -410,7 +413,7 @@ That would be a very bad idea, even for someone who's already dead.
 
 >
 remove glasses
-You lower the glasses carefully, keeping the saliva from slopping out.
+You're not wearing that.
 
 >
 wear glasses

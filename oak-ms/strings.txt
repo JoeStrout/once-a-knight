@@ -28,7 +28,8 @@ dungeon, as is often the case in dark and damp dungeons.  Dirty water
 runs in through a small grate in the east wall, across the filthy floor,
 and out through a similar grate on the other side.  A rat watches the
 scene from one corner.  Chains hang from the walls, and despair hangs in
-the air.
+the air.  A heavy wooden door in the north wall is the only thing here
+in good repair.
 
 # 4
 guardRoomDesc: At the top of a short flight of steps from the dungeon is
@@ -114,7 +115,7 @@ hallTableDesc: A long oak table, set for a banquet nobody came to.  The
 dust on the plates is the only course.
 
 bannersDesc: Faded banners in blue and silver, with a sun on each one, a
-gold sun just like the one on the broach.
+gold sun just like the one on the brooch.
 
 # the contraption: the vault door, Hans' to open, and the red herrings
 contraptionDesc: It's a magnificent piece of German engineering.  There's
@@ -283,22 +284,22 @@ endingWake3: "You're late," she says.
 
 endingCantRecite: You'd like to, but you can't remember how it goes.
 
-# ...the broach: she asks, or you bring it up...
-endingBroachAsked: She takes your hand, turns it over, and looks you up
-and down as if checking an inventory.  "Where's my broach?" she asks.
+# ...the brooch: she asks, or you bring it up...
+endingBroochAsked: She takes your hand, turns it over, and looks you up
+and down as if checking an inventory.  "Where's my brooch?" she asks.
 
-endingBroachAfterBiscuit: She takes your hand, turns it over, and looks
+endingBroochAfterBiscuit: She takes your hand, turns it over, and looks
 you up and down as if checking an inventory.  "Well, that's my
-confession," she says.  "Now yours.  Where's my broach?"
+confession," she says.  "Now yours.  Where's my brooch?"
 
-endingBroachSold: There's no good way to say it, so you say it the short
+endingBroochSold: There's no good way to say it, so you say it the short
 way.  You sold it to buy a brain.
 
-endingBroachRaised: You tell her about the broach: that you kept it all
+endingBroochRaised: You tell her about the brooch: that you kept it all
 through the dungeon, and past the end of you, and then sold it to buy a
 brain.
 
-endingBroachLaugh: Constance stares at you.  Then she laughs until she
+endingBroochLaugh: Constance stares at you.  Then she laughs until she
 has to hold on to the bedpost.  "Fifty years I've wondered what you'd
 say to me," she says, "and I never once came up with that."
 
@@ -355,7 +356,7 @@ on the way."
 
 endingClose2: You walk out together through the vault, the hall and the
 courtyard, into the sunlight.  The sun on the banners is only cloth, and
-the sun on the broach is only gold, and somewhere a bronze horse is only
+the sun on the brooch is only gold, and somewhere a bronze horse is only
 holding up books.  None of them ever waited for anybody.  You two did.
 
 endingClosePay: At the gate, Cliff salutes, and clears his throat, and
@@ -771,7 +772,8 @@ northeast.
 # 43
 cliffBaseDesc: A cliff face looms menacingly over you, as cliff faces
 often do when you stand too close.  Set into the cliff to the north is a
-small cave.  There's also a path to the west, heading towards town.
+small cave.  There's also a path to the west, heading towards town,
+and another southwest, back to the steaming fissure.
 
 # 44
 hotelBackDesc: As you round a heady knoll, you see to the west the back
@@ -822,10 +824,9 @@ slide that will return you to the lower hills with ease.
 # 54
 caveDesc: Except for the crude paintings on the walls of stick figures
 engaged in exciting pursuit of wild beasts and other stick figures, the
-rough stone fireplace by the door, the beer can pyramid in the back, and
+rough stone fireplace by the entrance, the beer can pyramid in the back, and
 the furniture (all of it rocks), this looks like a wholly unremarkable
-cave.  The aforementioned door is
-to the south, where you can see some (can you guess?) hills.
+cave.  The aforementioned entrance is to the south, where you can see some (can you guess?) hills.
 
 caveRocksDesc: The furniture is rocks, arranged with care: a long, flat
 one for a bed, a round one with a head-shaped dent for a pillow, and a
@@ -922,20 +923,20 @@ on its way across the floor.
 trashNoGet: You'd need a shovel and a strong stomach.  You don't have a
 shovel, and come to think of it, you don't have a stomach either.
 
-broachDesc: It's a gold broach in the shape of a sun, with a magnificent
+broochDesc: It's a gold brooch in the shape of a sun, with a magnificent
 gold corona and a red ruby at the center.  On the back, worn almost
 smooth, is an inscription: "...ever yours, C-nst--ce."
 
 # (new) once you're alive, the inscription brings her name back
-broachRecall: Your heart (you have one again) gives a thump.  Constance.
+broochRecall: Your heart (you have one again) gives a thump.  Constance.
 Her name was Constance.
 
-# (new) asked about the broach, whoever bought it shows it to you
-broachShown: {Who} fishes out the broach and holds it up for you to see,
+# (new) asked about the brooch, whoever bought it shows it to you
+broochShown: {Who} fishes out the brooch and holds it up for you to see,
 though not to touch.  On the back, worn almost smooth, is the
 inscription: "...ever yours, C-nst--ce."
 
-broachNotSold: "Broach?  What broach?"
+broochNotSold: "Brooch?  What brooch?"
 
 # (new) the bathroom mirror shows what you are now
 mirrorBones: A skull grins back at you from the cracked mirror, which is
@@ -956,6 +957,34 @@ know.
 mirrorOssian: Sir Ossian looks back at you from the cracked mirror,
 more or less.  Fifty years in a dungeon will do that to a fellow.
 
+# (new) EXAMINE ME, with no mirror around: only what you can see by
+# looking down.  {Looking} is "Looking down at yourself", or "Peeking
+# under your robe and gauntlets".
+selfBones: {Looking}, you see nothing but bones.  It's unclear what's
+holding them together, much less making them move.
+
+selfZombie: {Looking}, you see a good deal of raw, grey flesh, holding
+your bones together at last.  It was somehow less alarming when nothing
+was.
+
+selfSkin: {Looking}, you see smooth tan skin, without a seam anywhere.
+It's a very nice skin.  It just isn't, strictly speaking, yours.
+
+selfAlive: {Looking}, you see two arms, two legs, and a chest going
+gently up and down without being told to.  You watch it for a while, in
+case it stops.
+
+selfOssian: {Looking}, you see the arms and legs of Sir Ossian.  They're
+a bit out of practice, but they seem to remember whose they are.
+
+selfImpaled: Looking down at yourself, you see several spikes, all
+coming out of places where nothing ought to come out.  You decide not to
+look down at yourself again.
+
+selfSuit: Looking down at yourself, you see nothing but dull grey metal
+and a pair of heavy gloves.  You'll have to take it on faith that you're
+still in there.
+
 # (new) the knight scratched his verse into the dungeon wall
 dungeonWallDesc: The walls are slick with centuries of grime.  Low down
 by the shackles, where a prisoner might have sat for a long, long time,
@@ -974,7 +1003,7 @@ dungeonVerseRecall: Your new heart aches.  You know these lines.  You
 wrote them for her once, and you scratched them here, a letter a day,
 when you knew you weren't getting out.
 
-broachInRoom: Looking very out of place here, a gold broach lies
+broochInRoom: Looking very out of place here, a gold brooch lies
 forlornly in the filth.  It is in the shape of a sun, with a magnificent
 gold corona and a red ruby at the center.
 
@@ -1022,6 +1051,11 @@ skeletal form.
 
 guardSeesHands: The guard draws in his breath sharply when he sees your
 bony hands.
+
+# (new) the ship's suit hides you as well as the robe and gauntlets do
+guardSeesSuit: Cliff stares at the suit, and his own face stares back at
+him from the visor.  He straightens his collar in it.  "Funny sort of
+armor they're making now," he mutters, and lets you be.
 
 guardSeesFlesh: The guard gasps in horror when he sees your zombielike
 flesh.
@@ -1076,7 +1110,7 @@ guardQuizRight: Cliff nods slowly.  "Could be," he says.
 guardQuizWrong: "Hmm.  No."  Cliff shakes his head.  "Come back when
 you've remembered yourself."
 
-guardQuizBroach: "A gold broach, that's right," says Cliff.  "Still got
+guardQuizBrooch: "A gold brooch, that's right," says Cliff.  "Still got
 it, have you?"  There is an awkward pause.  "...None of my business."
 
 guardQuizPass: Cliff's polearm clatters to the ground.
@@ -1097,8 +1131,8 @@ gateKnightOnly: Cliff's polearm swings down across the gateway.  "Not so
 fast.  Orders.  The Baroness's knight goes in, and nobody else."  He
 squints at you.  "You're not him, are you?"
 
-steelKeyDesc: A heavy steel key, polished by thirty years in Cliff's
-pocket.
+steelKeyDesc: A heavy steel key, polished by thirty years in the gate
+guard's pocket.
 
 steelDoorDesc: It's a door of solid steel, with a keyhole the skeleton
 key would rattle around in.
@@ -1389,6 +1423,12 @@ beerDesc: It's a rich, dark beer with a strong flavor, and not bad for
 one gold piece a mug.
 
 # (new)
+# (new) your free beer, when you still have one from before
+beerSwapped: The bartender takes your mug, sniffs it, and winces.  "How
+long have you been carrying this?"  He empties it into a bucket, fills
+it to the brim, and waves away your money.  "On the house.  It's not
+every day a fellow comes back from the dead."
+
 beerDrunk: You raise the mug and take a long, satisfying pull.  The beer
 runs straight down through your ribcage and splashes over your feet.
 Long, yes; satisfying, not so much.
@@ -1613,11 +1653,6 @@ serpentSpitsInGlasses: SSuddenly, the sserpent sstrikess, ssucceeding in
 sspurting ssaliva sstraight into the glasssess sshielding your eyess.
 SSaid sserpent is sstruck sspeechless, ass it sseess you sstill
 sstanding.
-
-# (new: back again, still wearing the full glasses)
-serpentSpitsAgain: SSuddenly, the sserpent sstrikess again, sstraight
-into glassess that are already full.  SSaliva sslopss everywhere.  The
-sserpent sseemss to take thiss perssonally.
 
 serpentBites: The sserpent sseemss to decide that ssomebody too sscared
 (or sstupid) to ssplit when ssurviving one sstrike desservess to be
@@ -1963,6 +1998,10 @@ underneath.
 hotelMirrorDesc: Your reflection looks down at you from the mirrored
 ceiling.  It is not a sight to put anyone in a romantic mood.
 
+hotelMirrorAlive: A living man looks down at you from the mirrored
+ceiling.  He seems as surprised as you are to be found in a place like
+this.
+
 hotelBathroomDesc: A bathroom with a shower, about the size of a
 wardrobe.  There's no room to hide in there, and in any case it's bound
 to be wanted.
@@ -2085,3 +2124,254 @@ FIFTY THOUSAND coins!"  Nobody is listening, but he seems happy anyway.
 
 buffWelcome: Buff looks up from the counter.  "Oh, hey, you're like,
 alive now?  That's so cool.  Do you want fries with that?"
+
+#----------------------------------------------------------------------
+# More scenery (new; see "More scenery" in game.ms)
+#----------------------------------------------------------------------
+
+hansHatDesc: It's a ratty old hat, much sat upon.  Something in it moves,
+and then thinks better of it.
+
+hansBeardDesc: It's a tangled beard, with a good deal of history in it, and
+some of last week's bread.
+
+dungeonWaterDesc: It trickles in through the east grate, wanders across
+the floor, and leaves through the west one.  It's brown, and in no
+hurry.
+
+dungeonFloorDesc: You can't actually see the floor.  You can see what's
+on it, and you wish you couldn't.
+
+eastGrateDesc: It's a small iron grate in the east wall, where the dirty
+water comes in.  It's a good deal smaller than the one on the west side,
+and rusted solid.
+
+gratesDesc: There are two, both iron.  Dirty water comes in by the one to
+the east, which is tiny, and goes out by the one to the west, which isn't
+quite so tiny.
+
+weaponsRackDesc: It has pegs for a dozen polearms, and not one polearm.
+Whoever left here last took the lot, or sold them.
+
+sinkDesc: It's a porcelain sink with a brown stain in the shape of a
+country you can't place.  You try the tap.  It coughs, and produces a
+spider.
+
+stoolDesc: It's the kind of stool you don't sit on at a bar.  The water in
+it is dark, still, and about as inviting as the dungeon.
+
+stoolSearch: You reach in and feel around in the murk.  Something feels
+around back.  You settle for a draw, and take your hand out.
+
+castleWestDesc: It's a great heap of grey stone, with towers at the
+corners and not a light in any window.  Nobody seems to be home, or to
+have been for years.
+
+outsideStreamDesc: The water trickles out through the grate and off
+toward the shack, looking glad to be out of the dungeon.  You know how
+it feels.
+
+shackOutsideDesc: It's a small, run-down shack that leans a bit to one
+side.  Its door hangs crookedly from one leather hinge.
+
+gumDesc: It's a great grey wad of chewed gum, running the whole length of
+the north wall.  Somebody gave up a lot of evenings for this.
+
+gumNoGet: It's holding up the north wall, which is holding up the roof,
+which is over your head.  You leave it where it is.
+
+mountainsDesc: Rolling foothills climb to a range of mountains in the
+east.  One of the peaks is tipped with ice, and another is smoking, which
+seems like a bad habit in a mountain.
+
+gatepostDesc: It's a stout stone post, about chest high, with a flat top
+worn shiny from somebody setting something down on it.
+
+tavernOutsideDesc: It's a low, crooked building with light in its windows
+and a good deal of noise coming out of its door.  It's easily the most
+popular place in town.
+
+streetDesc: It's the main street, and also the only one.  It's paved in
+places, mostly the places nobody steps.
+
+tavernTableDesc: It's a round wooden table, held level by a folded
+coaster.  The young ladies are sitting at it.
+
+sticksDesc: Sticks and weeds of every kind, laid out in rows.  He waves
+one about, says a word over it, and puts it back.  It still seems to be a
+stick.
+
+umbrellaShopOutsideDesc: It's a small shop on the east side of the road,
+with an umbrella hung over the door.  You can see more of them inside.  A
+lot more.
+
+palaceDescTown: It's far off to the west, all white towers and golden
+domes.  You've never seen anything so magnificent, or so far from a
+decent road.
+
+palaceDescFar: White towers and golden domes gleam in the west, with a
+banner streaming from every one of them.  They're all streaming this way,
+as if there's a good stiff wind out there.
+
+palaceDescBreeze: It's closer now, and no less magnificent.  Oddly, for
+all those towers, you can't make out a single door.
+
+palaceDescWind: The towers ripple at the edges, like something seen over
+a fire.  One of them seems to have moved since you last looked.  It's
+trying to look as if it hasn't.
+
+palaceDescNear: This close, the palace is hardly there at all.  Through
+its shining white wall, just for a moment, you could swear you see
+something a good deal smaller, with a crooked chimney.
+
+grassDesc: It's short, green, and there's a great deal of it.  It seems
+to be quite happy here.
+
+grassWindyDesc: The grass is lying flat on the ground, pointing east,
+away from the palace.  It has clearly learned not to argue.
+
+breezeDesc: You can't see it, but you can feel it: a slight breeze out of
+the west, from the direction of the palace.
+
+strongWindDesc: You can't see it, but the grass is flat on its back.  It's
+blowing hard from the west, from the direction of the palace, and it
+feels as if there's a lot more where that came from.
+
+ianNametagDesc: It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed
+over it, to keep the rain off his name.
+
+fursDesc: They're deep, soft, and striped, spotted, and shaggy by turns.
+One of them still looks surprised.
+
+fanDesc: It turns lazily overhead, though you can't see what's turning
+it.  It squeaks once each time around, just when you've forgotten about
+it.
+
+shopMusicDesc: It's something with a great many strings, and no tune to
+speak of.  You look for where it's coming from, and it seems to be coming
+from everywhere.
+
+mcSlopOutsideDesc: It's a bright, boxy restaurant with a bright, boxy
+sign.  A smell of hot grease rolls out of the door and across the street
+to meet you.
+
+rusOutsideDesc: It's quite a smart store, for this town.  The sign says
+"{store}," in paint that's still wet.
+
+zeusDesc: You look up.  There's nothing there but sky.  If he's watching,
+he isn't making a fuss about it, which is more than you can say for the
+evangelist.
+
+clerkDesc: You can just see him through the glass of the hotel's front
+door: a thin man behind a desk, guarding a wall full of room keys, every
+one of them on its hook.
+
+clerkTalk: The clerk doesn't look up.  "Sorry, we have no vacancy," he
+says through the door.  "Try again in an hour or two."
+
+edgeTreesDesc: You look for the forest, but there's always a tree in the
+way.
+
+pathTreesDesc: They're tall and thick, and stand very close together, as
+if they were talking about you.
+
+forkTreesDesc: Trees to the left, trees to the right, and trees between
+the paths.  To the south, they start to have vines on them.
+
+gloomTreesDesc: They're only shapes in the gloom, and you'd rather not
+look at the shapes too long.
+
+forkDesc: One path goes northwest, one goes east, and one goes south.
+None of them has a sign, which is just the sort of thing you've come to
+expect of life.
+
+paintingsDesc: Stick figures chase a wild beast along the wall.  Farther
+on, the beast is chasing the stick figures.  In the last one, a stick
+figure is sitting down, with a can of something.
+
+fireplaceDesc: It's a ring of rough stones, with a small fire burning in
+it.  The floor around it is littered with chewed twigs.
+
+pyramidDesc: Empty beer cans, dozens of them, stacked in a perfect
+pyramid almost to the roof.  Where a caveman gets beer in cans is a
+question for another day.
+
+wizardsShackScenery: From the inside, it's all shack: four crooked walls, a
+crooked chimney, and a roof that's mostly good intentions.  You have to
+admire the palace, all the same.
+
+edgeOfWorldScenery: The ground stops as if it had been cut with a knife.
+Beyond it, the superstructure goes on for a while, girder after girder and
+a glowing blue grid, and then that stops too.
+
+exoticPlantsDesc: There are big ones, spotted ones, and one that seems to
+have eaten something recently.
+
+hangingVinesDesc: They hang down from high in the trees, every one of them
+firmly rooted at the top.  What you'd want is one that's already come
+down.
+
+turfDesc: It's as smooth as a bowling green.  You can't even see where the
+pit was.
+
+bonfireDesc: It crackles away in the middle of the clearing, with the
+warriors dancing around it.  Nothing seems to be cooking,
+which you decide to take as good news.
+
+hutsDesc: They're made of grass, all in a circle, with their doors facing
+the fire.  Every one has a few equations scratched over the door.
+
+giantFlowerDesc: It's red, it's yellow in the middle, and you could take a
+bath in it.  It smells faintly of soap, so perhaps somebody has.
+
+gargantuanTreeDesc: It goes up into the gloom, as big around as a house,
+and hollow at the bottom.  The bark looks rough enough to climb.
+
+clawedBarkDesc: Something has raked long, deep grooves in the bark, higher
+up than you can reach.  They'd make good handholds, if you didn't think
+about it.
+
+denBedDesc: It's earth and leaves, with several mattresses on top.  When
+you're that size, you need the support.
+
+fissureMountainDesc: It goes up from here, very steeply, and there's smoke
+at the top.  The ground is warm under your feet.
+
+hotelBackScenery: It's the back of the Happy Hotel, which it doesn't expect
+anyone to look at.  The fire escape climbs to a window on the second
+floor.
+
+icyPeakDesc: It's a breathtaking peak, tipped with ice like crystal.
+There's no way up it from here that you can see.
+
+shaftDesc: It goes down twelve stories and up into the daylight, with
+gnomes on every level, all of them late for something.
+
+orbitingShipDesc: It's a metal ship, hanging in the sky far above you, and
+going exactly nowhere.  You wonder how anyone would get up there.
+
+shipMetalDesc: It's dull, grey, and riveted.  Somewhere behind it,
+something hums, and something else is probably about to go wrong.
+
+gnolanNoBrain: "Oh, the wizard sent you?" Gnolan asks.  "Well, that's
+different then!"  He listens attentively as you describe your plight.
+Then he reaches up with his staff and raps on your skull: tok, tok.  It
+echoes.  "Nobody home!" he says.  "I can't put flesh on that.  Who'd work
+the arms?  You want a brain in there first, and brains are the wizard's
+department.  Off you go and see him.  I'll tell the guards you're
+expected back."
+
+gnolanBrainFirst: "Brain first!" says Gnolan, tapping his own head.  "The
+wizard will see to it.  Then come straight back; the guards know to let
+you in."
+
+gnolanBrainReady: Gnolan hustles up, raps on your skull with his staff, and
+cocks an ear.  Thunk.  "Ah!  Somebody's home!" he says.  "Now, then.
+Regrow flesh!  Unusual, but... yes, I think I can."
+
+guardsExpecting: The captain checks a list, runs a finger down it to the
+only name there, and salutes.  "Skeleton, one.  You're expected.  Go on
+in."
+
+guardsTalkExpecting: "You're on the list," says the captain.  "Go right in.
+We never had a list before."  The other guard nods proudly.

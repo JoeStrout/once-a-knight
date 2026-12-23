@@ -13,7 +13,8 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -188,12 +189,22 @@ rather uncomfortably impaled.  There seems to be no way out.
 Hans is here, keeping close to you.
 
 >
+x me
+Looking down at yourself, you see several spikes, all coming out of places
+where nothing ought to come out.  You decide not to look down at yourself
+again.
+
+>
 x spikes
 The spikes are long, sharp, and in several cases sticking through you.
 
 >
 get spikes
 They're firmly planted, and so, for the moment, are you.
+
+>
+ask hans for help
+Hans gives you a wobbly smile and edges a little farther away.
 
 >
 n

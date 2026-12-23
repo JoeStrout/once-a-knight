@@ -40,6 +40,7 @@ Type commands in plain English: `look`, `get key`, `put key and toothbrush in po
 | `oak-ms/textAdventure.ms` | The text adventure library: world model and sentence parser |
 | `oak-ms/gargoyle.ms` | *The Greedy Gargoyle*, a five-minute demo puzzle built on the same library |
 | `play.sh` | Plays a game one turn at a time from the shell, by replaying a saved session (handy for automated testing) |
+| `ai_play.py` | Has an OpenAI model playtest the game and write a review (needs an API key) |
 | `run_tests.sh`, `tests/` | Walkthrough tests: replay a list of commands and compare the transcript with the expected one |
 | `reference/Applesoft-source/` | The original 1980s Apple II source and data files |
 | `reference/ConvertedData/` | The original room, object, and character descriptions as plain text |

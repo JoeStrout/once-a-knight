@@ -13,14 +13,15 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 search trash
-You find a broach!
+You find a brooch!
 
 >
 w
@@ -60,7 +61,7 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-Looking very out of place here, a gold broach lies forlornly in the filth.  It
+Looking very out of place here, a gold brooch lies forlornly in the filth.  It
 is in the shape of a sun, with a magnificent gold corona and a red ruby at the
 center.
 
@@ -138,13 +139,13 @@ casual position.  A battered tin flask hangs at his belt.
 
 >
 get flask
-It's hooked on Cliff's belt, and he'd notice.
+It's hooked on the guard's belt, and he'd notice.
 
 >
 talk to guard
 The guard grunts, and goes back to watching the road.
-Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
-his lips.  He gives the flask a shake, frowns at it, and sets it on the
+The guard unhooks a battered tin flask from his belt, takes a long swig, and
+smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
 gatepost.
 
 >
@@ -164,7 +165,7 @@ mountain range overlooking rolling foothills; and south the stone castle
 overshadows the town.  The gate here was apparently not subject to the
 aforementioned cutbacks.
 The guard is here.
-Cliff's flask sits on the gatepost.
+The guard's flask sits on the gatepost.
 Hans is here, keeping close to you.
 
 >
@@ -174,20 +175,20 @@ something that was probably once whisky.
 
 >
 drink flask
-That's Cliff's.  He's not the sharing sort.
+That's the guard's.  He's not the sharing sort.
 
 >
 get flask
-"Hey!  That's mine," snaps Cliff, and plucks the flask out of your hand.  He
-hooks it back on his belt.
+"Hey!  That's mine," snaps the guard, and plucks the flask out of your hand.
+He hooks it back on his belt.
 
 >
 ask guard about castle
 "Castle's closed," says the guard.  "Has been since the old Baron passed on,
 thirty years back.  Nobody goes in, and nothing comes out."  He squints past
 you at the gate.  "Nothing."
-Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
-his lips.  He gives the flask a shake, frowns at it, and sets it on the
+The guard unhooks a battered tin flask from his belt, takes a long swig, and
+smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
 gatepost.
 
 >
@@ -197,33 +198,30 @@ Game saved as "gate".
 >
 say "look, a skeleton!"
 You say, "look, a skeleton!"
-Cliff whirls around, polearm leveled, and glares down the road.  "Where?
+The guard whirls around, polearm leveled, and glares down the road.  "Where?
 WHERE?"
-Hans' head snaps up to look at you, causing his hat to do a little flip in its
-surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
-intelligently.
+Hans gives you a wobbly smile and edges a little farther away.
 
 >
 z
 Time passes.
-Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+The guard lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
 turns back to his post.
 
 >
 get flask
-"Hey!  That's mine," snaps Cliff, and plucks the flask out of your hand.  He
-hooks it back on his belt.
+"Hey!  That's mine," snaps the guard, and plucks the flask out of your hand.
+He hooks it back on his belt.
 
 >
 yell there's a skeleton behind you!
-Cliff whirls around again, polearm leveled.  "I'll get you this time, you bony
-blighter!"
+The guard whirls around again, polearm leveled.  "I'll get you this time, you
+bony blighter!"
 
 >
 get flask
-It's hooked on Cliff's belt, and he'd notice.
-Cliff lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
+It's hooked on the guard's belt, and he'd notice.
+The guard lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
 turns back to his post.
 
 >
@@ -235,9 +233,9 @@ casual position.  A battered tin flask hangs at his belt.
 
 >
 ask guard about flask
-"Medicinal," says Cliff, and winks.
-Cliff unhooks a battered tin flask from his belt, takes a long swig, and smacks
-his lips.  He gives the flask a shake, frowns at it, and sets it on the
+"Medicinal," says the guard, and winks.
+The guard unhooks a battered tin flask from his belt, takes a long swig, and
+smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
 gatepost.
 
 >
@@ -259,23 +257,19 @@ mountain range overlooking rolling foothills; and south the stone castle
 overshadows the town.  The gate here was apparently not subject to the
 aforementioned cutbacks.
 The guard is here.
-Cliff's flask sits on the gatepost.
+The guard's flask sits on the gatepost.
 Hans is here, keeping close to you.
 
 >
 hans, talk to the guard
-Hans' head snaps up to look at you, causing his hat to do a little flip in its
-surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
-intelligently.
 Hans marches up to the guard and waves a crumpled scrap of paper under his
-nose.  "About zis ticket.  I vas only going sixty-two!"  Cliff squints at him.
-"Didn't I lock you up?"  "Zat is exactly my point!" says Hans.  Soon the two of
-them are nose to nose, and neither one is looking at you.
+nose.  "About zis ticket.  I vas only going sixty-two!"  The guard squints at
+him.  "Didn't I lock you up?"  "Zat is exactly my point!" says Hans.  Soon the
+two of them are nose to nose, and neither one is looking at you.
 
 >
 get flask
-While Cliff's back is turned, you palm the flask and tuck it out of sight.
+While the guard's back is turned, you palm the flask and tuck it out of sight.
 
 >
 z
@@ -284,8 +278,8 @@ Time passes.
 >
 z
 Time passes.
-Cliff waves Hans off at last.  "Take it up with your own Baron," he says, and
-turns back to his post.  Hans stomps back to your side, muttering.
+The guard waves Hans off at last.  "Take it up with your own Baron," he says,
+and turns back to his post.  Hans stomps back to your side, muttering.
 
 >
 hide
@@ -323,7 +317,8 @@ ne
 Base of a Cliff
 A cliff face looms menacingly over you, as cliff faces often do when you stand
 too close.  Set into the cliff to the north is a small cave.  There's also a
-path to the west, heading towards town.
+path to the west, heading towards town, and another southwest, back to the
+steaming fissure.
 Hans follows faithfully.
 
 >
@@ -505,6 +500,11 @@ You are carrying:
    - a tin flask of Desire
 
 >
+x me
+Peeking under your robe and gauntlets, you see nothing but bones.  It's unclear
+what's holding them together, much less making them move.
+
+>
 z
 Time passes.
 
@@ -536,6 +536,16 @@ Happy Hotel
 Entering from the fire escape puts you in a small hotel room containing a large
 bed, a mirrored ceiling, and a bathroom with a shower.
 Hans is here, keeping close to you.
+
+>
+x me
+Your reflection looks down at you from the mirrored ceiling.  It is not a sight
+to put anyone in a romantic mood.
+
+>
+look at me in the mirror
+Your reflection looks down at you from the mirrored ceiling.  It is not a sight
+to put anyone in a romantic mood.
 
 >
 w

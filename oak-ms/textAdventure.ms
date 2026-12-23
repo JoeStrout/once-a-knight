@@ -1429,9 +1429,12 @@ Thing.bought = false
 //----------------------------------------------------------------------
 Player = new Thing
 Player.name = "yourself"
-Player.altNames = ["me", "myself"]
+Player.altNames = ["me", "myself", "self"]
 Player.desc = "You see yourself."
 Player.descInRoom = null
+Player.describe = function
+	printWrap self.desc   // (what we carry is for "inventory" to list)
+end function
 Player.salient = false
 
 // The characters in the room with us.

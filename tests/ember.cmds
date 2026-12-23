@@ -54,7 +54,13 @@ w
 w
 get suit
 get box
+# the suit won't go on over the robe and gauntlets, nor they over it
 wear suit
+remove robe
+remove gauntlets
+wear suit
+wear robe
+x me
 e
 e
 say beam me to the mountain
@@ -74,7 +80,9 @@ x heart
 goals
 d
 sw
+# the guard remarks on the suit, but once
 w
+z
 n
 n
 w
@@ -101,6 +109,13 @@ z
 z
 z
 put ember in robe
+# only the robe and gauntlets are left to burn, and it never burns them
+z
+z
+z
+z
+z
+z
 put ember in box
 drop ember
 get umbrella

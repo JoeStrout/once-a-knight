@@ -13,18 +13,19 @@ The sound of dripping water pervades this dark and damp dungeon, as is often
 the case in dark and damp dungeons.  Dirty water runs in through a small grate
 in the east wall, across the filthy floor, and out through a similar grate on
 the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 search trash
-You find a broach!
+You find a brooch!
 
 >
 get broach
-You get a broach.
+You get a brooch.
 
 >
 w
@@ -364,7 +365,29 @@ You get a box.
 
 >
 wear suit
+You're holding the suit, but it won't go on over the robe and gauntlets.
+You'll have to take those off first.
+
+>
+remove robe
+Okay, you're no longer wearing the robe.
+
+>
+remove gauntlets
+Okay, you're no longer wearing the gauntlets.
+
+>
+wear suit
 Okay, you're now wearing the suit.
+
+>
+wear robe
+You're holding the robe, but it won't go on over the suit.
+
+>
+x me
+Looking down at yourself, you see nothing but dull grey metal and a pair of
+heavy gloves.  You'll have to take it on faith that you're still in there.
 
 >
 e
@@ -458,11 +481,11 @@ lower hills with ease.
 >
 i
 You are carrying:
-   - a broach
-   - a robe (being worn)
+   - a brooch
+   - a robe
    - a key
    - a toothbrush
-   - a pair of gauntlets (being worn)
+   - a pair of gauntlets
    - a sandwich
    - an umbrella
    - 13 gold pieces
@@ -502,6 +525,13 @@ northeast and east.
 w
 Castle Gate
 The guard is here.
+The guard stares at the suit, and his own face stares back at him from the
+visor.  He straightens his collar in it.  "Funny sort of armor they're making
+now," he mutters, and lets you be.
+
+>
+z
+Time passes.
 
 >
 n
@@ -570,7 +600,7 @@ approximately what you are feeling.
     (And this time you're not waking up in 50 years!)
 
 Before your untimely demise, you managed to achieve a score of, well, 72 out of
-a possible 400, in 75 turns.
+a possible 400, in 81 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -642,7 +672,7 @@ Without the suit, you last about as long as a snowflake on a griddle.
     (And this time you're not waking up in 50 years!)
 
 Before your untimely demise, you managed to achieve a score of, well, 82 out of
-a possible 400, in 79 turns.
+a possible 400, in 85 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -692,11 +722,11 @@ the heat.  Whatever else you're carrying isn't so well protected.
 >
 i
 You are carrying:
-   - a broach
-   - a robe (being worn)
+   - a brooch
+   - a robe
    - a key
    - a toothbrush
-   - a pair of gauntlets (being worn)
+   - a pair of gauntlets
    - a sandwich
    - 13 gold pieces
    - a flask of healing elixir
@@ -723,6 +753,30 @@ Time passes.
 put ember in robe
 Put a live ember in the pocket of an old robe?  No.
 You notice your sandwich burning to a crisp.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
+
+>
+z
+Time passes.
 
 >
 put ember in box
@@ -753,10 +807,10 @@ In there with the ember?  The umbrella would go up in flames.
 >
 i
 You are carrying:
-   - a broach
-   - a robe (being worn)
+   - a brooch
+   - a robe
    - a key
-   - a pair of gauntlets (being worn)
+   - a pair of gauntlets
    - 13 gold pieces
    - a flask of healing elixir
    - a communicator

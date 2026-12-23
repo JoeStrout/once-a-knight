@@ -1,13 +1,14 @@
 # game: game.ms
 # The gnomes: the guards at the cave mouth, who take only a gadget and
 # play with it for just two turns; Gnolan, who is too busy until you
-# mention the wizard, then regrows your flesh once you take off what
+# mention the wizard, sends you for a brain if you haven't one (and the
+# guards let you back in), then regrows your flesh once you take off what
 # covers your bones; the skin, which fits only after that; the gate
 # guard's horror at zombie flesh; the wizard's note; and its checklist,
 # with the elixir (from the pit) checked off.
 
 search trash
-get broach
+get brooch
 # the disguise, and something to offer the guards
 w
 w
@@ -24,7 +25,7 @@ w
 n
 n
 w
-sell broach
+sell brooch
 e
 e
 buy veg-o-matic
@@ -40,11 +41,13 @@ goals
 restore budget
 e
 w
+buy brain
 e
 w
 buy skin
 # too early: it hangs loose
 wear skin
+x me
 goals
 e
 s
@@ -75,7 +78,38 @@ talk to gnomes
 x contraptions
 # leaving before he helps you: warned once
 w
+# no brain yet: Gnolan sends you back to the wizard, and tells the guards
 say the wizard sent me
+goals
+ask gnolan about flesh
+z
+w
+talk to captain
+d
+w
+w
+n
+n
+w
+w
+w
+w
+say "Frippin on the jim jam. Footen on the wazza."
+w
+x shack
+give brain to wizard
+e
+e
+e
+e
+e
+s
+s
+e
+e
+u
+# expected this time, and he starts at once
+e
 w
 z
 remove robe
@@ -91,7 +125,9 @@ z
 z
 z
 score
+x me
 wear skin
+x me
 goals
 i
 talk to gnolan

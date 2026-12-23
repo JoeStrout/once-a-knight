@@ -1,0 +1,154 @@
+# game: game.ms
+# More scenery: the nouns in the room text of the Edge of World, the
+# jungle, the tribe's village, the ship, the Mountain Top, the hills and
+# the hotel room.  The persontrap has no name until you've been in it.
+
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+get sandwich
+s
+w
+n
+n
+n
+n
+n
+n
+x superstructure
+x blue grid
+s
+s
+s
+s
+s
+sw
+s
+s
+se
+s
+x vines
+get vine
+x exotic plants
+x trees
+x path
+sw
+x birds
+x hissing
+x monkey
+x path
+nw
+flee
+ne
+n
+e
+se
+pray
+x grass
+x path
+e
+x drum
+x trees
+se
+x ferns
+x trees
+x persontrap
+x path
+e
+search
+throw vine
+g
+g
+g
+g
+g
+g
+g
+g
+g
+x persontrap
+put vine across slowsand
+s
+x flower
+x bees
+w
+x tree
+x bark
+x cave
+x noises
+climb tree
+x limb
+drop sandwich through hole
+jump
+x mattresses
+x smoke
+s
+e
+n
+nw
+e
+x bonfire
+x huts
+x trees
+x drum
+say "E = mc^2"
+get ornament
+w
+open communicator
+say beam me up
+x walls
+x door
+w
+x door
+x transporter room
+w
+x locker
+x door
+e
+e
+say beam me to the mountain
+x ship
+x mountain
+x ice slide
+d
+x hills
+x path
+sw
+x hills
+x mountains
+x castle
+e
+x mountains
+x sun
+x cave
+enter cave
+x peak
+x contraptions
+x little people
+x cave
+x coat
+d
+w
+ne
+n
+x hills
+x mountain
+ne
+x cliff
+x cave
+x town
+x fissure
+x path
+w
+x hotel
+x knoll
+enter hotel
+hide under bed
+x window
+x door
