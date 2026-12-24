@@ -323,6 +323,8 @@ CASH!"
 ask evangelist about prayer
 "Prayer is FREE, Brother!" cries the evangelist.  "ADVICE about it is EXTRA!"
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 ask evangelist about resurrection
 "The dead shall RISE, Brother!" cries the evangelist.  He looks at you more
@@ -509,6 +511,8 @@ rather uncomfortably impaled.  There seems to be no way out.
 >
 up
 Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 down

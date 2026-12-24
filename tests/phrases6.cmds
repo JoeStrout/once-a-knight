@@ -1,0 +1,145 @@
+# game: game.ms
+# Things the sixth AI playtester tried: Otto, the mirror, the wall and the
+# gum, STEAL, the flask on the gatepost (and asking Hans to take it), the
+# coaster, "sticks and weeds", paper cups, the hotel's door, getting out
+# from under the bed, Desire before you've read the note, the chief's
+# shades and his sum, throwing the shot glasses, and the suit against the
+# serpent (its visor saves your eyes, but wastes the saliva).
+
+w
+w
+get all
+wear robe
+take north wall
+x north wall
+take gum
+crawl east
+e
+free hans
+x otto
+take otto
+unlock door
+n
+get all
+wear gauntlets
+w
+break mirror
+smash mirror
+out
+w
+hans, follow me
+n
+ask guard about flask
+take flask from gatepost
+ask guard about key
+steal flask
+take flask from guard
+ask guard about key
+hans, take the tin flask
+hans, take the gate
+n
+w
+examine sticks and weeds
+x coaster
+take coaster
+get glasses
+e
+n
+n
+e
+take paper cup
+x paper cups
+out
+s
+s
+s
+e
+ne
+n
+ne
+w
+climb fire escape
+hide
+open door
+wait
+wait
+wait
+put desire in shot glass
+wait
+wait
+exit from under bed
+open door
+x door
+out
+w
+s
+s
+s
+s
+w
+s
+s
+se
+e
+light path with flame
+light path
+raise robe
+se
+pray
+x pit
+x elixir
+e
+e
+x shades
+take shades
+wear shades
+remove shades from chief
+ask chief for shades
+x chief
+say 0
+chief, say "0"
+say "sqr (7) * tan (43pi - log (1)) = 0"
+throw shot glass at ornament
+say e = mc^2
+say zero
+take ornament
+w
+se
+put key in slowsand
+nw
+open communicator
+say beam me up
+w
+w
+get all
+lower visor
+remove robe
+remove gauntlets
+wear suit
+lower visor
+close visor
+raise visor
+cover eyes with visor
+e
+e
+n
+w
+nw
+w
+s
+sw
+save serpent
+nw
+x serpent
+restore serpent
+nw
+se
+look
+nw
+wait
+restore serpent
+wear glasses
+nw
+se
+look in glasses
+quit

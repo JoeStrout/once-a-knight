@@ -362,6 +362,8 @@ give toothbrush to captain
 The guard looks at the toothbrush with a very bored expression, and politely
 declines to accept.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 save window
 Game saved as "window".
@@ -942,6 +944,8 @@ holds very still.
 >
 talk to fred
 The glow behind the bookcase flickers, goes a little pink, and says nothing.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 read note

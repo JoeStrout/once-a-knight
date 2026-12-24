@@ -199,6 +199,8 @@ You see a pair of gauntlets here.
 You see a sandwich here.
 Hans follows faithfully.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 get all
 a pair of gauntlets: You get a pair of gauntlets.
@@ -403,6 +405,8 @@ You'd need some sort of bottle you can close.
 >
 listen
 You can't hear anything over the wind.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 e

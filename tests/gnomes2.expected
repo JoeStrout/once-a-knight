@@ -308,6 +308,8 @@ s
 Castle Gate
 The guard is here.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 e
 Foothills
@@ -573,6 +575,8 @@ The captain won't let go of it.
 talk to captain
 "Thanks again for the gadget," says the captain.  "Still can't let you in,
 mind.  Not unless somebody important sent you."
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 say the wizard sent me

@@ -193,6 +193,8 @@ job.
 x coffee tables
 Low, square tables, covered in rings from the coffee that isn't here.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 x weapons rack
 It has pegs for a dozen polearms, and not one polearm.  Whoever left here last
@@ -440,6 +442,8 @@ x ian's nametag
 It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed over it, to keep the
 rain off his name.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 buy clear umbrella
 "One to a customer," says Ian, a little less warmly than before.
@@ -619,6 +623,8 @@ w
 In Town
 The evangelist is here.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 enter store
 Charmz-R-Us
@@ -788,6 +794,8 @@ Forest Path
 The gloom deepens as you can no longer see the light at the end of the path.
 You can still see well enough to know that the path bends from west to
 southeast.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 x trees

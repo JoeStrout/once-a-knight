@@ -137,6 +137,20 @@ s
 w
 look
 z
+# the note has been read, so the hotel can mention it
+e
+s
+e
+ne
+n
+ne
+w
+w
+hide
+z
+z
+z
+put desire in robe
 # but miss him at the gale, and he comes back to the tavern, and goes again
 restore trip
 z

@@ -338,6 +338,8 @@ look in bottle
 It looks like the bottle contains:
    - a message
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 read message
 It's rolled up inside the bottle.  You'll have to get it out first.

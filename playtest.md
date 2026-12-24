@@ -576,12 +576,12 @@ Clues that led nowhere, or astray:
       and then dropped it.  Give him a topic for both (also "end of the
       world", "edge of the world"), still vague.
       Done.
-- [ ] Cliff's flask was its largest time sink at first: four visits, the last
+- [x] Cliff's flask was its largest time sink at first: four visits, the last
       with `tell hans to take flask` ("I haff only two hands").  Resumed, it
       learned in the hotel what the flask was for ("The note did say a flask"),
       and solved it on the next visit with `tell hans to distract cliff`.  So
       the puzzle works.  Optional: let that refusal hint that he'd rather talk.
-      Left as it is (optional).
+      Done after the sixth run asked him the same thing.
 - [x] `x shot glasses`: "like the kind often found lying around taverns", and
       `look through glasses`: "You find nothing of interest."  It did get the
       goggles idea in the end, by way of `cover eyes with robe`.  LOOK THROUGH
@@ -802,6 +802,55 @@ Checked, and not a problem:
 - The volcano isn't clued to its satisfaction.  Decided already (no rumor).
 - Fred the ball of light, Hans's hat and the thing in the toilet took some turns.
   They're only jokes.
+
+## Sixth run (AI, brooch 75, 829 turns, 122 points)
+
+A fresh game (`playtests/20261223-211014-seed7`), with the fifth run's fixes
+in: brain, flesh, skin, the bed rock and the elixir (two ingredients of
+eight), the ship, and nothing at all in the last 167 turns.  It stopped at the
+API key's spend limit, so there's no review.  The fifth run, with the same
+model and seed, had 197 points and six ingredients by then.
+
+Mostly not the game's fault.  It never typed HELP, GOALS or EXITS, never asked
+the bartender about an ingredient, and never went north from the North End of
+Town.  It also forgot things: it died in the volcano on turn 89, but its notes
+no longer said so by the time it had the fireproof suit, nor that it had
+guessed the snowy peak was the place for the Heart of Ice.
+
+What's done is tried in `tests/phrases6.cmds`.
+
+- [x] **The serpent blinds you straight through the suit's visor**, without a
+      word about it.  Done (Joe's way): the visor saves your eyes, but the
+      saliva splashes off it and is wasted, which should turn anybody who is
+      only thinking of blocking it toward catching it.  Stay, and it bites.
+- [x] "The note did say a flask" (Desire in the wrong vessel) before you've ever
+      seen the note.  The same for the elixir's flask.  Done.
+- [x] The chief's shades look like the answer to the serpent, and took about 15
+      turns; `x shades` only described the chief.  Done: they're painted on.
+- [x] The chief's opening sum does come to 0, and saying so got nothing, three
+      times.  Done: "Q.E.D."
+- [x] `hans, take tin flask`: the second run in a row to try it.  Done: he's no
+      thief, he's a talker.
+- [x] `take flask from gatepost`, `steal flask`.  Done.
+- [x] `take north wall` was the gum.  Done: the wall is its own thing.
+- [x] `examine sticks and weeds` described them twice.  Done (`phraseNames` in
+      the library).
+- [x] `out`, `exit from under bed`, `open door` (Happy Hotel), `crawl west`.
+      Done.
+- [x] `close visor`, `lower visor`, `break mirror`, `throw shot glass at
+      ornament`, `raise flame`, `light path with flame`, `put box in slowsand`.
+      Done.
+- [x] Otto, the paper cups, the tavern's coaster, and the pit once Mercury has
+      filled it in.  Done.
+- [x] `ai_play.py`: it shows the model twice as many recent turns, and keeps a
+      numbered list of leads for it, which can't get lost when it rewrites its
+      notes.
+- [ ] Not done: `touch palace`, `put box under tap`, `give sandwich to creature`
+      (the one in the toilet).
+
+Worked well: Nilrem's cycling.  It crossed the gale with a rock at first, then
+followed him, long after the wizard had gone, and learned the chant.  Also the
+pit, the tribe, and swapping one of Ugo's rocks for another.
 
 ## Ideas
 

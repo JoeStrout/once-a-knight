@@ -15,6 +15,9 @@ is wry and jokey, Infocom-style.
   shops and people; it doubles as a test bed for library features.
 - `oak-ms/strings.txt` -- the game's longer text (room and object
   descriptions, long messages), loaded as `strings`; see below.
+- `oak-ms/minigame.ms` -- the McSlop cooking mini-game, for Mini Micro only
+  (it needs `TextDisplay`, so command-line MiniScript can't run it; Joe
+  tests it).  Not yet called from `game.ms`.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
   demo puzzle; kept as a regression test.
 - `play.sh` -- play a game one turn at a time (see below).
@@ -57,7 +60,9 @@ is wry and jokey, Infocom-style.
   only what the game prints; keep it that way (no hints or design notes
   in its prompt, beyond Joe's advice to SAVE now and then), and CHEAT is blocked.  Each run's transcript, commands,
   game log and review go in `playtests/DATE-seedN/` (git-ignored); triage
-  its `log.txt` like the playtest log.  `--brooch-value N` sets what the
+  its `log.txt` like the playtest log.  Besides its own notes page, the
+  model has a numbered list of leads, which the script keeps for it and
+  shows it every `LEADS_EVERY` turns.  `--brooch-value N` sets what the
   brooch sells for (`broochValue` in `game.ms`, by way of
   `OAK_BROOCH_VALUE`); the default 45 can't win without CHEAT, but 60
   can.  `--resume [FOLDER]` replays a stopped run and carries on; it
@@ -88,7 +93,8 @@ is wry and jokey, Infocom-style.
   strings ("put key in robe"): splits on . , ; and AND/THEN, lets a
   verbless command borrow the previous verb, drops articles, expands
   abbreviations, keeps "quoted text" intact, and turns "Hans, wait"
-  (a first segment that isn't a verb) into "tell hans to wait".  A
+  (a first segment that isn't a verb) into "tell hans to wait".  A name
+  with an AND in it goes in `phraseNames` ("sticks and weeds").  A
   new verb must be registered with `addVerbs` or the parser treats it
   as an object and glues the previous verb onto it.
 - `dispatch(cmd)` offers the command to each object (room contents, then
@@ -126,13 +132,14 @@ is wry and jokey, Infocom-style.
   extra names for its exit, so EXAMINE and ENTER both work.  Most are in
   the "More scenery" section of `game.ms`; `tests/scenery.cmds`
   and `tests/wilds.cmds` try them.
-- `tests/phrases.cmds` and `phrases2.cmds` to `phrases5.cmds` collect
+- `tests/phrases.cmds` and `phrases2.cmds` to `phrases6.cmds` collect
   wordings that playtesters tried; add new ones there.
 - `Place.lastResort` (`game.ms`) answers, by the noun, commands nothing
   else handled: CLIMB a mountain or tree, READ a sign or book, SEARCH the
   ground or the room by name.  `bodyCommand`, `knockCommand` and
   `scareCommand` are nearby, and so is `oddCommand` (LISTEN, SIT and STAND
-  ON, CLOSE EYES, PICK LOCK, CUT, POUR, CATCH, LEAN and SUPPORT, HEAT).
+  ON, CLOSE EYES, PICK LOCK, CUT, POUR, CATCH, LEAN and SUPPORT, HEAT,
+  LIGHT, RAISE and LOWER, THROW X AT Y).
 - `Character`: a person.  Not listed in "all"; first sight shows `desc`
   (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
   `hear` calls it on "hello" or its name), `contain` (given something),
@@ -206,6 +213,11 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   for finding Nilrem."), and prints "[Your score just went up by 5
   points.]".  It doesn't stop repeats; in the game, `scoring.awardOnce
   key, points, forWhat` does.  `state.maxScore` (400 here) is optional.
+- `state.commandCounts` counts the commands the player has used, by verb as
+  typed (`timesUsed("help")`); RESTORE and RESTART leave it alone.  `helpTip`
+  uses it: a player who has never used HELP, and has gone more than
+  `helpTipTurns` (30) turns without scoring, gets a tip to try it, again
+  every 31 turns (`tests/helptip.cmds`).
 - Goals: `goals` (or `goal`) takes no time and calls
   `Player.showGoals`, which a game overrides.  In the game, a step
   shows only once a character has told you about it
@@ -329,7 +341,8 @@ TELL/ASK HANS TO ..., or saying "wait" near him); the serpent spits
 into the shot glasses held over your eyes (COVER EYES WITH GLASSES or
 WEAR GLASSES) for the Poison Saliva (14), and blinds, then bites, if
 you come without them or linger (FLEE saves you); covering your eyes
-with the robe or gauntlets leaves you blind (`Player.eyeCover`); the hissing and the blinded monkey on
+with the robe or gauntlets leaves you blind (`Player.eyeCover`); the
+suit's visor saves your eyes but wastes the saliva (`serpentVisor`); the hissing and the blinded monkey on
 the narrow path (27) warn you.  The map test wears the glasses there.
 Ugo and the bed rock (`tests/ugo.cmds`): he trades a rock for the
 toothbrush (SAY, ASK FOR or GET it; give back a wrong one to pick

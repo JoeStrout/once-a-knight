@@ -339,6 +339,8 @@ people, on account of the wind."
 ask bartender about the guard
 "Oh, that's Cliff," says the bartender.  "He just keeps showing up for work."
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 ask bartender about the castle
 "Nobody's lived in that castle for thirty years," says the bartender, "not

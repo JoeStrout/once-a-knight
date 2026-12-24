@@ -323,6 +323,8 @@ Grasslands
 w
 Grasslands Near Palace
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 say "Frippin on the jim jam!"
 You say, "Frippin on the jim jam!"
@@ -535,6 +537,8 @@ itself up, and staggers off to the northeast, still rubbing.
 >
 wear glasses
 Okay, you now look very silly, peering through two shot glasses.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 nw

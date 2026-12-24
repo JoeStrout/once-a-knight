@@ -1729,6 +1729,17 @@ He wears colored beads around his neck, leaf rings on his ankles and
 wrists, and shades on his head.  When he notices you studying him, he
 says, "Sqr (7) * tan (43pi - log (1))," and quite feelingly, too.
 
+# (new)
+shadesDesc: Up close, they turn out to be painted on.  It's nice work,
+especially around the nose.
+
+shadesNoGet: They're painted on.  You'd have to take the chief along with
+them, and the warriors would have something to say about that, mostly with
+knives.
+
+chiefZero: "Q.E.D.," says the chief, without looking up.  Evidently
+everybody gets that one.
+
 # EFFECTS 18
 tribeIntro: Besides the chief, there are six or seven armed warriors
 dancing around a bonfire, and numerous other tribespeople lounging about
@@ -2187,6 +2198,10 @@ alive now?  That's so cool.  Do you want fries with that?"
 
 hansHatTalk: "Zat is Otto," says Hans, lowering his voice.  "He vas already in
 ze hat ven I bought it.  Ve don't talk about it."
+
+# (asked to take Cliff's flask)
+hansNoThief: Hans puts both hands behind his back.  "I am no thief," he
+says.  "I am a talker.  Ask ze man who gave me ze ticket."
 
 hansGum: Hans looks at the wall for some time.  "Somebody has chewed zat," he
 says.  "Many somebodies.  No."
@@ -2795,6 +2810,12 @@ away again for the wires.
 
 gnolanStudies6: "Nearly there," says Gnolan, turning over a page.  "Hold
 still.  This is the part where people usually ask what the wires are for."
+
+# (the suit's visor: it saves you, but you don't catch any)
+serpentVisor: The sserpent sslitherss closser, hisssing all the way.
+SSuddenly, it sstrikes, sspurting ssaliva sstraight at your eyess.  It
+ssplashess off the vissor, drips down the ssuit, and disappearss into the
+dirt.  SSuch a wasste.
 
 serpentUmbrella: (The umbrella might as well have been a daissy.  No
 umbrella ever sstopped a sserpent.)

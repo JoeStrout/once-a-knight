@@ -4,7 +4,8 @@
 The model sees only what the game prints: no source, design doc or
 walkthroughs.  Each run gets its own folder, playtests/DATE-seedN/:
 
-  transcript.txt   the whole session, with the model's thoughts and complaints
+  transcript.txt   the whole session, with the model's thoughts and complaints,
+                   and the leads it adds and closes
   commands.txt     the commands alone; replay them with
                      TA_LOG=0 SESSION=playtests/.../commands.txt ./play.sh --transcript
                    (with OAK_BROOCH_VALUE=N in front, if you used --brooch-value)
@@ -23,7 +24,7 @@ the McSlop mini-game exists; --brooch-value 60 makes up for that.
 
 --resume carries on a run that hit a limit, was interrupted, or lost the API
 (by default the latest): it replays the commands so far, and gives the model
-back its notes and recent history.  --turns and --max-tokens then count from
+back its notes, leads and recent history.  --turns and --max-tokens then count from
 there.  It refuses if the game has changed so that the replay ends differently.
 
 The API key comes from OPENAI_API_KEY, or else the file ~/.config/openai-oak-test-key
@@ -47,8 +48,9 @@ import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
-KEEP_MAX = 60     # when the history reaches this many turns...
-KEEP_MIN = 30     # ...cut it to this many (rarely, so prompt caching works)
+KEEP_MAX = 100    # when the history reaches this many turns...
+KEEP_MIN = 50     # ...cut it to this many (rarely, so prompt caching works)
+LEADS_EVERY = 25  # show the model its list of open leads every so many turns
 
 SYSTEM_PROMPT = """\
 You are playtesting a text adventure game, in the style of the Infocom
@@ -66,7 +68,14 @@ You see exactly what the game prints.  Each turn, reply with:
 - notes: null, or a complete replacement for your notes page.  Older turns will
   drop out of your view, and then these notes are all you have of them, so
   rewrite them at least every ten turns or so: the map (rooms and exits), your
-  inventory, people, clues, unsolved puzzles, and what you have already tried.
+  inventory, people, clues, and what you have already tried.
+- new_leads: things to come back to, one short line each, or an empty list:
+  every unsolved puzzle, unexplored exit, hint, unexplained object, or idea you
+  mean to try later.  When you die, add one saying how and where, and what
+  might have saved you.  We number them and keep them for you, word for word,
+  and show you the open ones from time to time; so put them here, not in notes.
+- closed_leads: the numbers of leads that are now solved or used up, or an empty
+  list.  If a RESTORE undoes a solution, add the lead again.
 
 The game can kill you without warning in several places, so use the SAVE
 command periodically, and before trying anything that looks risky.  RESTORE
@@ -86,6 +95,9 @@ game where it helps, and do not guess about parts you did not see.
 Your notes page:
 {notes}
 
+Your open leads:
+{leads}
+
 Complaints you made along the way:
 {complaints}
 
@@ -99,8 +111,11 @@ REPLY_SCHEMA = {
         "command": {"type": "string"},
         "complaint": {"type": ["string", "null"]},
         "notes": {"type": ["string", "null"]},
+        "new_leads": {"type": "array", "items": {"type": "string"}},
+        "closed_leads": {"type": "array", "items": {"type": "integer"}},
     },
-    "required": ["thought", "command", "complaint", "notes"],
+    "required": ["thought", "command", "complaint", "notes", "new_leads",
+                 "closed_leads"],
     "additionalProperties": False,
 }
 
@@ -241,6 +256,8 @@ class Playtest:
         self.save_dir = save_dir
         self.notes, self.complaints = "", []
         self.trimmed_notes = None   # the notes when the history was last cut
+        self.leads = {}             # the model's open leads: number -> text
+        self.next_lead = 1
         self.history = []           # [game text, the model's raw reply] pairs
         self.turn = 0
         self.sent = []              # every line sent to the game, but comments
@@ -280,6 +297,7 @@ class Playtest:
             "model": self.args.model, "effort": self.args.effort,
             "turn": self.turn, "ended": ended, "text": text,
             "notes": self.notes, "trimmed_notes": self.trimmed_notes,
+            "leads": dict(self.leads), "next_lead": self.next_lead,
             # (copies, since the next turn, maybe unfinished, adds to these)
             "complaints": self.complaints[:], "history": self.history[:],
             "sent": self.sent[:], "last_output": self.last_output,
@@ -315,7 +333,37 @@ class Playtest:
                   "replies came out differently]", file=sys.stderr)
         for name in ("turn", "notes", "trimmed_notes", "complaints", "history"):
             setattr(self, name, state[name])
+        # (JSON turns the numbers into strings; runs before leads have none)
+        self.leads = {int(n): s for n, s in state.get("leads", {}).items()}
+        self.next_lead = state.get("next_lead", 1)
         return state["text"]
+
+    def list_leads(self):
+        return "\n".join(f"{n}. {s}" for n, s in self.leads.items())
+
+    def update_leads(self, move):
+        """Close and add leads as the model asks.  Return what to tell it."""
+        said = []
+        closed = [n for n in move.get("closed_leads") or [] if n in self.leads]
+        for n in closed:
+            self.show(f"    [LEAD {n} CLOSED: {self.leads.pop(n)}]\n")
+        if closed:
+            said.append("closed " + ", ".join(map(str, closed)))
+        added = []
+        for lead in move.get("new_leads") or []:
+            lead = one_line(lead)
+            if not lead or lead in self.leads.values():
+                continue
+            self.leads[self.next_lead] = lead
+            self.show(f"    [LEAD {self.next_lead}: {lead}]\n")
+            added.append(str(self.next_lead))
+            self.next_lead += 1
+        if added:
+            said.append("added " + ", ".join(added))
+        note = f"[Leads: {'; '.join(said)}.]\n" if said else ""
+        if self.turn % LEADS_EVERY == 0 and self.leads:
+            note += "[Your open leads:\n" + self.list_leads() + "]\n"
+        return note
 
     def messages(self, text=None):
         if len(self.history) >= KEEP_MAX:
@@ -377,6 +425,7 @@ class Playtest:
                     self.game.send("* " + complaint)
                     if self.game.over:
                         break
+            leads_note = self.update_leads(move)
             self.show(f"\n>{command}\n")
             if re.search(r"\bcheat\b", command, re.I):
                 text = "[That command is off limits to playtesters.]\n\n>"
@@ -386,6 +435,8 @@ class Playtest:
                 text = self.game_turn(command)
             self.show(text)
             if not self.game.over:
+                if leads_note:      # (for the model; not from the game)
+                    text = leads_note + "\n" + text
                 self.save(text)
         code = self.game.proc.wait()
         if re.search(r"(Runtime|Compiler) Error|\[ai_play:", text) or code != 0:
@@ -399,6 +450,7 @@ class Playtest:
         log = self.folder / "log.txt"
         prompt = REVIEW_PROMPT.format(
             reason=reason, notes=self.notes or "(none)",
+            leads=self.list_leads() or "(none)",
             complaints="\n".join(self.complaints) or "(none)",
             log=log.read_text() if log.exists() else "(empty)")
         text, refusal = self.api.chat(self.messages(prompt))

@@ -301,6 +301,8 @@ Jungle Path
 n
 Fork in Path
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 e
 Forest Path
@@ -863,6 +865,8 @@ smell of beer.
 >
 x town
 You can't see the town from here, only the path that leads to it.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 x fissure

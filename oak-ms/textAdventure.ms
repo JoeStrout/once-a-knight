@@ -39,6 +39,9 @@ state.score = 0           // points scored so far (see awardPoints)
 state.maxScore = null     // points possible, if the game sets it
 state.lastAward = 0       // the most recent award: how many points...
 state.lastAwardFor = ""   // ...and what for, e.g. "finding Nilrem"
+state.lastAwardTurn = 0   // ...and when (or 0, the beginning of the game)
+state.lastTipTurn = 0     // when we last suggested HELP (see helpTip)
+state.commandCounts = {}  // verb -> times used (see countCommand)
 state.dead = false        // set by die; the main loop then offers restore etc.
 state.won = false         // set by win: as dead, but without the death messages
 state.departed = null     // who last walked away from the player (see Character.walkTo)
@@ -280,13 +283,18 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "save", "restore", "load", "restart", "ask", "tell", "goals", "goal", "flee",
   "greet", "order", "follow", "yes", "no", "hand", "offer", "pay", "donate",
   "shout", "yell", "holler", "scream", "call", "trade", "swap", "barter",
-  "exchange"] + directions
+  "exchange", "out"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
   "examine", "read", "open", "close", "shut", "unlock", "lock", "use",
   "buy", "purchase", "order", "sell", "wear", "don", "remove", "doff",
   "follow", "hand", "offer"]
+
+// Names with an "and" in them, which would otherwise be split in two:
+// what the player types (in lowercase), and the name to use instead.
+// A game adds its own: phraseNames["sticks and weeds"] = "sticks".
+phraseNames = {}
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
@@ -421,6 +429,12 @@ end function
 
 parseInput = function(line)
 	"Turn one line of input into a list of simple command strings."
+	if line.indexOf("""") == null then
+		for kv in phraseNames
+			i = line.lower.indexOf(kv.key)
+			if i != null then line = line[:i] + kv.value + line[i + kv.key.len:]
+		end for
+	end if
 	cmds = []
 	verb = null    // verb phrase (list of words) of the current group
 	group = []     // indexes into cmds of the current group
@@ -2517,6 +2531,7 @@ awardPoints = function(points, forWhat)
 	state.score += points
 	state.lastAward = points
 	state.lastAwardFor = forWhat
+	state.lastAwardTurn = state.turns
 	printWrap "[Your score just went up by " + pointsPhrase(points) + ".]"
 end function
 
@@ -2629,7 +2644,7 @@ end function
 // saves won't load (we check, and say so).
 //----------------------------------------------------------------------
 
-saveIgnoreKeys = {"__id":1, "logPath":1, "saveDir":1, "lastSave":1,
+saveIgnoreKeys = {"__id":1, "commandCounts":1, "logPath":1, "saveDir":1, "lastSave":1,
   "fastMode":1, "snapshot":1}
 
 snapshot = {}
@@ -3146,6 +3161,9 @@ reword = function(cmd)
 		return "talk to " + rest
 	end if
 	if verb == "lift" and rest then return "get " + rest
+	if verb == "steal" and rest then return "get " + rest
+	if cmd == "out" then return "exit"
+	if verb == "crawl" and directions.indexOf(rest) != null then return rest
 	// "jump southeast" is just going there (but "jump down" may be a real jump)
 	if ["jump", "leap", "dive"].indexOf(verb) != null and rest != "up" and rest != "down" and
 	  directions.indexOf(rest) != null then return rest
@@ -3181,6 +3199,35 @@ meansObject = function(words, idx)
 	return true
 end function
 
+// Count a command by its verb, as the player typed it (but "examine" for
+// "x", and so on).  Commands that fail count too, but not unknown words.
+// The counts are the player's, not the game's: RESTORE and RESTART don't
+// change them (see saveIgnoreKeys).
+countCommand = function(cmd)
+	verb = cmd.split[0]
+	if not isVerb(verb) then return
+	if verb == "help" and cmd != verb then return   // ("help hans" doesn't list anything)
+	state.commandCounts[verb] = timesUsed(verb) + 1
+end function
+
+// How many times the player has used this verb.
+timesUsed = function(verb)
+	return state.commandCounts.get(verb, 0)
+end function
+
+// Suggest HELP to a player who has never used it, and hasn't scored in
+// more than helpTipTurns turns (nor had this tip in as long).
+helpTipTurns = 30
+helpTip = function
+	if state.done or state.dead or timesUsed("help") then return
+	since = state.lastAwardTurn
+	if state.lastTipTurn > since then since = state.lastTipTurn
+	if state.turns - since <= helpTipTurns then return
+	state.lastTipTurn = state.turns
+	print
+	printWrap "[Tip: enter HELP to list some of the available commands.]"
+end function
+
 // Execute one parsed command.  Return true if it was understood.
 execute = function(cmd)
 	if cmd == "again" then
@@ -3205,6 +3252,7 @@ execute = function(cmd)
 		cmd = words.join
 	end if
 
+	countCommand cmd
 	cmd = reword(cmd)
 
 	meta = metaCommand(cmd)
@@ -3257,6 +3305,7 @@ handleInput = function(line)
 		end if
 		if state.done or state.dropRest then break
 	end for
+	helpTip
 end function
 
 //----------------------------------------------------------------------

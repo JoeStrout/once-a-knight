@@ -706,6 +706,8 @@ The young magician (Nilrem, one of the ladies calls him) gets up and saunters
 out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
 the ladies.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 e
 South End of Town
@@ -824,6 +826,77 @@ z
 Time passes.
 
 >
+e
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+e
+Foothills
+
+>
+ne
+Hills
+
+>
+n
+Hills
+
+>
+ne
+Base of a Cliff
+
+>
+w
+Hills
+As you round a heady knoll, you see to the west the back side of the Happy
+Hotel.  A fire escape would seem to provide easy access, unless of course it
+falls and crushes you like an eggshell.
+
+>
+w
+Happy Hotel
+Entering from the fire escape puts you in a small hotel room containing a large
+bed, a mirrored ceiling, and a bathroom with a shower.
+Out in the hall you hear footsteps coming this way, and a giggle.
+
+>
+hide
+You duck out of sight under the bed.
+The door opens, and a young couple come in, giggling softly.  They close the
+door behind them, and pause a moment in a kiss...
+
+>
+z
+Time passes.
+The couple move to the bed.
+
+[Tip: enter HELP to list some of the available commands.]
+
+>
+z
+Time passes.
+You can no longer see what's happening, but it sounds interesting.
+
+>
+z
+Time passes.
+Various unmentionable articles of clothing leap to the floor, out of your
+reach.  Soft sounds are coming from the bed, and the air is dripping with
+desire.
+Desire shimmers on the floor beside the bed.
+
+>
+put desire in robe
+The shimmer slides off the robe like smoke.  The note did say a flask.
+The mattress is for some unfathomable reason describing wavelike vibrations
+with a period of several seconds.
+
+>
 restore trip
 Restored "trip".
 
@@ -846,6 +919,8 @@ Time passes.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
 out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
 the ladies.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 z
@@ -974,6 +1049,8 @@ the ladies.
 >
 z
 Time passes.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 z

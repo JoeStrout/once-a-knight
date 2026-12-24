@@ -456,6 +456,8 @@ The menu board behind the counter offers the McSlop Burger, the Double McSlop,
 the Slop-o-Fish, Fries of Unusual Size, and a Mystery Shake.  The prices have
 been covered over with masking tape.
 
+[Tip: enter HELP to list some of the available commands.]
+
 >
 get napkins
 Leave it for the busboy.  There isn't one, but leave it anyway.
@@ -630,6 +632,8 @@ cords.
 >
 sell glasses
 The bartender is not interested.
+
+[Tip: enter HELP to list some of the available commands.]
 
 >
 get bartender
