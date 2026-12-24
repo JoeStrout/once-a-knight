@@ -1,0 +1,572 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+x lock
+It's a stout iron lock, with a keyhole in it.  It's locked.
+
+>
+pick lock with spoon
+You poke about in the keyhole for a while.  Nothing clicks but you.
+
+>
+unlock keyhole
+You don't have the key.
+The rat in the corner twitches its whiskers at you.
+
+>
+x west grate
+It's a small iron grate, where the dirty water runs out.  It hangs open on one
+hinge, not that the opening is anything a grown man could get his shoulders
+through.
+
+>
+x rusted grate
+It's a small iron grate in the east wall, where the dirty water comes in.  It's
+a good deal smaller than the one on the west side, and rusted solid.
+
+>
+listen
+Drip.  Drip.  Drip.
+The rat in the corner twitches its whiskers at you.
+
+>
+listen to rat
+It isn't saying anything.
+
+>
+close eyes
+You'd need eyelids.
+
+>
+open eyes
+They're as open as they get.
+The rat in the corner twitches its whiskers at you.
+
+>
+sit down
+You take the weight off your feet for a moment, then get up again.
+
+>
+stand on trash
+You'd only have to get down again.
+
+>
+ask hans about hat
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+The rat in the corner twitches its whiskers at you.
+
+>
+ask hans about hat
+"Zat is Otto," says Hans, lowering his voice.  "He vas already in ze hat ven I
+bought it.  Ve don't talk about it."
+
+>
+search trash
+You find a brooch!
+
+>
+get brooch
+You get a brooch.
+The rat in the corner twitches its whiskers at you.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+get all
+a key: You get a key.
+a toothbrush: You get a toothbrush.
+a robe: You get a robe.
+
+>
+raise hood
+Okay, you're now wearing the robe.
+
+>
+pull hood up
+The hood's up already.
+
+>
+take piece of gum
+It's holding up the north wall, which is holding up the roof, which is over
+your head.  Besides, it's been chewed.  By many people.  You leave it where it
+is.
+
+>
+get gum with toothbrush
+It's holding up the north wall, which is holding up the roof, which is over
+your head.  Besides, it's been chewed.  By many people.  You leave it where it
+is.
+
+>
+support wall with toothbrush
+You try it, but the gum has been holding that wall up for years, and it has
+seniority.  You take your things back.
+
+>
+put toothbrush against wall
+You try it, but the gum has been holding that wall up for years, and it has
+seniority.  You take your things back.
+
+>
+put toothbrush on castle
+You can't put anything on the castle.
+
+>
+put toothbrush on spoon
+You don't see any spoon here.
+
+>
+hold up wall with spoon
+You don't see any spoon here.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+unlock lock with key
+You unlock the heavy wooden door to the north.
+
+>
+x keyhole
+It's a stout iron lock, with a keyhole in it.  It isn't locked.
+The rat in the corner twitches its whiskers at you.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+get all
+a pair of gauntlets: You get a pair of gauntlets.
+a sandwich: You get a sandwich.
+
+>
+wear gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+Hans follows faithfully.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+Hans exclaims, "Hey- dat graten's too shmall for mein boden!"
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+[Your score just went up by 15 points.]
+
+>
+x armor
+It's dented, it's rusty, and it's about thirty years behind on its polishing.
+
+>
+get polearm
+You'd get it, all right, but not the way you want.
+
+>
+ask guard for polearm
+You'd get it, all right, but not the way you want.
+
+>
+ask guard for flask
+"Get your own," says the guard.  "There isn't any more where this came from."
+
+>
+ask guard for whisky
+"Get your own," says the guard.  "There isn't any more where this came from."
+
+>
+pour whisky
+That's the guard's.  He's not the sharing sort.
+
+>
+fill flask with whisky
+There's nothing here worth putting in it.
+
+>
+cut flask with key
+You saw away at it for a while, and give up.  It hasn't noticed.
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+
+>
+w
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
+
+>
+sell brooch
+"Good deal," says the bartender, handing you 45 gold pieces for it.
+
+>
+buy brooch
+The bartender won't part with the brooch.
+
+>
+buy drink
+"Good deal," the bartender says, taking your money.
+
+>
+ask bartender for brooch
+The bartender fishes out the brooch and holds it up for you to see, though not
+to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
+C-nst--ce."
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
+
+>
+ask bartender about end of the earth
+"He did find it, the way he tells it," says the bartender.  "One minute there
+was ground, and the next minute there wasn't.  He came home without a bottle,
+and he hasn't been up a ladder since."
+
+>
+ask bartender about brother-in-law
+"He did find it, the way he tells it," says the bartender.  "One minute there
+was ground, and the next minute there wasn't.  He came home without a bottle,
+and he hasn't been up a ladder since."
+
+>
+ask bartender about laundry
+"She does the sheets for the hotel," says the bartender.  "Very thorough woman.
+You never saw such clean sheets.  Not a speck of lint on them."
+
+>
+get glasses
+You get two shot glasses.
+
+>
+look through glasses
+You see everything you saw before, only rounder.
+
+>
+fill shot glass with whisky
+You haven't any whisky.
+
+>
+pour beer on ladies
+You'd only have to mop it up.
+
+>
+listen
+A trio of musicians in the corner saws away at a fiddle, a lute and something
+with a great many strings, none of them in tune.  They seem to be enjoying
+themselves immensely.
+
+>
+catch bartender
+Get the bartender???  Please try to keep absurdity to a minimum!
+
+>
+e
+South End of Town
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+w
+Grasslands Near Town
+The terrain here is pretty flat and covered with short grasses.  There's really
+not much more that can be said for it, but I'm sure the grasses in question
+feel very strongly about the area.  Anyway, you can either go back into town to
+the east, or head for the palace to the west.
+
+>
+w
+Grasslands
+The terrain here is very identical to the terrain you just left, so there's
+really not much point in describing it, right?  You do notice a slight breeze,
+though.
+
+>
+w
+Grasslands
+The wind is stronger here, and seems to blow from the direction of the palace.
+As you peer at it, the palace seems to waver a bit, and gives the impression
+that if you don't watch it like a hawk it will get up and go for a quick jaunt
+at the tavern or perhaps the Happy Hotel.
+
+>
+w
+Grasslands Near Palace
+A gale force wind whips at your body so hard you have to lean towards the
+palace to keep from being blown over like a beach umbrella.  The wind in your
+eyes makes the palace look almost transparent.
+
+>
+catch wind with robe
+You'd need some sort of bottle you can close.
+
+>
+listen
+You can't hear anything over the wind.
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands
+
+>
+e
+Grasslands Near Town
+
+>
+e
+In Town
+
+>
+s
+South End of Town
+
+>
+s
+Castle Gate
+The guard is here.
+
+>
+w
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+Hans is here, keeping close to you.
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+Guard Room
+Hans follows faithfully.
+
+>
+s
+Dungeon
+You see a pile of trash here.
+Hans follows faithfully.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+Hans exclaims, "Hey- dat graten's too shmall for mein boden!"
+
+>
+s
+Edge of Forest
+You could probably see the forest very well from here if all those darned trees
+weren't in the way.  There is a path through them to the south which may
+provide a better view.  North is ye olde run-down shack.
+
+>
+s
+Forest Path
+The trees rise tall and thick around you, blocking off both most of the
+sunlight and your view of that forest you keep hearing about.  The path curves
+from north to southeast.
+
+>
+se
+Fork in Path
+Sadly, it is a fact of life that you cannot avoid making decisions without
+locking yourself in a box for the majority of your life, which is in itself a
+rather major decision.  Currently, you must decide whether to go northwest,
+east, or south.
+
+>
+e
+Forest Path
+The gloom deepens as you can no longer see the light at the end of the path.
+You can still see well enough to know that the path bends from west to
+southeast.
+
+>
+jump southeast
+You take a running jump.  It isn't far enough.
+You get a sudden, painful sinking feeling...
+
+In the Pit
+You are in a six-foot deep pit lined with spikes, upon some of which you are
+rather uncomfortably impaled.  There seems to be no way out.
+
+>
+hook robe on edge of pit
+There's nothing up there to catch on, and you're in no position to lean.
+
+>
+listen
+You listen carefully.  Nothing out of the ordinary.
+
+>
+pray
+The heavens part... a shaft of heavenly light shines down at your feet.  A
+figure descends, sliding down that shaft...
+
+The being before you stands seven feet high, proportioned perfectly.  His skin
+is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
+His eyes are dark and piercing, and seem to peer directly into your soul.  He
+looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+wearing a toga.  He is Mercury, the messenger god.
+
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
+I'll help you this time."  He waves his hand, and you are not only completely
+healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
+here," Mercury adds, handing you a flask of healing elixir.  "You might need
+this later.  See you later, much."  The heavens part again and Mercury leaps
+up.  In a moment, he is gone and the heavens close with a clang.
+
+[Your score just went up by 15 points.]
+
+Jungle Path
+The ground here is very smooth and covered with soft green grass, as if a god
+had spaded the turf himself.  Probably some bungling fool fell in a trap and
+had to pray for help.  Anyway, you can now go northwest or east without fear of
+injury.
+
+>
+e
+Another Fork
+The normal jungle sounds seem to be mixed with the booming of a drum, coming
+from the east.  The path also heads southeast, and back to the west.
+
+>
+se
+Jungle Path
+You're in the thickest part of the jungle now.  Ferns as big as trees surround
+trees that would give an Ewok vertigo.  There is a large pit of slowsand
+blocking your southern progress, but you can still go east or northwest.
+
+>
+cut ferns with key
+You saw away at it for a while, and give up.  It hasn't noticed.
+
+>
+s
+You step into the slowsand and begin to sink...  slowly.  Very slowly.  In
+fact, you have plenty of time to think it over, and climb back out.  You'll
+need some sort of bridge.
+
+>
+e
+You take one step east, and the ground gives way beneath your feet!
+Persontrap
+Since "mantrap" is a term used only by male chauvinist swine, we'd better call
+what you've fallen into a "persontrap."  More specifically, you're stuck
+(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
+is ankle deep in dead leaves, and high above you a gnarled root pokes out just
+below the rim.
+
+>
+throw key to hans
+That's not something you can throw.
+
+>
+quit
+Quitting game.

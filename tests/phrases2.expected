@@ -156,7 +156,6 @@ Forest Path
 The gloom deepens as you can no longer see the light at the end of the path.
 You can still see well enough to know that the path bends from west to
 southeast.
-Hans follows faithfully.
 
 >
 se
@@ -223,7 +222,6 @@ e
 Another Fork
 The normal jungle sounds seem to be mixed with the booming of a drum, coming
 from the east.  The path also heads southeast, and back to the west.
-Hans follows faithfully.
 
 >
 se
@@ -231,7 +229,6 @@ Jungle Path
 You're in the thickest part of the jungle now.  Ferns as big as trees surround
 trees that would give an Ewok vertigo.  There is a large pit of slowsand
 blocking your southern progress, but you can still go east or northwest.
-Hans follows faithfully.
 
 >
 e
@@ -277,7 +274,7 @@ Jungle Path
 There's a flower here bigger than Hans' beer gut; imagine what the bees must be
 like!  To the north is the pit of slowsand, bridged with the vine, and a small
 path runs west.
-Hans follows faithfully.
+Hans ambles after you, humming something with a great many verses.
 
 >
 exit
@@ -292,7 +289,6 @@ the base.  You can't see far into the blackness of the tree cave, but the faint
 noises therein tell you you probably wouldn't want to anyway.  The bark is very
 rough and torn, as if a large beast had sharpened its claws there.  (Hint,
 hint.)  The cave is to the north, and the path goes off to the east.
-Hans follows faithfully.
 
 >
 u
@@ -301,7 +297,6 @@ After climbing up the rough bark, you come to rest on a limb as wide as a
 carriage seat.  There is another hole here, and through it you can see a green
 dragon snoozing lightly.  You can climb down the way you got up, or, if you so
 choose, jump through the hole into the dragon's den.
-Hans follows faithfully.
 
 >
 drop through hole
@@ -314,7 +309,6 @@ Drop what?
 >
 get out
 Base of Tree Cave
-Hans follows faithfully.
 
 >
 d
@@ -323,17 +317,15 @@ You can't go that way.
 >
 e
 Jungle Path
-Hans follows faithfully.
 
 >
 n
 Jungle Path
-Hans follows faithfully.
+Hans catches up, puffing a little.
 
 >
 nw
 Another Fork
-Hans follows faithfully.
 
 >
 e
@@ -352,7 +344,6 @@ lounging about the clearing.  They watch you with various states of interest.
 Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
 position (and because I'm telling you), you can assume it is some sort of
 tribal ornament.
-Hans follows faithfully.
 
 >
 say "E = mc^2"

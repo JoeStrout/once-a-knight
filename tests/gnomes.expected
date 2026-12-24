@@ -219,7 +219,7 @@ buy charm
 goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
-Next: Find someone who can help you.
+Next: Find someone who can help you.  Somebody in town must know something.
 You have a nagging feeling you've missed your chance somewhere.
 
 >
@@ -280,7 +280,7 @@ unclear what's holding them together, much less making them move.
 goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
-Next: Find someone who can help you.
+Next: Find someone who can help you.  Somebody in town must know something.
 
 >
 e
@@ -385,8 +385,7 @@ The gnomes pocket the device and they return to their posts.
 goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
-Next: Find someone who can help you.
-You have a nagging feeling you've missed your chance somewhere.
+Next: Find someone who can help you.  Somebody in town must know something.
 
 >
 e
@@ -455,13 +454,6 @@ Contraptions line the walls of the shaft all the way up: wheels driving belts
 driving wheels, pipes that whistle, sparks that leap between copper balls, and
 a great many gauges whose needles are all in the red.  The gnomes seem pleased
 about that.
-
->
-w
-You glance back toward the cave mouth.  Those guards won't play with their new
-gadget forever, and you doubt they'll let you in a second time.
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
 
 >
 say the wizard sent me
@@ -561,9 +553,9 @@ w
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
@@ -690,32 +682,36 @@ Gnolan begins poking at your bones with a finger, and making notes on a pad.
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+Gnolan counts your ribs, writes down a number, frowns, and counts them again.
 
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+Gnolan raps on your shin with his staff, listens, and says "Hmm" in B flat.
 
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+Gnolan measures you from top to toe, and sends an underling off for "the big
+bucket."
 
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+Gnolan has you hold out your arms, and draws a man-shaped outline around you on
+his pad.
 
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+The underling comes back with the big bucket, and is sent away again for the
+wires.
 
 >
 z
 Time passes.
-Gnolan continues to make notes and poke at your bones.
+"Nearly there," says Gnolan, turning over a page.  "Hold still.  This is the
+part where people usually ask what the wires are for."
 
 >
 score
@@ -796,7 +792,9 @@ Foothills
 w
 Castle Gate
 The guard is here.
-The guard gasps in horror when he sees your zombielike flesh.
+"Nice tan," says the guard.  Then he looks closer.  You aren't breathing, you
+haven't blinked, and there's a tag at the back of your neck that says "Do not
+shred."  He gasps in horror.
 He curses at you.  "Say your prayers, you undead vermin!" he adds as he swings
 his polearm at your skull...
 
@@ -805,7 +803,7 @@ his polearm at your skull...
     (And this time you're not waking up in 50 years!)
 
 Before your untimely demise, you managed to achieve a score of, well, 70 out of
-a possible 400, in 107 turns.
+a possible 400, in 106 turns.
 
 Would you like to RESTORE your last saved game, RESTART from the beginning, or
 QUIT?
@@ -885,17 +883,65 @@ Suddenly, the air is calm!
 >
 w
 Wizard's Shack
-A note lies in the middle of the floor, weighted down with a bottle.
+A note lies in the middle of the floor, weighted down with a petrified toad.
 
 >
 look
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
-A note lies in the middle of the floor, weighted down with a bottle.
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
+A note lies in the middle of the floor, weighted down with a petrified toad.
+
+>
+x toad
+It's a large, warty toad, turned to solid stone in the middle of a croak.  From
+the look on its face, it had been about to say something important.
+
+>
+get toad
+You'd better not.  The wizard may be gone, but wizards have a way of noticing.
+So, possibly, do toads.
+
+>
+x paperweight
+It's a large, warty toad, turned to solid stone in the middle of a croak.  From
+the look on its face, it had been about to say something important.
+
+>
+x bottle
+You don't see any bottle here.
+
+>
+x ingredients
+Heaps of colored powders, bundles of dried roots, and saucers of things that
+are definitely looking back at you.
+
+>
+x powders
+Heaps of colored powders, bundles of dried roots, and saucers of things that
+are definitely looking back at you.
+
+>
+get ingredients
+You'd better not.  The wizard may be gone, but wizards have a way of noticing.
+
+>
+look behind bookcase
+You put your head around the end of the bookcase, and just for a moment you're
+nose to nose with a ball of light the size of an apple.  It goes bright pink
+and shoots around to the other end.
+
+>
+move bookcase
+It's full of books, and very heavy.  Behind it, something small and bright
+holds very still.
+
+>
+talk to fred
+The glow behind the bookcase flickers, goes a little pink, and says nothing.
 
 >
 read note
@@ -905,6 +951,33 @@ I'll need for that.  Mainly, I need (1) 1 pt. Healing Elixir, (2) 1 Heart of
 Ice, (3) 1 Flame 560 deg., (4) 1 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask
 Desire, (7) 3 drops Poison Saliva, and (8) Navel Lint from a Green Dragon.
 Some substitution may be acceptabobble.
+
+>
+get note
+You get a note.
+
+>
+x toad
+It's a large, warty toad, turned to solid stone in the middle of a croak.  From
+the look on its face, it had been about to say something important.
+
+>
+drop note
+You drop a note.
+
+>
+look
+Wizard's Shack
+What you thought was a palace is actually, under closer inspection, a simple
+shack!  It is obviously a place of magic; besides that neat palace trick, you
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
+You see a note here.
+
+>
+get note
+You get a note.
 
 >
 goals

@@ -129,6 +129,96 @@ From Joe's log (2026-12-23):
 
 All of the above are fixed (`tests/phrases.cmds`, `tests/phrases2.cmds`).
 
+From ChatGPT's third run (2026-12-23, 10:16, seed 7, brooch worth 60).
+All of these still happen; the ones it didn't remark on are marked (*).
+
+- [x] `ask hans about door` (Dungeon) (*): "Vat door?" says Hans, beside a
+      big wooden door.  `hans, open door` does the same.  It's the vault
+      topic, which applies in every room.  Outside the Mechanical Room,
+      let him answer according to whether there's a door here ("Is locked.
+      You sink I am here for ze rat?").
+- [x] `take umbrella` (Umbrella Shop): "You'll have to buy that," though
+      Ian has just said they're free.  Taking a thing whose price is 0
+      should do what BUY does; so should `get red umbrella`, which gets
+      "If you'd like an umbrella, just ask!"
+- [x] `ask proprietor about brains` (Brainz-R-Us) (*): "We are whatever you
+      need us to be", with the brains on the shelf.  If he has that thing
+      in stock, give its price and patter; keep the "step outside and come
+      back in" line for things he hasn't got.
+- [x] `ask bartender about brooch` (*): "Brooch?  What brooch?", even when
+      you're carrying it and he's just offered to buy it.  If you have it,
+      answer as SHOW does.  (Ian and the proprietor too.)
+- [x] `yell for help` (In the Pit) (*): You yell, "for help".  Print "You
+      yell for help." instead (CALL and SHOUT too).
+- [x] `hans, climb wall` (In the Pit): he answers as if asked to pull you
+      again.  Give him a line of his own about climbing out or going for
+      help (`hans, get help` too), still with no hint: the walls are slick,
+      say, or he won't leave you.
+- [x] `flush toilet` (Bathroom): "I don't know the word "flush"."  It needs
+      a joke; whatever is in there could have an opinion.
+- [x] `ask buff about food`, `ask buff about menu` (McSlop): "has nothing to
+      say about that."  Buff has no topics at all.  Give her the food, the
+      menu, the prices under the tape, and a job (for the mini-game).
+- [x] `ask bartender about constance` (Tavern) (*): "has nothing to say",
+      right after he's told you about the young Baroness.  It's the
+      natural question for anyone who has read the brooch.  Decided
+      (Joe): he doesn't know the Baroness's first name, so give him a line
+      that says so, and doesn't connect the two.
+- [x] `ask proprietor about wind`, `ask bartender about ron` or `town` or
+      `hotel`, `ask evangelist about mercury` (*, partly from trying things
+      nearby): "has nothing to say about that."  Low priority; a better
+      general reply for each person would cover most of these.
+
+From the same run, resumed for turns 151-450 (it got its brain, flesh and
+skin, the bed rock and the Desire, 99 points).  (*) as above; all of these
+still happen.
+
+- [x] `x bed rock` (Cave), before you've seen the note: "...but the note
+      didn't say you couldn't bring extra."  Leave that part out until the
+      note has been read.
+- [x] `put wind in shot glass` (Grasslands Near Palace) (*): "You'd need a
+      very large jar, and a lid with a very good seal."  It then spent its
+      last 25 turns asking shopkeepers for a jar, but the answer is a corked
+      bottle, and not in town.  Say "a good big bottle, and a cork that
+      fits" instead.
+- [x] `ask wizard about ingredients` (*), before there is a note: "Did I
+      leave a note?"  It searched the bookcase for one.  Until he's written
+      it, "ingredients" could get "One thing at a time.  Brain first."
+- [x] `take both shot glasses`: "You don't see any both shot glasses here."
+      `take two glasses` and `take both` fail too.  Let BOTH, or the right
+      number, go with a thing that is a pair (the gauntlets too).
+- [x] `x bottle` (Wizard's Shack), with the note there: describes the shelves
+      of bottles, not the one on the note.  Give that one its own line,
+      which should make clear it's not worth having.
+- [x] `look behind bookcase`: "I don't understand that."  Make LOOK BEHIND X
+      work everywhere (as LOOK UNDER does for some things), with a glimpse
+      of Fred here.  `move bookcase` and `talk to ball` want replies of their
+      own: Fred is shy.
+- [x] `climb fire escape` (Happy Hotel, from inside): "That's not something
+      you can climb."  It should take you down, as EAST does.
+- [x] `ask captain about machinery` (also cave, permission) (Cave
+      Entrance): "has nothing to say", though his head has just turned
+      "longingly" toward the machinery.  It should get the gadget answer.
+- [x] `ask proprietor for jar` (Brainz-R-Us, sold out) (*): "has nothing to
+      say about that."  With his one item sold he no longer counts as a
+      shopkeeper.  It should be "doesn't seem to have any", or better, his
+      "step outside" line.
+- [x] `buy 560 degree flame` (Flamze-R-Us) (*): "doesn't seem to have any."
+      Let him say how hot his flames are, which would also warn you off
+      wasting 7 gold on one.
+      He now has patter for each of his wares while it's in stock (ASK
+      PROPRIETOR ABOUT FLAME), and says it's not much over 200.
+- [x] Gnolan's examination: "continues to make notes and poke at your bones"
+      comes six turns running, and it wondered if it had missed a step.
+      Vary the lines so that something is seen to progress.
+- [x] An open umbrella does nothing against the serpent, but it's a sensible
+      idea (it carried one for that) and gets no reaction (*).  One line as
+      it fails would do: the spit comes in under it, say.
+- [x] `save a` saves as "game" (*): the parser drops the "a" as an article.
+
+All of the above are fixed (`tests/clues3.cmds`, `tests/clues4.cmds`,
+`tests/gnomes.cmds`, `tests/clues2.cmds`).
+
 ## Missing scenery
 
 Things a room's text mentions, which should be objects (`makeScenery`).
@@ -237,22 +327,37 @@ works too.
       carry them while you wear the suit.  It never does now
       (`tests/ember.cmds`).
 
+- [x] **You can run out of money for the charm, and GOALS doesn't say so.**
+      The run ended in this state: it bought the store flame (7) and then a
+      beer (1), leaving 9 gold, and the charm (for the Heart of Ice) costs 10.
+      `goals.stuck` stops counting money once Gnolan is done
+      (`if gnolan.doneWorking then return false`), and never counts the charm.
+      It should count the skin and the charm until you've bought them.
+      Mind that at the normal 45 the essentials plus the charm (53) can't
+      be paid for at all until the mini-game exists, so the warning must
+      allow for what you can still earn.
+
 ## Clues and dead ends
+- [x] **A refund for the store flame** (Joe): buying it used to be a hard
+      block, noticed only much later.  SELL, GIVE, RETURN or TRADE it to the
+      proprietor, or ask him for a refund, and he grudgingly gives your 7
+      gold back (`proprietor.refund`).  Ron never sold it, so he only sends
+      you to "the fellow up the street" with the guarantee.
 
 The run's main lesson.  None of these is broken, but together they kept
 a careful player from finding the wizard or any money in 150 turns.
 
-- [ ] **The pit** (AI, its top complaint): it looks unwinnable.  PRAY is
+- [x] **The pit** (AI, its top complaint): it looks unwinnable.  PRAY is
       the way out, but the clues are the evangelist's hint, which costs
       money, and DIAGNOSE, which HELP doesn't list.  ChatGPT fell in
       before meeting him, spent 18 turns there, and restarted.  Clue it
       in the pit itself: say in HELP that DIAGNOSE exists; after a few
       turns there, have Hans fold his hands and mumble something, or
       the narrator remark that there are no atheists in spike pits.
-- [ ] In the pit, Hans is right there and no use.  ChatGPT asked him for
+- [x] In the pit, Hans is right there and no use.  ChatGPT asked him for
       help seven times and got his stock mumbles.  Give him an answer
       there (he tugs, you yelp, he stops), ideally one that points up.
-- [ ] **The wizard** (AI): you hear of him by asking the bartender about
+- [x] **The wizard** (AI): you hear of him by asking the bartender about
       "wizard", "palace" or Nilrem, or by TALK TO NILREM as he walks
       ("Got a wizard to see about a job").  ChatGPT asked the bartender
       only about drinks, and met Nilrem walking but used ASK (`ask
@@ -260,7 +365,7 @@ a careful player from finding the wizard or any money in 150 turns.
       wizard, wind and magic, and let anything else get his TALK line.
       When he leaves the tavern, have someone say he's off to see the
       wizard again.
-- [ ] **Money** (AI): it carried the brooch to four shopkeepers and
+- [x] **Money** (AI): it carried the brooch to four shopkeepers and
       never tried to sell it.  Nothing suggests that anyone buys things.
       When you can't afford something, the shopkeeper could eye the
       brooch, if you have it; or give the bartender a "money" topic.
@@ -268,31 +373,456 @@ a careful player from finding the wizard or any money in 150 turns.
       shopkeeper should reply (in character) something along thi lines
       that they don't barter, but they'd be happy to buy the brooch if 
       you're selling.
-- [ ] When you can't afford something, say what it costs (AI).  Now you
+- [x] When you can't afford something, say what it costs (AI).  Now you
       get only the tree up your nose.
-- [ ] **The umbrella** (AI): the free umbrella and the gale invite you
+- [x] **The umbrella** (AI): the free umbrella and the gale invite you
       to open it, and it kills you with no warning.  Ian's "Two out of
       three" is easy to miss.  Let it tug hard at your hand if opened
       in the breezier grasslands, and mention the smoking mountain
       in the east somewhere a player will see it first.
-- [ ] **Whisky** (AI): the flask smells of it, so it went to the tavern
+- [x] **Whisky** (AI): the flask smells of it, so it went to the tavern
       to get a refill for the guard.  A fair guess, and a red herring.
       Give the bartender a "whisky" topic that closes it off.
-- [ ] Topics people expected (AI): the evangelist on resurrection, Zeus
+- [x] Topics people expected (AI): the evangelist on resurrection, Zeus
       and prayer; Ian on the palace and the wind; Ron and the proprietor
       on their merchandise and prices; the bartender on money.
-- [ ] The goal "Find someone who can help you" (AI) gives no direction.
+- [x] The goal "Find someone who can help you" (AI) gives no direction.
       Perhaps "Find someone who can help you.  Somebody in town must
       know something."
+
+Done (`tests/clues.cmds`, `tests/clues2.cmds`), with two decided by Joe to
+be lighter than suggested above:
+
+- The pit: no change to HELP, and nothing from Hans that points to prayer.
+  If you've met the evangelist and thrash about (six futile commands), the
+  narrator says once, "You wonder what the evangelist would have to say
+  about this."  If you haven't met him, you're probably stuck, and that's OK.
+- The umbrella: only a small tug when you open it in the windy grassland (20).
+  A few sudden deaths are fine; that's what SAVE is for.
 
 Checked, and not a problem:
 
 - The review says that Edge of Forest's "North is ye olde run-down
   shack" is wrong.  It isn't: north does go to the shack.
 - The pit isn't a softlock, as the review half suspected (PRAY).
+- The third run's review asks for a warning before the pit, and a way to
+  survive the serpent once blinded.  The pit is meant to be hard (see above),
+  and FLEE does save you from the serpent.  The run never saw the evangelist
+  remark in the pit, rightly: it had restarted, and hadn't met him that time.
+- It also asks why south from West of Castle doesn't match north from Edge of
+  Forest.  That's the original's map, and both rooms' descriptions say so.
+
+- [x] **Bottles in the wizard's shack** (Joe): the scenery there includes
+      bottles, a confusing red herring now that the wind hint sends you
+      looking for "some sort of bottle you can close".  Tweak the wording
+      so there are none: the "rows of bottles" in the room description,
+      `wizardBottles` and its `bottles` object, and the small bottle
+      holding down the note (`noteBottle`).  Done: heaps of ingredients on
+      show, and a petrified toad on the note (`tests/gnomes.cmds`).
+
+## Fourth run (AI, brooch 75, 450 turns, 99 points)
+
+A fresh game (`playtests/20261223-115911-seed7`): brain, flesh, skin, the bed
+rock and the Poison Saliva.  It stopped at the turn limit with 7 gold left.
+It was played before the shack's bottles were removed.
+All fixed; see `tests/gnomes2.cmds` and `tests/phrases3.cmds`.
+
+Bugs:
+
+- [x] **The gnome captain sells the Veg-O-Matic back** for 15 gold (`ask
+      captain for veg-o-matic`), even while he's playing with it.  The bribe
+      keeps its price when he takes it (`guardsContain`), so it counts as his
+      stock.  Set its price to null there.  But fix the next item too: this
+      bug is all that saved the run.
+- [x] **Visiting Gnolan too early is a hard block.**  It hadn't been told
+      about him, bribed its way in out of curiosity, was told "come back
+      tomorrow", and left.  The guards won't let you in again, Ron has no
+      more, and GOALS (rightly) says you've missed your chance.  You're
+      warned once at the exit, but only after the gadget is gone.  Suggest:
+      once the wizard has sent you to Gnolan, saying so to the captain gets
+      you in, as you've already paid (`gnolan.expecting` does most of this).
+      Done that way (`captain.vouched`), whether or not you got in the first
+      time.  The captain now hints that somebody important has to send you,
+      and GOALS no longer says you've missed your chance.
+- [x] The guard "gasps in horror when he sees your zombielike flesh" even
+      when you're wearing the tan skin (`guardSeesFlesh` checks only
+      `gnolan.doneWorking`).  You do still need the disguise, so say what
+      gives you away: no pulse, no breath, or the smell.
+- [x] `give sandwich to rat`, `give sandwich to demon`: "The rat can't
+      contain things."  Creatures that are scenery need a refusal of their
+      own.
+- [x] `use umbrella on pit`: "on a spikes".  Plural names need no article.
+- [x] `ask gnome about brain` (Gnome Shaft): "Gnomes has nothing to say".
+      It should be "The gnomes have", or better, reach Gnolan.
+
+Unhelpful replies:
+
+- [x] `ask gnolan about wires`: "has nothing to say", just after he says
+      that people usually ask what the wires are for.  He needs topics:
+      wires, bucket, staff, work, tomorrow, brain, the contraptions.  Gnolan,
+      the captain and Cliff need general "don't know" lines too.
+- [x] `ask ron about merchandise`: still sells you the Veg-O-Matic after
+      you've bought the only one.
+- [x] `ask proprietor about merchandise` should get the pitch for whatever
+      is in stock, as asking for it by name does.
+- [x] `ask bartender about desire`, `flame`, `pit`, `vine`: general replies.
+      He's where it goes for clues, so Desire at least could have a rumor
+      (the hotel is always full, say).  Nothing on the pit.
+      Done for Desire; flame, pit and vine still get general replies.
+- [x] `climb cliff`, `climb mountain`, `pull vines`, `search ground`: "not
+      something you can climb", and so on.  Say why: too sheer, too firmly
+      rooted, nothing there.
+- [x] `remove finger`: "You're not wearing that."  `detach hand`, `take rib`:
+      not understood.  A skeleton will try this; it deserves a joke.
+- [x] `restore NAME then ...` drops the rest of the line without saying so.
+- [x] `wait until tomorrow`: "You don't see any until tomorrow here."  It's
+      Gnolan's own suggestion.
+- [x] `tell hans to go southeast`, `tell hans to take flask`: "I am not your
+      butler."  Fine, but scouting ahead might get a line of its own.
+
+Verbs and phrasings:
+
+- [x] `knock on door`, `lift hat`, `scare hans`, `read sign`, `read books`,
+      `jump southeast`, `put hands in pockets`.
+- [x] `hold umbrella in front of face`, `point umbrella northwest`, `tilt
+      umbrella`, `use umbrella as shield`: it spent about ten turns on this,
+      after "The sserpent sspat under it" suggested that the angle was the
+      trouble.  Reword that line so it rules the umbrella out, and give
+      these one shared reply.
+
+Nouns:
+
+- [x] Hood and pockets (robe), gnawed bones (trash; `take bone from trash`),
+      `look in hat`, the spider in the sink, the gauges (Gnome Shaft), the
+      twigs (Cave), the ground, the vines at the second Jungle Path (27),
+      `search shack`.
+
+Worked well: the serpent and the shot glasses (its favorite), the rock
+exchange, Hans in the pit, the proprietor's pitch for the brain, and the
+bartender's rumors about ice, dragon and serpent.  It sold the brooch at once.
+
+Checked, and not a problem:
+
+- The evangelist's remark never came in the pit because it made only three
+  futile attempts there, and it takes six.
+- It asks for a warning before the pit, before the hotel couple, and to leave
+  the serpent at once.  Decided already: sudden deaths are what SAVE is for.
+- It thought the stubby bottle on the note was a clue, and tried to open it.
+  That's the red herring Joe noticed; it's a toad now.
+
+## Fifth run (AI, brooch 75, 1058 turns, 207 points)
+
+A fresh game (`playtests/20261223-150459-seed7`), with the fourth run's fixes
+in: brain, flesh, skin, and the bed rock (one ingredient of eight).  It
+stopped at the turn limit with 15 gold left.  It died twice (the hotel couple;
+Cliff, seeing it undisguised) and restored out of the pit twice and the
+serpent twice.
+
+Resumed for turns 451-758 (it hit the token limit), it did far better: Desire,
+the West Wind, the Poison Saliva and the elixir, so five ingredients of eight,
+then the tribe, the communicator and the spaceship.  It stopped at Another
+Fork, just back from the ship with the suit and the box, needing the Heart of
+Ice, the ember and the lint.  One more death (it stopped to examine the
+serpent).  Items from this part are marked (2).
+
+Resumed again for turns 759-1058, marked (3): out of the persontrap and over
+the slowsand at once, then the Heart of Ice and the ember, so seven of eight.
+The dragon ate it twice.  It has the sandwich, but hasn't climbed the tree.
+It stopped at the Castle Gate, **unable to get back to the wizard** (see the
+first item below), except by restoring a save.  Replayed from there by script,
+the game can still be won, but only by someone who knows the chant: lint,
+chant, resurrection, 262 points.
+
+Unless noted, each item from the first two parts was tried again on the
+current game, and still happened.  Those marked (3) come from the transcript.
+
+What's done is tried in `tests/nilrem.cmds`, `phrases4.cmds`,
+`phrases5.cmds`, `gnomes2.cmds` and `lint.cmds`.
+
+Hard block:
+
+- [x] (3) **Leave the bed rock in the wizard's shack, without having heard the
+      chant, and you can never get back in.**  It crossed the gale by weight
+      alone, so it never learned the chant.  It sensibly left the rock with the
+      other ingredients, and was blown back the next time.  Nilrem has left with
+      the wizard by then, so nobody can teach the words; Ugo gives only one
+      rock; and GOALS still ticks everything in the shack and says nothing.
+      Checked by replaying the run: with all eight ticked, WEST still blows you
+      back.
+      Done (Joe's way): Nilrem goes fission with the wizard only once you've
+      heard the whole chant; until then he keeps making his trips.
+      `tests/nilrem.cmds`.
+
+Clues that led nowhere, or astray:
+
+- [x] **The exit warning in the Gnome Shaft keeps you there.**  Having gone in
+      before the wizard sent it, it tried to leave, read "you doubt they'll
+      let you in a second time without a very good reason", took that to mean
+      there was something to do now, and spent 25 more turns on Gnolan (45 in
+      all).  Leaving is harmless since `captain.vouched`.  Suggest: drop
+      `shaftWarning`, or turn it round: he really won't help until somebody
+      he knows has sent you.
+      Done: dropped `shaftWarning`.
+- [x] Gnolan could give the same nudge himself.  `show brain to gnolan` (and
+      `ask gnolan to install brain`) gets "Everybody ought to have one", and
+      `give brain to gnolan` a polite refusal.  He could say that brains
+      aren't his line, but he knows an old man who does them.  `ask gnolan
+      about palace`, `nilrem` and `wind` get only his general lines; he and the
+      wizard are old friends, so "palace" at least should get something.
+      Done.
+- [x] **`ask bartender about end of the earth`**: "That's a new one on me",
+      one turn after he said his brother-in-law went there for a bottle.
+      `brother-in-law` fails too.  It took the phrase for a place, rightly,
+      and then dropped it.  Give him a topic for both (also "end of the
+      world", "edge of the world"), still vague.
+      Done.
+- [ ] Cliff's flask was its largest time sink at first: four visits, the last
+      with `tell hans to take flask` ("I haff only two hands").  Resumed, it
+      learned in the hotel what the flask was for ("The note did say a flask"),
+      and solved it on the next visit with `tell hans to distract cliff`.  So
+      the puzzle works.  Optional: let that refusal hint that he'd rather talk.
+      Left as it is (optional).
+- [x] `x shot glasses`: "like the kind often found lying around taverns", and
+      `look through glasses`: "You find nothing of interest."  It did get the
+      goggles idea in the end, by way of `cover eyes with robe`.  LOOK THROUGH
+      should say what you see: everything, but rounder.
+      Done.
+- [x] (2) **The gum in the shack** is a red herring that it can't let go of:
+      about a dozen more turns on it, and the review lists it as an unsolved
+      puzzle.  `take piece of gum`, `get gum with umbrella` and `hans, take
+      gum` or `hold up wall` fail without saying why.  Say once, plainly and
+      jokily, that nobody could want it: "It's been chewed.  By many people."
+      Done.
+- [x] (2) **Heating the store flame** took about 25 turns: the fissure and Ugo's
+      fire, in ten or so wordings.  The fireproof suit now has it thinking of
+      somewhere hotter, which is right.  No hint needed (see below), but HEAT
+      and WARM are unknown words, and `put flame in fissure` (or fireplace) says
+      it "can't contain things".  One reply for all: a flame is as hot as it
+      is, and you can't talk it up.
+      Done.
+
+- [x] (3) **The dragon.**  It stood under the tree, read "(Hint, hint.)" about the
+      claw marks, and never typed CLIMB or EXITS (which lists "up").  It had
+      the right bait: it dropped the sandwich at the cave mouth, waited, got no
+      reaction, and gave up on food.  Fair enough to leave hard, but LISTEN is
+      an unknown word there, and should say what `x noises` does ("between a
+      snore and a growl").  Optional: when the sandwich is dropped outside, the
+      snoring could pause for a sniff.
+      Done: LISTEN.  (The sniff is not done.)
+- [x] (3) The bartender's Connie, who "does the laundry", became a lead for the
+      lint: laundry has lint.  It asked him about her, laundry, lint and wives.
+      Either give "laundry" a line that closes it off, or change her job.
+      Done.
+- [ ] (3) The castle took about 60 turns (the steel door, the brooch, "I am a
+      knight", `ever yours constance`), as Cliff will talk of the knight he's
+      waiting for at any time, but nothing works until you're alive.  Optional:
+      have him add that the knight was a healthy-looking fellow, by her account,
+      with a good color.
+      Left as it is (optional).
+
+Wrong or misleading responses:
+
+- [x] (3) `put ember in box` (Volcano) only picks it up; you have to say it again,
+      while the ember could be burning what you carry.  Do both at once.
+      `take ember with box` ("not something you can take") should do the same.
+      Done.
+- [x] (3) Scotty gives the same "Back down, or somewhere else?" to every place it
+      guessed: volcano, sun, fissure, dragon, engine room, castle, space,
+      fission, palace, reactor, and `where can i go`.  One line for a place he
+      can't reach would stop the guessing: he can only put you down where he can
+      see you'd fit, say.
+      Done.
+- [x] (2) **Asking for the mountain from the ground gets no answer.**  `say beam
+      me to the mountain`, with the communicator open and Hans there, gets only
+      one of Hans's mumbles, so the right idea looks wrong.  (`communicator.hear`
+      acts only on "up", and otherwise speaks only if you name Scotty or are
+      alone; even then it's just "Aye, sir?")  Have Scotty answer whenever
+      the request is for the mountain: "I cannae do it from down there, sir.
+      Ye'll have to come up first."  Found by trying what
+      the AI might do next.  (3) It did meet the same silence aboard, in the
+      Corridor: `say beam me down to the mountain`, communicator open, gets
+      nothing at all.  It then tried SAY MOUNTAIN in the Transporter Room, which
+      worked.  Have him answer in the Corridor and Locker too.
+      Done.
+- [ ] (2) Optional: `x platform` (Transporter Room) says only "A round metal
+      platform, quietly humming."  It could add that there are no controls, so
+      whoever works it must be listening.  Skip it if that's too much help:
+      TALK TO SCOTTY already gets "Where to?"
+      Left as it is (optional).
+- [x] `x lock` and `pick lock with brooch` (Dungeon): "You don't see any lock
+      here", though the door has "a stout lock".  Make "lock" and "keyhole"
+      names for the door, and give PICK LOCK a refusal of its own.
+      Done.
+- [x] `x west grate` doesn't say that it's open, or that you might fit.  The
+      east one says it's rusted solid, so this one should differ.
+      Done.
+- [x] `take staff`, `get gizmo` (Gnome Shaft): "Get Gnolan???", since they are
+      names for Gnolan himself.  `get polearm` does the same with the guard.
+      Make them scenery, with a refusal from the owner.
+      Done.
+- [x] `ask gnolan for staff`, `ask cliff for flask` (or whisky): answered as if
+      you'd asked *about* it.  ASK X FOR Y could try a refusal first when Y is
+      something X has with him, and fall back to the topic otherwise.
+      Done.
+- [x] `ask gnolan about veg-o-matic`: "That one runs that one."  It's a gadget
+      his own guards are playing with; it deserves its own line.
+      Done.
+- [x] `put bed rock on spikes` (and on the fireplace): "That's not something
+      you can put."  Clearly you can.  When the first object is there, blame
+      the second: "You can't put anything on the spikes."
+      Done.
+- [x] `put bed rock against wall`, `put bed rock across pit`: "You don't see any
+      bed rock against wall here."  Teach the parser AGAINST, ACROSS and OVER
+      as prepositions for PUT.
+      Done.
+- [x] "You drop a bed rock", "You see a bed rock here": there's only one, and
+      it's a chunk of Ugo's furniture.  Use "the bed rock".
+      Done.
+
+- [x] (2) **Buff sees a skeleton after you have flesh and skin**: `buy food`
+      still mentions "your hollow eye sockets" and "your bony feet".
+      `buff.noStock` always prints `buffNoFood`; vary it by stage (bones,
+      flesh, skin, alive).
+      Done.
+- [x] (2) `take fire from fireplace` (Cave): "doesn't seem to contain any fire",
+      with a small fire burning in it.  `take fire` gets the reply about rocks,
+      and `put flame in fire` takes the fire for the flame you're carrying.
+      Make the fire a thing of its own.
+      Done.
+- [x] (2) `close door` (Locker): "nothing there to close", though the text says
+      there's room to "allow the door to close", with footsteps outside.  Let
+      it close: the footsteps go by, and you open it again.  (3) It tried again,
+      and `close locker door`.
+      Done.
+- [x] (2) `open box`, `close box` (Locker): "not something you can open."  It
+      holds things, and looks like a lunch box, so say it has no lid, or that
+      it's open already.
+      Done.
+- [x] (2) `jump southeast` at the pit walks you in without a word.  Since JUMP
+      now means going that way, say here that you jumped, and it wasn't far
+      enough.
+      Done.
+- [x] (2) `buy drink` (Tavern): "doesn't seem to have any."  "Drink" should
+      mean the beer.
+      Done.
+- [x] (2) `buy brooch` from the bartender who bought it: "won't part with a
+      brooch."  Say "the brooch".
+      Done.
+- [x] (2) `remove skin` (not retried): "You're not wearing that."  It closed
+      "permanently without a seam"; say so.
+      Done.
+
+Verbs and phrasings:
+
+- [x] (2) `close eyes` (Jungle Path): "You don't see any eyes here."  Just where
+      it matters!  Shutting them could work as covering them does, or be
+      refused: you'd have to open them to see where you're going.
+      Done.
+- [x] (3) `throw umbrella to hans`, `throw robe to hans` (Persontrap): "not
+      something you can throw", right after he shouts "Trow me ze end of
+      somesing".  He should miss, or say it's too short.
+      Done.
+- [x] (3) `enter flower` (Jungle Path): the text says you could take a bath in it.
+      Done.
+- [x] (3) `x armor` (Castle Gate), `x rusted grate` (Dungeon): not known.
+      Done.
+- [x] (3) `give flame to ball` (Wizard's Shack): "The ball of light can't contain
+      things."  Fred needs the refusal the rat and demon got.
+      Done.
+- [x] (2) `cut vine with key`: CUT is unknown.  Answer as PULL VINES does.
+      Done.
+- [x] (2) `back northwest`, `touch flame to fissure`, `turn up flame`: low
+      priority.
+      Done: TOUCH FLAME TO and TURN UP FLAME.  BACK NORTHWEST is not done.
+- [x] The bed rock as a tool.  It spent about 25 turns carrying it to the pit
+      and then the shack, as a bridge, a step and a prop: `stand on bed rock`
+      ("I don't understand that"), `lean bed rock against wall`, `support wall
+      with bed rock` (unknown verbs).  All sensible, and all should fail for a
+      stated reason: too short for the pit; the gum has seniority.  It
+      stopped only because the parser gave out.
+      Done.
+- [x] `pour whisky into shot glass`: "I don't know the word "pour"" (though the
+      Desire code uses it).  `fill shot glass with whisky`: "not something you
+      can fill."  Give Cliff's whisky a refusal, and POUR a general one.
+      Done.
+- [x] `catch wind with umbrella` (by the palace): CATCH is unknown.  Treat it
+      as TAKE WIND, which gives the bottle hint.
+      Done.
+- [x] `pull hood up`, `put up hood`, `raise hood`: only `wear hood` works.
+      Done.
+- [x] `hook umbrella on edge of pit`, `hook spikes with umbrella`: "not
+      something you can hook."  One reply for the pit: nothing up there to
+      catch on.
+      Done.
+- [x] `turn off machinery` (Gnome Shaft): "not something you can turn off."
+      Gnolan has just said nobody dares; let a gnome slap your hand.
+      Done.
+- [x] `ask hans about hat`: one of his stock mumbles, though something in it
+      moves, and it had tried to look inside three ways.  He should have a word
+      about his lodger.
+      Done.
+
+Pacing:
+
+- [x] "Hans follows faithfully" was printed 260 times in 758 turns.  Vary it,
+      or after the first dozen say it only now and then.
+      Done.
+- [ ] Getting back to one particular -R-Us shop took six moves of EAST, WEST
+      (it wanted the flame, having just passed it).  Perhaps asking the
+      proprietor for what he hasn't got could decide what's next.
+
+Worked well: Ugo and the toothbrush (solved at once), the bed rock as ballast
+in the gale (it never needed Nilrem's chant), the bartender's rumors, telling
+the captain that the wizard sent you, and the wires.  The new line about the
+umbrella and the serpent did its job: it gave up on the idea after one try.
+In the second half: the flask, the hotel, the bottle, the evangelist's hint
+(one gold piece, and it went straight to the pit to pray), and above all the
+tribe and the communicator, solved with no wrong guesses and its favorite.
+It found the Edge of World by way of EXITS, not the bartender.
+In the third part: Hans and the vine, the bridge, the charm for the snowman
+(at once), and the umbrella flight, which it called its favorite late discovery.
+It opened the umbrella in the gale on a hunch, luckily wearing the suit.
+      Left as it is (optional).
+
+Checked, and not a problem:
+
+- It asks for more warning at the pit, the serpent and the hotel.  Decided
+  already, and it later solved all three.
+- The bartender has no rumor about the flame (or the volcano).  Decided (Joe):
+  leave it; the game is meant to be difficult.
+- The review says the bathroom mirror still showed a skull once it had skin.
+  It never looked again: it used the mirror once, as a skeleton.  The mirror
+  does change.
+- Security never comes on the spaceship.  It's only atmosphere.
+- It says bedrock shouldn't weigh a pound.  It's a joke; it guessed as much.
+- It thinks the elixir may be whisky.  The bartender's answer about the doctor
+  is meant to be no help, as the pit is meant to be hard.
+- The store flame's refund worked: it gave the flame back under the guarantee,
+  then bought another, hoping it would be hotter.
+- The volcano isn't clued to its satisfaction.  Decided already (no rumor).
+- Fred the ball of light, Hans's hat and the thing in the toilet took some turns.
+  They're only jokes.
 
 ## Ideas
 
+- [x] ChatGPT wouldn't sell the brooch at first, in case it mattered later
+      (third run).  Resumed, it did sell, at turn 224, after three buyers had
+      offered the same price.  Decided (Joe): leave it.  Don't have buyers
+      say that you can see it again: that's an odd thing to say, and gives
+      away part of Cliff's quiz.
+- [ ] Money for AI runs: at 60, the brain, Veg-O-Matic, skin and charm leave
+      7, so the store flame takes the lot, with nothing for the evangelist.
+      (Less pressing now that the flame can be returned.)
+      Use `--brooch-value 75` or so until the mini-game exists.
+- [x] Leads for the resurrection stage (AI, its first request).  It went round
+      town asking about jars, elixir and flames, and nobody knew a thing.
+      A few topics that point the way, not to the answer, might do: the
+      bartender on dragons, serpents and ice, say.  Done, with bottles
+      too; vague ones, as Joe asked.  His word on the elixir is no help, as
+      the pit is meant to be hard.
+- [ ] You must chant at the gale on every visit to the wizard (AI), five or
+      six times in a game.  Perhaps CHANT could say both lines, once you've
+      done it yourself.
 - [ ] Nilrem's incantation should allow small typos ("footen on the
       waza"): compare with `editDistance` from stringUtil.
 - [ ] Reveal Hans's name somehow (he says it when freed, or the guard

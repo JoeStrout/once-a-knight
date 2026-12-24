@@ -134,7 +134,6 @@ Forest Path
 The gloom deepens as you can no longer see the light at the end of the path.
 You can still see well enough to know that the path bends from west to
 southeast.
-Hans follows faithfully.
 
 >
 se
@@ -177,7 +176,6 @@ e
 Another Fork
 The normal jungle sounds seem to be mixed with the booming of a drum, coming
 from the east.  The path also heads southeast, and back to the west.
-Hans follows faithfully.
 
 >
 e
@@ -196,7 +194,6 @@ lounging about the clearing.  They watch you with various states of interest.
 Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
 position (and because I'm telling you), you can assume it is some sort of
 tribal ornament.
-Hans follows faithfully.
 
 >
 x chief
@@ -351,7 +348,7 @@ About the validity of your statement, I think.
 >
 w
 Another Fork
-Hans follows faithfully.
+Hans ambles after you, humming something with a great many verses.
 
 >
 say beam me up, Scotty
@@ -675,7 +672,7 @@ of physics!"
 
 >
 drop rock
-You drop a bed rock.
+You drop the bed rock.
 
 >
 say beam me up
@@ -690,7 +687,7 @@ Your stomach again does skilled flip-flops as you step onto the transporter
 platform...
 
 Base of a Cliff
-You see a bed rock here.
+You see the bed rock here.
 
 >
 look
@@ -699,7 +696,7 @@ A cliff face looms menacingly over you, as cliff faces often do when you stand
 too close.  Set into the cliff to the north is a small cave.  There's also a
 path to the west, heading towards town, and another southwest, back to the
 steaming fissure.
-You see a bed rock here.
+You see the bed rock here.
 
 >
 score

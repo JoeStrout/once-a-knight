@@ -1,0 +1,92 @@
+# game: game.ms
+# Clues from the playtests: Nilrem's topics and the ladies, prices when you
+# can't pay, TRADE, the shopkeepers' and evangelist's topics, and the spike
+# pit, where thrashing about gets you one remark, if you've met the
+# evangelist.  (See clues2 for when you haven't.)
+
+goals
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+search trash
+get brooch
+w
+n
+n
+w
+ask nilrem about palace
+ask nilrem about wizard
+ask nilrem about wind
+ask nilrem about magic words
+goals
+ask nilrem about cheese
+buy beer
+ask bartender about money
+ask bartender for whisky
+order whisky
+trade brooch for whisky
+trade brooch
+trade key for beer
+e
+e
+trade brooch for veg-o-matic
+buy veg-o-matic
+ask ron about prices
+ask ron about signs
+w
+n
+e
+ask ian about the palace
+ask ian about the wind
+swap brooch with ian for umbrella
+ask ian for umbrella
+w
+n
+ask evangelist about zeus
+ask evangelist about prayer
+ask evangelist about resurrection
+e
+trade brooch for fries
+w
+w
+ask proprietor about prices
+buy charm
+trade brooch for charm
+sell brooch
+trade 10 gold for charm
+e
+s
+w
+w
+w
+open umbrella
+close umbrella
+e
+e
+e
+s
+s
+s
+w
+s
+s
+s
+se
+e
+se
+look
+up
+down
+pull spikes
+yell
+frobnicate
+yell
+climb out
+pray

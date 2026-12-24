@@ -144,7 +144,8 @@ wall.  Somebody gave up a lot of evenings for this.
 >
 get gum
 It's holding up the north wall, which is holding up the roof, which is over
-your head.  You leave it where it is.
+your head.  Besides, it's been chewed.  By many people.  You leave it where it
+is.
 
 >
 x walls
@@ -365,7 +366,8 @@ One of the ladies raps you on the knuckles.  "Those are his."
 x flower
 It's a small white daisy, a little bent from being up a sleeve.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 x smoke
@@ -424,7 +426,9 @@ Racks and racks of umbrellas: blue, red, green, clear, and clearly blue.
 
 >
 get blue umbrella
-Ian clears his throat.  "If you'd like an umbrella, just ask!"
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
+umbrella.  You're my first customer this year, so it hasn't been a big
+expense."
 
 >
 x nametag
@@ -438,9 +442,7 @@ rain off his name.
 
 >
 buy clear umbrella
-"No charge!" Ian beams, and hands it over.  "Every customer gets a free
-umbrella.  You're my first customer this year, so it hasn't been a big
-expense."
+"One to a customer," says Ian, a little less warmly than before.
 
 >
 w
@@ -642,7 +644,8 @@ The proprietor coughs politely.  "If you'd care to BUY something, sir?"
 >
 buy charms
 When the proprietor sees that you don't have enough money, he becomes very
-angry and tells you kindly to stick a tree up your nose and light it.
+angry and tells you kindly to stick a tree up your nose and light it.  The
+price is 10 gold pieces.
 
 >
 x brains

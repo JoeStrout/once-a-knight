@@ -55,7 +55,7 @@ is wry and jokey, Infocom-style.
 - AI playtests: `./ai_play.py [--model NAME] [--seed N] [--turns N]` lets an
   OpenAI model play, over the API, as an independent tester.  It sees
   only what the game prints; keep it that way (no hints or design notes
-  in its prompt), and CHEAT is blocked.  Each run's transcript, commands,
+  in its prompt, beyond Joe's advice to SAVE now and then), and CHEAT is blocked.  Each run's transcript, commands,
   game log and review go in `playtests/DATE-seedN/` (git-ignored); triage
   its `log.txt` like the playtest log.  `--brooch-value N` sets what the
   brooch sells for (`broochValue` in `game.ms`, by way of
@@ -126,8 +126,13 @@ is wry and jokey, Infocom-style.
   extra names for its exit, so EXAMINE and ENTER both work.  Most are in
   the "More scenery" section of `game.ms`; `tests/scenery.cmds`
   and `tests/wilds.cmds` try them.
-- `tests/phrases.cmds` and `tests/phrases2.cmds` collect wordings that
-  playtesters tried; add new ones there.
+- `tests/phrases.cmds` and `phrases2.cmds` to `phrases5.cmds` collect
+  wordings that playtesters tried; add new ones there.
+- `Place.lastResort` (`game.ms`) answers, by the noun, commands nothing
+  else handled: CLIMB a mountain or tree, READ a sign or book, SEARCH the
+  ground or the room by name.  `bodyCommand`, `knockCommand` and
+  `scareCommand` are nearby, and so is `oddCommand` (LISTEN, SIT and STAND
+  ON, CLOSE EYES, PICK LOCK, CUT, POUR, CATCH, LEAN and SUPPORT, HEAT).
 - `Character`: a person.  Not listed in "all"; first sight shows `desc`
   (or `introDesc`), then "X is here."  Hooks: `talk` ("talk to X", and
   `hear` calls it on "hello" or its name), `contain` (given something),
@@ -161,9 +166,24 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   `X.aboutPlayer`; in the game that's `strings.NAMEAboutYou` and
   `NAMEAboutYouAlive`, else `somebodyAboutYou`.  Topics also match with a
   plural "s" added or dropped.
+- `trade X for Y` calls `who.barter(X, Y)`; in the game, shopkeepers answer
+  with `strings.NAMEBarter`, and anybody else takes it as GIVE.
+- `room.commandFailed(cmd)` is called when nothing understood cmd (which
+  takes no turn, so no daemon runs).
+- `Character.shopkeeper = true`: "ask X for Y" is always about X's stock.
+  In the game, `shrugs` (in the `townsfolk` map) are a person's lines for
+  topics they don't know.  Taking a thing whose price is 0 just buys it.
+- `thing.refusal` (a string) is what you're told if you try to take, or ask
+  for, a thing a character holds and doesn't sell (Gnolan's staff, Cliff's
+  polearm).  `who.askedFor(wanted)` is the hook behind ASK X FOR Y: return
+  true if it answered; otherwise it's about stock, or ASK ABOUT.
+- `obj.lookBehind` is LOOK BEHIND X.  `bothWords` handles "take both glasses"
+  for a single thing with `plural = true`.
+- An override on `Character` itself can't call `super` (it would skip the
+  library's version, which it replaced); copy what you need.
 - `reword(cmd)` turns other ways of saying a command into the usual one
   before anything handles it (GREET X, ORDER X, HAND/PAY/DONATE X TO Y,
-  GIVE BOB X), so handlers needn't know them.  Speech verbs (SAY, SHOUT,
+  GIVE BOB X, LIFT X, JUMP SOUTHEAST), so handlers needn't know them.  Speech verbs (SAY, SHOUT,
   YELL...) keep their commas, articles and "it".
 - `exit`/`leave`/`get out` take the only obvious exit, or ask "Which way?".
   `follow X` goes after someone who has just left by `walkTo`
@@ -287,16 +307,23 @@ restart (`tests/saving.cmds`).  Conversation: `ask` and topics in
 The wizard (`tests/wizard.cmds`): lays out the plan a step at a time
 (brain, then Gnolan, then skin), takes the brain (12 points), and
 answers topics.  Nilrem's round trip: ten turns at the wizard's, then
-back to the tavern, and he sets out again next time you're there.
+back to the tavern, and he sets out again next time you're there.  He goes
+away with the wizard only once you've heard the chant
+(`nilrem.chantHeard`, `tests/nilrem.cmds`); until then he keeps walking,
+as you can cross the gale by carrying a rock and never learn it.
 The gnomes (`tests/gnomes.cmds`): the guards take the Veg-O-Matic and
-let you by for two turns; Gnolan, told the wizard sent you, sends you
+let you by for two turns (miss that, or go before the wizard sends you,
+and telling them he sent you gets you in: `captain.vouched`,
+`tests/gnomes2.cmds`); Gnolan, told the wizard sent you, sends you
 for a brain if you have none (`gnolan.expecting`: the guards then let you
-back in), and regrows your flesh (the wizard and Nilrem then vanish and the note appears);
+back in), and regrows your flesh (the wizard then vanishes, usually with Nilrem, and the note appears);
 the skin fits only after that; the gate guard reacts to flesh.  The
 map and town tests start by fetching the disguise.  The spike pit
 (`tests/pit.cmds`): PRAY there and Mercury heals you, gives you the
 healing elixir (the first ingredient on the note's checklist) and
-opens the jungle path (55); DIAGNOSE.  Orders and the serpent
+opens the jungle path (55); DIAGNOSE.  Keep it hard: the only hint in the
+pit is one remark about the evangelist, if you've met him and thrash about
+(`pit.nudge`; `tests/clues.cmds`, `tests/clues2.cmds`).  Orders and the serpent
 (`tests/serpent.cmds`): "Hans, wait" and "Hans, follow me" (also
 TELL/ASK HANS TO ..., or saying "wait" near him); the serpent spits
 into the shot glasses held over your eyes (COVER EYES WITH GLASSES or

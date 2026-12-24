@@ -510,8 +510,8 @@ transparent.
 # 22
 wizardsShackDesc: What you thought was a palace is actually, under
 closer inspection, a simple shack!  It is obviously a place of magic;
-besides that neat palace trick, you see rows of bottles, ingredients,
-and ancient books.  A glowing ball of light was in the middle of the
+besides that neat palace trick, you see heaps of strange ingredients, and
+rows of ancient books.  A glowing ball of light was in the middle of the
 room when you entered, but quickly ducked out of sight behind a
 bookcase.
 
@@ -643,6 +643,10 @@ to throw over it.
 
 trapClimb: You dig your fingers into the clay and climb.  About two
 feet up, the wall gently but firmly returns you to the bottom.
+
+hansTooShort: You throw the THING up toward the rim.  Hans grabs for it, and
+misses, and it comes back down on your head.  "Too short!" he calls.
+"Somesing longer!"
 
 hansAtRim: Hans stops short at the edge of the path, sniffs the air,
 and plants his feet.  A moment later his face appears over the rim,
@@ -863,7 +867,9 @@ fondly.  "You pick again?" he asks.  "Pillow rock, bed rock, chair
 rock?"
 
 bedRockDesc: A long, flat slab of stone, worn smooth by years of caveman
-slumber.  It weighs a good deal more than a pound, but the note didn't
+slumber.
+
+bedRockNote: It weighs a good deal more than a pound, but the note didn't
 say you couldn't bring extra.
 
 pillowRockDesc: A round stone the size of a melon, with a dent in the
@@ -877,6 +883,9 @@ sitting on, if you're a caveman.
 #----------------------------------------------------------------------
 
 # 51
+lockerDoorShut: You pull the door shut, arms, legs and all.  Outside, the
+footsteps come nearer, stop, and go off again.  You count to ten, and open it.
+
 lockerDesc: As fate would have it, this is a sparsely equipped equipment
 locker.  As fate would also have it, there is just enough room for your
 whole body to fit inside, and still allow the door to close.  Appreciate
@@ -919,6 +928,14 @@ identity as a sandwich.  It's not faring very well.
 trashDesc: It's a soggy heap of straw, gnawed bones (not yours, you
 hope) and things best left unidentified.  The water trickles around it
 on its way across the floor.
+
+takeBone: You give it an experimental tug, and it creaks.  You've only the
+one set, and no idea how it's staying together as it is.  Better not to
+draw its attention to that.
+
+hansWontScout: "You go, und I follow," says Hans.  "Zat is how it vorks.
+Ze last time I vent first, I vas going sixty-two, und look vere I ended
+up."
 
 trashNoGet: You'd need a shovel and a strong stomach.  You don't have a
 shovel, and come to think of it, you don't have a stomach either.
@@ -1046,6 +1063,10 @@ eyes rove about restlessly, as if searching for something he knows he's
 forgotten but can't quite remember what it is, and his hands hold his
 nasty-looking polearm in a casual position.
 
+guardSeesSkin: "Nice tan," says the guard.  Then he looks closer.  You
+aren't breathing, you haven't blinked, and there's a tag at the back of
+your neck that says "Do not shred."  He gasps in horror.
+
 guardSeesBones: The guard's eyes bug out of their sockets at your
 skeletal form.
 
@@ -1083,6 +1104,20 @@ nobody's said a word to me since."  He straightens up.  "So I keep the
 gate."
 
 # (new) Cliff's orders, and his quiz once you're alive (see Act 4)
+guardFlaskMine: "Get your own," says Cliff.  "There isn't any more where this
+came from."
+
+guardPolearmDesc: It's a long pole with a great many sharp things on the end,
+as if they couldn't agree on one.
+
+guardPolearmNoGet: You'd get it, all right, but not the way you want.
+
+guardArmorDesc: It's dented, it's rusty, and it's about thirty years behind on
+its polishing.
+
+guardArmorNoGet: He's still in it, and you don't fancy your chances with the
+buckles.
+
 guardKnight: "Knight?"  Cliff scratches his chin.  "The young Baroness
 did say a knight might turn up, before she went off.  I'm to let him in,
 and nobody else.  Haven't seen one.  Not in thirty years."
@@ -1252,6 +1287,10 @@ nilremTalkReturning: "Can't stop," says Nilrem, not stopping.  "The
 ladies will be missing me."
 
 # (new)
+# (new) in the shack, when the wizard has gone fission
+nilremTalkAlone: "The wizard's out," says Nilrem, leaning on nothing much.
+"I'm in charge until he gets back.  I'm thinking of having somebody sweep up."
+
 nilremDescShack: Nilrem is leaning against a bookcase, trying very hard
 to look as though he belongs here.
 
@@ -1330,8 +1369,8 @@ through anything for a biscuit.  So that's what you named him.
 Biscuit.  You had him cast in bronze for your lady, to keep while you
 were away.
 
-wizardBottles: Rows and rows of bottles, jars and flasks, holding
-powders, potions, and things that are definitely looking back at you.
+wizardIngredients: Heaps of colored powders, bundles of dried roots, and
+saucers of things that are definitely looking back at you.
 
 ronDesc: Decked out in corduroys, oxfords, and a button-collar shirt with
 pencils sticking out of the pocket, Ron is the epitome of fashion.  He
@@ -1392,6 +1431,15 @@ nilremTalkWalking: "Can't stop," says Nilrem, not stopping.  "Got a
 wizard to see about a job.  Lot of hot air out that way, though."
 
 # (new)
+buffNoFoodFlesh: Buff looks at you, and at the burgers, and at you again.
+"Um, no offense?" she says.  "But people are, like, eating."  Nobody is.
+
+buffNoFoodSkin: Buff peers at you.  "You look, um, better?" she says.  "But my
+manager says I can't serve anybody without, like, a pulse?"
+
+buffNoFoodAlive: "The grill's, like, off?" says Buff.  "Somebody wanted food
+once, and it was this whole thing."
+
 buffNoFood: Buff looks you up and down, from your hollow eye sockets to
 your bony feet.  "Um, no offense?  But I don't think it would, like,
 stay down."
@@ -1467,6 +1515,10 @@ like a moldy grapefruit.
 
 skinDesc: The skin is a light tan, large in size.  The tag reads, "Hand
 wash warm, drip dry.  Do not shred."
+
+flameNoHotter: You do your best, but a flame is as hot as it is.  This one is
+guaranteed over two hundred degrees, and over two hundred degrees is what
+you've got.
 
 flameDesc: It looks like every other over-two-hundred-degrees-guaranteed
 flame you've ever seen.
@@ -1580,11 +1632,6 @@ later, your flesh and muscles are whole.
 gnolanAfter: "Splendid, splendid!" says Gnolan, admiring his work.  "A
 bit raw, of course; you'll want some skin on that.  Off you go, now.
 The wizard will want to see how you turned out."
-
-# (new) leaving before Gnolan has helped you
-shaftWarning: You glance back toward the cave mouth.  Those guards won't
-play with their new gadget forever, and you doubt they'll let you in a
-second time.
 
 # EFFECTS 14: the wizard's note
 noteText: I've gone fission; but if you got your flesh and skin put on,
@@ -1752,6 +1799,15 @@ communicatorOpened: The communicator is now open.  A voice, apparently
 from Scotland, says, "Aye, sir."
 
 beamUp: Your stomach does flip-flops as the scenery fades around you...
+
+scottyCannaeReach: "Cannae do it, sir," says the voice.  "I can only put ye
+down where I can see ye'd fit, and from up here that's nae many places."
+
+scottyFromGround: "I cannae do it from down there, sir," says the voice from
+the communicator.  "Ye'll have to come up first."
+
+scottyWrongRoom: "No' from there, sir," says the voice from the communicator.
+"Ye'll have to be in the transporter room."
 
 beamDown: Your stomach again does skilled flip-flops as you step onto
 the transporter platform...
@@ -2129,6 +2185,12 @@ alive now?  That's so cool.  Do you want fries with that?"
 # More scenery (new; see "More scenery" in game.ms)
 #----------------------------------------------------------------------
 
+hansHatTalk: "Zat is Otto," says Hans, lowering his voice.  "He vas already in
+ze hat ven I bought it.  Ve don't talk about it."
+
+hansGum: Hans looks at the wall for some time.  "Somebody has chewed zat," he
+says.  "Many somebodies.  No."
+
 hansHatDesc: It's a ratty old hat, much sat upon.  Something in it moves,
 and then thinks better of it.
 
@@ -2141,6 +2203,10 @@ hurry.
 
 dungeonFloorDesc: You can't actually see the floor.  You can see what's
 on it, and you wish you couldn't.
+
+westGrateDesc: It's a small iron grate, where the dirty water runs out.  It
+hangs open on one hinge, not that the opening is anything a grown man could
+get his shoulders through.
 
 eastGrateDesc: It's a small iron grate in the east wall, where the dirty
 water comes in.  It's a good deal smaller than the one on the west side,
@@ -2177,8 +2243,12 @@ side.  Its door hangs crookedly from one leather hinge.
 gumDesc: It's a great grey wad of chewed gum, running the whole length of
 the north wall.  Somebody gave up a lot of evenings for this.
 
+gumSeniority: You try it, but the gum has been holding that wall up for years,
+and it has seniority.  You take your things back.
+
 gumNoGet: It's holding up the north wall, which is holding up the roof,
-which is over your head.  You leave it where it is.
+which is over your head.  Besides, it's been chewed.  By many people.  You
+leave it where it is.
 
 mountainsDesc: Rolling foothills climb to a range of mountains in the
 east.  One of the peaks is tipped with ice, and another is smoking, which
@@ -2373,6 +2443,16 @@ guardsExpecting: The captain checks a list, runs a finger down it to the
 only name there, and salutes.  "Skeleton, one.  You're expected.  Go on
 in."
 
+guardsTalkPaid: "Thanks again for the gadget," says the captain.  "Still
+can't let you in, mind.  Not unless somebody important sent you."
+
+guardsVouched: "The wizard sent you?" says the captain.  "To see Gnolan?
+Well, why didn't you say so?"  He pats the pocket with the gadget in it.
+"And you've already been so very polite.  In you go."
+
+guardsNotSent: "Everybody says they know somebody," says the captain.  "Come
+back when somebody's really sent you."
+
 guardsTalkExpecting: "You're on the list," says the captain.  "Go right in.
 We never had a list before."  The other guard nods proudly.
 
@@ -2467,3 +2547,254 @@ there's nobody there, but it's nobody with a hat size."
 
 scottyAboutYouAlive: "One life form, sir," says the voice.  "Human.  That's
 a change for the better."
+
+#----------------------------------------------------------------------
+# Clues (new, from the playtests)
+#----------------------------------------------------------------------
+
+barMoney: "Everybody's short of money," says the bartender.  "I'm no
+pawnshop, but if you've got something nice you don't need, I might give
+you a fair price for it."
+
+barWhisky: "No whisky," says the bartender.  "The old Baron had the last
+barrel in the county, and he took his time over it, and then he took it
+with him.  If Cliff's got a drop left in that flask of his, it's the last
+there is."
+
+bartenderBarter: "I don't swap," says the bartender.  "Last fellow paid me
+in turnips.  But I'll buy the {thing} off you, if you're selling."
+
+ianBarter: "Oh, I'm no good at swaps," says Ian.  "I always end up with
+less than I started with, and I started with umbrellas.  I'd buy the
+{thing}, though, if you're selling."
+
+proprietorBarter: "Barter, sir?  How rustic," says the proprietor, washing
+his hands a little harder.  "But if the {thing} were for sale, I would be
+delighted to buy it."
+
+ronBarter: "Cash only!" says Ron.  "No checks, no trades, no {thing}!  But
+wait, there's more!  The bartender across the street buys that kind of
+thing!"
+
+buffBarter: "Um, the cash register doesn't have a button for that," says
+Buff.  "I think the guy at the tavern buys stuff?"
+
+nilremPalace: "The palace is the wizard's," says Nilrem.  "I'm in and out of
+there all the time.  I'm practically his apprentice."  He thinks about
+it.  "He hasn't said no."
+
+nilremWizard: "The wizard?  He can fix anything," says Nilrem.  "Warts,
+curses, roofs.  He lives in the palace, west of town.  I'm going to be
+just like him, only with better hair."
+
+nilremWind: "Oh, the wind," says Nilrem, with a wave of his hand.  "It's all
+in knowing how to talk to it."
+
+nilremMagic: Nilrem taps the side of his nose.  "Trade secret," he says.  "A
+magician never says the words in front of people.  Not on purpose."
+
+ronGadgetTalk: "It's the Veg-O-Matic!" cries Ron.  "It slices!  It dices!
+How much would you pay?  Don't answer!  It's fifteen gold pieces!"
+
+ronSoldOut: "You've got the only one!" cries Ron.  "Aren't you glad you
+acted now?"  He waves at the shelves.  "These are just display models."
+
+ronSignTalk: "Nineteen ninety-five?" says Ron, squinting at the signs.
+"Nobody knows.  They came that way."
+
+ianPalace: "Lovely big place," says Ian.  "I sent them a catalog once.  It
+blew back."
+
+ianWind: "My umbrellas will stand up to any wind you like," says Ian
+proudly.  "I can't speak for the customers."
+
+ianUmbrellas: "They're free," says Ian.  "One to a customer.  My accountant
+cried, but it was raining, so nobody noticed."
+
+proprietorPrice: "The {item}?  A mere {price}," says the proprietor.  "I'm
+practically giving it away.  Practically."
+
+proprietorRestock: "We are whatever you need us to be, sir," says the
+proprietor.  "If we aren't at the moment, do step outside and come back
+in."
+
+evangelistZeus: "ZEUS!" cries the evangelist, pointing up, and then, after
+some thought, a little to the left.  "KING of the gods!  He knows ALL!  He
+sees ALL!  He wants CASH!"
+
+evangelistPrayer: "Prayer is FREE, Brother!" cries the evangelist.
+"ADVICE about it is EXTRA!"
+
+evangelistResurrection: "The dead shall RISE, Brother!" cries the
+evangelist.  He looks at you more closely.  "Though not usually so EARLY!"
+
+evangelistMoney: "FIFTY THOUSAND coins!" cries the evangelist.  "I have
+ELEVEN!  One of them is a BUTTON!"
+
+hansPitHelp1: Hans gets you under the arms, plants his feet between the
+spikes, and heaves.  You make a noise like a rusty gate.  He puts you back
+very carefully, exactly where you were.  "Zis," he says, "vas not
+better."
+
+hansPitHelp2: Hans looks at the spikes, and at you, and at his hands.
+"Nein," he says.  "Ven I pull, you make ze noise."
+
+hansPitHelp3: "I am thinking, I am thinking," says Hans.  He doesn't seem to
+be getting anywhere.
+
+#----------------------------------------------------------------------
+# From the long playtest: rumors, the refund, and odds and ends
+#----------------------------------------------------------------------
+
+barEdge: "He did find it, the way he tells it," says the bartender.  "One
+minute there was ground, and the next minute there wasn't.  He came home
+without a bottle, and he hasn't been up a ladder since."
+
+barLaundry: "She does the sheets for the hotel," says the bartender.  "Very
+thorough woman.  You never saw such clean sheets.  Not a speck of lint on
+them."
+
+barConstance: "Constance?" says the bartender.  "Don't know any Constance.
+There's a Connie does the laundry, but you can't mean her."
+
+barBottle: "A bottle you can close?" says the bartender.  "I only do mugs.
+They're hard to find, bottles.  My brother-in-law practically went to the
+end of the Earth searching for one once."
+
+barDragon: "There's a dragon out past the jungle, they say," says the
+bartender.  "Green one.  Sleeps all day under a tree, and wakes up hungry.
+I don't know who found that out, but I know he only did it once."
+
+barSerpent: "There's something in the jungle that hisses," says the
+bartender.  "Fellow came in here after meeting it, feeling his way along the
+wall.  I had to put the mug in his hand."
+
+barDesire: "There's a lot of it about," says the bartender.  "The Happy
+Hotel's always full, and it's never the same couple twice.  I don't ask."
+
+barIce: "Only ice in these parts is on top of the mountain," says the
+bartender, "and there's no road up.  They say somebody lives there, all the
+same.  Cold sort of fellow."
+
+barElixir: "We had a doctor," says the bartender.  "He told everybody to
+stop drinking.  We don't have a doctor."
+
+stoolFlush: You pull the chain.  The water swirls, gurgles, sinks almost out
+of sight, and then comes back up exactly as murky as before.  Something in
+it belches.
+
+hansDoorChained: "Is locked," says Hans.  "You sink I am sitting here for ze
+conversation?"
+
+hansPitClimb: Hans takes a run at the wall, gets about halfway up, and
+slides back down with most of it under his fingernails.  "Und anyway," he
+puffs, "I cannot leave you.  You vould only get into trouble."
+
+proprietorHowHot: "Over two hundred degrees, sir, guaranteed," says the
+proprietor.  "How far over, we don't like to say.  If you'd care for one as
+it is, do ask."
+
+proprietorPitchCharm: "A genuine good luck charm, sir," says the
+proprietor.  "I carry one myself, and look where it's got me.  Only
+{price}."
+
+proprietorPitchBrain: "Top quality gray matter, sir, one careful owner," says
+the proprietor.  "Ready to install, though you'll want a professional for
+that.  Only {price}."
+
+proprietorPitchSkin: "Our finest tan, sir," says the proprietor.  "One size
+fits all, provided there's something underneath for it to fit.  Only {price}."
+
+proprietorPitchFlame: "A lovely little flame, sir," says the proprietor.
+"Guaranteed to over two hundred degrees.  Not a great deal over, if I'm
+honest, which I try not to be.  Only {price}."
+
+proprietorFlameTrouble: "Is something the matter with it, sir?" asks the
+proprietor.  He glances at the sign with the guarantee on it, and his smile
+slips a notch.
+
+proprietorRefund: The proprietor's hands stop moving.  "Not... satisfied,
+sir?" he says, as if the words hurt his teeth.  He takes the flame back at
+arm's length, and counts out {price}, saying goodbye to each one.  "The
+guarantee," he tells the sign, "was my wife's idea."
+
+proprietorNoRefund: "But sir looks perfectly satisfied," says the
+proprietor, washing his hands a little faster.
+
+ronNotMyFlame: "That's not one of mine!" says Ron, leaning away from the
+flame.  "But wait, there's more!  The fellow up the street has a
+Satisfaction Guarantee!  I have a sign that says not to touch the shelves!"
+
+ronNoRefund: "Refund?" says Ron.  For a moment his grin has nobody behind
+it.  "But wait!" he says.  "There's less!"
+
+buffFood: "It's all, like, food?" says Buff.  "Technically?  The manager
+says we have to call it a food product."
+
+buffPrices: "They put tape over the prices," says Buff.  "People kept, like,
+reading them."
+
+buffJob: "You want to work here?" says Buff.  "Like, on purpose?"  She looks
+over her shoulder at the grill, which is making a noise.  "The manager says
+nobody new till it stops doing that."
+
+fredTalk: The glow behind the bookcase flickers, goes a little pink, and
+says nothing.
+
+fredGlimpse: You put your head around the end of the bookcase, and just
+for a moment you're nose to nose with a ball of light the size of an apple.
+It goes bright pink and shoots around to the other end.
+
+toadDesc: It's a large, warty toad, turned to solid stone in the middle of
+a croak.  From the look on its face, it had been about to say something
+important.
+
+gnolanWires: "Ah!  You asked!" says Gnolan, delighted.  "Everybody does."
+He looks at the wires for a while.  "They're for the electricity," he says.
+
+gnolanBucket: "It's the big one," says Gnolan.  "There's a small one, but
+people only laugh."
+
+gnolanStaff: "Raps, pokes, whirls, and opens tins," says Gnolan, giving the
+gizmo on his staff a spin.  "I'm still working on what the whirling's for."
+
+gnolanBrainsNotMine: "Everybody ought to have one," says Gnolan, hurrying
+past.  "Not my line, though.  No moving parts.  I know an old man who does
+brains."
+
+gnolanVegOMatic: "It slices, and it dices," says Gnolan.  "All very well.  But
+does it whirl?"
+
+gnolanPalace: "I've seen the plans for that," says Gnolan.  "Very big plans.
+Very small budget."
+
+gnolanNilrem: "That boy?" says Gnolan.  "Came to see the machines, once.  He
+pulled a gear out of my ear.  We'd been looking for that gear for a week."
+
+gnolanWind: "Somebody's left a fan on," says Gnolan.  "It isn't one of mine.
+Mine explode."
+
+gnolanMachines: "That one runs that one," says Gnolan, pointing, "and that one
+keeps that one from exploding.  That one, nobody remembers, but we don't
+dare turn it off."
+
+gnolanStudies1: Gnolan counts your ribs, writes down a number, frowns, and
+counts them again.
+
+gnolanStudies2: Gnolan raps on your shin with his staff, listens, and says
+"Hmm" in B flat.
+
+gnolanStudies3: Gnolan measures you from top to toe, and sends an underling
+off for "the big bucket."
+
+gnolanStudies4: Gnolan has you hold out your arms, and draws a man-shaped
+outline around you on his pad.
+
+gnolanStudies5: The underling comes back with the big bucket, and is sent
+away again for the wires.
+
+gnolanStudies6: "Nearly there," says Gnolan, turning over a page.  "Hold
+still.  This is the part where people usually ask what the wires are for."
+
+serpentUmbrella: (The umbrella might as well have been a daissy.  No
+umbrella ever sstopped a sserpent.)

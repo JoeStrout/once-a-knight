@@ -142,7 +142,7 @@ for his audience, who clap appreciatively.
 goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
-Next: Find someone who can help you.
+Next: Find someone who can help you.  Somebody in town must know something.
 
 >
 ask bartender about wizard
@@ -281,9 +281,9 @@ w
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
@@ -507,7 +507,8 @@ Time passes.
 wait
 Time passes.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 wait

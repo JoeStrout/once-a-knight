@@ -165,9 +165,7 @@ Each is worn smooth by years of caveman.
 
 >
 x bed rock
-A long, flat slab of stone, worn smooth by years of caveman slumber.  It weighs
-a good deal more than a pound, but the note didn't say you couldn't bring
-extra.
+A long, flat slab of stone, worn smooth by years of caveman slumber.
 
 >
 get bed rock
@@ -242,7 +240,7 @@ You are carrying:
    - a robe (being worn)
    - a key
    - a pair of gauntlets (being worn)
-   - a pillow rock
+   - the pillow rock
 
 >
 get chair rock
@@ -309,7 +307,7 @@ cards, and so would you.
 
 >
 drop rock
-You drop a bed rock.
+You drop the bed rock.
 
 >
 look
@@ -317,7 +315,7 @@ Hills
 As you round a heady knoll, you see to the west the back side of the Happy
 Hotel.  A fire escape would seem to provide easy access, unless of course it
 falls and crushes you like an eggshell.
-You see a bed rock here.
+You see the bed rock here.
 
 >
 w
@@ -329,11 +327,11 @@ Out in the hall you hear footsteps coming this way, and a giggle.
 >
 e
 Hills
-You see a bed rock here.
+You see the bed rock here.
 
 >
 get rock
-You get a bed rock.
+You get the bed rock.
 
 >
 e
@@ -437,9 +435,9 @@ You lug the bed rock west.
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
@@ -479,7 +477,7 @@ You are carrying:
    - a robe (being worn)
    - a key
    - a pair of gauntlets (being worn)
-   - a bed rock
+   - the bed rock
 
 >
 quit

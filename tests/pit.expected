@@ -165,7 +165,6 @@ Forest Path
 The gloom deepens as you can no longer see the light at the end of the path.
 You can still see well enough to know that the path bends from west to
 southeast.
-Hans follows faithfully.
 
 >
 se
@@ -204,7 +203,9 @@ They're firmly planted, and so, for the moment, are you.
 
 >
 ask hans for help
-Hans gives you a wobbly smile and edges a little farther away.
+Hans gets you under the arms, plants his feet between the spikes, and heaves.
+You make a noise like a rusty gate.  He puts you back very carefully, exactly
+where you were.  "Zis," he says, "vas not better."
 
 >
 n
@@ -266,16 +267,14 @@ You are carrying:
 goals
 You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
 man again.
-Next: Find someone who can help you.
+Next: Find someone who can help you.  Somebody in town must know something.
 
 >
 nw
 Forest Path
-Hans follows faithfully.
 
 >
 se
 Jungle Path
-Hans follows faithfully.
 
 >

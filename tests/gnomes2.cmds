@@ -1,0 +1,156 @@
+# game: game.ms
+# Visiting Gnolan too early (before the wizard sends you) uses up the
+# only Veg-O-Matic, but isn't fatal: the captain won't sell it back, but
+# once the wizard has sent you, say so, and the guards let you in.  Also
+# Gnolan's topics, and the gate guard's horror when you have your skin.
+
+search trash
+get brooch
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+get sandwich
+wear gauntlets
+s
+w
+n
+ask guard about spoons
+n
+w
+ask bartender about desire
+ask bartender about hotel
+sell brooch
+e
+e
+ask ron about merchandise
+buy veg-o-matic
+ask ron about merchandise
+talk to ron
+w
+n
+n
+w
+read sign
+ask proprietor about merchandise
+e
+w
+ask proprietor about merchandise
+ask proprietor about price
+buy brain
+ask proprietor about merchandise
+e
+w
+buy skin
+e
+s
+s
+s
+e
+e
+u
+ask captain about spoons
+ask gnome guard about spoons
+# miss the window altogether, and it can still be won
+save window
+give veg-o-matic to captain
+ask captain about spoons
+goals
+e
+restore window
+give veg-o-matic to captain
+e
+ask gnome about brain
+z
+x gnome
+ask gnome about brain
+ask gnolan about wires
+ask gnolan about bucket
+ask gnolan about staff
+ask gnolan for staff
+get gizmo
+x staff
+ask gnolan about veg-o-matic
+ask gnolan about the palace
+ask gnolan about nilrem
+ask gnolan about the wind
+show brain to gnolan
+give brain to gnolan
+turn off machinery
+listen
+ask gnolan about contraptions
+ask gnolan about tomorrow
+ask gnolan about work
+ask gnolan about guards
+ask gnolan about spoons
+ask gnomes about spoons
+x gauges
+wait until tomorrow
+# (nothing keeps you there: say the wizard sent you, and you can come back)
+w
+goals
+# he keeps it, and you've no business inside
+ask captain for veg-o-matic
+get veg-o-matic
+talk to captain
+say the wizard sent me
+e
+d
+w
+w
+n
+n
+w
+w
+w
+w
+say "Frippin on the jim jam. Footen on the wazza."
+w
+give sandwich to demon
+read books
+search shack
+give brain to wizard
+ask wizard about gnolan
+goals
+e
+e
+e
+e
+e
+s
+s
+e
+e
+u
+e
+tell captain the wizard sent me
+talk to captain
+e
+w
+e
+say the wizard sent me
+remove robe
+remove gauntlets
+z
+z
+z
+z
+z
+z
+z
+z
+z
+wear skin
+ask gnolan about wires
+remove finger
+w
+e
+say the wizard sent me
+talk to captain
+d
+w
+w

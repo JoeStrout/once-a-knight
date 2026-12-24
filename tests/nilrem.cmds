@@ -1,0 +1,178 @@
+# game: game.ms
+# Crossing the gale by lugging the bed rock, never having heard the chant,
+# then leaving the rock at the wizard's: Nilrem stays when the wizard goes
+# fission, and keeps making his trips until you've heard him.  Then he's
+# gone too.  (He was once gone for good, and the game couldn't be won.)
+
+w
+w
+wear robe
+get key
+get toothbrush
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+cheat 60
+n
+n
+e
+buy veg-o-matic
+w
+n
+n
+w
+e
+w
+buy brain
+e
+w
+buy skin
+e
+s
+s
+s
+# the bed rock
+e
+ne
+n
+ne
+n
+give toothbrush to ugo
+get bed rock
+s
+sw
+s
+sw
+w
+n
+n
+w
+w
+w
+w
+w
+drop rock
+give brain to wizard
+ask wizard about gnolan
+e
+e
+e
+e
+e
+s
+s
+e
+e
+u
+give veg-o-matic to captain
+e
+say the wizard sent me
+remove robe
+remove gauntlets
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+wear skin
+remove skin
+close eyes
+wear robe
+wear gauntlets
+w
+d
+w
+w
+n
+n
+n
+e
+buy food
+w
+s
+w
+w
+w
+w
+# without the rock, the gale blows you back
+w
+ask about nilrem
+e
+s
+w
+ask bartender about nilrem
+ask nilrem about the wizard
+save trip
+z
+z
+# off he goes; follow him
+e
+n
+w
+w
+w
+w
+z
+z
+z
+# once you know them, he's gone when you're not looking
+say "Frippin on the jim jam. Footen on the wazza."
+w
+read note
+e
+e
+e
+e
+e
+s
+w
+look
+z
+# but miss him at the gale, and he comes back to the tavern, and goes again
+restore trip
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+z
+ask bartender about nilrem

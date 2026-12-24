@@ -1,0 +1,114 @@
+# game: game.ms
+# From the long AI playtest: doors and Hans, FLUSH, free umbrellas, TAKE
+# BOTH, the bartender's rumors, the brooch when you have it, Buff's topics,
+# the proprietor's wares, and getting your money back for the flame.
+
+ask hans about door
+hans, open door
+search trash
+get brooch
+w
+w
+get robe and key
+wear robe
+e
+e
+free hans
+hans, open door
+unlock door
+hans, open door
+n
+take both gauntlets
+wear both gauntlets
+w
+flush
+flush toilet
+look behind mirror
+w
+hans, open door
+n
+n
+w
+take both shot glasses
+drop two glasses
+take both
+ask bartender about brooch
+ask bartender about constance
+ask bartender for bottle
+ask bartender about jar
+ask bartender about dragons
+ask bartender about serpents
+ask bartender about ice
+ask bartender about elixir
+ask bartender about ron
+ask bartender about the hotel
+sell brooch
+buy beer
+e
+n
+e
+take red umbrella
+get umbrella
+w
+n
+yell for help
+e
+ask buff about food
+ask buff about prices
+ask buff about job
+ask buff for burger
+ask buff about zeus
+w
+w
+ask proprietor about charms
+ask proprietor about brains
+ask proprietor for jar
+ask proprietor for refund
+e
+w
+ask proprietor about brains
+e
+w
+ask proprietor about skin
+ask proprietor about flame
+e
+w
+ask proprietor about flames
+ask proprietor how hot is it
+ask proprietor about price
+buy 560 degree flame
+buy flame
+ask proprietor about flame
+i
+e
+s
+s
+e
+sell flame to ron
+give flame to ron
+ask ron for refund
+w
+n
+n
+w
+sell flame
+ask ron
+e
+w
+e
+w
+e
+w
+buy flame
+ask proprietor for refund
+buy flame
+give flame to proprietor
+buy flame
+return flame to proprietor
+buy flame
+trade flame for charm
+i
+ask proprietor for refund
+save a
+save the game
+save game

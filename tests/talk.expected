@@ -183,7 +183,7 @@ a finger bone come up that road, it's going back down in pieces."
 
 >
 ask guard about the weather
-The guard has nothing to say about that.
+The guard shrugs, which takes a while in that armor.  "I just do the gate."
 
 >
 say "Nice polearm.  Where's the tavern?"
@@ -286,8 +286,9 @@ for his audience, who clap appreciatively.
 >
 say "Hello, Nilrem.  How's the wizard?"
 You say, "Hello, Nilrem.  How's the wizard?"
-Nilrem waves you away without looking.  "Not now, I'm working," he says, and
-winks at the ladies.
+"The wizard?  He can fix anything," says Nilrem.  "Warts, curses, roofs.  He
+lives in the palace, west of town.  I'm going to be just like him, only with
+better hair."
 
 >
 ask bartender about nilrem
@@ -297,13 +298,15 @@ see the old man, if he can tear himself away from the ladies."
 
 >
 ask nilrem about the bartender
-Nilrem has nothing to say about that.
+Nilrem waves you away without looking.  "Not now, I'm working," he says, and
+winks at the ladies.
 
 >
 ask about wizard
 Ask whom?
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 ask bartender about the old wizard
@@ -357,7 +360,8 @@ One gold piece."
 
 >
 ask bartender about the brooch
-"Brooch?  What brooch?"
+"I'd give you 45 gold pieces for that," says the bartender.  "If you're
+selling."
 
 >
 sell brooch

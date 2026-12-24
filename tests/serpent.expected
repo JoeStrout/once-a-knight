@@ -226,7 +226,8 @@ That won't fit in a shot glass.
 wear glasses
 Okay, you now look very silly, peering through two shot glasses.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 take off glasses
@@ -235,18 +236,15 @@ Okay, the glasses no longer cover your eyes.
 >
 e
 South End of Town
-Hans follows faithfully.
 
 >
 s
 Castle Gate
 The guard is here.
-Hans follows faithfully.
 
 >
 sw
 West of Castle
-Hans follows faithfully.
 
 >
 s
@@ -254,7 +252,7 @@ Edge of Forest
 You could probably see the forest very well from here if all those darned trees
 weren't in the way.  There is a path through them to the south which may
 provide a better view.  North is ye olde run-down shack.
-Hans follows faithfully.
+Hans ambles after you, humming something with a great many verses.
 
 >
 s
@@ -262,7 +260,6 @@ Forest Path
 The trees rise tall and thick around you, blocking off both most of the
 sunlight and your view of that forest you keep hearing about.  The path curves
 from north to southeast.
-Hans follows faithfully.
 
 >
 se
@@ -271,7 +268,6 @@ Sadly, it is a fact of life that you cannot avoid making decisions without
 locking yourself in a box for the majority of your life, which is in itself a
 rather major decision.  Currently, you must decide whether to go northwest,
 east, or south.
-Hans follows faithfully.
 
 >
 s
@@ -279,7 +275,6 @@ Jungle Path
 With vines hanging from and exotic plants growing under trees as big around as
 Dolly Parton's, er, hands, this section of the forest is more aptly described
 as "jungle."  The path, such as it is, heads north and southwest.
-Hans follows faithfully.
 
 >
 sw
@@ -287,7 +282,6 @@ Jungle Path
 The path seems to be growing smaller and less worn, while the sounds of jungle
 birds and other beasts grow louder and closer.  From somewhere to the northwest
 comes a low, dangerous hissing.  You can only go northeast or northwest.
-Hans follows faithfully.
 A small monkey comes crashing out of the undergrowth to the northwest,
 squealing and rubbing furiously at its eyes.  It runs smack into a tree, picks
 itself up, and staggers off to the northeast, still rubbing.
@@ -441,7 +435,7 @@ hans, follow me
 >
 nw
 Dead End
-Hans follows faithfully.
+Hans catches up, puffing a little.
 The sserpent sslitherss closser, hisssing all the way.  SSuddenly, it sstrikes,
 ssucceeding in sspurting ssaliva which ssinkss in like a sstiletto.  You've
 losst your ssight, I'm ssorry to ssay.
@@ -450,7 +444,6 @@ losst your ssight, I'm ssorry to ssay.
 flee
 You turn and flee blindly!
 You can't see anything.
-Hans follows faithfully.
 Blinking furiously, you find your sight slowly coming back.
 Jungle Path
 Hans is here, keeping close to you.
@@ -471,13 +464,11 @@ You pull the robe's hood down over your eyes.  You can't see a thing.
 flee
 You turn and flee blindly!
 You can't see anything.
-Hans follows faithfully.
 
 >
 flee
 You turn and flee blindly!
 You can't see anything.
-Hans follows faithfully.
 
 >
 uncover eyes
@@ -489,7 +480,6 @@ Hans is here, keeping close to you.
 flee
 You flee northeast!
 Jungle Path
-Hans follows faithfully.
 
 >
 quit

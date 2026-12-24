@@ -1,0 +1,41 @@
+# game: game.ms
+# An open umbrella is no defense against the serpent, but the game notices.
+
+w
+w
+get all
+wear robe
+e
+e
+unlock door
+n
+get all
+wear gauntlets
+s
+w
+n
+n
+n
+e
+buy umbrella
+w
+s
+w
+take both glasses
+take two glasses
+take both
+e
+s
+w
+s
+s
+se
+s
+open umbrella
+sw
+save a
+nw
+flee
+restore a
+nw
+hide behind umbrella

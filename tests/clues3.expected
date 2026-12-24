@@ -1,0 +1,690 @@
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.  As your
+awareness increases, you see that you are in a dungeon of the worst degree.
+Even worse, as you happen to look down, you find you have a bony problem.
+You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as is often
+the case in dark and damp dungeons.  Dirty water runs in through a small grate
+in the east wall, across the filthy floor, and out through a similar grate on
+the other side.  A rat watches the scene from one corner.  Chains hang from the
+walls, and despair hangs in the air.  A heavy wooden door in the north wall is
+the only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+
+ask hans about door
+"Is locked," says Hans.  "You sink I am sitting here for ze conversation?"
+
+>
+hans, open door
+Hans' head snaps up to look at you, causing his hat to do a little flip in its
+surprise.  A startled expression fights with a look of fear for control of his
+face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
+intelligently.
+"Is locked," says Hans.  "You sink I am sitting here for ze conversation?"
+
+>
+search trash
+You find a brooch!
+The rat in the corner twitches its whiskers at you.
+
+>
+get brooch
+You get a brooch.
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of dirty water runs
+out of a grate from the dungeon.  It runs towards a small run-down shack west
+of here.  To the north, you can see the small town, and in the other direction
+appears to be a forest.
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The wooden
+walls are held together mainly with spit and sweat, except for the north wall
+which is held up with chewed gum.  To the east is the castle, and south lies
+the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+>
+get robe and key
+You get a robe.
+You get a key.
+
+>
+wear robe
+Okay, you're now wearing the robe.
+
+>
+e
+West of Castle
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+>
+free hans
+(with the key)
+The skeleton key fits the shackles too; it must be a master key.  They fall
+open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The rat in the corner twitches its whiskers at you.
+
+>
+hans, open door
+"Is locked," says Hans, giving the heavy wooden door a kick.  "Und now mein
+foot hurts."
+
+>
+unlock door
+(with a key)
+You unlock the heavy wooden door to the north.
+
+>
+hans, open door
+"Is not locked," says Hans.  "You are ze one mit ze hands free."
+The rat in the corner twitches its whiskers at you.
+
+>
+n
+You open the heavy wooden door to the north.
+Guard Room
+At the top of a short flight of steps from the dungeon is a small guard room.
+Or rather, that's what it would be if not for the extreme (and very lucky for
+you) paucity of guards here.  It looks like a largish closet furnished with
+wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
+door to the north is locked for some unfathomable reason, but an
+average-looking door to the west is marked "comfort station."
+You see a pair of gauntlets here.
+You see a sandwich here.
+Hans follows faithfully.
+
+>
+take both gauntlets
+You get a pair of gauntlets.
+
+>
+wear both gauntlets
+Okay, you're now wearing the gauntlets.
+
+>
+w
+You open the door to the west.
+Bathroom
+For those of you who equate "comfort station" with "bathroom", you're much more
+correct than those who equate it with, say, "hat rack."  This is a rather
+unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
+the west wall is missing, the water in the stool is murky enough to hide any
+beasts that lurk within, and, well, you get the picture.  This section of the
+castle has apparently been the victim of budget cutbacks.
+Hans follows faithfully.
+
+>
+flush
+You pull the chain.  The water swirls, gurgles, sinks almost out of sight, and
+then comes back up exactly as murky as before.  Something in it belches.
+
+>
+flush toilet
+You pull the chain.  The water swirls, gurgles, sinks almost out of sight, and
+then comes back up exactly as murky as before.  Something in it belches.
+
+>
+look behind mirror
+You look behind the mirror.  Nothing there but the other side of it.
+
+>
+w
+You climb out through the empty window frame and drop to the ground.
+West of Castle
+Hans follows faithfully.
+[Your score just went up by 5 points.]
+
+>
+hans, open door
+"Is not locked," says Hans.  "You are ze one mit ze hands free."
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view in all
+directions.  To the north is the center (and indeed only) street of the town;
+west lie some fields and perhaps a run-down shack or two; east you see a
+mountain range overlooking rolling foothills; and south the stone castle
+overshadows the town.  The gate here was apparently not subject to the
+aforementioned cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove about
+restlessly, as if searching for something he knows he's forgotten but can't
+quite remember what it is, and his hands hold his nasty-looking polearm in a
+casual position.  A battered tin flask hangs at his belt.
+Hans follows faithfully.
+[Your score just went up by 15 points.]
+
+>
+n
+South End of Town
+As main streets go, this one seems pretty small.  Even so, it does offer a
+tavern to the west, the castle gate area to the south, a shop marked "Ron
+Company" to the east, and more shops to the north.
+Hans follows faithfully.
+
+>
+w
+Tavern
+Filled with smoke, raucous laughter, and the smell of beer, this tavern is
+everything a tavern is supposed to be.  Somewhere in the gloom, a band is
+playing some lively tunes.
+Pushing little pools of beer around on the bar is a man affectionately called
+"Bartender" by his friends.  Judging by physical appearance alone, he is either
+an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying around
+taverns.
+A young man, perhaps eighteen, is trying to impress some young ladies with his
+minor magical spells.  You see little flashes of light, and a great variety of
+sticks and weeds lies on the table.  Finally, he manages to produce a flower
+for his audience, who clap appreciatively.
+Hans follows faithfully.
+
+>
+take both shot glasses
+You get two shot glasses.
+
+>
+drop two glasses
+You drop two shot glasses.
+
+>
+take both
+You get two shot glasses.
+
+>
+ask bartender about brooch
+"I'd give you 45 gold pieces for that," says the bartender.  "If you're
+selling."
+The young magician (Nilrem, one of the ladies calls him) gets up and saunters
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
+
+>
+ask bartender about constance
+"Constance?" says the bartender.  "Don't know any Constance.  There's a Connie
+does the laundry, but you can't mean her."
+
+>
+ask bartender for bottle
+"A bottle you can close?" says the bartender.  "I only do mugs.  They're hard
+to find, bottles.  My brother-in-law practically went to the end of the Earth
+searching for one once."
+
+>
+ask bartender about jar
+"A bottle you can close?" says the bartender.  "I only do mugs.  They're hard
+to find, bottles.  My brother-in-law practically went to the end of the Earth
+searching for one once."
+
+>
+ask bartender about dragons
+"There's a dragon out past the jungle, they say," says the bartender.  "Green
+one.  Sleeps all day under a tree, and wakes up hungry.  I don't know who found
+that out, but I know he only did it once."
+
+>
+ask bartender about serpents
+"There's something in the jungle that hisses," says the bartender.  "Fellow
+came in here after meeting it, feeling his way along the wall.  I had to put
+the mug in his hand."
+
+>
+ask bartender about ice
+"Only ice in these parts is on top of the mountain," says the bartender, "and
+there's no road up.  They say somebody lives there, all the same.  Cold sort of
+fellow."
+
+>
+ask bartender about elixir
+"We had a doctor," says the bartender.  "He told everybody to stop drinking.
+We don't have a doctor."
+
+>
+ask bartender about ron
+The bartender shrugs.  "Couldn't tell you.  I mostly hear about people's
+wives."
+
+>
+ask bartender about the hotel
+"There's a lot of it about," says the bartender.  "The Happy Hotel's always
+full, and it's never the same couple twice.  I don't ask."
+
+>
+sell brooch
+"Good deal," says the bartender, handing you 45 gold pieces for it.
+
+>
+buy beer
+"Good deal," the bartender says, taking your money.
+
+>
+e
+South End of Town
+
+>
+n
+In Town
+I'm afraid there's not much to see here.  Except for the umbrella shop on the
+east side of the road, the street just runs north and south like any other
+north-south road.  Of course, you can see a magnificent palace far to the west,
+but you wouldn't be interested in that.
+
+>
+e
+Umbrella Shop
+This is a small store with racks of blue umbrellas, red umbrellas, green
+umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
+appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
+name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+
+>
+take red umbrella
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
+umbrella.  You're my first customer this year, so it hasn't been a big
+expense."
+
+>
+get umbrella
+You're already holding the umbrella.
+
+>
+w
+In Town
+Hans ambles after you, humming something with a great many verses.
+
+>
+n
+In Town
+This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
+and a "Charmz-R-Us" store to the west.  There is one more building to the
+north, which pretty much wraps it up for this town.
+Standing on a wooden crate in the street, a man with long grey robes and a long
+grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
+KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
+coins by winter, or he will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a finger at
+you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
+life!"
+
+>
+yell for help
+You yell for help.
+"Prayer is FREE, Brother!" cries the evangelist.  "ADVICE about it is EXTRA!"
+Hans gives you a wobbly smile and edges a little farther away.
+
+>
+e
+McSlop
+You are currently in the favorite eatery in town (next to the tavern, of
+course).  Plastic tables and chairs adorn the room, many harboring paper cups,
+napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
+are in the wrong place.
+Behind the counter is a very cute teenage girl with dimples.  She smiles at you
+and blows a strand of blond hair out of her face.  Her nametag says she is
+"Buff".
+
+>
+ask buff about food
+"It's all, like, food?" says Buff.  "Technically?  The manager says we have to
+call it a food product."
+
+>
+ask buff about prices
+"They put tape over the prices," says Buff.  "People kept, like, reading them."
+
+>
+ask buff about job
+"You want to work here?" says Buff.  "Like, on purpose?"  She looks over her
+shoulder at the grill, which is making a noise.  "The manager says nobody new
+till it stops doing that."
+
+>
+ask buff for burger
+"It's all, like, food?" says Buff.  "Technically?  The manager says we have to
+call it a food product."
+
+>
+ask buff about zeus
+"Um," says Buff, and thinks about it for so long that you both forget the
+question.
+
+>
+w
+In Town
+The evangelist is here.
+
+>
+w
+Charmz-R-Us
+As far as the shops in this town go, this is a pretty nice one.  The floor is
+covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
+generates cooling currents, and light music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a mustache, and a few
+strands of hair combed over a bald spot.  He seems to be continually washing
+his hands in the air, as if there was something very bad on them, and the wide
+smile is apparently etched on his face.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, "All charms backed by our Satisfaction Guarantee!"
+
+>
+ask proprietor about charms
+"A genuine good luck charm, sir," says the proprietor.  "I carry one myself,
+and look where it's got me.  Only 10 gold pieces."
+
+>
+ask proprietor about brains
+"We are whatever you need us to be, sir," says the proprietor.  "If we aren't
+at the moment, do step outside and come back in."
+
+>
+ask proprietor for jar
+"We are whatever you need us to be, sir," says the proprietor.  "If we aren't
+at the moment, do step outside and come back in."
+
+>
+ask proprietor for refund
+"But sir looks perfectly satisfied," says the proprietor, washing his hands a
+little faster.
+
+>
+e
+In Town
+The evangelist is here.
+Hans catches up, puffing a little.
+
+>
+w
+Brainz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of brains in all shapes and sizes.  A sign
+proudly states, "All brains backed by our Satisfaction Guarantee!"
+
+>
+ask proprietor about brains
+"Top quality gray matter, sir, one careful owner," says the proprietor.  "Ready
+to install, though you'll want a professional for that.  Only 19 gold pieces."
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Skinz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of skins in all shapes and sizes.  A sign
+proudly states, "All skins backed by our Satisfaction Guarantee!"
+
+>
+ask proprietor about skin
+"Our finest tan, sir," says the proprietor.  "One size fits all, provided
+there's something underneath for it to fit.  Only 9 gold pieces."
+
+>
+ask proprietor about flame
+"We are whatever you need us to be, sir," says the proprietor.  "If we aren't
+at the moment, do step outside and come back in."
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Flamze-R-Us
+The proprietor is here.
+The shelves are lined with a variety of flames in all shapes and sizes.  A sign
+proudly states, "All flames backed by our Satisfaction Guarantee!"
+Hans follows faithfully.
+
+>
+ask proprietor about flames
+"A lovely little flame, sir," says the proprietor.  "Guaranteed to over two
+hundred degrees.  Not a great deal over, if I'm honest, which I try not to be.
+Only 7 gold pieces."
+
+>
+ask proprietor how hot is it
+"Over two hundred degrees, sir, guaranteed," says the proprietor.  "How far
+over, we don't like to say.  If you'd care for one as it is, do ask."
+
+>
+ask proprietor about price
+"The flame?  A mere 7 gold pieces," says the proprietor.  "I'm practically
+giving it away.  Practically."
+
+>
+buy 560 degree flame
+"Over two hundred degrees, sir, guaranteed," says the proprietor.  "How far
+over, we don't like to say.  If you'd care for one as it is, do ask."
+
+>
+buy flame
+"Good deal," the proprietor says, taking your money.
+
+>
+ask proprietor about flame
+"Is something the matter with it, sir?" asks the proprietor.  He glances at the
+sign with the guarantee on it, and his smile slips a notch.
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - two shot glasses
+   - 37 gold pieces
+   - a mug of beer
+   - an umbrella
+   - a flame
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+s
+In Town
+
+>
+s
+South End of Town
+
+>
+e
+Ron Company
+This store seems to be filled with all manner of miscellaneous merchandise and
+gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
+in all shapes and sizes.  Oddly, every one seems to be marked, "Only $19.95!"
+Decked out in corduroys, oxfords, and a button-collar shirt with pencils
+sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
+grin at you.
+
+>
+sell flame to ron
+"That's not one of mine!" says Ron, leaning away from the flame.  "But wait,
+there's more!  The fellow up the street has a Satisfaction Guarantee!  I have a
+sign that says not to touch the shelves!"
+
+>
+give flame to ron
+"That's not one of mine!" says Ron, leaning away from the flame.  "But wait,
+there's more!  The fellow up the street has a Satisfaction Guarantee!  I have a
+sign that says not to touch the shelves!"
+
+>
+ask ron for refund
+"That's not one of mine!" says Ron, leaning away from the flame.  "But wait,
+there's more!  The fellow up the street has a Satisfaction Guarantee!  I have a
+sign that says not to touch the shelves!"
+
+>
+w
+South End of Town
+Hans shuffles along behind you.
+
+>
+n
+In Town
+
+>
+n
+In Town
+The evangelist is here.
+
+>
+w
+Charmz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of charms in all shapes and sizes.  A sign
+proudly states, "All charms backed by our Satisfaction Guarantee!"
+
+>
+sell flame
+The proprietor's hands stop moving.  "Not... satisfied, sir?" he says, as if
+the words hurt his teeth.  He takes the flame back at arm's length, and counts
+out 7 gold pieces, saying goodbye to each one.  "The guarantee," he tells the
+sign, "was my wife's idea."
+
+>
+ask ron
+You don't see any ron here.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Brainz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of brains in all shapes and sizes.  A sign
+proudly states, "All brains backed by our Satisfaction Guarantee!"
+Hans ambles after you, humming something with a great many verses.
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Skinz-R-Us
+The proprietor is here.
+The shelves are lined with a variety of skins in all shapes and sizes.  A sign
+proudly states, "All skins backed by our Satisfaction Guarantee!"
+
+>
+e
+In Town
+The evangelist is here.
+
+>
+w
+Flamze-R-Us
+The proprietor is here.
+The shelves are lined with a variety of flames in all shapes and sizes.  A sign
+proudly states, "All flames backed by our Satisfaction Guarantee!"
+
+>
+buy flame
+"Good deal," the proprietor says, taking your money.
+
+>
+ask proprietor for refund
+The proprietor's hands stop moving.  "Not... satisfied, sir?" he says, as if
+the words hurt his teeth.  He takes the flame back at arm's length, and counts
+out 7 gold pieces, saying goodbye to each one.  "The guarantee," he tells the
+sign, "was my wife's idea."
+
+>
+buy flame
+"Good deal," the proprietor says, taking your money.
+
+>
+give flame to proprietor
+The proprietor's hands stop moving.  "Not... satisfied, sir?" he says, as if
+the words hurt his teeth.  He takes the flame back at arm's length, and counts
+out 7 gold pieces, saying goodbye to each one.  "The guarantee," he tells the
+sign, "was my wife's idea."
+
+>
+buy flame
+"Good deal," the proprietor says, taking your money.
+
+>
+return flame to proprietor
+The proprietor's hands stop moving.  "Not... satisfied, sir?" he says, as if
+the words hurt his teeth.  He takes the flame back at arm's length, and counts
+out 7 gold pieces, saying goodbye to each one.  "The guarantee," he tells the
+sign, "was my wife's idea."
+
+>
+buy flame
+"Good deal," the proprietor says, taking your money.
+
+>
+trade flame for charm
+The proprietor's hands stop moving.  "Not... satisfied, sir?" he says, as if
+the words hurt his teeth.  He takes the flame back at arm's length, and counts
+out 7 gold pieces, saying goodbye to each one.  "The guarantee," he tells the
+sign, "was my wife's idea."
+
+>
+i
+You are carrying:
+   - a robe (being worn)
+   - a key
+   - a pair of gauntlets (being worn)
+   - two shot glasses
+   - 44 gold pieces
+   - a mug of beer
+   - an umbrella
+
+>
+ask proprietor for refund
+"But sir looks perfectly satisfied," says the proprietor, washing his hands a
+little faster.
+
+>
+save a
+Game saved as "a".
+
+>
+save the game
+Game saved as "game".
+
+>
+save game
+Game saved as "game".
+
+>

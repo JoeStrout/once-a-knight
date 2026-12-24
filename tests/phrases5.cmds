@@ -1,0 +1,119 @@
+# game: game.ms
+# Wordings from the fifth AI playtest, on the ship and in the hills: heating
+# the store's flame, Ugo's fire, the bed rock as a step, the locker door and
+# the box, asking Scotty for the mountain from the ground and from the wrong
+# room, and for places he can't reach, and the ember straight into the box.
+
+w
+w
+get all
+wear robe
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+cheat 40
+n
+n
+n
+e
+buy umbrella
+w
+n
+w
+e
+w
+e
+w
+e
+w
+buy flame
+heat flame
+turn up flame
+x flame
+e
+s
+s
+s
+e
+ne
+n
+put flame in fissure
+touch flame to fissure
+ne
+n
+x fire
+get fire
+take fire from fireplace
+put flame in fire
+put flame in fireplace
+put toothbrush in fire
+give toothbrush to ugo
+get bed rock
+put bed rock on fireplace
+put bed rock across cave
+stand on bed rock
+s
+sw
+drop rock
+s
+sw
+w
+w
+s
+s
+se
+e
+se
+pray
+e
+e
+say "E = mc^2"
+get ornament
+w
+open communicator
+say beam me to the mountain
+say beam me up
+say beam me to the volcano
+say volcano
+say where can i go
+say hello
+w
+say beam me down to the mountain
+say beam me up
+w
+close door
+close locker door
+open box
+close box
+get all
+remove robe
+remove gauntlets
+wear suit
+e
+e
+say beam me to the mountain
+d
+sw
+w
+n
+n
+w
+w
+w
+open umbrella
+w
+save volcano
+put ember in box
+look in box
+i
+restore volcano
+take ember with box
+look in box
+restore volcano
+put robe in box
+put ember in box
+quit

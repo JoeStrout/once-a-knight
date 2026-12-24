@@ -279,7 +279,8 @@ knownVerbs = ["get", "take", "pick", "drop", "put", "give", "toss", "look",
   "list", "show", "check", "view", "score", "wear", "don", "remove", "doff",
   "save", "restore", "load", "restart", "ask", "tell", "goals", "goal", "flee",
   "greet", "order", "follow", "yes", "no", "hand", "offer", "pay", "donate",
-  "shout", "yell", "holler", "scream", "call"] + directions
+  "shout", "yell", "holler", "scream", "call", "trade", "swap", "barter",
+  "exchange"] + directions
 
 // verbs that make no sense without an object (so we ask "Get what?")
 transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
@@ -289,13 +290,13 @@ transitiveVerbs = ["get", "take", "pick", "drop", "put", "give", "toss",
 
 // two-word verbs, which a command without a verb borrows as a whole
 multiWordVerbs = ["pick up", "put down", "look at", "look in",
-  "look inside", "look under", "look through", "turn on", "turn off",
+  "look inside", "look under", "look behind", "look through", "turn on", "turn off",
   "put out", "dig in", "dig through", "rummage in", "rummage through",
   "search through", "talk to", "talk with", "speak to", "speak with",
   "chat with", "put on", "take off"]
 
 prepositions = ["in", "into", "inside", "on", "onto", "to", "from", "with",
-  "at", "under", "behind"]
+  "at", "under", "behind", "against", "across", "over"]
 
 articles = ["the", "a", "an"]
 
@@ -393,7 +394,8 @@ splitSegments = function(line)
 				words = []
 				quoted = false
 			else if word and (articles.indexOf(word) == null or
-			  (words and speechVerbs.indexOf(words[0]) != null)) then
+			  (words and (speechVerbs.indexOf(words[0]) != null or
+			  ["save", "restore", "load"].indexOf(words[0]) != null))) then
 				words.push word
 			end if
 			word = ""
@@ -602,6 +604,10 @@ Object.handleCommand = function(cmd, pass)
 		if not self.search then printWrap "You find nothing of interest."
 		return true
 	end if
+	if self.matches(["look behind", "search behind"], cmd) then
+		self.lookBehind
+		return true
+	end if
 	if pass == 2 then
 		for item in self.contents
 			if item.handleCommand(cmd, 1) then return true
@@ -634,6 +640,10 @@ Object.hide = function(thing)
 	"Hide thing here, out of the world until the player searches us."
 	thing.moveTo null
 	self.hiddenThings = self.hiddenThings + [thing]
+end function
+
+Object.lookBehind = function
+	printWrap "You look behind the " + self.name + ".  Nothing there but the other side of it."
 end function
 
 Object.search = function
@@ -691,6 +701,10 @@ end function
 // Offered every command given here (except the meta-commands, such as
 // SAVE) before anything else sees it; return true if it's handled.  For
 // scenes that take over the game, such as an ending.
+// Called after nothing understood cmd (which takes no turn).
+Room.commandFailed = function(cmd)
+end function
+
 Room.intercept = function(cmd)
 	return false
 end function
@@ -1254,6 +1268,10 @@ Character.contain = function(obj)
 	printWrap self.capName + " politely refuses your offer."
 end function
 
+// Whether we keep a shop (so "ask us for X", for something we haven't
+// got, is about our stock even when we're sold out).
+Character.shopkeeper = false
+
 // Shown something by the player ("show X to us").  By default, offer to
 // buy it, if we would, or say what we know about it.
 Character.showTo = function(obj)
@@ -1268,6 +1286,15 @@ Character.showTo = function(obj)
 		return
 	end for
 	printWrap self.capName + " isn't interested in the " + obj.name + "."
+end function
+
+// Offered obj in trade ("trade obj for wanted"; wanted may be null).
+Character.barter = function(obj, wanted=null)
+	if obj.value and self.buys then
+		printWrap """I don't barter,"" says " + self.fullName + ".  ""But I'd buy the " + obj.name + ", if you're selling."""
+	else
+		printWrap self.capName + " isn't interested in a trade."
+	end if
 end function
 
 // Talked to ("talk to X"; said is null), or spoken to ("say hello",
@@ -1347,7 +1374,7 @@ Character.respondTo = function(topic)
 		resp = @item
 	end if
 	if @resp isa funcRef then resp = resp()
-	if resp != null then printWrap resp
+	if resp then printWrap resp   // ("" or null: it has printed the answer itself)
 	return true
 end function
 
@@ -1403,17 +1430,31 @@ end function
 
 // The player wants to take something we hold.
 Character.letGo = function(item)
-	if item.price != null then
+	if item.price != null and item.price == 0 then
+		self.sell item   // (it's free: just take one)
+	else if item.price != null then
 		printWrap """You'll have to buy that,"" " + self.fullName + " says."
+	else if item.refusal then
+		printWrap item.refusal
 	else
 		printWrap self.capName + " won't let go of it."
 	end if
 end function
 
+// Asked for something ("ask X for Y") we don't sell.  Return true if
+// that's a request we answer; otherwise it's taken as asking about it.
+// By default, that's anything we hold which has a refusal.
+Character.askedFor = function(wanted)
+	item = self.contentNamed(wanted)
+	if not item or item.price != null or not item.refusal then return false
+	self.letGo item
+	return true
+end function
+
 // Sell item (which we hold) to the player.
 Character.sell = function(item)
 	if item.price == null then
-		printWrap self.capName + " won't part with " + item.fullName + "."
+		printWrap self.capName + " won't part with the " + item.name + "."
 	else if Player.cash < item.price then
 		printWrap self.cantAffordMsg(item)
 	else
@@ -1492,6 +1533,7 @@ end function
 // Prices and values: a Thing with a price can be bought from the
 // Character holding it; one with a value can be sold to one who buys.
 Thing.price = null
+Thing.refusal = null   // what you're told if you try to take (or ask for) this from a Character
 Thing.value = 0
 Thing.bought = false
 
@@ -1661,7 +1703,8 @@ Player.askFor = function(rest)
 		return
 	end if
 	state.it = who.name
-	sells = false
+	if who.askedFor(wanted) then return
+	sells = who.shopkeeper
 	for item in who.contents
 		if item.price != null then sells = true
 	end for
@@ -1684,6 +1727,61 @@ Player.showCommand = function(cmd)
 		state.it = obj.name
 		who.showTo obj
 	end if
+	return true
+end function
+
+// "trade X for Y", "trade X with Z for Y", "trade X with Z"
+Player.tradeCommand = function(cmd)
+	rest = match(["trade", "swap", "barter", "exchange"], cmd)
+	if rest == null then return false
+	wanted = null
+	who = null
+	i = rest.indexOf(" for ")
+	if i != null then
+		wanted = rest[i+5:]
+		rest = rest[:i]
+	end if
+	for prep in [" with ", " to "]
+		if wanted != null and wanted.indexOf(prep) != null then
+			rest += wanted[wanted.indexOf(prep):]
+			wanted = wanted[:wanted.indexOf(prep)]
+		end if
+		i = rest.indexOf(prep)
+		if i == null or who then continue
+		whoStr = rest[i + prep.len:]
+		rest = rest[:i]
+		who = self.findObj(whoStr)
+		if not (who isa Character) then
+			printWrap "You don't see any " + whoStr + " here to trade with."
+			return true
+		end if
+	end for
+	obj = self.findObj(rest, true)
+	if not obj or not self.has(obj) then
+		printWrap "You don't have any " + rest + "."
+		return true
+	end if
+	chars = self.charactersHere
+	if who == null and wanted != null then
+		for c in chars
+			if who == null and c.contentNamed(wanted) then who = c
+		end for
+	end if
+	if who == null then
+		for c in chars
+			if who == null and c.buys then who = c
+		end for
+	end if
+	if who == null and chars then who = chars[0]
+	if who == null then
+		printWrap "There's nobody here to trade with."
+		return true
+	end if
+	if obj isa Money and wanted != null then   // (that's just buying)
+		return dispatch("buy " + wanted + " from " + who.name.lower)
+	end if
+	state.it = obj.name
+	who.barter obj, wanted
 	return true
 end function
 
@@ -1770,7 +1868,11 @@ Player.shoutCommand = function(cmd)
 		end if
 	end for
 	said = said.replace("""", "")
-	printWrap "You " + verb + ", """ + said + """"
+	if said[:4] == "for " then
+		printWrap "You " + verb + " " + said + "."
+	else
+		printWrap "You " + verb + ", """ + said + """"
+	end if
 	self.converse said
 	return true
 end function
@@ -1992,7 +2094,7 @@ Player.handleCommand = function(cmd, pass)
 		return true
 	end if
 
-	if self.shoutCommand(cmd) or self.showCommand(cmd) or self.followCommand(cmd) then return true
+	if self.shoutCommand(cmd) or self.showCommand(cmd) or self.followCommand(cmd) or self.tradeCommand(cmd) then return true
 	if cmd == "yes" or cmd == "no" then
 		printWrap "That was a rhetorical question."
 		return true
@@ -2030,7 +2132,11 @@ Player.handleCommand = function(cmd, pass)
 		state.it = objStrs[1]
 		if not target.useWith(tool) then
 			targetName = target.fullName
-			if target isa Exit then targetName = "the " + targetName
+			if target isa Exit then
+				targetName = "the " + targetName
+			else if target.a != "" and not (target isa Character) then
+				targetName = "the " + target.name
+			end if
 			printWrap "You can't see how to use " + tool.fullName + " on " + targetName + "."
 		end if
 		return true
@@ -2871,6 +2977,8 @@ metaCommand = function(cmd)
 	words = cmd.split
 	verb = words[0]
 	rest = words[1:].join
+	// ("save a" names a game, but "save the game" doesn't)
+	if words.len > 2 and articles.indexOf(words[1]) != null then rest = words[2:].join
 	if verb == "save" then
 		if not rest and state.lastSave then rest = state.lastSave
 		slot = saveSlotName(rest)
@@ -2963,6 +3071,21 @@ failureMessage = function(cmd)
 	if not isVerb(words[0]) and not isQuoted(words[0]) then
 		return "I don't know the word """ + words[0] + """."
 	end if
+	// "put X on Y": if X is here, it's Y that's the trouble
+	for prep in ["on", "onto", "against", "across", "over", "under", "behind"]
+		objs = matchPrep("put", prep, cmd)
+		if not objs then continue
+		for objStr in objs
+			if not Player.findObj(objStr) then return "You don't see any " + objStr + " here."
+		end for
+		target = Player.findObj(objs[1])
+		if target isa Character then
+			targetName = target.fullName
+		else
+			targetName = "the " + objs[1]
+		end if
+		return "You can't put anything " + prep + " " + targetName + "."
+	end for
 	// a known verb and an object: is the object here at all?
 	verb = verbPhrase(words).join
 	tail = prepTail(cmd)
@@ -2974,20 +3097,58 @@ failureMessage = function(cmd)
 	return "I don't understand that."
 end function
 
+// "take both glasses", "take two glasses", when the glasses are a single
+// thing with a plural name: drop the number.  ("both coins", of a
+// countable thing, means "two coins".  "take both" is any such pair here.)
+bothWords = function(words)
+	if speechVerbs.indexOf(words[0]) != null or ["ask", "tell"].indexOf(words[0]) != null then return words
+	idx = null
+	for w in ["both", "two", "2"]
+		if idx == null then idx = words.indexOf(w)
+	end for
+	if idx == null or idx == 0 then return words
+	after = words[idx+1:]
+	if after and after[0] == "of" then after = after[1:]
+	if not after then
+		if words[idx] != "both" then return words
+		places = Player.location.contents + Player.contents
+		if words[0] == "drop" then places = Player.contents
+		for item in places
+			if item isa Thing and item.plural and item.salient and not (item isa Character) then
+				return words[:idx] + item.name.lower.split
+			end if
+		end for
+		return words
+	end if
+	for i in range(after.len, 1)
+		obj = Player.findObj(after[:i].join)
+		if obj == null then continue
+		if obj isa CountableThing then return words[:idx] + ["two"] + after
+		if obj isa Thing and obj.plural then return words[:idx] + after
+	end for
+	return words
+end function
+
 // Reword a command that's only another way to say a common one, so that
 // handlers needn't know them all:
 //   "greet X" -> "talk to X"; "order X", "purchase X" -> "buy X" (but
 //   "order X to Y" -> "tell X to Y"); "hand", "offer", "pay" and
 //   "donate X to Y" -> "give X to Y"; "give X Y" (when X names a
-//   character here) -> "give Y to X", and likewise "show X Y"
+//   character here) -> "give Y to X", and likewise "show X Y";
+//   "lift X" -> "get X"; "jump southeast" -> "southeast"
 reword = function(cmd)
-	words = cmd.split
+	words = bothWords(cmd.split)
+	cmd = words.join
 	verb = words[0]
 	rest = words[1:].join
 	if verb == "greet" then
 		if not rest then return "hello"
 		return "talk to " + rest
 	end if
+	if verb == "lift" and rest then return "get " + rest
+	// "jump southeast" is just going there (but "jump down" may be a real jump)
+	if ["jump", "leap", "dive"].indexOf(verb) != null and rest != "up" and rest != "down" and
+	  directions.indexOf(rest) != null then return rest
 	if verb == "order" and matchPrep("order", "to", cmd) then return "tell " + rest
 	if not rest then return cmd   // ("order" alone: "Order what?")
 	if verb == "order" or verb == "purchase" then return "buy " + rest
@@ -3056,6 +3217,7 @@ execute = function(cmd)
 		printWrap blindMsg
 	else if not dispatch(cmd) then
 		reportFailure cmd
+		Player.location.commandFailed cmd
 		return false
 	end if
 	if state.dead then return false
@@ -3084,8 +3246,15 @@ handleInput = function(line)
 	state.dropRest = false
 	cmds = parseInput(line)
 	if not cmds then printWrap "I beg your pardon?"   // (takes no time)
+	left = cmds.len
 	for cmd in cmds
-		if not execute(cmd) then break
+		left -= 1
+		if not execute(cmd) then
+			if left and ["restore", "load", "restart"].indexOf(cmd.split[0]) != null then
+				printWrap "(The rest of that line is ignored.)"
+			end if
+			break
+		end if
 		if state.done or state.dropRest then break
 	end for
 end function

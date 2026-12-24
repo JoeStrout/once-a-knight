@@ -148,7 +148,9 @@ for his audience, who clap appreciatively.
 >
 buy beer
 When the bartender sees that you don't have enough money, he becomes very angry
-and tells you kindly to stick a tree up your nose and light it.
+and tells you kindly to stick a tree up your nose and light it.  The price is
+one gold piece.  Then the bartender notices the brooch, and looks a good deal
+friendlier.
 
 >
 sell brooch
@@ -162,7 +164,8 @@ You are carrying:
    - a pair of gauntlets (being worn)
    - 45 gold pieces
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 e
@@ -269,9 +272,9 @@ w
 Wizard's Shack
 What you thought was a palace is actually, under closer inspection, a simple
 shack!  It is obviously a place of magic; besides that neat palace trick, you
-see rows of bottles, ingredients, and ancient books.  A glowing ball of light
-was in the middle of the room when you entered, but quickly ducked out of sight
-behind a bookcase.
+see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
+light was in the middle of the room when you entered, but quickly ducked out of
+sight behind a bookcase.
 A white-bearded old man is batting at a gruesome little demon clinging to his
 blue robes.  The creature seems to be trying to eat the tip of his beard; you
 can understand how that could be distracting.  The wizard has an absent air
@@ -330,19 +333,18 @@ name's Ian!" and a little umbrella shielding the message from tiny raindrops.
 
 >
 get umbrella
-"You'll have to buy that," Ian says.
+"No charge!" Ian beams, and hands it over.  "Every customer gets a free
+umbrella.  You're my first customer this year, so it hasn't been a big
+expense."
 
 >
 x umbrella
 It looks like every other umbrella you've ever seen, right down to the crook of
 its handle.
-(It's free for the asking.)
 
 >
 buy umbrella
-"No charge!" Ian beams, and hands it over.  "Every customer gets a free
-umbrella.  You're my first customer this year, so it hasn't been a big
-expense."
+You've already got that!
 
 >
 buy umbrella
@@ -493,7 +495,8 @@ The charm looks just like every other good luck token you've ever seen.
 
 >
 buy brain
-The proprietor doesn't seem to have any.
+"We are whatever you need us to be, sir," says the proprietor.  "If we aren't
+at the moment, do step outside and come back in."
 
 >
 e
@@ -514,7 +517,8 @@ proudly states, "All brains backed by our Satisfaction Guarantee!"
 
 >
 buy charm
-The proprietor doesn't seem to have any.
+"We are whatever you need us to be, sir," says the proprietor.  "If we aren't
+at the moment, do step outside and come back in."
 
 >
 buy brain
@@ -603,7 +607,8 @@ mug.
 get glasses
 You get two shot glasses.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 get beer
@@ -669,7 +674,8 @@ proudly states, "All flames backed by our Satisfaction Guarantee!"
 >
 buy flame
 When the proprietor sees that you don't have enough money, he becomes very
-angry and tells you kindly to stick a tree up your nose and light it.
+angry and tells you kindly to stick a tree up your nose and light it.  The
+price is 7 gold pieces.
 
 >
 sell brain to proprietor

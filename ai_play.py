@@ -68,8 +68,12 @@ You see exactly what the game prints.  Each turn, reply with:
   rewrite them at least every ten turns or so: the map (rooms and exits), your
   inventory, people, clues, unsolved puzzles, and what you have already tried.
 
-Judge the game honestly; do not be polite about it.  If you die, restart or
-restore and carry on.  Do not quit unless you have won."""
+The game can kill you without warning in several places, so use the SAVE
+command periodically, and before trying anything that looks risky.  RESTORE
+takes you back to your last save.
+
+Judge the game honestly; do not be polite about it.  If you die, restore or
+restart and carry on.  Do not quit unless you have won."""
 
 REVIEW_PROMPT = """\
 The session is over ({reason}).  Write your playtest review for the author, in

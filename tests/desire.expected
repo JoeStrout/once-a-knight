@@ -310,7 +310,6 @@ Hills
 You're in the hills, which are broken here by a steaming fissure at the base of
 a mountain.  You can't do anything with it, though, so don't get any ideas.
 What you CAN do is go south or northeast.
-Hans follows faithfully.
 
 >
 ne
@@ -319,7 +318,6 @@ A cliff face looms menacingly over you, as cliff faces often do when you stand
 too close.  Set into the cliff to the north is a small cave.  There's also a
 path to the west, heading towards town, and another southwest, back to the
 steaming fissure.
-Hans follows faithfully.
 
 >
 w
@@ -327,7 +325,6 @@ Hills
 As you round a heady knoll, you see to the west the back side of the Happy
 Hotel.  A fire escape would seem to provide easy access, unless of course it
 falls and crushes you like an eggshell.
-Hans follows faithfully.
 
 >
 x fire escape
@@ -339,7 +336,7 @@ climb fire escape
 Happy Hotel
 Entering from the fire escape puts you in a small hotel room containing a large
 bed, a mirrored ceiling, and a bathroom with a shower.
-Hans follows faithfully.
+Hans ambles after you, humming something with a great many verses.
 Out in the hall you hear footsteps coming this way, and a giggle.
 
 >
@@ -523,12 +520,10 @@ You come out from under the bed.
 >
 e
 Hills
-Hans follows faithfully.
 
 >
 w
 Happy Hotel
-Hans follows faithfully.
 
 >
 look
@@ -552,7 +547,6 @@ w
 North End of Town
 The only building here, the "Happy Hotel", is to the east.  There is nothing
 interesting to the north; south lies the rest of this bustling metropolis.
-Hans follows faithfully.
 
 >
 e

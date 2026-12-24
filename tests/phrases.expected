@@ -246,7 +246,8 @@ Time passes.
 z
 Time passes.
 The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.
+out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
+the ladies.
 
 >
 follow nilrem
@@ -309,7 +310,9 @@ Order what?
 >
 beer
 When the bartender sees that you don't have enough money, he becomes very angry
-and tells you kindly to stick a tree up your nose and light it.
+and tells you kindly to stick a tree up your nose and light it.  The price is
+one gold piece.  Then the bartender notices the brooch, and looks a good deal
+friendlier.
 
 >
 follow nilrem
@@ -323,15 +326,21 @@ One gold piece."
 >
 ask for beer
 When the bartender sees that you don't have enough money, he becomes very angry
-and tells you kindly to stick a tree up your nose and light it.
+and tells you kindly to stick a tree up your nose and light it.  The price is
+one gold piece.  Then the bartender notices the brooch, and looks a good deal
+friendlier.
 
 >
 ask bartender for whisky
-The bartender doesn't seem to have any.
+"No whisky," says the bartender.  "The old Baron had the last barrel in the
+county, and he took his time over it, and then he took it with him.  If the
+guard's got a drop left in that flask of his, it's the last there is."
 
 >
 order whisky
-The bartender doesn't seem to have any.
+"No whisky," says the bartender.  "The old Baron had the last barrel in the
+county, and he took his time over it, and then he took it with him.  If the
+guard's got a drop left in that flask of his, it's the last there is."
 
 >
 ask bartender about me

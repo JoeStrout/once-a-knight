@@ -76,8 +76,6 @@ talk to gnolan
 x gnomes
 talk to gnomes
 x contraptions
-# leaving before he helps you: warned once
-w
 # no brain yet: Gnolan sends you back to the wizard, and tells the guards
 say the wizard sent me
 goals
@@ -156,7 +154,22 @@ w
 say "Frippin on the jim jam. Footen on the wazza."
 w
 look
+x toad
+get toad
+x paperweight
+x bottle
+x ingredients
+x powders
+get ingredients
+look behind bookcase
+move bookcase
+talk to fred
 read note
+get note
+x toad
+drop note
+look
+get note
 goals
 get statuette
 # off to the spike pit for the first ingredient, to check it off

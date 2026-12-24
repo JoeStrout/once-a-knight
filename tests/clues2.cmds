@@ -1,0 +1,35 @@
+# game: game.ms
+# The spike pit, without having met the evangelist: no hint, however much
+# you thrash about, and Hans is no help either.  (See clues for the hint.)
+
+w
+w
+get key
+e
+e
+free hans
+unlock door
+n
+w
+w
+s
+s
+se
+e
+se
+ask hans for help
+hans, pull me out
+hans, climb wall
+yell for help
+ask hans about spikes
+hans, wait
+yell
+up
+yell
+climb out
+frobnicate
+pull spikes
+get out
+jump
+yell
+down

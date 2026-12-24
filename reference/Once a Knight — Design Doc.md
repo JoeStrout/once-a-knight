@@ -282,7 +282,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 **4. Raise money.** `SELL BROOCH` to the bartender, Ian, the proprietor (or later the wizard, captain or Gnolan) for 45 gold pieces.
 
 - Clues: the brooch is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
-- Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) or the store flame (7) makes the game unwinnable without playing the mini-game.
+- Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) makes the game unwinnable without playing the mini-game. The store flame (7) no longer does: the proprietor will grudgingly refund it (the Satisfaction Guarantee), if you sell, give, return or trade it to him, or ask for a refund. `goals` hints when you can no longer afford what you need; it counts the charm only if the brooch sells for enough to cover it (53), since at 45 that isn't the player's doing. The bartender has vague rumors about bottles, dragons, serpents and ice, but no help with the elixir.
 - Missing: a McSlop cooking mini-game, with which you can earn up to 15 extra G.P. It's now needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the brooch brings. (It will come with the move to Mini Micro; meanwhile the testing command `CHEAT` gives money.)
 - Whoever buys the brooch keeps it. Asked about it later, they show it to you briefly (for the inscription), but never sell it back. So Gnolan and the captain, who can't both be revisited, won't buy it: "We deal in gadgets, not jewelry." That leaves the bartender, Ian, the proprietor and the wizard (who is back by Act 4).
 - Remake: done.
@@ -299,7 +299,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 - Clues: the wind blows you back to town if you try without the chant. Nilrem's walk announces itself ("Nilrem is heading towards the palace to the west"). "The wind picks up again" shows that the calm is brief.
 - Missing: a second chance. Nilrem walks only once, the first time you see him; miss it and nothing teaches the chant. He could set out again whenever you come into the tavern, or the ladies could quote it.
-- Remake: done, with the second chance: Nilrem spends ten turns at the wizard's, walks back to the tavern, and sets out again the next time you find him there. The wizard also recites the chant if asked about the wind. The 8 points come once (the original repeated them).
+- Remake: done, with the second chance: Nilrem spends ten turns at the wizard's, walks back to the tavern, and sets out again the next time you find him there. He goes fission with the wizard only if you've heard the whole chant (from him or the wizard, or by saying it); otherwise he keeps making his trips until you have, then vanishes the next time you're not looking (`nilrem.chantHeard`). The wizard also recites the chant if asked about the wind. The 8 points come once (the original repeated them).
 
 **7. Get a brain (12 points).** Leave and re-enter the -R-Us store until it is Brainz-R-Us. `BUY BRAIN` (19), then `GIVE BRAIN TO WIZARD`.
 
@@ -311,15 +311,15 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 - Clues: the cave entrance rings with machinery and odd contraptions. The guards turn down any other gift "with a very bored expression". Ron pitches the gadget.
 - Missing: why go to the cave at all. After the brain, the wizard should send you to his friend Gnolan, the gnome inventor in the mountain, and mention that the guards can't resist a gadget.
-- Trap: the guards play with the Veg-O-Matic for two turns, then pocket it, and Ron has only one. You can't get back into the shaft later either. Miss the window and the game is unwinnable.
-- Remake: done. The captain and the second guard block the way east until you give either of them the Veg-O-Matic; anything else gets the bored refusal. The trap is kept (two turns, then they pocket it), but the gift's text now says "For the moment, they have eyes for nothing else." 10 points, once.
+- Trap: the guards play with the Veg-O-Matic for two turns, then pocket it, and Ron has only one. You can't get back into the shaft later either. Miss the window and the game is unwinnable. (Softened in the remake; see below.)
+- Remake: done. The captain and the second guard block the way east until you give either of them the Veg-O-Matic; anything else gets the bored refusal. The trap is kept (two turns, then they pocket it), but the gift's text now says "For the moment, they have eyes for nothing else." 10 points, once. Missing the window, or visiting Gnolan before the wizard sends you, no longer loses the game: once the wizard has sent you to Gnolan, tell the guards so and they let you in, since you've already paid. Before that, the captain says nobody gets in "unless somebody important sent you". He won't sell the gadget back.
 
 **9. Regrow flesh (25 points).** In the Gnome Shaft, say anything with WIZARD in it (`SAY "THE WIZARD SENT ME"`). `REMOVE ROBE` when Gnolan asks, then wait about eight turns.
 
 - Clues: Gnolan's "Very busy today; come back tomorrow" repeats each turn until you name-drop. He asks plainly for the robe to come off.
 - Missing: the name to drop. The wizard should say "Tell Gnolan I sent you."
-- Side effects: the wizard and Nilrem leave the shack and the note appears there. Put the robe back on before the gate: the guard reacts to zombie flesh too.
-- Remake: done, with the original's text and turn count (about ten turns from the name-drop). Gnolan wants anything off your bones, suit, robe, gauntlets or skin, and names it. Two traps softened: once he has begun, he won't let you leave until he's done; before that, your first try to leave warns you the guards won't let you back in. New: he won't start without a brain. He raps on your skull, hears the echo, and sends you to the wizard (`goals` says so), and the guards are told to let you back in, since they have your only gadget; when you return with a brain he starts at once. He finishes by sending you to the wizard. The wizard, Nilrem and the demon vanish, the note appears, and the shack's bottles, books and statuette are still not to be taken ("wizards have a way of noticing"). The gate guard now gasps at your flesh.
+- Side effects: the wizard leaves the shack (and Nilrem with him, if you've heard his chant), and the note appears there. Put the robe back on before the gate: the guard reacts to zombie flesh too.
+- Remake: done, with the original's text and turn count (about ten turns from the name-drop). Gnolan wants anything off your bones, suit, robe, gauntlets or skin, and names it. A trap softened: once he has begun, he won't let you leave until he's done. Before that you can come and go: the guards let you back in once you say the wizard sent you. New: he won't start without a brain. He raps on your skull, hears the echo, and sends you to the wizard (`goals` says so), and the guards are told to let you back in, since they have your only gadget; when you return with a brain he starts at once. He finishes by sending you to the wizard. The wizard and the demon vanish (and Nilrem, once you know the chant), the note appears (under a petrified toad), and the shack's ingredients, books and statuette are still not to be taken ("wizards have a way of noticing"). The gate guard now gasps at your flesh, or, once you have your skin, notices that you aren't breathing.
 
 **10. Put on skin.** At Skinz-R-Us, `BUY SKIN` (9), then `WEAR SKIN` once your flesh is back: "zombie status".
 
@@ -338,7 +338,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 **Healing Elixir (15 points).** From Fork in Path, go `EAST`, then `SOUTHEAST` into the spike pit. `PRAY`: Mercury heals you, hands you the elixir, and sets you on a new path east (55), which opens the jungle.
 
-- Clues: you're impaled with no way out, and `DIAGNOSE` says you're in pretty bad shape. The evangelist's first paid hint is "Only pray when you're very, very hurt."
+- Clues: you're impaled with no way out, and `DIAGNOSE` says you're in pretty bad shape. The evangelist's first paid hint is "Only pray when you're very, very hurt." New: if you've met him and try six futile things in the pit, the narrator says, once, "You wonder what the evangelist would have to say about this." Decided: if you haven't met him you're probably stuck, and that's OK; Hans tries to help, but gives no hint.
 - Not a trap after all: praying anywhere else first gets Mercury's scolding ("don't bug us any more"), and after that only the pit gets an answer, but the pit prayer is always answered (`PARSER9.TXT` 18505).
 - Remake: done (`tests/pit.cmds`). `PRAY` works anywhere, as above; `DIAGNOSE` (or `STATUS`) gives the "pretty bad shape" clue in the pit and your state elsewhere. Hans tumbles in after you and Mercury saves him too. The elixir can't be drunk ("Best to save it"), and it's the first item checked off in `goals`. Praying to the programmer or Infocom gives its own not-much-help reply, fixing the original's fall-through.
 
@@ -385,7 +385,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
 
 - The bed rock is heavy. While you carry it, movement messages change: "You go north" becomes "You lug the bed rock with you north." Some ways are closed to you while you carry it: anything uphill or up stairs (40 U to the cave entrance, 36 U into the tree, the hotel's fire escape), flying with the umbrella, and so on. The refusal should say why ("Not with that rock, you won't").
 - You can drop it anywhere and pick it up later, but in the end you must lug it to the wizard's shack. The route from the cave (43, 42, 41, 39, the gate, town, the grasslands) has no uphill step.
-- Decided: with the rock in your arms, the gale can't blow you back, so you can walk from 21 into the shack without the chant ("For once, the wind can't budge you"). It's a reward for the lugging. It doesn't break anything: by now you've long since used the chant.
+- Decided: with the rock in your arms, the gale can't blow you back, so you can walk from 21 into the shack without the chant ("For once, the wind can't budge you"). It's a reward for the lugging. You may do this without ever having heard the chant, and then leave the rock there; so Nilrem keeps walking until you've heard him (see step 6).
 - Asking for the pillow or chair rock gets you that one instead, and the note doesn't want it.
 - Clues: the pun, once the player looks at the rocks (the cave text mentions "the furniture (all of it rocks)"). Ugo's furry green teeth, and asking him about them (he scrubs at them with a twig, then flings it in the fire).
 - Decided: you can trade back. Give Ugo the wrong rock and he puts it back and asks you to pick again. You can carry only one rock at a time.
@@ -554,9 +554,9 @@ Places where the player must guess or die to learn what to do next, from the Wal
 - [x] **The wizard's plan.** He gives no instructions. He should ask for a brain first, then send you to Gnolan, then mention skin.
 - [x] **Sending you to Gnolan.** The wizard should name Gnolan, say the guards love gadgets, and say "Tell Gnolan I sent you", since saying WIZARD in the shaft is the trigger.
 - [x] **Sending you back for the note.** Gnolan should send you back to the wizard's shack when your flesh is done.
-- [ ] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (now hinted: "for the moment"); leaving the shaft before your flesh is done (now warned, and blocked once Gnolan begins).
+- [x] **One-chance traps.** The gnome guards' two-turn window with the only Veg-O-Matic (hinted: "for the moment"); leaving the shaft before your flesh is done (warned, and blocked once Gnolan begins). Either way, saying the wizard sent you now gets you in, if you've paid.
 - [x] **The ember as the flame.** Decided: no further clue needed. The note allows "some substitution", the ember is "HOT", and `goals` checks off the flame once you hold it.
-- [x] **The umbrella flight.** Decided: the "beach umbrella" line in room 21 is hint enough.
+- [x] **The umbrella flight.** Decided: the "beach umbrella" line in room 21 is hint enough. (Plus "The wind gives it an experimental tug" if you open it in room 20. No more than that.)
 - [x] **The serpent.** No warning before entering the Dead End. Now the narrow path has the hissing, and a blinded monkey.
 - [x] **The hotel couple.** No warning before they arrive. Now there are footsteps and a giggle in the hall the turn you arrive.
 - [x] **The resurrection.** Decided: no clue needed. The note says "I'll need", and the shack is the only place to look for the wizard.

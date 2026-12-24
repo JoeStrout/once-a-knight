@@ -1,0 +1,104 @@
+# game: game.ms
+# Wordings from the fifth AI playtest, in the castle, town and jungle: the
+# lock and grates, eyes, sitting and listening, Hans's lodger, the hood, the
+# gum (and its seniority), what Cliff won't part with, the bartender's
+# brother-in-law and the laundry, the shot glasses, pouring, catching the
+# wind, jumping into the pit, throwing things to Hans, the persontrap with
+# a rock-free ladder, cutting vines, and the flower.
+
+x lock
+pick lock with spoon
+unlock keyhole
+x west grate
+x rusted grate
+listen
+listen to rat
+close eyes
+open eyes
+sit down
+stand on trash
+ask hans about hat
+ask hans about hat
+search trash
+get brooch
+w
+w
+get all
+raise hood
+pull hood up
+take piece of gum
+get gum with toothbrush
+support wall with toothbrush
+put toothbrush against wall
+put toothbrush on castle
+put toothbrush on spoon
+hold up wall with spoon
+e
+e
+unlock lock with key
+x keyhole
+free hans
+n
+get all
+wear gauntlets
+# (leaving Hans to catch up)
+s
+w
+n
+x armor
+get polearm
+ask guard for polearm
+ask guard for flask
+ask guard for whisky
+pour whisky
+fill flask with whisky
+cut flask with key
+n
+w
+sell brooch
+buy brooch
+buy drink
+ask bartender for brooch
+ask bartender about end of the earth
+ask bartender about brother-in-law
+ask bartender about laundry
+get glasses
+look through glasses
+fill shot glass with whisky
+pour beer on ladies
+listen
+catch bartender
+e
+n
+w
+w
+w
+w
+catch wind with robe
+listen
+e
+e
+e
+e
+s
+s
+w
+e
+n
+s
+w
+s
+s
+se
+e
+jump southeast
+hook robe on edge of pit
+listen
+pray
+e
+se
+cut ferns with key
+s
+e
+throw key to hans
+quit
