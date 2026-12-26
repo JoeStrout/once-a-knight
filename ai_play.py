@@ -19,8 +19,8 @@ Usage:
                [--brooch-value N]
   ./ai_play.py --resume [FOLDER] [--turns N] [--max-tokens N]
 
-The game can't quite be won on what the brooch normally sells for (45), until
-the McSlop mini-game exists; --brooch-value 60 makes up for that.
+The game can't quite be won on what the brooch normally sells for (45) without
+the McSlop mini-game, which needs Mini Micro; --brooch-value 60 makes up for that.
 
 --resume carries on a run that hit a limit, was interrupted, or lost the API
 (by default the latest): it replays the commands so far, and gives the model
@@ -157,7 +157,7 @@ class Game:
         while True:
             # Once we have what looks like a prompt, wait only a moment, to be
             # sure that no more is coming.
-            ready = re.search(rb"(^|\n)>$|\[Press Return[^\]]*\]$", data)
+            ready = re.search(rb"(^|\n)>$|\[Press Return[^\]]*\]$|\[Y/N\]\? $", data)
             wait = 0.05 if ready else deadline - time.monotonic()
             if wait <= 0 or not select.select([fd], [], [], wait)[0]:
                 if ready:

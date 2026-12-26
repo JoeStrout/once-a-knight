@@ -370,8 +370,8 @@ Her nametag says she is "Buff".
 
 >
 ask buff about food
-"It's all, like, food?" says Buff.  "Technically?  The manager says
-we have to call it a food product."
+"It's all, like, food?" says Buff.  "Technically?  But there's
+nobody back there to cook it.  We're super short-staffed."
 
 >
 ask buff about prices
@@ -381,13 +381,20 @@ reading them."
 >
 ask buff about job
 "You want to work here?" says Buff.  "Like, on purpose?"  She looks
-over her shoulder at the grill, which is making a noise.  "The
-manager says nobody new till it stops doing that."
+over her shoulder at the grill, which is making a noise.  "Oh my
+gosh, yes.  There's nobody back there.  You'd get paid and
+everything.  And you don't even need a hairnet!"
+
+Play the cooking minigame [Y/N]? 
+>
+n
+"Oh.  Okay," says Buff, and blows the hair out of her face.  "If
+you change your mind, we're, like, always short-staffed?"
 
 >
 ask buff for burger
-"It's all, like, food?" says Buff.  "Technically?  The manager says
-we have to call it a food product."
+"It's all, like, food?" says Buff.  "Technically?  But there's
+nobody back there to cook it.  We're super short-staffed."
 
 >
 ask buff about zeus

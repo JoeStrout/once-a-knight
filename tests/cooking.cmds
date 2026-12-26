@@ -1,0 +1,71 @@
+# game: game.ms
+# cooking: 7
+# Working for Buff at McSlop: ways to ask for a job or offer to help, saying
+# no, and being paid.  (The mini-game itself needs Mini Micro.)
+
+search trash
+get brooch
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+n
+n
+n
+e
+work
+n
+talk to buff
+ask buff about manager
+ask buff about staffing
+ask buff about being short-staffed
+ask buff about job
+n
+offer to help
+maybe
+Y
+i
+ask buff for a job
+y
+offer help to buff
+n
+offer buff help
+n
+give buff a hand
+n
+help buff
+n
+help out
+n
+help
+apply for a job
+n
+cook
+n
+work
+n
+play cooking minigame
+n
+say I can help you
+n
+tell buff I want a job
+n
+ask to help
+n
+ask buff if she needs help
+n
+get job
+n
+help hans
+give gold to buff
+w
+work
+cook

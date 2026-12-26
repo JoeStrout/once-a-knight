@@ -1,0 +1,27 @@
+# game: game.ms
+# cooking: 0
+# A shift at McSlop that earns nothing.
+
+search trash
+get brooch
+w
+w
+wear robe
+get key
+e
+e
+unlock door
+n
+wear gauntlets
+s
+w
+n
+n
+n
+n
+e
+offer to help
+y
+i
+offer to help
+n

@@ -14,6 +14,7 @@ ensureImport "textAdventure"
 textAdventure.useGlobals
 ensureImport "ui"        // status bar and sounds (Mini Micro), or a mock of them
 saveLoad.ignoreKeys["ui"] = 1
+saveLoad.ignoreKeys["minigame"] = 1   // (ui imports it, in Mini Micro)
 textAdventure.setStyle = @ui.setStyle   // (what the library calls...
 setStyle = @ui.setStyle                 // ...and what we do)
 
@@ -28,6 +29,7 @@ addVerbs ["clean", "scrub", "scrape", "polish", "decipher"], true
 addVerbs ["answer", "reply", "respond", "recite", "whisper"]
 addVerbs ["make", "build", "break", "bend", "return", "refund"], true
 addVerbs ["flush"]
+addVerbs ["cook", "volunteer", "apply", "assist"]   // (see buff.offeredHelp)
 addVerbs ["lift", "scare", "frighten", "spook", "detach", "point", "aim", "tilt", "angle"], true
 addVerbs ["heat", "warm", "cut", "chop", "saw", "pour", "catch", "scoop", "lean", "support", "prop", "brace", "raise"], true
 addVerbs ["lower", "steal", "smash", "shatter", "light"], true
@@ -42,8 +44,8 @@ addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "f
 cheatsEnabled = true
 
 // What the brooch sells for, in gold pieces.  The OAK_BROOCH_VALUE
-// environment variable overrides it: 45 isn't quite enough to win until
-// the McSlop mini-game exists, so ai_play.py can raise it.
+// environment variable overrides it: 45 isn't quite enough to win without
+// the McSlop mini-game (Mini Micro only), so ai_play.py can raise it.
 broochValue = val(env.get("OAK_BROOCH_VALUE", "45"))
 
 // Where we are.  In command-line MiniScript, this script is in the project's
@@ -2331,11 +2333,81 @@ buff.a = ""
 buff.talkMsgs = [
   """Hi!  Welcome to McSlop!"" says Buff brightly.  ""Can I take your order?""",
   """Would you like fries with that?"" Buff asks.  You haven't ordered anything.",
-  "Buff blows the strand of hair out of her face again.  ""Slow day,"" she confides."]
+  strings.buffShortStaffed]
 buff.addSpeech ["food", "menu", "burger", "mcslop burger", "double mcslop", "slop o fish",
   "slopofish", "fish", "fries", "shake", "mystery shake", "sandwich", "order", "special"], strings.buffFood
 buff.addSpeech ["price", "prices", "tape", "masking tape", "cost", "money"], strings.buffPrices
-buff.addSpeech ["job", "work", "manager", "boss", "hiring"], strings.buffJob
+buff.addSpeech ["manager", "boss", "staff", "staffing", "staffed", "short staffed",
+  "shortstaffed", "understaffed", "short handed", "shorthanded", "employees", "workers",
+  "coworkers", "busy", "grill", "fryer"], strings.buffManager
+
+// Ask her about a job, or offer to help, and you can play the cooking
+// mini-game for money.
+buff.shifts = 0   // how many you've worked
+buff.offerJob = function
+	if self.shifts then printWrap strings.buffJobAgain else printWrap strings.buffJob
+	print
+	answer = ui.askYesNo("Play the cooking minigame [Y/N]?")
+	if answer == null then return
+	if not answer then
+		printWrap strings.buffJobNo
+		return
+	end if
+	pay = ui.playCooking
+	if pay == null then
+		printAside "[Sorry: the cooking minigame runs only in Mini Micro.]"
+		return
+	end if
+	self.shifts += 1
+	if pay > 0 then
+		Player.receive pay
+		printWrap strings.buffPaid.replace("{money}", moneyPhrase(pay))
+	else
+		printWrap strings.buffUnpaid
+	end if
+end function
+buff.addSpeech ["job", "work", "working", "hire", "hiring", "employment", "shift", "help",
+  "help wanted", "helping", "cook", "cooking", "volunteer", "apply", "minigame", "mini game"], function
+	buff.offerJob
+end function
+
+// Whether cmd offers her help or asks for work: OFFER TO HELP, HELP BUFF,
+// GIVE BUFF A HAND, APPLY FOR JOB, COOK, PLAY MINIGAME...
+buff.offeredHelp = function(cmd)
+	words = cmd.split
+	verb = words[0]
+	rest = words[1:]
+	for c in Player.charactersHere
+		if not refEquals(c, self) and c.namedIn(rest.join) then return false
+	end for
+	hasAny = function(list)
+		for w in list
+			if rest.indexOf(w) != null then return true
+		end for
+		return false
+	end function
+	if ["cook", "work", "volunteer", "apply", "assist"].indexOf(verb) != null then return true
+	if verb == "help" then   // (HELP alone lists commands)
+		return self.isCalled(rest.join) or hasAny(["out", "her", "cook", "work", "with", "in", "here"])
+	end if
+	if verb == "offer" or verb == "give" then
+		return hasAny(["help", "work", "cook", "assist", "assistance", "services", "hand"])
+	end if
+	if verb == "get" or verb == "take" then return hasAny(["job", "work", "shift"])
+	if verb == "play" then return hasAny(["minigame", "game", "mini-game"])
+	if verb == "ask" and rest and ["to", "if", "whether"].indexOf(rest[0]) != null then
+		return hasAny(["help", "work", "cook", "job"])
+	end if
+	return false
+end function
+buff.handleCommand = function(cmd, pass)
+	if self.offeredHelp(cmd) then
+		state.it = self.name
+		self.offerJob
+		return true
+	end if
+	return super.handleCommand(cmd, pass)
+end function
 buff.noStock = function(objStr)
 	if goals.alive then
 		printWrap strings.buffNoFoodAlive
@@ -6543,12 +6615,13 @@ goals.stuck = function
 		if thing.burnt then return true   // (by the ember)
 	end for
 	if sandwich.burnt and not dragon.coma then return true
+	if ui.inMiniMicro then return false   // (you can always earn more at McSlop)
 	need = 0
 	if not wizard.brainDone and not brain.bought then need += brain.price
 	if not vegOMatic.bought then need += vegOMatic.price
 	if not skin.bought then need += skin.price
 	// (at its normal price the brooch can't cover the charm as well; that
-	// isn't the player's doing, so don't count it until the mini-game exists)
+	// isn't the player's doing, so don't count it where there's no mini-game)
 	if not charm.bought and brooch.value >= self.fullCost then need += charm.price
 	have = Player.cash
 	if flame.bought and flame.location != null then have += flame.price   // (he'll take it back)

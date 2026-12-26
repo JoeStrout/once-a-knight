@@ -283,7 +283,7 @@ The game runs in four acts: escape as a skeleton, get rebuilt into a zombie, gat
 
 - Clues: the brooch is plainly valuable (gold and a ruby), and the first thing you try to buy fails for lack of money.
 - Missing: a warning about the tight budget. The brain (19), the Veg-O-Matic (15) and the skin (9) cost 43, leaving 2 spare for beer or the evangelist's hints. Buying the charm (10) makes the game unwinnable without playing the mini-game. The store flame (7) no longer does: the proprietor will grudgingly refund it (the Satisfaction Guarantee), if you sell, give, return or trade it to him, or ask for a refund. `goals` hints when you can no longer afford what you need; it counts the charm only if the brooch sells for enough to cover it (53), since at 45 that isn't the player's doing. The bartender has vague rumors about bottles, dragons, serpents and ice, but no help with the elixir.
-- In progress: a McSlop cooking mini-game, with which you can earn up to 10 G.P. It's playable on its own in Mini Micro (`oak-ms/minigame.ms`), but not yet hooked up to the main game. In a 3-minute shift, you grill, fry and assemble orders, and serve them by ticket number; each earns up to 10 points for accuracy, less for making the customer wait, and pays 1 G.P. per 10 points. It's needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the brooch brings. (It will come with the move to Mini Micro; meanwhile the testing command `CHEAT` gives money.)
+- Done: a McSlop cooking mini-game, with which you can earn up to 10 G.P. It runs only in Mini Micro (`oak-ms/minigame.ms`). Buff is short-staffed, and says so; ask her about a job, or `OFFER TO HELP`, to play it. There's no limit yet on how many shifts you can work. In a 3-minute shift, you grill, fry and assemble orders, and serve them by ticket number; each earns up to 10 points for accuracy, less for making the customer wait, and pays 1 G.P. per 10 points. It's needed: the charm (10) is required for the Heart of Ice, so essentials plus the charm cost 53, more than the brooch brings. (On the command line, the testing command `CHEAT` gives money instead.)
 - Whoever buys the brooch keeps it. Asked about it later, they show it to you briefly (for the inscription), but never sell it back. So Gnolan and the captain, who can't both be revisited, won't buy it: "We deal in gadgets, not jewelry." That leaves the bartender, Ian, the proprietor and the wizard (who is back by Act 4).
 - Remake: done.
 
@@ -414,7 +414,7 @@ The note's list is the guide from here on. The original wrote four ingredients (
   - The snowman's lady is Yvette, on the next peak over, who said he had "all the charm of a glacier" and left with a polar bear. Asking him about his heart, Yvette or charm says so; that's the clue to the charm.
   - `GIVE CHARM TO SNOWMAN`: 15 points. He hands over the Heart of Ice ("Where I'm going, I'll want a warmer one") and leaves down the ice slide.
   - Before that, the heart can be examined in his chest, but `GET HEART` refuses. Any other gift is handed back; the ember (or the box holding it) alarms him.
-  - The money: until the McSlop mini-game exists, `CHEAT [N]` gives N gold pieces (default 20) for testing. It's switched off by setting `cheatsEnabled` to false in `game.ms`.
+  - The money: besides the McSlop mini-game (Mini Micro only), `CHEAT [N]` gives N gold pieces (default 20) for testing. It's switched off by setting `cheatsEnabled` to false in `game.ms`.
 
 **Navel Lint (new), with the persontrap and the vine.**
 

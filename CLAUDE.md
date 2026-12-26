@@ -23,7 +23,8 @@ is wry and jokey, Infocom-style.
   descriptions, long messages), loaded as `strings`; see below.
 - `oak-ms/minigame.ms` -- the McSlop cooking mini-game, for Mini Micro only
   (it needs `TextDisplay`, so command-line MiniScript can't run it; Joe
-  tests it).  Not yet called from `game.ms`.
+  tests it).  `minigame.play` runs a shift and returns the pay; run the
+  file by itself to try it.  `ui.ms` imports it, only in Mini Micro.
 - `oak-ms/gargoyle.ms` -- "The Greedy Gargoyle", the library's original
   demo puzzle; kept as a regression test.
 - `play.sh` -- play a game one turn at a time (see below).
@@ -419,7 +420,7 @@ the volcano or magma); the box carries it, but not with anything that
 burns; out through the magma to the fissure (42).  On the Mountain
 Top, give the charm to the snowman for the Heart of Ice (15), which
 never melts.  `CHEAT [N]` gives N gold pieces (default 20) for
-testing, until the McSlop mini-game exists; `cheatsEnabled = false`
+testing; `cheatsEnabled = false`
 in `game.ms` turns it off.
 The West Wind (`tests/wind.cmds`): hook the bottle out of the grid at
 the Edge of World with the umbrella; uncork it and take out the
@@ -475,6 +476,13 @@ the wall) wakes her, and `sleepChamber.intercept` runs the scene, a step
 a turn (brooch, Biscuit, what it means, close).  A word in
 `ending.topics` gets its answer instead (once each); anything else plays
 the next step; leaving goes to the close.  50 points, and `win`.
+Working at McSlop (`tests/cooking.cmds`, `cooking2.cmds`): ask Buff about
+a job, or offer to help (`buff.offeredHelp`), and `buff.offerJob` asks "Play
+the cooking minigame [Y/N]?" (`ui.askYesNo`: a single key in Mini Micro, a
+line of input on the command line), runs it (`ui.playCooking`) and pays you.
+On the command line it says it needs Mini Micro, unless `TA_COOKING_PAY`
+(a `# cooking: N` line in a `.cmds` file) gives the pay to pretend it earned.
+There's no limit yet on how often you can play.
 
 Next: the rest of the design doc's "Missing clues" checklist, mostly
 as topics for the characters (`addSpeech`); the rest of the

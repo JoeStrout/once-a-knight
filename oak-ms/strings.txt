@@ -1434,11 +1434,11 @@ wizard to see about a job.  Lot of hot air out that way, though."
 buffNoFoodFlesh: Buff looks at you, and at the burgers, and at you again.
 "Um, no offense?" she says.  "But people are, like, eating."  Nobody is.
 
-buffNoFoodSkin: Buff peers at you.  "You look, um, better?" she says.  "But my
-manager says I can't serve anybody without, like, a pulse?"
+buffNoFoodSkin: Buff peers at you.  "You look, um, better?" she says.  "But I'm
+not supposed to serve anybody without, like, a pulse?"
 
-buffNoFoodAlive: "The grill's, like, off?" says Buff.  "Somebody wanted food
-once, and it was this whole thing."
+buffNoFoodAlive: "There's, like, nobody to cook it?" says Buff.  "Somebody
+wanted food once, and it was this whole thing."
 
 buffNoFood: Buff looks you up and down, from your hollow eye sockets to
 your bony feet.  "Um, no offense?  But I don't think it would, like,
@@ -2743,15 +2743,38 @@ Satisfaction Guarantee!  I have a sign that says not to touch the shelves!"
 ronNoRefund: "Refund?" says Ron.  For a moment his grin has nobody behind
 it.  "But wait!" he says.  "There's less!"
 
-buffFood: "It's all, like, food?" says Buff.  "Technically?  The manager
-says we have to call it a food product."
+buffFood: "It's all, like, food?" says Buff.  "Technically?  But there's
+nobody back there to cook it.  We're super short-staffed."
 
 buffPrices: "They put tape over the prices," says Buff.  "People kept, like,
 reading them."
 
+buffManager: "The manager quit," says Buff.  "And the grill guy.  And the
+fryer guy, but he was, like, also the grill guy?  So it's just me.  I could
+really use some help back there."
+
+# (asking about a job, or offering to help: then you can play the mini-game)
 buffJob: "You want to work here?" says Buff.  "Like, on purpose?"  She looks
-over her shoulder at the grill, which is making a noise.  "The manager says
-nobody new till it stops doing that."
+over her shoulder at the grill, which is making a noise.  "Oh my gosh, yes.
+There's nobody back there.  You'd get paid and everything.  And you don't
+even need a hairnet!"
+
+buffJobAgain: "You came back?" says Buff.  "Nobody ever comes back!"  She
+holds the kitchen door open before you can change your mind.
+
+buffJobNo: "Oh.  Okay," says Buff, and blows the hair out of her face.  "If you
+change your mind, we're, like, always short-staffed?"
+
+buffPaid: You stagger out of the kitchen, smelling of fries.  "You totally
+saved me," says Buff, and counts {money} out of the register for you.
+
+buffUnpaid: You stagger out of the kitchen, smelling of fries.  "So, um," says
+Buff, looking into the register and then at the customers.  "I think we're,
+like, even?"
+
+buffShortStaffed: Buff blows the strand of hair out of her face again.  "Sorry,
+it's just me today," she says.  "Everybody else, like, quit?  I could so use
+some help in the kitchen."
 
 fredTalk: The glow behind the bookcase flickers, goes a little pink, and
 says nothing.

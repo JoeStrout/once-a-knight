@@ -1,7 +1,10 @@
-// McSlop cooking mini-game.
+// McSlop cooking mini-game, for Mini Micro only.
+//
+// Import this and call minigame.play, which returns the pay in coins; or run
+// this file by itself to try it.
 
-import "chars"
-import "mathUtil"
+import "importUtil"
+ensureImport ["chars", "mathUtil", "textUtil"]
 max = @mathUtil.max; min = @mathUtil.min
 
 // Doneness of food:
@@ -12,6 +15,8 @@ BURNT = 2
 shiftLength = 180     // seconds the game lasts
 timeLeft = shiftLength
 score = 0             // total points earned
+textDisplays = null   // the two displays we draw on in turn (see play)
+text2 = null          // the one of those that's now offscreen
 pointsPerCoin = 10
 maxPay = 10           // coins
 
@@ -506,7 +511,7 @@ tickets.deliver = function(i, meal)
 	reaction.timeLeft = self.reactionTime
 	self.reactions[i] = reaction
 	self.orders[i] = null
-	globals.score += reaction.points
+	outer.score += reaction.points
 	return true
 end function
 tickets.update = function(dt)
@@ -654,42 +659,69 @@ drawAll = function
 	assembly.draw x, y
 end function
 
-clear
-textDisplays = [text, TextDisplay.Make]
-text2 = textDisplays[1]
-text2.clear
+// Get ready for a new shift, whatever state the last one ended in.
+reset = function
+	outer.timeLeft = shiftLength
+	outer.score = 0
+	for cooker in [grill, fryer]
+		cooker.items = [null]*4
+		cooker.trashing = false
+	end for
+	assembly.clear
+	tickets.orders = [null]*4
+	tickets.reactions = [null]*4
+	tickets.nextIn = 1
+	assembly.select
+end function
 
 swapAndDraw = function
 	drawAll
 	textDisplays.push textDisplays.pull
 	globals.text = textDisplays[0]
-	globals.text2 = textDisplays[1]
+	outer.text2 = textDisplays[1]
 	text.install 3
 	text2.clear
 end function
 
-assembly.select
-swapAndDraw
-lastTime = time
-while timeLeft > 0  // (Esc ends the shift early)
-	wait 0.1
+play = function
+	"Play one shift, from start to finish.  Return the pay earned, in coins.  " +
+	"We draw on text displays of our own, and put the usual one back when " +
+	"we're done, with whatever was on it."
+	oldText = text
+	outer.textDisplays = [TextDisplay.Make, TextDisplay.Make]
+	outer.text2 = textDisplays[1]
+	for td in textDisplays
+		td.clear
+	end for
+	reset
+	key.clear
 	swapAndDraw
-	if key.available then
-		k = key.get
-		if k == char(27) then break
-		selectedStation.handleKey k
-	end if
-	now = time
-	dt = now - lastTime
-	lastTime = now
-	timeLeft -= dt
-	grill.update dt
-	fryer.update dt
-	assembly.update dt
-	tickets.update dt
-end while
+	lastTime = time
+	while timeLeft > 0  // (Esc ends the shift early)
+		wait 0.1
+		swapAndDraw
+		if key.available then
+			k = key.get
+			if k == char(27) then break
+			selectedStation.handleKey k
+		end if
+		now = time
+		dt = now - lastTime
+		lastTime = now
+		outer.timeLeft -= dt
+		grill.update dt
+		fryer.update dt
+		assembly.update dt
+		tickets.update dt
+	end while
+	showResults
+	key.clear
+	globals.text = oldText
+	text.install 3
+	return calcPay
+end function
 
-showResults
-text.clear
-text.color = color.orange
-
+if locals == globals then
+	clear
+	print "You earned: " + play
+end if

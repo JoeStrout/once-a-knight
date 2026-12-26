@@ -17,9 +17,10 @@
 // Run this file by itself to see a sample status bar.
 
 import "importUtil"
-ensureImport "mapUtil"
+ensureImport ["mapUtil", "stringUtil"]
 
 inMiniMicro = version.hostName == "Mini Micro"
+if inMiniMicro then ensureImport "minigame"
 
 columns = 68        // width of the Mini Micro screen, in characters
 topRow = 25         // the top row of the screen (0 is the bottom)
@@ -106,6 +107,25 @@ miniMicro.stopSound = function
 	self.playing = null
 end function
 
+// Ask a yes-or-no question, and wait for the Y or N key.
+miniMicro.askYesNo = function(prompt)
+	print prompt + " ", ""
+	key.clear
+	while true
+		k = str(key.get).lower
+		if k == "y" or k == "n" then break
+	end while
+	print k.upper
+	return k == "y"
+end function
+
+// Play the cooking mini-game, and return the pay.  (The game puts the
+// status bar back before the next prompt.)
+miniMicro.playCooking = function
+	self.hideStatus
+	return minigame.play
+end function
+
 //----------------------------------------------------------------------
 // The mock device, for command-line MiniScript
 //----------------------------------------------------------------------
@@ -139,6 +159,23 @@ mock.startSound = function(name)
 end function
 mock.stopSound = function
 	self.report "stop sound"
+end function
+
+mock.askYesNo = function(prompt)
+	while true
+		line = input(prompt + " ")
+		if line == null then return null   // (end of input)
+		k = line.trim.lower[:1]
+		if k == "y" or k == "n" then return k == "y"
+	end while
+end function
+// The mini-game can't run here.  For testing, TA_COOKING_PAY says what
+// to pretend it paid.
+mock.playCooking = function
+	self.report "cooking mini-game"
+	pay = env.get("TA_COOKING_PAY", "")
+	if pay == "" then return null
+	return val(pay)
 end function
 
 if inMiniMicro then device = miniMicro else device = mock
@@ -190,6 +227,21 @@ setSound = function(name)
 	if soundName != null then device.stopSound
 	outer.soundName = name
 	if name != null then device.startSound name
+end function
+
+askYesNo = function(prompt)
+	"Ask a question to be answered with Y or N.  Return whether it was Y " +
+	"(or null at the end of input: only in the CLI)."
+	setStyle "input"
+	result = device.askYesNo(prompt)
+	setStyle "main"
+	return result
+end function
+
+playCooking = function
+	"Play the cooking mini-game.  Return how many coins the player earned, " +
+	"or null if it can't be played here."
+	return device.playCooking
 end function
 
 // Lay out the status bar: a string exactly as wide as the screen.

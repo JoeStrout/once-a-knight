@@ -13,7 +13,8 @@
 # which keeps saved games in memory (otherwise play.sh gives each run an
 # empty folder for them), "# ui: show", which shows what the mock of Mini
 # Micro's status bar and sounds is told, and "# ui: styles", which marks the
-# style (color) of each bit of text.
+# style (color) of each bit of text.  "# cooking: N" pretends that the cooking
+# mini-game (which needs Mini Micro) was played, and paid N coins.
 
 here="$(cd "$(dirname "$0")" && pwd)"
 update=0
@@ -35,9 +36,10 @@ for name in "${names[@]}"; do
 	ui=0
 	if grep -q '^# *ui: *show' "$cmds"; then ui=1; fi
 	if grep -q '^# *ui: *styles' "$cmds"; then ui=styles; fi
+	cooking="$(sed -n 's/^# *cooking: *//p' "$cmds" | head -n 1)"
 	grep -v '^#' "$cmds" > "$tmp/session.txt"
 	out="$here/tests/$name.out"
-	TA_LOG=0 TA_UI=$ui SAVES="$saves" TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
+	TA_LOG=0 TA_UI=$ui TA_COOKING_PAY="$cooking" SAVES="$saves" TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
 		"$here/play.sh" --transcript > "$out"
 	expected="$here/tests/$name.expected"
 	if [ $update -eq 1 ]; then
