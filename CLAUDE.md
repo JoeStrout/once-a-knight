@@ -13,6 +13,9 @@ is wry and jokey, Infocom-style.
 - `oak-ms/saveLoad.ms` -- saving and restoring, on disk or in memory; prints
   nothing and knows nothing about adventures.  `textAdventure.ms` imports it
   and has the SAVE, RESTORE and RESTART commands.
+- `oak-ms/ui.ms` -- what only Mini Micro can show: the status bar and
+  background sounds.  Has a `miniMicro` device and a `mock` one for the
+  command line; see "The Mini Micro UI" below.
 - `oak-ms/game.ms` -- Once a Knight itself.  So far: all 55 rooms and
   their plain paths, plus four new ones for the ending (56-59), the castle's things and puzzles, and the town's
   shops and people; it doubles as a test bed for library features.
@@ -243,7 +246,7 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   ones, like SAVE) before anything else; return true if handled.  Set
   `state.dropRest = true` to ignore the rest of the input line.
 - Saving: `save [NAME]`, `restore [NAME]` (or `load`), `restart`; these
-  take no turn.  `run(@intro)` snapshots the whole game (every map
+  take no turn.  `playGame(@intro)` snapshots the whole game (every map
   reachable from the globals, numbered in a fixed order) before
   starting; a save file lists the maps that changed since, plus maps
   made during play, and restoring rewrites every numbered map in place.
@@ -255,7 +258,7 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   an empty folder, so a replay never sees saves from a later turn.
   Globals that were there before `saveLoad` was imported (Mini Micro's
   `/sys/startup.ms` makes some) are left out, unless the game replaces them
-  before `run`; so import `textAdventure` before making any globals.
+  before `playGame`; globals starting with `_` are too.  So import `textAdventure` before making any globals.
   Maps frozen at the start are only numbered, never written to.
   All this is in `saveLoad.ms` (`takeSnapshot`, `save`, `load`, `revert`,
   `exists`, `latest`).  With no folder (`setSaveDir null`, `TA_SAVEDIR=0`),
@@ -270,6 +273,29 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   entries.  Lines are joined with one space, or two after . ! ? (so
   never end a line with an abbreviation).  Returns a map, so a typo'd
   key is an error.
+
+## The Mini Micro UI
+
+- Mini Micro is the real target; the command line is for testing.
+- `game.ms` replaces the library's `playGame` with its own, which calls
+  `updateUI` before each prompt (so once per line typed).  Keep the rest
+  of the loop in step with the library's, which `gargoyle.ms` still uses.
+- `ui.setStatus` and `ui.setSound` hold whatever can be decided without
+  Mini Micro; only the methods of `miniMicro` touch the screen or sound.
+  Anything added there needs a `mock` version too, that `report`s it.
+- `TA_UI=1` makes the mock print what it's told, in brackets.  A
+  `# ui: show` line in a `.cmds` file does that (`tests/statusbar.cmds`).
+- `room.ambience` is the background sound there: a file in
+  `oak-ms/sounds/`, or null.  A missing file is just silence.
+- Avoid globals that shadow intrinsics (`text`, `key`...).  Where one does
+  has to, get at the real one as `intrinsics.key`.  A shadow outlives the
+  game and breaks the prompt: a global called `display` broke `clear`.  So
+  it's `skeletonKey`, `displayPart`, `bathroomWindow`, and `playGame` (not
+  `run`).  To check, in Mini Micro after quitting the game:
+  `for k in globals.indexes; if intrinsics.hasIndex(k) then print k; end for`
+- To add a display, change a layer's mode:
+  `display(2).setMode displayMode.text`, then use `display(2)`.
+- Run `ui.ms` by itself (in either host) for a sample status bar.
 
 ## Writing game text
 
@@ -307,12 +333,15 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   does).
 - A string can't span lines.  For a long docstring, end each line with
   `+`:  `"Turn on the log.  The TA_LOG " +` / `"variable overrides it."`
+- Imports: `import "importUtil"`, then `ensureImport "mapUtil"` (or a list
+  of names), which imports each module once, at the global level.
 - `env.MS_SCRIPT_DIR` may be relative (`.`), and `file.parent(".")` is
   `.`; use `file.child(env.MS_SCRIPT_DIR, "../x")` to reach the parent.
 - An error value (what `file.makedir` and such return on failure) stops the
   program if nothing keeps it: write `result = file.makedir(path)`, not a
   bare call, where failing is all right.
-- Mini Micro (`oak-ms` mounted as `/usr`): there is no `env.MS_SCRIPT_DIR`,
+- Mini Micro (`oak-ms` mounted as `/usr`): check for it with
+  `version.hostName == "Mini Micro"`.  It has no `env.MS_SCRIPT_DIR`,
   but `_sourceFile` (which command-line MiniScript lacks) gives this
   script's path, and nothing outside the mounted disk can be reached.
   `game.ms` works out `gameDir` either way; there, it keeps no playtest log,

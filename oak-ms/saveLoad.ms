@@ -9,9 +9,10 @@
 // This module prints nothing, and knows nothing about text adventures;
 // textAdventure.ms has the SAVE, RESTORE and RESTART commands that use it.
 //
-// Usage: import "saveLoad" before making any globals, set the folder with setDir (or leave it null
-// to save only in memory), and call takeSnapshot once the game is set up.
-// Then use save, load, revert (start over), exists, and latest.
+// Usage: ensureImport "saveLoad" (see importUtil) before making any globals,
+// set the folder with setDir (or leave it null to save only in memory),
+// and call takeSnapshot once the game is set up.  Then use save, load,
+// revert (start over), exists, and latest.
 //
 // How it works: takeSnapshot numbers every map we can reach, in a fixed
 // order, and records what each one holds.  A saved game lists, by number,
@@ -118,11 +119,13 @@ idOf = function(m, ctx)
 	return id
 end function
 
-// Whether to leave key k of map m alone.
+// Whether to leave key k of map m alone.  That includes any global whose
+// name starts with an underscore (such as Mini Micro's _savedGlobals).
 ignored = function(k, m)
 	if not @k isa string then return false
 	if ignoreKeys.hasIndex(k) then return true
-	return foreignGlobals.hasIndex(k) and refEquals(m, globals)
+	if not refEquals(m, globals) then return false
+	return foreignGlobals.hasIndex(k) or (k and k[0] == "_")
 end function
 
 // Encode one value: ~ null, #number, $string, @map, [list,...], F function.

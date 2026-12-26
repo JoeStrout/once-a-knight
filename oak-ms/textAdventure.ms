@@ -2,9 +2,9 @@
 //
 // A small library for making text adventures in MiniScript.
 //
-// Usage: import "textAdventure", copy its names into globals if you like
-// (see useGlobals below), build your world out of Room, Exit, Thing and
-// friends, then call run.
+// Usage: import "importUtil", ensureImport "textAdventure", copy its names
+// into globals if you like (see useGlobals below), build your world out of
+// Room, Exit, Thing and friends, then call playGame.
 //
 // Environment variables (handy for automated play-testing):
 //   TA_FAST   if set (and not "0"), pause() returns immediately
@@ -16,9 +16,8 @@
 // Settings and shared state
 //----------------------------------------------------------------------
 
-import "mapUtil"
-import "stringUtil"
-import "saveLoad"
+import "importUtil"
+ensureImport ["mapUtil", "stringUtil", "saveLoad"]
 
 screenWidth = 67
 fastMode = env.get("TA_FAST", "0") != "0"
@@ -3021,7 +3020,7 @@ end function
 // Main loop
 //----------------------------------------------------------------------
 
-run = function(intro=null)
+playGame = function(intro=null)
 	"Play the game: call intro (if given; again on a restart), look " +
 	"around, and take commands until the game is done."
 	outer.introFunc = @intro

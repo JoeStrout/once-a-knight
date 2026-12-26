@@ -1,0 +1,189 @@
+[hide status bar]
+[clear screen]
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+[ Dungeon                 Exits: N W                        Score: 0 ]
+[start sound: drip.wav]
+
+>
+
+exits
+Obvious exits: north (heavy wooden door, locked), west.
+[ Dungeon                 Exits: N W                        Score: 0 ]
+
+>
+search trash
+You find a brooch!
+[ Dungeon                 Exits: N W                        Score: 0 ]
+
+>
+get brooch
+You get a brooch.
+The rat in the corner twitches its whiskers at you.
+[ Dungeon                 Exits: N W                        Score: 0 ]
+
+>
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
+[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[stop sound]
+
+>
+save
+Game saved as "game".
+[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+
+>
+w
+Run-Down Shack
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+[ Run-Down Shack          Exits: S E                        Score: 0 ]
+
+>
+get robe
+You get a robe.
+[ Run-Down Shack          Exits: S E                        Score: 0 ]
+
+>
+cover eyes with robe
+Okay, the robe now completely covers your eyes.  You can't see a
+thing.
+[ (You can't see)                                           Score: 0 ]
+
+>
+lower robe
+You can see once again.
+Run-Down Shack
+You see a key here.
+You see a toothbrush here.
+[ Run-Down Shack          Exits: S E                        Score: 0 ]
+
+>
+e
+West of Castle
+[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+
+>
+n
+Castle Gate
+From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
+The guard's eyes bug out of their sockets at your skeletal form.
+He curses at you.  "Say your prayers, you undead vermin!" he adds
+as he swings his polearm at your skull...
+[ Castle Gate             Exits: N S E W NE NW SW           Score: 0 ]
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of,
+well, 0 out of a possible 400, in 10 turns.
+
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
+>[hide status bar]
+restore
+Restored "game".
+
+West of Castle
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
+[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+
+>
+restart
+
+[hide status bar]
+[clear screen]
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
+
+[Press Return.]
+Dungeon
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+[ Dungeon                 Exits: N W                        Score: 0 ]
+[start sound: drip.wav]
+
+>
+
+
+w
+You squeeze your bony frame through the grate.
+West of Castle
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
+[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[stop sound]
+
+>
+e
+You squeeze your bony frame through the grate.
+Dungeon
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+[ Dungeon                 Exits: N W                        Score: 0 ]
+[start sound: drip.wav]
+
+>
+quit
+Quitting game.
+[stop sound]
+[hide status bar]

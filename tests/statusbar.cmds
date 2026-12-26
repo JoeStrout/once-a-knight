@@ -1,0 +1,22 @@
+# game: game.ms
+# ui: show
+# The Mini Micro status bar and background sounds, as told to the mock: moving,
+# being blind, scoring, restoring, restarting, dying, and quitting.
+
+exits
+search trash
+get brooch
+w
+save
+w
+get robe
+cover eyes with robe
+lower robe
+e
+n
+restore
+restart
+
+w
+e
+quit

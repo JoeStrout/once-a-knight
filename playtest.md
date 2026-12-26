@@ -888,8 +888,8 @@ pit, the tribe, and swapping one of Ugo's rocks for another.
       you've learned his name.
 - [ ] Make the false ending falser: suggest typing RESTART to play
       again, or CREDITS to read the credits (and add CREDITS).
-- [ ] For the Mini Micro version: list the obvious exits in the status
-      bar.
+- [x] For the Mini Micro version: list the obvious exits in the status
+      bar.  Done (`ui.ms`, `tests/statusbar.cmds`).
 - [ ] The town and grasslands reuse room names ("In Town" twice,
       "Grasslands" and "Forest Path" too), which makes mapping hard once
       descriptions are brief (AI).  Perhaps "Uptown" for the north one.

@@ -9,8 +9,11 @@
 // The rest of the puzzles and characters are still to come; see the
 // design doc.
 
-import "textAdventure"
+import "importUtil"
+ensureImport "textAdventure"
 textAdventure.useGlobals
+ensureImport "ui"        // status bar and sounds (Mini Micro), or a mock of them
+saveLoad.ignoreKeys["ui"] = 1
 
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
 addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
@@ -43,17 +46,17 @@ broochValue = val(env.get("OAK_BROOCH_VALUE", "45"))
 
 // Where we are.  In command-line MiniScript, this script is in the project's
 // oak-ms folder; failed commands and "*" comments go to playtest-log.txt in
-// the project, and saved games in its saves/.  In Mini Micro, which has no
-// MS_SCRIPT_DIR, we can't reach outside the disk this script is on: so
-// there's no log, and saves/ is beside the script (or if we can't write
-// there, as on the web, saved games stay in memory; see saveLoad.ms).
-if env.hasIndex("MS_SCRIPT_DIR") then
+// the project, and saved games in its saves/.  In Mini Micro, we can't
+// reach outside the disk this script is on: so there's no log, and saves/
+// is beside the script (or if we can't write there, as on the web, saved
+// games stay in memory; see saveLoad.ms).
+if version.hostName == "Mini Micro" then
+	gameDir = file.parent(_sourceFile)
+	setSaveDir file.child(gameDir, "saves")
+else
 	gameDir = env.MS_SCRIPT_DIR
 	enableLog file.child(gameDir, "../playtest-log.txt")
 	setSaveDir file.child(gameDir, "../saves")
-else
-	gameDir = file.parent(_sourceFile)
-	setSaveDir file.child(gameDir, "saves")
 end if
 
 // the longer text (descriptions and such) lives in strings.txt
@@ -69,6 +72,8 @@ state.deathSummary = strings.deathSummary
 
 // The game's rooms: anywhere, you can pray or diagnose yourself.
 Place = new Room
+// Background sound to play here: a file in the sounds folder, or null.
+Place.ambience = null
 Place.handleCommand = function(cmd, pass)
 	words = cmd.split
 	if words[0] == "pray" then
@@ -550,6 +555,7 @@ end function
 //----------------------------------------------------------------------
 
 dungeon = makeRoom("Dungeon", strings.dungeonDesc)
+dungeon.ambience = "drip.wav"
 guardRoom = makeRoom("Guard Room", strings.guardRoomDesc)
 bathroom = makeRoom("Bathroom", strings.bathroomDesc)
 westOfCastle = makeRoom("West of Castle", strings.westOfCastleDesc)
@@ -634,7 +640,7 @@ transporterRoom = makeRoom("Transporter Room", strings.transporterRoomDesc) // 5
 // Things
 //----------------------------------------------------------------------
 
-key = makeThing("key", ["skeleton key"], strings.keyDesc, shack)
+skeletonKey = makeThing("key", ["skeleton key"], strings.keyDesc, shack)
 toothbrush = makeThing("toothbrush", ["brush"], strings.toothbrushDesc, shack)
 
 robe = makeThing("robe", ["pocket", "pockets", "hood"], strings.robeDesc, shack, Container)
@@ -785,9 +791,9 @@ end function
 hans.free = function(tool)
 	if self.isFree then
 		printWrap "Hans is already free."
-	else if tool != null and tool != key then
+	else if tool != null and tool != skeletonKey then
 		printWrap "That doesn't fit the shackles."
-	else if key.location != Player then
+	else if skeletonKey.location != Player then
 		printWrap "You don't have a key for his shackles!"
 	else
 		if tool == null then printWrap "(with the key)"
@@ -798,7 +804,7 @@ hans.free = function(tool)
 	end if
 end function
 hans.useWith = function(tool)
-	if tool != key then return false
+	if tool != skeletonKey then return false
 	self.free tool
 	return true
 end function
@@ -1288,12 +1294,12 @@ addDaemon guard
 steelKey = makeThing("steel key", ["steel", "heavy key", "heavy steel key"], strings.steelKeyDesc, null)
 
 
-for info in [
+for entry in [
   ["polearm", ["nasty-looking polearm", "pole", "halberd"], "guardPolearm"],
   ["armor", ["armour", "suit of armor", "buckles"], "guardArmor"]]
-	item = makeThing(info[0], info[1], strings[info[2] + "Desc"], guard)
+	item = makeThing(entry[0], entry[1], strings[entry[2] + "Desc"], guard)
 	item.salient = false
-	item.refusal = strings[info[2] + "NoGet"]
+	item.refusal = strings[entry[2] + "NoGet"]
 end for
 
 // Cliff's flask: on his belt, or on the gatepost after a swig.  Take
@@ -2057,9 +2063,9 @@ umbrella.handleCommand = function(cmd, pass)
 end function
 
 umbrellaNames = ["rack", "umbrellas"]
-for color in ["blue", "red", "green", "clear", "clearly blue"]
-	umbrellaNames.push color + " umbrella"
-	umbrellaNames.push color + " umbrellas"
+for hue in ["blue", "red", "green", "clear", "clearly blue"]
+	umbrellaNames.push hue + " umbrella"
+	umbrellaNames.push hue + " umbrellas"
 end for
 racks = makeScenery("racks", umbrellaNames, "Racks and racks of " +
   "umbrellas: blue, red, green, clear, and clearly blue.", umbrellaShop,
@@ -2354,7 +2360,7 @@ makeScenery "counter", [], "A long plastic counter, wiped to a " +
 //----------------------------------------------------------------------
 
 makeDoor dungeon, "north", guardRoom, "heavy wooden door", ["door", "wooden door"],
-  "It's a heavy wooden door, with iron bands and a stout lock.", key
+  "It's a heavy wooden door, with iron bands and a stout lock.", skeletonKey
 
 makeDoor guardRoom, "west", bathroom, "door", ["door"],
   "An average-looking door marked ""comfort station."""
@@ -2433,15 +2439,15 @@ mirror.handleCommand = function(cmd, pass)
 end function
 
 // the bathroom window is missing, so you can climb out (but not back in)
-window = new Exit
-window.name = "west"
-window.type = "window"
-window.altNames = ["window"]
-window.desc = "The window is missing.  Not broken; missing."
-window.dest = westOfCastle
-window.successMsg = "You climb out through the empty window frame and drop to the ground."
-window.descInRoom = "The window to the west is missing entirely."
-window.moveTo bathroom
+bathroomWindow = new Exit
+bathroomWindow.name = "west"
+bathroomWindow.type = "window"
+bathroomWindow.altNames = ["window"]
+bathroomWindow.desc = "The window is missing.  Not broken; missing."
+bathroomWindow.dest = westOfCastle
+bathroomWindow.successMsg = "You climb out through the empty window frame and drop to the ground."
+bathroomWindow.descInRoom = "The window to the west is missing entirely."
+bathroomWindow.moveTo bathroom
 
 for door in Exit.connect(westOfCastle, "west", shack)
 	door.type = "rickety door"
@@ -2685,9 +2691,9 @@ makePart "levers", ["lever", "handle", "handles", "red knobs"]
 makePart "buttons", ["button", "red button", "green button", "blue button", "yellow button"]
 makePart "gauges", ["gauge", "needle", "needles", "meter", "meters"]
 makePart "pipes", ["pipe", "valve", "valves", "wheel", "valve wheel", "steam"]
-display = makePart("display", ["displays", "screen", "screens", "readout",
+displayPart = makePart("display", ["displays", "screen", "screens", "readout",
   "monitor", "numbers", "glass", "fish", "herring", "red herring"])
-display.desc = function
+displayPart.desc = function
 	n = contraption.fiddles
 	if n >= 14 then return strings.displayHerring
 	if n >= 10 then return strings.displayRedFish
@@ -6341,7 +6347,7 @@ makeScenery "smoke", ["air", "cave"], "It hangs in the air like smoke.  You were
   "It curls between your fingers and out the other side."
 
 // The paths, wherever they aren't an exit's name
-for info in [
+for entry in [
   [jungleVines, "It's not much of a path.  It heads north and southwest."],
   [jungleNarrow, "It gets narrower as it goes, as if it were having second thoughts."],
   [deadEnd, "It ends here.  It's in good company."],
@@ -6354,7 +6360,7 @@ for info in [
   [midHills, "It winds between the hills, north and southwest."],
   [cliffBase, "One path goes west, toward town, and the other southwest."],
   [caveEntrance, "It leads back down the mountain."]]
-	makeScenery "path", ["paths", "trail"], info[1], info[0], noPathMsg
+	makeScenery "path", ["paths", "trail"], entry[1], entry[0], noPathMsg
 end for
 
 // The hills (39-45)
@@ -6431,7 +6437,7 @@ nameExit castleHall, "east", ["archway", "machinery"],
   "Through the archway comes a faint clanking and hissing, and now and then a small puff of steam."
 makePluralScenery "rafters", ["rafter", "ceiling"], "They're great oak beams, black with old smoke, and hung with banners.",
   castleHall, "They're holding up the roof."
-display.altNames = display.altNames + ["glass displays", "glass display"]
+displayPart.altNames = displayPart.altNames + ["glass displays", "glass display"]
 nameExit mechRoom, "west", ["hall", "castle hall"], "The hall is back that way, where it's quieter."
 makePluralScenery "walls", ["wall", "chamber"], "Smooth, round, and pale, with a sconce every few feet.", sleepChamber,
   "They're keeping the noise out."
@@ -6588,6 +6594,7 @@ end function
 //----------------------------------------------------------------------
 
 showIntro = function
+	ui.startScreen
 	print
 	print "                            ONCE A KNIGHT"
 	print "                         An Interactive Fable"
@@ -6598,5 +6605,54 @@ showIntro = function
 	print
 end function
 
+// Bring the status bar and background sound up to date.  The bar mustn't
+// give away more than LOOK and EXITS would.
+updateUI = function
+	room = Player.location
+	place = room.name
+	exits = null
+	if not Player.canSee then
+		place = "(You can't see)"
+	else if room.isLit then
+		exits = []
+		for ex in room.obviousExits
+			name = shortExitName(ex.name)
+			if exits.indexOf(name) == null then exits.push name
+		end for
+	end if
+	ui.setStatus place, exits, state.score
+	if state.dead then ui.setSound null else ui.setSound room.ambience
+end function
+
+// "northeast" -> "NE"
+shortExitName = function(name)
+	for kv in dirAbbrevs
+		if kv.value == name then return kv.key.upper
+	end for
+	return name.upper
+end function
+
+// Our own main loop, in place of the library's: the same, but it keeps the
+// status bar and sounds up to date.
+playGame = function(intro=null)
+	textAdventure.introFunc = @intro   // (for RESTART)
+	ui.setUp gameDir
+	saveLoad.takeSnapshot
+	if @intro != null then intro
+	look
+	while not state.done
+		updateUI
+		if state.dead then
+			afterDeath
+			continue
+		end if
+		print
+		line = input(state.prompt)
+		if line == null then return   // (end of input: only in the CLI)
+		handleInput line
+	end while
+	ui.tearDown
+end function
+
 Player.moveTo dungeon
-run @showIntro
+playGame @showIntro

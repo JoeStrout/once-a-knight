@@ -4,7 +4,8 @@
 // Originally written in 1996 with the Python Universe Builder;
 // ported to MiniScript in 2019.
 
-import "textAdventure"
+import "importUtil"
+ensureImport "textAdventure"
 textAdventure.useGlobals
 
 addVerbs ["light", "douse", "extinguish", "turn"]
@@ -219,4 +220,4 @@ print
 waitForReturn
 print
 
-run
+playGame
