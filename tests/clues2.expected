@@ -2,19 +2,20 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -23,18 +24,18 @@ A scraggly, portly man is chained to the wall.
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 w
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -57,8 +58,9 @@ A scraggly, portly man is chained to the wall.
 >
 free hans
 (with the key)
-The skeleton key fits the shackles too; it must be a master key.  They fall
-open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The skeleton key fits the shackles too; it must be a master key.
+They fall open with a clank, and Hans rubs his wrists in disbelief.
+Hans is now free!
 
 >
 unlock door
@@ -70,12 +72,13 @@ The rat in the corner twitches its whiskers at you.
 n
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 Hans follows faithfully.
@@ -84,17 +87,19 @@ Hans follows faithfully.
 w
 You open the door to the west.
 Bathroom
-For those of you who equate "comfort station" with "bathroom", you're much more
-correct than those who equate it with, say, "hat rack."  This is a rather
-unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
-the west wall is missing, the water in the stool is murky enough to hide any
-beasts that lurk within, and, well, you get the picture.  This section of the
-castle has apparently been the victim of budget cutbacks.
+For those of you who equate "comfort station" with "bathroom",
+you're much more correct than those who equate it with, say, "hat
+rack."  This is a rather unkempt lavatory: the mirror above the
+porcelain sink is cracked, the window in the west wall is missing,
+the water in the stool is murky enough to hide any beasts that lurk
+within, and, well, you get the picture.  This section of the castle
+has apparently been the victim of budget cutbacks.
 Hans follows faithfully.
 
 >
 w
-You climb out through the empty window frame and drop to the ground.
+You climb out through the empty window frame and drop to the
+ground.
 West of Castle
 Hans follows faithfully.
 [Your score just went up by 5 points.]
@@ -102,75 +107,80 @@ Hans follows faithfully.
 >
 s
 Edge of Forest
-You could probably see the forest very well from here if all those darned trees
-weren't in the way.  There is a path through them to the south which may
-provide a better view.  North is ye olde run-down shack.
+You could probably see the forest very well from here if all those
+darned trees weren't in the way.  There is a path through them to
+the south which may provide a better view.  North is ye olde
+run-down shack.
 Hans follows faithfully.
 
 >
 s
 Forest Path
-The trees rise tall and thick around you, blocking off both most of the
-sunlight and your view of that forest you keep hearing about.  The path curves
-from north to southeast.
+The trees rise tall and thick around you, blocking off both most of
+the sunlight and your view of that forest you keep hearing about.
+The path curves from north to southeast.
 Hans follows faithfully.
 
 >
 se
 Fork in Path
-Sadly, it is a fact of life that you cannot avoid making decisions without
-locking yourself in a box for the majority of your life, which is in itself a
-rather major decision.  Currently, you must decide whether to go northwest,
-east, or south.
+Sadly, it is a fact of life that you cannot avoid making decisions
+without locking yourself in a box for the majority of your life,
+which is in itself a rather major decision.  Currently, you must
+decide whether to go northwest, east, or south.
 Hans follows faithfully.
 
 >
 e
 Forest Path
-The gloom deepens as you can no longer see the light at the end of the path.
-You can still see well enough to know that the path bends from west to
-southeast.
+The gloom deepens as you can no longer see the light at the end of
+the path.  You can still see well enough to know that the path
+bends from west to southeast.
 
 >
 se
 You get a sudden, painful sinking feeling...
 
 In the Pit
-You are in a six-foot deep pit lined with spikes, upon some of which you are
-rather uncomfortably impaled.  There seems to be no way out.
-Hans tumbles in after you, and by some miracle lands between the spikes.
+You are in a six-foot deep pit lined with spikes, upon some of
+which you are rather uncomfortably impaled.  There seems to be no
+way out.
+Hans tumbles in after you, and by some miracle lands between the
+spikes.
 
 >
 ask hans for help
-Hans gets you under the arms, plants his feet between the spikes, and heaves.
-You make a noise like a rusty gate.  He puts you back very carefully, exactly
-where you were.  "Zis," he says, "vas not better."
+Hans gets you under the arms, plants his feet between the spikes,
+and heaves.  You make a noise like a rusty gate.  He puts you back
+very carefully, exactly where you were.  "Zis," he says, "vas not
+better."
 
 >
 hans, pull me out
-Hans looks at the spikes, and at you, and at his hands.  "Nein," he says.  "Ven
-I pull, you make ze noise."
+Hans looks at the spikes, and at you, and at his hands.  "Nein," he
+says.  "Ven I pull, you make ze noise."
 
 >
 hans, climb wall
-Hans takes a run at the wall, gets about halfway up, and slides back down with
-most of it under his fingernails.  "Und anyway," he puffs, "I cannot leave you.
-You vould only get into trouble."
+Hans takes a run at the wall, gets about halfway up, and slides
+back down with most of it under his fingernails.  "Und anyway," he
+puffs, "I cannot leave you.  You vould only get into trouble."
 
 >
 yell for help
 You yell for help.
-"I am thinking, I am thinking," says Hans.  He doesn't seem to be getting
-anywhere.
+"I am thinking, I am thinking," says Hans.  He doesn't seem to be
+getting anywhere.
 
 >
 ask hans about spikes
-Hans looks at the spikes, and at you, and at his hands.  "Nein," he says.  "Ven
-I pull, you make ze noise."
+Hans looks at the spikes, and at you, and at his hands.  "Nein," he
+says.  "Ven I pull, you make ze noise."
 
 >
 hans, wait
-"Ja, I vait here," Hans says, and plops himself down where he stands.
+"Ja, I vait here," Hans says, and plops himself down where he
+stands.
 
 >
 yell
@@ -178,7 +188,8 @@ You yell.  It doesn't help, but you feel a little better.
 
 >
 up
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >
 yell
@@ -186,7 +197,8 @@ You yell.  It doesn't help, but you feel a little better.
 
 >
 climb out
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >
 frobnicate
@@ -194,15 +206,18 @@ I don't know the word "frobnicate".
 
 >
 pull spikes
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >
 get out
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >
 jump
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >
 yell
@@ -210,6 +225,7 @@ You yell.  It doesn't help, but you feel a little better.
 
 >
 down
-Impaled as you are, you aren't going anywhere.  There seems to be no way out.
+Impaled as you are, you aren't going anywhere.  There seems to be
+no way out.
 
 >

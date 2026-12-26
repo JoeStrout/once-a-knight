@@ -18,6 +18,8 @@
 #   GAME      game script (default: oak-ms/game.ms)
 #   SESSION   session file, one command per line (default: .play/session.txt)
 #   TIMEOUT   seconds before a run is killed (default: 10)
+#   SAVES     folder for saved games, or 0 to keep them in memory (default:
+#             a new, empty folder for each run)
 #
 #   TA_SEED   random seed; overrides the session's seed (see below)
 #
@@ -59,7 +61,7 @@ run_game() {
 	local saves
 	saves="$(mktemp -d "${TMPDIR:-/tmp}/saves.XXXXXX")"
 	{ [ "$n" -gt 0 ] && head -n "$n" "$SESSION"; } | (cd "$(dirname "$GAME")" &&
-		TA_FAST=1 TA_SAVEDIR="$saves" TA_SEED="$(get_seed)" perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" miniscript "$(basename "$GAME")" 2>&1)
+		TA_FAST=1 TA_SAVEDIR="${SAVES:-$saves}" TA_SEED="$(get_seed)" perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" miniscript "$(basename "$GAME")" 2>&1)
 	rm -rf "$saves"
 }
 

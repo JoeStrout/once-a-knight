@@ -2,48 +2,51 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 x small grate
-It's a small iron grate in the east wall, where the dirty water comes in.  It's
-a good deal smaller than the one on the west side, and rusted solid.
+It's a small iron grate in the east wall, where the dirty water
+comes in.  It's a good deal smaller than the one on the west side,
+and rusted solid.
 
 >
 open east grate
-It's rusted shut, and much too small.  You'd have to go through it one bone at
-a time.
+It's rusted shut, and much too small.  You'd have to go through it
+one bone at a time.
 
 >
 go east grate
-It's rusted shut, and much too small.  You'd have to go through it one bone at
-a time.
+It's rusted shut, and much too small.  You'd have to go through it
+one bone at a time.
 The rat in the corner twitches its whiskers at you.
 
 >
 x grates
-There are two, both iron.  Dirty water comes in by the one to the east, which
-is tiny, and goes out by the one to the west, which isn't quite so tiny.
+There are two, both iron.  Dirty water comes in by the one to the
+east, which is tiny, and goes out by the one to the west, which
+isn't quite so tiny.
 
 >
 x water
-It trickles in through the east grate, wanders across the floor, and leaves
-through the west one.  It's brown, and in no hurry.
+It trickles in through the east grate, wanders across the floor,
+and leaves through the west one.  It's brown, and in no hurry.
 
 >
 drink water
@@ -56,13 +59,13 @@ You find nothing of interest.
 
 >
 x floor
-You can't actually see the floor.  You can see what's on it, and you wish you
-couldn't.
+You can't actually see the floor.  You can see what's on it, and
+you wish you couldn't.
 
 >
 x hat
-It's a ratty old hat, much sat upon.  Something in it moves, and then thinks
-better of it.
+It's a ratty old hat, much sat upon.  Something in it moves, and
+then thinks better of it.
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -71,13 +74,13 @@ Hans claps a hand on top of his hat.  "Zis is mein hat!"
 
 >
 x hans's beard
-It's a tangled beard, with a good deal of history in it, and some of last
-week's bread.
+It's a tangled beard, with a good deal of history in it, and some
+of last week's bread.
 
 >
 x beard
-It's a tangled beard, with a good deal of history in it, and some of last
-week's bread.
+It's a tangled beard, with a good deal of history in it, and some
+of last week's bread.
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -88,30 +91,31 @@ You don't see any key here.
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 x castle
-It's a great heap of grey stone, with towers at the corners and not a light in
-any window.  Nobody seems to be home, or to have been for years.
+It's a great heap of grey stone, with towers at the corners and not
+a light in any window.  Nobody seems to be home, or to have been
+for years.
 
 >
 x stream
-The water trickles out through the grate and off toward the shack, looking glad
-to be out of the dungeon.  You know how it feels.
+The water trickles out through the grate and off toward the shack,
+looking glad to be out of the dungeon.  You know how it feels.
 
 >
 x shack
-It's a small, run-down shack that leans a bit to one side.  Its door hangs
-crookedly from one leather hinge.
+It's a small, run-down shack that leans a bit to one side.  Its
+door hangs crookedly from one leather hinge.
 
 >
 x town
-A small town, just past the castle gate.  Smoke is rising from its chimneys, or
-possibly its tavern.
+A small town, just past the castle gate.  Smoke is rising from its
+chimneys, or possibly its tavern.
 
 >
 x forest
@@ -120,10 +124,10 @@ It appears to be a forest.  It has the trees for it.
 >
 enter shack
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -138,18 +142,19 @@ You get a key.
 
 >
 x gum
-It's a great grey wad of chewed gum, running the whole length of the north
-wall.  Somebody gave up a lot of evenings for this.
+It's a great grey wad of chewed gum, running the whole length of
+the north wall.  Somebody gave up a lot of evenings for this.
 
 >
 get gum
-It's holding up the north wall, which is holding up the roof, which is over
-your head.  Besides, it's been chewed.  By many people.  You leave it where it
-is.
+It's holding up the north wall, which is holding up the roof, which
+is over your head.  Besides, it's been chewed.  By many people.
+You leave it where it is.
 
 >
 x walls
-Weathered planks, held together with spit, sweat, and (on the north side) gum.
+Weathered planks, held together with spit, sweat, and (on the north
+side) gum.
 
 >
 x castle
@@ -175,30 +180,32 @@ You unlock the heavy wooden door to the north.
 n
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
 >
 x stools
-Three-legged wooden stools, worn smooth by generations of guards sitting on the
-job.
+Three-legged wooden stools, worn smooth by generations of guards
+sitting on the job.
 
 >
 x coffee tables
-Low, square tables, covered in rings from the coffee that isn't here.
+Low, square tables, covered in rings from the coffee that isn't
+here.
 
 [Tip: enter HELP to list some of the available commands.]
 
 >
 x weapons rack
-It has pegs for a dozen polearms, and not one polearm.  Whoever left here last
-took the lot, or sold them.
+It has pegs for a dozen polearms, and not one polearm.  Whoever
+left here last took the lot, or sold them.
 
 >
 x steps
@@ -216,27 +223,29 @@ Okay, you're now wearing the gauntlets.
 enter comfort station
 You open the door to the west.
 Bathroom
-For those of you who equate "comfort station" with "bathroom", you're much more
-correct than those who equate it with, say, "hat rack."  This is a rather
-unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
-the west wall is missing, the water in the stool is murky enough to hide any
-beasts that lurk within, and, well, you get the picture.  This section of the
-castle has apparently been the victim of budget cutbacks.
+For those of you who equate "comfort station" with "bathroom",
+you're much more correct than those who equate it with, say, "hat
+rack."  This is a rather unkempt lavatory: the mirror above the
+porcelain sink is cracked, the window in the west wall is missing,
+the water in the stool is murky enough to hide any beasts that lurk
+within, and, well, you get the picture.  This section of the castle
+has apparently been the victim of budget cutbacks.
 
 >
 x sink
-It's a porcelain sink with a brown stain in the shape of a country you can't
-place.  You try the tap.  It coughs, and produces a spider.
+It's a porcelain sink with a brown stain in the shape of a country
+you can't place.  You try the tap.  It coughs, and produces a
+spider.
 
 >
 x stool
-It's the kind of stool you don't sit on at a bar.  The water in it is dark,
-still, and about as inviting as the dungeon.
+It's the kind of stool you don't sit on at a bar.  The water in it
+is dark, still, and about as inviting as the dungeon.
 
 >
 search toilet
-You reach in and feel around in the murk.  Something feels around back.  You
-settle for a draw, and take your hand out.
+You reach in and feel around in the murk.  Something feels around
+back.  You settle for a draw, and take your hand out.
 
 >
 drink water
@@ -248,77 +257,81 @@ Plaster, mostly, and mostly on the floor.
 
 >
 w
-You climb out through the empty window frame and drop to the ground.
+You climb out through the empty window frame and drop to the
+ground.
 West of Castle
 
 >
 n
 Castle Gate
-From this location in front of the castle gate you get quite a view in all
-directions.  To the north is the center (and indeed only) street of the town;
-west lie some fields and perhaps a run-down shack or two; east you see a
-mountain range overlooking rolling foothills; and south the stone castle
-overshadows the town.  The gate here was apparently not subject to the
-aforementioned cutbacks.
-A surly guard watches you from his post by the gate.  His eyes rove about
-restlessly, as if searching for something he knows he's forgotten but can't
-quite remember what it is, and his hands hold his nasty-looking polearm in a
-casual position.  A battered tin flask hangs at his belt.
+From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
 [Your score just went up by 15 points.]
 
 >
 x street
-The town's one street runs north from here, with a tavern on it, and hardly
-anything else.
+The town's one street runs north from here, with a tavern on it,
+and hardly anything else.
 
 >
 x fields
-Some fields, long gone to weeds, with a run-down shack leaning at the far side
-of them.
+Some fields, long gone to weeds, with a run-down shack leaning at
+the far side of them.
 
 >
 x shack
-Some fields, long gone to weeds, with a run-down shack leaning at the far side
-of them.
+Some fields, long gone to weeds, with a run-down shack leaning at
+the far side of them.
 
 >
 x mountains
-Rolling foothills climb to a range of mountains in the east.  One of the peaks
-is tipped with ice, and another is smoking, which seems like a bad habit in a
-mountain.
+Rolling foothills climb to a range of mountains in the east.  One
+of the peaks is tipped with ice, and another is smoking, which
+seems like a bad habit in a mountain.
 
 >
 x foothills
-Rolling foothills climb to a range of mountains in the east.  One of the peaks
-is tipped with ice, and another is smoking, which seems like a bad habit in a
-mountain.
+Rolling foothills climb to a range of mountains in the east.  One
+of the peaks is tipped with ice, and another is smoking, which
+seems like a bad habit in a mountain.
 
 >
 x castle
-The castle gate: iron-bound oak, and in much better repair than anything else
-around here.
+The castle gate: iron-bound oak, and in much better repair than
+anything else around here.
 
 >
 x gatepost
-It's a stout stone post, about chest high, with a flat top worn shiny from
-somebody setting something down on it.
+It's a stout stone post, about chest high, with a flat top worn
+shiny from somebody setting something down on it.
 
 >
 n
 South End of Town
-As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked "Ron
-Company" to the east, and more shops to the north.
+As main streets go, this one seems pretty small.  Even so, it does
+offer a tavern to the west, the castle gate area to the south, a
+shop marked "Ron Company" to the east, and more shops to the north.
 
 >
 x tavern
-It's a low, crooked building with light in its windows and a good deal of noise
-coming out of its door.  It's easily the most popular place in town.
+It's a low, crooked building with light in its windows and a good
+deal of noise coming out of its door.  It's easily the most popular
+place in town.
 
 >
 x ron company
-A narrow shop with a sign over the door that reads, "Ron Company."  The window
-is full of things with cranks on.
+A narrow shop with a sign over the door that reads, "Ron Company."
+The window is full of things with cranks on.
 
 >
 x shops
@@ -326,39 +339,42 @@ There are more shops up the street, to the north.
 
 >
 x street
-It's the main street, and also the only one.  It's paved in places, mostly the
-places nobody steps.
+It's the main street, and also the only one.  It's paved in places,
+mostly the places nobody steps.
 
 >
 x gate
-The castle gate is at the south end of the street, with the castle glowering
-over it.
+The castle gate is at the south end of the street, with the castle
+glowering over it.
 
 >
 enter tavern
 Tavern
-Filled with smoke, raucous laughter, and the smell of beer, this tavern is
-everything a tavern is supposed to be.  Somewhere in the gloom, a band is
-playing some lively tunes.
-Pushing little pools of beer around on the bar is a man affectionately called
-"Bartender" by his friends.  Judging by physical appearance alone, he is either
-an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
-There are two shot glasses here, like the kind often found lying around
-taverns.
-A young man, perhaps eighteen, is trying to impress some young ladies with his
-minor magical spells.  You see little flashes of light, and a great variety of
-sticks and weeds lies on the table.  Finally, he manages to produce a flower
-for his audience, who clap appreciatively.
+Filled with smoke, raucous laughter, and the smell of beer, this
+tavern is everything a tavern is supposed to be.  Somewhere in the
+gloom, a band is playing some lively tunes.
+Pushing little pools of beer around on the bar is a man
+affectionately called "Bartender" by his friends.  Judging by
+physical appearance alone, he is either an ex-football player, an
+ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying
+around taverns.
+A young man, perhaps eighteen, is trying to impress some young
+ladies with his minor magical spells.  You see little flashes of
+light, and a great variety of sticks and weeds lies on the table.
+Finally, he manages to produce a flower for his audience, who clap
+appreciatively.
 
 >
 x table
-It's a round wooden table, held level by a folded coaster.  The young ladies
-are sitting at it.
+It's a round wooden table, held level by a folded coaster.  The
+young ladies are sitting at it.
 
 >
 x sticks
-Sticks and weeds of every kind, laid out in rows.  He waves one about, says a
-word over it, and puts it back.  It still seems to be a stick.
+Sticks and weeds of every kind, laid out in rows.  He waves one
+about, says a word over it, and puts it back.  It still seems to be
+a stick.
 
 >
 get weeds
@@ -367,24 +383,25 @@ One of the ladies raps you on the knuckles.  "Those are his."
 >
 x flower
 It's a small white daisy, a little bent from being up a sleeve.
-The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
-the ladies.
+The young magician (Nilrem, one of the ladies calls him) gets up
+and saunters out of the tavern.  "Off to the palace, to see the
+wizard again," sighs one of the ladies.
 
 >
 x smoke
-It hangs in the air so thickly that you could lean on it.  Several people are.
+It hangs in the air so thickly that you could lean on it.  Several
+people are.
 
 >
 x lights
-Little flashes of light, the sort that comes free with a book called "Magic for
-Beginners."
+Little flashes of light, the sort that comes free with a book
+called "Magic for Beginners."
 
 >
 x music
-A trio of musicians in the corner saws away at a fiddle, a lute and something
-with a great many strings, none of them in tune.  They seem to be enjoying
-themselves immensely.
+A trio of musicians in the corner saws away at a fiddle, a lute and
+something with a great many strings, none of them in tune.  They
+seem to be enjoying themselves immensely.
 
 >
 e
@@ -393,54 +410,58 @@ South End of Town
 >
 n
 In Town
-I'm afraid there's not much to see here.  Except for the umbrella shop on the
-east side of the road, the street just runs north and south like any other
-north-south road.  Of course, you can see a magnificent palace far to the west,
-but you wouldn't be interested in that.
+I'm afraid there's not much to see here.  Except for the umbrella
+shop on the east side of the road, the street just runs north and
+south like any other north-south road.  Of course, you can see a
+magnificent palace far to the west, but you wouldn't be interested
+in that.
 
 >
 x palace
-It's far off to the west, all white towers and golden domes.  You've never seen
-anything so magnificent, or so far from a decent road.
+It's far off to the west, all white towers and golden domes.
+You've never seen anything so magnificent, or so far from a decent
+road.
 
 >
 x umbrella shop
-It's a small shop on the east side of the road, with an umbrella hung over the
-door.  You can see more of them inside.  A lot more.
+It's a small shop on the east side of the road, with an umbrella
+hung over the door.  You can see more of them inside.  A lot more.
 
 >
 x street
-It's the main street, and also the only one.  It's paved in places, mostly the
-places nobody steps.
+It's the main street, and also the only one.  It's paved in places,
+mostly the places nobody steps.
 
 >
 enter umbrella shop
 Umbrella Shop
-This is a small store with racks of blue umbrellas, red umbrellas, green
-umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
-appear to be mostly umbrellas.
-The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
-name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+This is a small store with racks of blue umbrellas, red umbrellas,
+green umbrellas, clear umbrellas, clearly blue umbrellas, and other
+items which appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the
+inscription, "Hi!  My name's Ian!" and a little umbrella shielding
+the message from tiny raindrops.
 
 >
 x red umbrella
-Racks and racks of umbrellas: blue, red, green, clear, and clearly blue.
+Racks and racks of umbrellas: blue, red, green, clear, and clearly
+blue.
 
 >
 get blue umbrella
-"No charge!" Ian beams, and hands it over.  "Every customer gets a free
-umbrella.  You're my first customer this year, so it hasn't been a big
-expense."
+"No charge!" Ian beams, and hands it over.  "Every customer gets a
+free umbrella.  You're my first customer this year, so it hasn't
+been a big expense."
 
 >
 x nametag
-It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed over it, to keep the
-rain off his name.
+It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed over it,
+to keep the rain off his name.
 
 >
 x ian's nametag
-It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed over it, to keep the
-rain off his name.
+It says, "Hi!  My name's Ian!"  A tiny umbrella is fixed over it,
+to keep the rain off his name.
 
 [Tip: enter HELP to list some of the available commands.]
 
@@ -455,21 +476,22 @@ In Town
 >
 enter palace
 Grasslands Near Town
-The terrain here is pretty flat and covered with short grasses.  There's really
-not much more that can be said for it, but I'm sure the grasses in question
-feel very strongly about the area.  Anyway, you can either go back into town to
-the east, or head for the palace to the west.
+The terrain here is pretty flat and covered with short grasses.
+There's really not much more that can be said for it, but I'm sure
+the grasses in question feel very strongly about the area.  Anyway,
+you can either go back into town to the east, or head for the
+palace to the west.
 
 >
 x palace
-White towers and golden domes gleam in the west, with a banner streaming from
-every one of them.  They're all streaming this way, as if there's a good stiff
-wind out there.
+White towers and golden domes gleam in the west, with a banner
+streaming from every one of them.  They're all streaming this way,
+as if there's a good stiff wind out there.
 
 >
 x grass
-It's short, green, and there's a great deal of it.  It seems to be quite happy
-here.
+It's short, green, and there's a great deal of it.  It seems to be
+quite happy here.
 
 >
 x town
@@ -478,69 +500,71 @@ The town is just to the east, all one street of it.
 >
 w
 Grasslands
-The terrain here is very identical to the terrain you just left, so there's
-really not much point in describing it, right?  You do notice a slight breeze,
-though.
+The terrain here is very identical to the terrain you just left, so
+there's really not much point in describing it, right?  You do
+notice a slight breeze, though.
 
 >
 x palace
-It's closer now, and no less magnificent.  Oddly, for all those towers, you
-can't make out a single door.
+It's closer now, and no less magnificent.  Oddly, for all those
+towers, you can't make out a single door.
 Nilrem comes along from the west, heading for town.
 
 >
 x grass
-It's short, green, and there's a great deal of it.  It seems to be quite happy
-here.
+It's short, green, and there's a great deal of it.  It seems to be
+quite happy here.
 Nilrem strolls off east, toward town.
 
 >
 x breeze
-You can't see it, but you can feel it: a slight breeze out of the west, from
-the direction of the palace.
+You can't see it, but you can feel it: a slight breeze out of the
+west, from the direction of the palace.
 
 >
 w
 Grasslands
-The wind is stronger here, and seems to blow from the direction of the palace.
-As you peer at it, the palace seems to waver a bit, and gives the impression
-that if you don't watch it like a hawk it will get up and go for a quick jaunt
-at the tavern or perhaps the Happy Hotel.
+The wind is stronger here, and seems to blow from the direction of
+the palace.  As you peer at it, the palace seems to waver a bit,
+and gives the impression that if you don't watch it like a hawk it
+will get up and go for a quick jaunt at the tavern or perhaps the
+Happy Hotel.
 
 >
 x palace
-The towers ripple at the edges, like something seen over a fire.  One of them
-seems to have moved since you last looked.  It's trying to look as if it
-hasn't.
+The towers ripple at the edges, like something seen over a fire.
+One of them seems to have moved since you last looked.  It's trying
+to look as if it hasn't.
 
 >
 x wind
-You can't see it, but the grass is flat on its back.  It's blowing hard from
-the west, from the direction of the palace, and it feels as if there's a lot
-more where that came from.
+You can't see it, but the grass is flat on its back.  It's blowing
+hard from the west, from the direction of the palace, and it feels
+as if there's a lot more where that came from.
 
 >
 x grass
-The grass is lying flat on the ground, pointing east, away from the palace.  It
-has clearly learned not to argue.
+The grass is lying flat on the ground, pointing east, away from the
+palace.  It has clearly learned not to argue.
 
 >
 w
 Grasslands Near Palace
-A gale force wind whips at your body so hard you have to lean towards the
-palace to keep from being blown over like a beach umbrella.  The wind in your
-eyes makes the palace look almost transparent.
+A gale force wind whips at your body so hard you have to lean
+towards the palace to keep from being blown over like a beach
+umbrella.  The wind in your eyes makes the palace look almost
+transparent.
 
 >
 x palace
-This close, the palace is hardly there at all.  Through its shining white wall,
-just for a moment, you could swear you see something a good deal smaller, with
-a crooked chimney.
+This close, the palace is hardly there at all.  Through its shining
+white wall, just for a moment, you could swear you see something a
+good deal smaller, with a crooked chimney.
 
 >
 x grass
-The grass is lying flat on the ground, pointing east, away from the palace.  It
-has clearly learned not to argue.
+The grass is lying flat on the ground, pointing east, away from the
+palace.  It has clearly learned not to argue.
 
 >
 e
@@ -561,62 +585,67 @@ In Town
 >
 n
 In Town
-This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
-and a "Charmz-R-Us" store to the west.  There is one more building to the
-north, which pretty much wraps it up for this town.
-Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
-KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!"
-As you walk onto the scene, the evangelist swings around to point a finger at
-you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
-life!"
+This is about as "uptown" as it gets.  There's a McSlop restaurant
+to the east, and a "Charmz-R-Us" store to the west.  There is one
+more building to the north, which pretty much wraps it up for this
+town.
+Standing on a wooden crate in the street, a man with long grey
+robes and a long grey beard is calling to all who will listen.
+"ZEUS!" he cries.  "Zeus is the KING of gods and men!  And he SPOKE
+to ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he
+will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a
+finger at you.  "You, Brother!" he cries.  "You can spare a coin or
+two, to save my life!"
 
 >
 x mcslop
-It's a bright, boxy restaurant with a bright, boxy sign.  A smell of hot grease
-rolls out of the door and across the street to meet you.
+It's a bright, boxy restaurant with a bright, boxy sign.  A smell
+of hot grease rolls out of the door and across the street to meet
+you.
 
 >
 x store
-It's quite a smart store, for this town.  The sign says "Charmz-R-Us," in paint
-that's still wet.
+It's quite a smart store, for this town.  The sign says
+"Charmz-R-Us," in paint that's still wet.
 
 >
 x charmz-r-us
-It's quite a smart store, for this town.  The sign says "Charmz-R-Us," in paint
-that's still wet.
+It's quite a smart store, for this town.  The sign says
+"Charmz-R-Us," in paint that's still wet.
 
 >
 x building
-It's a tall, thin building at the end of the street.  From here, you can't read
-the sign.
+It's a tall, thin building at the end of the street.  From here,
+you can't read the sign.
 "Repent!" shouts the evangelist.  "Or at least DONATE!"
 
 >
 x street
-It's the main street, and also the only one.  It's paved in places, mostly the
-places nobody steps.
+It's the main street, and also the only one.  It's paved in places,
+mostly the places nobody steps.
 
 >
 x zeus
-You look up.  There's nothing there but sky.  If he's watching, he isn't making
-a fuss about it, which is more than you can say for the evangelist.
+You look up.  There's nothing there but sky.  If he's watching, he
+isn't making a fuss about it, which is more than you can say for
+the evangelist.
 
 >
 enter restaurant
 McSlop
-You are currently in the favorite eatery in town (next to the tavern, of
-course).  Plastic tables and chairs adorn the room, many harboring paper cups,
-napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
-are in the wrong place.
-Behind the counter is a very cute teenage girl with dimples.  She smiles at you
-and blows a strand of blond hair out of her face.  Her nametag says she is
-"Buff".
+You are currently in the favorite eatery in town (next to the
+tavern, of course).  Plastic tables and chairs adorn the room, many
+harboring paper cups, napkins, or boxes.  If you need to knock on
+wood, or metal for that matter, you are in the wrong place.
+Behind the counter is a very cute teenage girl with dimples.  She
+smiles at you and blows a strand of blond hair out of her face.
+Her nametag says she is "Buff".
 
 >
 x nametag
-It says "Buff," and the dot she's added over the U is a little heart.
+It says "Buff," and the dot she's added over the U is a little
+heart.
 
 >
 w
@@ -628,30 +657,35 @@ The evangelist is here.
 >
 enter store
 Charmz-R-Us
-As far as the shops in this town go, this is a pretty nice one.  The floor is
-covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
-generates cooling currents, and light music is being piped in from somewhere.
-The proprietor here sports the latest in clothing styles, a mustache, and a few
-strands of hair combed over a bald spot.  He seems to be continually washing
-his hands in the air, as if there was something very bad on them, and the wide
-smile is apparently etched on his face.
-The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, "All charms backed by our Satisfaction Guarantee!"
+As far as the shops in this town go, this is a pretty nice one.
+The floor is covered with plush furs (doubtless from ferocious
+jungle beasts), a ceiling fan generates cooling currents, and light
+music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a
+mustache, and a few strands of hair combed over a bald spot.  He
+seems to be continually washing his hands in the air, as if there
+was something very bad on them, and the wide smile is apparently
+etched on his face.
+The shelves are lined with a variety of charms in all shapes and
+sizes.  A sign proudly states, "All charms backed by our
+Satisfaction Guarantee!"
 
 >
 x charms
-The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, "All charms backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of charms in all shapes and
+sizes.  A sign proudly states, "All charms backed by our
+Satisfaction Guarantee!"
 
 >
 get charms
-The proprietor coughs politely.  "If you'd care to BUY something, sir?"
+The proprietor coughs politely.  "If you'd care to BUY something,
+sir?"
 
 >
 buy charms
-When the proprietor sees that you don't have enough money, he becomes very
-angry and tells you kindly to stick a tree up your nose and light it.  The
-price is 10 gold pieces.
+When the proprietor sees that you don't have enough money, he
+becomes very angry and tells you kindly to stick a tree up your
+nose and light it.  The price is 10 gold pieces.
 
 >
 x brains
@@ -659,18 +693,20 @@ You don't see any brains here.
 
 >
 x furs
-They're deep, soft, and striped, spotted, and shaggy by turns.  One of them
-still looks surprised.
+They're deep, soft, and striped, spotted, and shaggy by turns.  One
+of them still looks surprised.
 
 >
 x fan
-It turns lazily overhead, though you can't see what's turning it.  It squeaks
-once each time around, just when you've forgotten about it.
+It turns lazily overhead, though you can't see what's turning it.
+It squeaks once each time around, just when you've forgotten about
+it.
 
 >
 x music
-It's something with a great many strings, and no tune to speak of.  You look
-for where it's coming from, and it seems to be coming from everywhere.
+It's something with a great many strings, and no tune to speak of.
+You look for where it's coming from, and it seems to be coming from
+everywhere.
 
 >
 e
@@ -679,14 +715,15 @@ The evangelist is here.
 
 >
 x brainz-r-us
-It's quite a smart store, for this town.  The sign says "Brainz-R-Us," in paint
-that's still wet.
+It's quite a smart store, for this town.  The sign says
+"Brainz-R-Us," in paint that's still wet.
 
 >
 n
 North End of Town
-The only building here, the "Happy Hotel", is to the east.  There is nothing
-interesting to the north; south lies the rest of this bustling metropolis.
+The only building here, the "Happy Hotel", is to the east.  There
+is nothing interesting to the north; south lies the rest of this
+bustling metropolis.
 
 >
 x building
@@ -694,24 +731,24 @@ The front door of the Happy Hotel.
 
 >
 x clerk
-You can just see him through the glass of the hotel's front door: a thin man
-behind a desk, guarding a wall full of room keys, every one of them on its
-hook.
+You can just see him through the glass of the hotel's front door: a
+thin man behind a desk, guarding a wall full of room keys, every
+one of them on its hook.
 
 >
 talk to clerk
-The clerk doesn't look up.  "Sorry, we have no vacancy," he says through the
-door.  "Try again in an hour or two."
+The clerk doesn't look up.  "Sorry, we have no vacancy," he says
+through the door.  "Try again in an hour or two."
 
 >
 ask clerk about vacancy
-The clerk doesn't look up.  "Sorry, we have no vacancy," he says through the
-door.  "Try again in an hour or two."
+The clerk doesn't look up.  "Sorry, we have no vacancy," he says
+through the door.  "Try again in an hour or two."
 
 >
 enter building
-As you try to enter, the clerk informs you, "Sorry, we have no vacancy.  Try
-again in an hour or two."
+As you try to enter, the clerk informs you, "Sorry, we have no
+vacancy.  Try again in an hour or two."
 
 >
 s
@@ -738,9 +775,10 @@ West of Castle
 >
 s
 Edge of Forest
-You could probably see the forest very well from here if all those darned trees
-weren't in the way.  There is a path through them to the south which may
-provide a better view.  North is ye olde run-down shack.
+You could probably see the forest very well from here if all those
+darned trees weren't in the way.  There is a path through them to
+the south which may provide a better view.  North is ye olde
+run-down shack.
 
 >
 x forest
@@ -757,14 +795,14 @@ It leads south, in among the trees.
 >
 s
 Forest Path
-The trees rise tall and thick around you, blocking off both most of the
-sunlight and your view of that forest you keep hearing about.  The path curves
-from north to southeast.
+The trees rise tall and thick around you, blocking off both most of
+the sunlight and your view of that forest you keep hearing about.
+The path curves from north to southeast.
 
 >
 x trees
-They're tall and thick, and stand very close together, as if they were talking
-about you.
+They're tall and thick, and stand very close together, as if they
+were talking about you.
 
 >
 x path
@@ -773,34 +811,35 @@ It's narrow but well worn, and curves from north to southeast.
 >
 se
 Fork in Path
-Sadly, it is a fact of life that you cannot avoid making decisions without
-locking yourself in a box for the majority of your life, which is in itself a
-rather major decision.  Currently, you must decide whether to go northwest,
-east, or south.
+Sadly, it is a fact of life that you cannot avoid making decisions
+without locking yourself in a box for the majority of your life,
+which is in itself a rather major decision.  Currently, you must
+decide whether to go northwest, east, or south.
 
 >
 x trees
-Trees to the left, trees to the right, and trees between the paths.  To the
-south, they start to have vines on them.
+Trees to the left, trees to the right, and trees between the paths.
+To the south, they start to have vines on them.
 
 >
 x path
-One path goes northwest, one goes east, and one goes south.  None of them has a
-sign, which is just the sort of thing you've come to expect of life.
+One path goes northwest, one goes east, and one goes south.  None
+of them has a sign, which is just the sort of thing you've come to
+expect of life.
 
 >
 e
 Forest Path
-The gloom deepens as you can no longer see the light at the end of the path.
-You can still see well enough to know that the path bends from west to
-southeast.
+The gloom deepens as you can no longer see the light at the end of
+the path.  You can still see well enough to know that the path
+bends from west to southeast.
 
 [Tip: enter HELP to list some of the available commands.]
 
 >
 x trees
-They're only shapes in the gloom, and you'd rather not look at the shapes too
-long.
+They're only shapes in the gloom, and you'd rather not look at the
+shapes too long.
 
 >
 x path
@@ -830,10 +869,10 @@ The guard is here.
 >
 e
 Foothills
-As you look out over the terrain, you see that it goes up and down and up and
-down and up and down, and you promptly fall over with dizziness.  Flatter
-ground can be found to the west, and paths between the hills also lead
-northeast and east.
+As you look out over the terrain, you see that it goes up and down
+and up and down and up and down, and you promptly fall over with
+dizziness.  Flatter ground can be found to the west, and paths
+between the hills also lead northeast and east.
 
 >
 ne
@@ -843,55 +882,57 @@ You're in the middle of the hills.  You can go north or southwest.
 >
 n
 Hills
-You're in the hills, which are broken here by a steaming fissure at the base of
-a mountain.  You can't do anything with it, though, so don't get any ideas.
-What you CAN do is go south or northeast.
+You're in the hills, which are broken here by a steaming fissure at
+the base of a mountain.  You can't do anything with it, though, so
+don't get any ideas.  What you CAN do is go south or northeast.
 
 >
 ne
 Base of a Cliff
-A cliff face looms menacingly over you, as cliff faces often do when you stand
-too close.  Set into the cliff to the north is a small cave.  There's also a
-path to the west, heading towards town, and another southwest, back to the
-steaming fissure.
+A cliff face looms menacingly over you, as cliff faces often do
+when you stand too close.  Set into the cliff to the north is a
+small cave.  There's also a path to the west, heading towards town,
+and another southwest, back to the steaming fissure.
 
 >
 look
 Base of a Cliff
-A cliff face looms menacingly over you, as cliff faces often do when you stand
-too close.  Set into the cliff to the north is a small cave.  There's also a
-path to the west, heading towards town, and another southwest, back to the
-steaming fissure.
+A cliff face looms menacingly over you, as cliff faces often do
+when you stand too close.  Set into the cliff to the north is a
+small cave.  There's also a path to the west, heading towards town,
+and another southwest, back to the steaming fissure.
 
 >
 n
 Cave
-Except for the crude paintings on the walls of stick figures engaged in
-exciting pursuit of wild beasts and other stick figures, the rough stone
-fireplace by the entrance, the beer can pyramid in the back, and the furniture
-(all of it rocks), this looks like a wholly unremarkable cave.  The
-aforementioned entrance is to the south, where you can see some (can you
-guess?) hills.
-A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
-has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
-and you wish he hadn't.  His teeth are green and furry, like cheese left too
-long in the back of the larder.
+Except for the crude paintings on the walls of stick figures
+engaged in exciting pursuit of wild beasts and other stick figures,
+the rough stone fireplace by the entrance, the beer can pyramid in
+the back, and the furniture (all of it rocks), this looks like a
+wholly unremarkable cave.  The aforementioned entrance is to the
+south, where you can see some (can you guess?) hills.
+A caveman squats by the fireplace: low brow, big shoulders, and a
+bearskin that has seen better bears.  He thumps his chest.  "Ugo,"
+he says.  Then he grins, and you wish he hadn't.  His teeth are
+green and furry, like cheese left too long in the back of the
+larder.
 
 >
 x paintings
-Stick figures chase a wild beast along the wall.  Farther on, the beast is
-chasing the stick figures.  In the last one, a stick figure is sitting down,
-with a can of something.
+Stick figures chase a wild beast along the wall.  Farther on, the
+beast is chasing the stick figures.  In the last one, a stick
+figure is sitting down, with a can of something.
 
 >
 x fireplace
-It's a ring of rough stones, with a small fire burning in it.  The floor around
-it is littered with chewed twigs.
+It's a ring of rough stones, with a small fire burning in it.  The
+floor around it is littered with chewed twigs.
 
 >
 x pyramid
-Empty beer cans, dozens of them, stacked in a perfect pyramid almost to the
-roof.  Where a caveman gets beer in cans is a question for another day.
+Empty beer cans, dozens of them, stacked in a perfect pyramid
+almost to the roof.  Where a caveman gets beer in cans is a
+question for another day.
 
 >
 get beer can
@@ -899,17 +940,18 @@ Ugo growls, deep in his chest.  It must have taken him years.
 
 >
 x entrance
-Through the cave mouth, to the south, you can see (you guessed it) hills.
+Through the cave mouth, to the south, you can see (you guessed it)
+hills.
 
 >
 look
 Cave
-Except for the crude paintings on the walls of stick figures engaged in
-exciting pursuit of wild beasts and other stick figures, the rough stone
-fireplace by the entrance, the beer can pyramid in the back, and the furniture
-(all of it rocks), this looks like a wholly unremarkable cave.  The
-aforementioned entrance is to the south, where you can see some (can you
-guess?) hills.
+Except for the crude paintings on the walls of stick figures
+engaged in exciting pursuit of wild beasts and other stick figures,
+the rough stone fireplace by the entrance, the beer can pyramid in
+the back, and the furniture (all of it rocks), this looks like a
+wholly unremarkable cave.  The aforementioned entrance is to the
+south, where you can see some (can you guess?) hills.
 Ugo is here, picking at his teeth with a twig.
 
 >

@@ -28,7 +28,7 @@ addVerbs ["heat", "warm", "cut", "chop", "saw", "pour", "catch", "scoop", "lean"
 addVerbs ["lower", "steal", "smash", "shatter", "light"], true
 addVerbs ["listen", "sit", "lie", "stand", "peel", "smell", "sniff"]
 for v in ["answer", "reply", "respond", "recite", "whisper"]
-	speechVerbs.push v   // "answer once a knight, forever your knight"
+	speechVerbs.push v   // e.g.: "answer once a knight, forever your knight"
 end for
 addVerbs ["hook", "uncork", "cork", "unstopper", "stopper", "recork", "fish", "fill", "pull"], true
 
@@ -41,14 +41,23 @@ cheatsEnabled = true
 // the McSlop mini-game exists, so ai_play.py can raise it.
 broochValue = val(env.get("OAK_BROOCH_VALUE", "45"))
 
-// failed commands and "*" comments go to playtest-log.txt in the project
-enableLog file.child(env.MS_SCRIPT_DIR, "../playtest-log.txt")
+// Where we are.  In command-line MiniScript, this script is in the project's
+// oak-ms folder; failed commands and "*" comments go to playtest-log.txt in
+// the project, and saved games in its saves/.  In Mini Micro, which has no
+// MS_SCRIPT_DIR, we can't reach outside the disk this script is on: so
+// there's no log, and saves/ is beside the script (or if we can't write
+// there, as on the web, saved games stay in memory; see saveLoad.ms).
+if env.hasIndex("MS_SCRIPT_DIR") then
+	gameDir = env.MS_SCRIPT_DIR
+	enableLog file.child(gameDir, "../playtest-log.txt")
+	setSaveDir file.child(gameDir, "../saves")
+else
+	gameDir = file.parent(_sourceFile)
+	setSaveDir file.child(gameDir, "saves")
+end if
 
 // the longer text (descriptions and such) lives in strings.txt
-strings = loadStrings(file.child(env.MS_SCRIPT_DIR, "strings.txt"))
-
-// saved games go in saves/ in the project
-setSaveDir file.child(env.MS_SCRIPT_DIR, "../saves")
+strings = loadStrings(file.child(gameDir, "strings.txt"))
 
 state.deathBanner = ["      *** YOU HAVE DIED ***", "",
   "    (And this time you're not waking up in 50 years!)"]

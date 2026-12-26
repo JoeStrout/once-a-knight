@@ -10,6 +10,9 @@ is wry and jokey, Infocom-style.
 - `oak-ms/textAdventure.ms` -- general text-adventure library (no game
   code in it).  Our own fork: change it freely; it is separate from the
   copy that ships with Mini Micro.
+- `oak-ms/saveLoad.ms` -- saving and restoring, on disk or in memory; prints
+  nothing and knows nothing about adventures.  `textAdventure.ms` imports it
+  and has the SAVE, RESTORE and RESTART commands.
 - `oak-ms/game.ms` -- Once a Knight itself.  So far: all 55 rooms and
   their plain paths, plus four new ones for the ending (56-59), the castle's things and puzzles, and the town's
   shops and people; it doubles as a test bed for library features.
@@ -246,12 +249,20 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   made during play, and restoring rewrites every numbered map in place.
   Restart = restore with nothing changed (then intro and look again).
   Functions aren't saved, so don't assign new functions during play;
-  run-specific state keys (`logPath`, `saveDir`, ...) go in
-  `saveIgnoreKeys`.  Any change to the game's objects invalidates old
+  run-specific state keys (`logPath`, ...) go in `saveLoad.ignoreKeys`.  Any change to the game's objects invalidates old
   saves (the signature check says so).  Saves go in `saves/`
   (git-ignored; `setSaveDir`, or `TA_SAVEDIR`); play.sh gives each run
   an empty folder, so a replay never sees saves from a later turn.
-- Print messages with `printWrap` (wraps to 79 columns and honors
+  Globals that were there before `saveLoad` was imported (Mini Micro's
+  `/sys/startup.ms` makes some) are left out, unless the game replaces them
+  before `run`; so import `textAdventure` before making any globals.
+  Maps frozen at the start are only numbered, never written to.
+  All this is in `saveLoad.ms` (`takeSnapshot`, `save`, `load`, `revert`,
+  `exists`, `latest`).  With no folder (`setSaveDir null`, `TA_SAVEDIR=0`),
+  or one it can't write to, saves stay in memory until the program ends,
+  and SAVE says so.  A `# saves: memory` line in a `.cmds` file tests that
+  (`tests/memsave.cmds`).
+- Print messages with `printWrap` (wraps to 67 columns, the width of Mini Micro, and honors
   `state.prefix`), not `print`.  Use `pause` instead of `wait`.
 - `descInRoom` must return a string (or null), not print.
 - `loadStrings(path)` reads a strings file: `key: text`, wrapped over
@@ -298,6 +309,14 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   `+`:  `"Turn on the log.  The TA_LOG " +` / `"variable overrides it."`
 - `env.MS_SCRIPT_DIR` may be relative (`.`), and `file.parent(".")` is
   `.`; use `file.child(env.MS_SCRIPT_DIR, "../x")` to reach the parent.
+- An error value (what `file.makedir` and such return on failure) stops the
+  program if nothing keeps it: write `result = file.makedir(path)`, not a
+  bare call, where failing is all right.
+- Mini Micro (`oak-ms` mounted as `/usr`): there is no `env.MS_SCRIPT_DIR`,
+  but `_sourceFile` (which command-line MiniScript lacks) gives this
+  script's path, and nothing outside the mounted disk can be reached.
+  `game.ms` works out `gameDir` either way; there, it keeps no playtest log,
+  and saves go in `/usr/saves` or in memory.
 
 ## Status and next steps
 

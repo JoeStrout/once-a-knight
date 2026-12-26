@@ -10,6 +10,7 @@
 //   TA_FAST   if set (and not "0"), pause() returns immediately
 //   TA_SEED   if set, seeds the random number generator
 //   TA_LOG    path of the playtest log (see enableLog); "0" turns it off
+//   TA_SAVEDIR  folder for saved games (see setSaveDir); "0" keeps them in memory
 
 //----------------------------------------------------------------------
 // Settings and shared state
@@ -17,8 +18,9 @@
 
 import "mapUtil"
 import "stringUtil"
+import "saveLoad"
 
-screenWidth = 79
+screenWidth = 67
 fastMode = env.get("TA_FAST", "0") != "0"
 if env.hasIndex("TA_SEED") then rnd val(env.TA_SEED)
 
@@ -48,8 +50,6 @@ state.departed = null     // who last walked away from the player (see Character
 state.dropRest = false    // set true to ignore the rest of the input line
 state.deathBanner = ["      *** You have died ***"]   // printed on death
 state.deathSummary = "You scored {score} out of {max} points, in {turns} turns."
-state.saveDir = env.get("TA_SAVEDIR", ".")   // where saved games go (see setSaveDir)
-state.lastSave = null     // name of the game last saved or restored
 
 // Objects with a .tick method, called once after every turn.
 daemons = []
@@ -2591,7 +2591,7 @@ afterDeath = function
 	end if
 	while true
 		print
-		slot = latestSave
+		slot = saveLoad.latest
 		if slot then
 			printWrap "Would you like to RESTORE your last saved game, RESTART from the beginning, or QUIT?"
 		else
@@ -2624,291 +2624,23 @@ end function
 //----------------------------------------------------------------------
 // Saving and restoring
 //
-// The game's state is everything reachable from the globals: every
-// object, and the state map.  When the game starts (in run), we number
-// every map we can reach, in a fixed order, and record what each one
-// holds.  A saved game lists, by number, each map whose contents have
-// changed since then, plus any maps made during play (such as a pile of
-// coins split off from another).  Restoring puts every numbered map back
-// as it was saved (or as it began, if it wasn't in the file), in place,
-// so all references to it stay good.  Restarting is the same thing with
-// nothing in the file.
-//
-// Functions are code, not state, so they're never saved; a map key that
-// holds a function is left alone.  Neither are the keys in
-// saveIgnoreKeys, which describe this run rather than the game (and
-// the snapshot itself).
-// Numbers keep about six significant digits.
-//
-// A save file only fits the game that wrote it: change the game, and old
-// saves won't load (we check, and say so).
+// The work is done by saveLoad.ms; here are the commands for it.
 //----------------------------------------------------------------------
 
-saveIgnoreKeys = {"__id":1, "commandCounts":1, "logPath":1, "saveDir":1, "lastSave":1,
-  "fastMode":1, "snapshot":1}
-
-snapshot = {}
-snapshot.nodes = []     // the maps that existed at the start, by number
-snapshot.initial = []   // what each held then, encoded
-snapshot.signature = ""
+// These describe the player or this run, not the game, so leave them alone.
+for k in ["commandCounts", "logPath", "fastMode"]
+	saveLoad.ignoreKeys[k] = 1
+end for
 
 setSaveDir = function(path)
-	"Put saved games in the folder at path.  The TA_SAVEDIR environment " +
-	"variable, if set, overrides it."
-	state.saveDir = env.get("TA_SAVEDIR", path)
+	"Put saved games in the folder at path, or null to keep them only in " +
+	"memory.  The TA_SAVEDIR environment variable, if set, overrides path; " +
+	"TA_SAVEDIR=0 means memory."
+	path = env.get("TA_SAVEDIR", path)
+	if path == "0" or path == "" then path = null
+	saveLoad.setDir path
 end function
-
-// Escaping for strings, so they never contain the characters we use to
-// separate things.  (% must come first in, and last out.)
-saveEscapes = [["%", "%25"], [";", "%3B"], ["=", "%3D"], [",", "%2C"],
-  ["[", "%5B"], ["]", "%5D"], [char(10), "%0A"], [char(13), "%0D"],
-  [char(9), "%09"]]
-
-saveEscape = function(s)
-	for pair in saveEscapes
-		if s.indexOf(pair[0]) != null then s = s.replace(pair[0], pair[1])
-	end for
-	return s
-end function
-
-saveUnescape = function(s)
-	if s.indexOf("%") == null then return s
-	for i in range(saveEscapes.len - 1)
-		pair = saveEscapes[i]
-		s = s.replace(pair[1], pair[0])
-	end for
-	return s
-end function
-
-// Return the number of map m within ctx (a map with nodes, the list of
-// maps numbered so far), numbering it now if need be.  We remember a
-// map's number in its __id; a copy of a map (self + {}) copies that too,
-// so check that the number really leads back to this map.
-saveIdOf = function(m, ctx)
-	if m.hasIndex("__id") then
-		id = m["__id"]
-		if id isa number and id < ctx.nodes.len and refEquals(ctx.nodes[id], m) then return id
-	end if
-	id = ctx.nodes.len
-	m["__id"] = id
-	ctx.nodes.push m
-	return id
-end function
-
-// Encode one value: ~ null, #number, $string, @map, [list,...], F function.
-saveEncodeValue = function(v, ctx)
-	if @v isa funcRef then return "F"
-	if v == null then return "~"
-	if v isa number then return "#" + str(v)
-	if v isa string then return "$" + saveEscape(v)
-	if v isa map then return "@" + saveIdOf(v, ctx)
-	if v isa list then
-		parts = []
-		for item in v
-			parts.push saveEncodeValue(@item, ctx)
-		end for
-		return "[" + parts.join(",") + "]"
-	end if
-	return "~"
-end function
-
-// Encode a map's contents (not functions, nor ignored keys): key=value;...
-saveEncodeNode = function(m, ctx)
-	parts = []
-	for k in m.indexes
-		if k isa string and saveIgnoreKeys.hasIndex(k) then continue
-		v = @m[@k]
-		if @v isa funcRef then continue
-		parts.push saveEncodeValue(@k, ctx) + "=" + saveEncodeValue(@v, ctx)
-	end for
-	return parts.join(";")
-end function
-
-// Decode a value; nodes is the list of maps by number.
-saveDecodeValue = function(s, nodes)
-	if s == "~" or s == "F" or s == "" then return null
-	c = s[0]
-	if c == "#" then return val(s[1:])
-	if c == "$" then return saveUnescape(s[1:])
-	if c == "@" then return nodes[val(s[1:])]
-	if c == "[" then
-		inner = s[1:-1]
-		result = []
-		if inner == "" then return result
-		if inner.indexOf("[") == null then
-			for part in inner.split(",")
-				result.push saveDecodeValue(part, nodes)
-			end for
-			return result
-		end if
-		// nested lists: split at the commas that aren't inside brackets
-		depth = 0
-		start = 0
-		for i in range(0, inner.len - 1)
-			ch = inner[i]
-			if ch == "[" then
-				depth += 1
-			else if ch == "]" then
-				depth -= 1
-			else if ch == "," and depth == 0 then
-				result.push saveDecodeValue(inner[start:i], nodes)
-				start = i + 1
-			end if
-		end for
-		result.push saveDecodeValue(inner[start:], nodes)
-		return result
-	end if
-	return null
-end function
-
-// Make map m hold what enc (from saveEncodeNode) describes.
-saveApplyNode = function(m, enc, nodes)
-	keys = []
-	vals = []
-	if enc != "" then
-		for entry in enc.split(";")
-			eq = entry.indexOf("=")
-			keys.push saveDecodeValue(entry[:eq], nodes)
-			vals.push saveDecodeValue(entry[eq+1:], nodes)
-		end for
-	end if
-	// remove keys that weren't there (leaving functions and ignored keys)
-	for k in m.indexes
-		if k isa string and saveIgnoreKeys.hasIndex(k) then continue
-		if @m[@k] isa funcRef then continue
-		found = false
-		for k2 in keys
-			if refEquals(@k, @k2) or (not (@k isa map) and @k == @k2) then
-				found = true
-				break
-			end if
-		end for
-		if not found then m.remove @k
-	end for
-	for i in keys.indexes
-		k = @keys[i]
-		v = @vals[i]
-		// refill a list in place, as something else may share it
-		if v isa list and m.hasIndex(@k) and @m[@k] isa list then
-			cur = m[@k]
-			while cur.len > 0
-				cur.pop
-			end while
-			for item in v
-				cur.push @item
-			end for
-		else
-			m[@k] = @v
-		end if
-	end for
-end function
-
-// Number every map reachable from the globals, in a fixed order, and
-// record what each holds.  Called once, when the game starts.
-takeSnapshot = function
-	ctx = {"nodes":[]}
-	stack = [globals]
-	while stack
-		m = stack.pop
-		if m.hasIndex("__id") then
-			id = m["__id"]
-			if id isa number and id < ctx.nodes.len and refEquals(ctx.nodes[id], m) then continue
-		end if
-		saveIdOf m, ctx
-		// find the maps it leads to (in its keys, values, and lists)
-		keys = m.indexes
-		strKeys = []
-		otherKeys = []
-		for k in keys
-			if k isa string then strKeys.push k else otherKeys.push @k
-		end for
-		strKeys.sort
-		found = []
-		for k in strKeys + otherKeys
-			if k isa string and saveIgnoreKeys.hasIndex(k) then continue
-			v = @m[@k]
-			if @v isa funcRef then continue
-			saveFindMaps @k, found
-			saveFindMaps @v, found
-		end for
-		// push in reverse, so we visit them in order
-		if found then
-			for i in range(found.len - 1, 0)
-				stack.push found[i]
-			end for
-		end if
-	end while
-	snapshot.nodes = ctx.nodes
-	snapshot.initial = []
-	keyCount = 0
-	for m in ctx.nodes
-		snapshot.initial.push saveEncodeNode(m, ctx)
-		keyCount += m.len
-	end for
-	snapshot.signature = ctx.nodes.len + "/" + keyCount
-end function
-
-saveFindMaps = function(v, found)
-	if @v isa funcRef then return
-	if v isa map then
-		found.push v
-	else if v isa list then
-		for item in v
-			saveFindMaps @item, found
-		end for
-	end if
-end function
-
-// Encode the game as it is now: the lines of a save file.
-saveEncodeGame = function
-	ctx = {"nodes": snapshot.nodes[:]}
-	lines = ["SAVE 1 " + snapshot.signature]
-	i = 0
-	// (new maps get numbers as we go, so ctx.nodes may grow as we loop)
-	while i < ctx.nodes.len
-		enc = saveEncodeNode(ctx.nodes[i], ctx)
-		if i >= snapshot.nodes.len then
-			lines.push i + char(9) + enc
-		else if enc != snapshot.initial[i] then
-			lines.push i + char(9) + enc
-		end if
-		i += 1
-	end while
-	return lines
-end function
-
-// Put the game in the state the lines of a save file describe.  Return
-// true on success, or false (after printing why) if it doesn't fit.
-saveDecodeGame = function(lines)
-	if not lines or lines[0] != "SAVE 1 " + snapshot.signature then
-		printWrap "That saved game is from a different version of this game, so it can't be restored."
-		return false
-	end if
-	encs = {}
-	nodes = snapshot.nodes[:]
-	for line in lines[1:]
-		tab = line.indexOf(char(9))
-		if tab == null then continue
-		id = val(line[:tab])
-		encs[id] = line[tab+1:]
-		// a map made during play: make a fresh one to fill in
-		while nodes.len <= id
-			nodes.push {}
-		end while
-	end for
-	for id in range(0, nodes.len - 1)
-		if encs.hasIndex(id) then
-			saveApplyNode nodes[id], encs[id], nodes
-		else if id < snapshot.initial.len then
-			saveApplyNode nodes[id], snapshot.initial[id], nodes
-		end if
-	end for
-	return true
-end function
-
-savePath = function(slot)
-	return file.child(state.saveDir, slot + ".sav")
-end function
+setSaveDir "."
 
 // Return a save name typed by the player, cleaned up, or null (after
 // saying why) if it won't do.
@@ -2927,49 +2659,24 @@ saveSlotName = function(name)
 	return name
 end function
 
-// The save to go back to: the last one saved or restored in this
-// session, or failing that, the newest in the save folder (or null).
-latestSave = function
-	if state.lastSave and file.exists(savePath(state.lastSave)) then return state.lastSave
-	names = file.children(state.saveDir)
-	if names == null then return null
-	best = null
-	bestDate = ""
-	for name in names
-		if name.len < 5 or name[-4:] != ".sav" then continue
-		info = file.info(file.child(state.saveDir, name))
-		if info and info.date > bestDate then
-			best = name[:-4]
-			bestDate = info.date
-		end if
-	end for
-	return best
-end function
-
 saveGame = function(slot)
-	if not file.exists(state.saveDir) then file.makedir state.saveDir
-	f = file.open(savePath(slot), "w")
-	if f == null then
-		printWrap "Sorry, the game couldn't be saved."
-		return
+	msg = "Game saved as """ + slot + """."
+	if saveLoad.save(slot) == "memory" then
+		msg += "  (It's only in memory, so it will be gone once you leave the game.)"
 	end if
-	for line in saveEncodeGame
-		f.writeLine line
-	end for
-	f.close
-	state.lastSave = slot
-	printWrap "Game saved as """ + slot + """."
+	printWrap msg
 end function
 
 restoreGame = function(slot)
 	"Restore the saved game called slot.  Return true on success."
-	path = savePath(slot)
-	if not file.exists(path) then
+	if not saveLoad.exists(slot) then
 		printWrap "There's no saved game called """ + slot + """."
 		return false
 	end if
-	if not saveDecodeGame(file.readLines(path)) then return false
-	state.lastSave = slot
+	if not saveLoad.load(slot) then
+		printWrap "That saved game is from a different version of this game, so it can't be restored."
+		return false
+	end if
 	printWrap "Restored """ + slot + """."
 	print
 	look true
@@ -2977,7 +2684,7 @@ restoreGame = function(slot)
 end function
 
 restartGame = function
-	saveDecodeGame ["SAVE 1 " + snapshot.signature]
+	saveLoad.revert
 	print
 	if @introFunc != null then introFunc
 	look
@@ -2995,7 +2702,7 @@ metaCommand = function(cmd)
 	// ("save a" names a game, but "save the game" doesn't)
 	if words.len > 2 and articles.indexOf(words[1]) != null then rest = words[2:].join
 	if verb == "save" then
-		if not rest and state.lastSave then rest = state.lastSave
+		if not rest and saveLoad.lastSlot then rest = saveLoad.lastSlot
 		slot = saveSlotName(rest)
 		if slot then saveGame slot
 		return true
@@ -3004,7 +2711,7 @@ metaCommand = function(cmd)
 		if rest then
 			slot = saveSlotName(rest)
 		else
-			slot = latestSave
+			slot = saveLoad.latest
 			if not slot then printWrap "There's no saved game to restore."
 		end if
 		if slot then restoreGame slot
@@ -3202,7 +2909,7 @@ end function
 // Count a command by its verb, as the player typed it (but "examine" for
 // "x", and so on).  Commands that fail count too, but not unknown words.
 // The counts are the player's, not the game's: RESTORE and RESTART don't
-// change them (see saveIgnoreKeys).
+// change them (see saveLoad.ignoreKeys).
 countCommand = function(cmd)
 	verb = cmd.split[0]
 	if not isVerb(verb) then return
@@ -3212,7 +2919,9 @@ end function
 
 // How many times the player has used this verb.
 timesUsed = function(verb)
-	return state.commandCounts.get(verb, 0)
+	// (not .get, as the player's own "get" may be in there)
+	if state.commandCounts.hasIndex(verb) then return state.commandCounts[verb]
+	return 0
 end function
 
 // Suggest HELP to a player who has never used it, and hasn't scored in
@@ -3316,7 +3025,7 @@ run = function(intro=null)
 	"Play the game: call intro (if given; again on a restart), look " +
 	"around, and take commands until the game is done."
 	outer.introFunc = @intro
-	takeSnapshot
+	saveLoad.takeSnapshot
 	if @intro != null then intro
 	look
 	while not state.done

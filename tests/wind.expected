@@ -2,19 +2,20 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -27,18 +28,18 @@ You find a brooch!
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 w
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -61,9 +62,9 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-Looking very out of place here, a gold brooch lies forlornly in the filth.  It
-is in the shape of a sun, with a magnificent gold corona and a red ruby at the
-center.
+Looking very out of place here, a gold brooch lies forlornly in the
+filth.  It is in the shape of a sun, with a magnificent gold corona
+and a red ruby at the center.
 
 >
 unlock door
@@ -75,12 +76,13 @@ The rat in the corner twitches its whiskers at you.
 n
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -93,9 +95,9 @@ s
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-Looking very out of place here, a gold brooch lies forlornly in the filth.  It
-is in the shape of a sun, with a magnificent gold corona and a red ruby at the
-center.
+Looking very out of place here, a gold brooch lies forlornly in the
+filth.  It is in the shape of a sun, with a magnificent gold corona
+and a red ruby at the center.
 
 >
 w
@@ -105,89 +107,96 @@ West of Castle
 >
 n
 Castle Gate
-From this location in front of the castle gate you get quite a view in all
-directions.  To the north is the center (and indeed only) street of the town;
-west lie some fields and perhaps a run-down shack or two; east you see a
-mountain range overlooking rolling foothills; and south the stone castle
-overshadows the town.  The gate here was apparently not subject to the
-aforementioned cutbacks.
-A surly guard watches you from his post by the gate.  His eyes rove about
-restlessly, as if searching for something he knows he's forgotten but can't
-quite remember what it is, and his hands hold his nasty-looking polearm in a
-casual position.  A battered tin flask hangs at his belt.
+From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
 [Your score just went up by 15 points.]
 
 >
 n
 South End of Town
-As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked "Ron
-Company" to the east, and more shops to the north.
+As main streets go, this one seems pretty small.  Even so, it does
+offer a tavern to the west, the castle gate area to the south, a
+shop marked "Ron Company" to the east, and more shops to the north.
 
 >
 n
 In Town
-I'm afraid there's not much to see here.  Except for the umbrella shop on the
-east side of the road, the street just runs north and south like any other
-north-south road.  Of course, you can see a magnificent palace far to the west,
-but you wouldn't be interested in that.
+I'm afraid there's not much to see here.  Except for the umbrella
+shop on the east side of the road, the street just runs north and
+south like any other north-south road.  Of course, you can see a
+magnificent palace far to the west, but you wouldn't be interested
+in that.
 
 >
 n
 In Town
-This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
-and a "Charmz-R-Us" store to the west.  There is one more building to the
-north, which pretty much wraps it up for this town.
-Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
-KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!"
-As you walk onto the scene, the evangelist swings around to point a finger at
-you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
-life!"
+This is about as "uptown" as it gets.  There's a McSlop restaurant
+to the east, and a "Charmz-R-Us" store to the west.  There is one
+more building to the north, which pretty much wraps it up for this
+town.
+Standing on a wooden crate in the street, a man with long grey
+robes and a long grey beard is calling to all who will listen.
+"ZEUS!" he cries.  "Zeus is the KING of gods and men!  And he SPOKE
+to ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he
+will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a
+finger at you.  "You, Brother!" he cries.  "You can spare a coin or
+two, to save my life!"
 
 >
 n
 North End of Town
-The only building here, the "Happy Hotel", is to the east.  There is nothing
-interesting to the north; south lies the rest of this bustling metropolis.
+The only building here, the "Happy Hotel", is to the east.  There
+is nothing interesting to the north; south lies the rest of this
+bustling metropolis.
 
 >
 n
 Edge of World
-Boy, if Christopher Columbus could only see this!  After walking for a while
-you've stumbled across, well, the edge of the world!  No, really!  It just
-stops, and all is blackness underneath!  You can see the superstructure and the
-glowing blue grid supporting the ground.  It's as if the creator never got
-around to finishing this part of the world.  The only way you can move is
-south.
-Just below the edge, a corked bottle is wedged in the glowing grid, as if it
-had washed up there.
+Boy, if Christopher Columbus could only see this!  After walking
+for a while you've stumbled across, well, the edge of the world!
+No, really!  It just stops, and all is blackness underneath!  You
+can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this
+part of the world.  The only way you can move is south.
+Just below the edge, a corked bottle is wedged in the glowing grid,
+as if it had washed up there.
 
 >
 look
 Edge of World
-Boy, if Christopher Columbus could only see this!  After walking for a while
-you've stumbled across, well, the edge of the world!  No, really!  It just
-stops, and all is blackness underneath!  You can see the superstructure and the
-glowing blue grid supporting the ground.  It's as if the creator never got
-around to finishing this part of the world.  The only way you can move is
-south.
-Just below the edge, a corked bottle is wedged in the glowing grid, as if it
-had washed up there.
+Boy, if Christopher Columbus could only see this!  After walking
+for a while you've stumbled across, well, the edge of the world!
+No, really!  It just stops, and all is blackness underneath!  You
+can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this
+part of the world.  The only way you can move is south.
+Just below the edge, a corked bottle is wedged in the glowing grid,
+as if it had washed up there.
 
 >
 x bottle
-A quart bottle of thick green glass, the kind that washes up on beaches with
-messages in it.  The cork is in tight.
+A quart bottle of thick green glass, the kind that washes up on
+beaches with messages in it.  The cork is in tight.
 The bottle contains:
    - a message
 
 >
 get bottle
-You lie flat at the edge of the world and stretch down as far as you can.  Your
-fingers brush the cork, but that's as far as they'll go.  What you need is a
-longer arm, preferably with a hook on the end.
+You lie flat at the edge of the world and stretch down as far as
+you can.  Your fingers brush the cork, but that's as far as they'll
+go.  What you need is a longer arm, preferably with a hook on the
+end.
 
 >
 get all
@@ -203,8 +212,8 @@ The key doesn't reach, and has no hook on the end.
 
 >
 d
-You peer over the edge into the endless blackness below the glowing grid, and
-decide that you'd rather not.
+You peer over the edge into the endless blackness below the glowing
+grid, and decide that you'd rather not.
 
 >
 s
@@ -222,22 +231,23 @@ In Town
 >
 e
 Umbrella Shop
-This is a small store with racks of blue umbrellas, red umbrellas, green
-umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
-appear to be mostly umbrellas.
-The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
-name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+This is a small store with racks of blue umbrellas, red umbrellas,
+green umbrellas, clear umbrellas, clearly blue umbrellas, and other
+items which appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the
+inscription, "Hi!  My name's Ian!" and a little umbrella shielding
+the message from tiny raindrops.
 
 >
 buy umbrella
-"No charge!" Ian beams, and hands it over.  "Every customer gets a free
-umbrella.  You're my first customer this year, so it hasn't been a big
-expense."
+"No charge!" Ian beams, and hands it over.  "Every customer gets a
+free umbrella.  You're my first customer this year, so it hasn't
+been a big expense."
 
 >
 x umbrella
-It looks like every other umbrella you've ever seen, right down to the crook of
-its handle.
+It looks like every other umbrella you've ever seen, right down to
+the crook of its handle.
 
 >
 w
@@ -255,13 +265,13 @@ North End of Town
 >
 n
 Edge of World
-Just below the edge, a corked bottle is wedged in the glowing grid, as if it
-had washed up there.
+Just below the edge, a corked bottle is wedged in the glowing grid,
+as if it had washed up there.
 
 >
 open umbrella
-As you open the umbrella, the storm clouds which were building on the horizon
-suddenly vanish.
+As you open the umbrella, the storm clouds which were building on
+the horizon suddenly vanish.
 
 >
 save edge
@@ -270,40 +280,42 @@ Game saved as "edge".
 >
 use umbrella on bottle
 (closing the umbrella first)
-You lie flat at the edge of the world, reach down with the umbrella, and hook
-its crook handle around the neck of the bottle.  A careful tug, and the bottle
-pops free of the grid.  You reel it in.
+You lie flat at the edge of the world, reach down with the
+umbrella, and hook its crook handle around the neck of the bottle.
+A careful tug, and the bottle pops free of the grid.  You reel it
+in.
 
 >
 restore
 Restored "edge".
 
 Edge of World
-Boy, if Christopher Columbus could only see this!  After walking for a while
-you've stumbled across, well, the edge of the world!  No, really!  It just
-stops, and all is blackness underneath!  You can see the superstructure and the
-glowing blue grid supporting the ground.  It's as if the creator never got
-around to finishing this part of the world.  The only way you can move is
-south.
-Just below the edge, a corked bottle is wedged in the glowing grid, as if it
-had washed up there.
+Boy, if Christopher Columbus could only see this!  After walking
+for a while you've stumbled across, well, the edge of the world!
+No, really!  It just stops, and all is blackness underneath!  You
+can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this
+part of the world.  The only way you can move is south.
+Just below the edge, a corked bottle is wedged in the glowing grid,
+as if it had washed up there.
 
 >
 get bottle with umbrella
 (closing the umbrella first)
-You lie flat at the edge of the world, reach down with the umbrella, and hook
-its crook handle around the neck of the bottle.  A careful tug, and the bottle
-pops free of the grid.  You reel it in.
+You lie flat at the edge of the world, reach down with the
+umbrella, and hook its crook handle around the neck of the bottle.
+A careful tug, and the bottle pops free of the grid.  You reel it
+in.
 
 >
 look
 Edge of World
-Boy, if Christopher Columbus could only see this!  After walking for a while
-you've stumbled across, well, the edge of the world!  No, really!  It just
-stops, and all is blackness underneath!  You can see the superstructure and the
-glowing blue grid supporting the ground.  It's as if the creator never got
-around to finishing this part of the world.  The only way you can move is
-south.
+Boy, if Christopher Columbus could only see this!  After walking
+for a while you've stumbled across, well, the edge of the world!
+No, really!  It just stops, and all is blackness underneath!  You
+can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this
+part of the world.  The only way you can move is south.
 
 >
 i
@@ -316,8 +328,8 @@ You are carrying:
 
 >
 x bottle
-A quart bottle of thick green glass, the kind that washes up on beaches with
-messages in it.  The cork is in tight.
+A quart bottle of thick green glass, the kind that washes up on
+beaches with messages in it.  The cork is in tight.
 The bottle contains:
    - a message
 
@@ -350,8 +362,8 @@ You fish the message out of the neck of the bottle.
 
 >
 read message
-A scrap of paper, rolled up tight.  In a tidy but hurried hand, it says: "Note
-to self.  TODO: finish this bit."
+A scrap of paper, rolled up tight.  In a tidy but hurried hand, it
+says: "Note to self.  TODO: finish this bit."
 
 >
 fill bottle
@@ -385,17 +397,18 @@ In Town
 >
 w
 Grasslands Near Town
-The terrain here is pretty flat and covered with short grasses.  There's really
-not much more that can be said for it, but I'm sure the grasses in question
-feel very strongly about the area.  Anyway, you can either go back into town to
-the east, or head for the palace to the west.
+The terrain here is pretty flat and covered with short grasses.
+There's really not much more that can be said for it, but I'm sure
+the grasses in question feel very strongly about the area.  Anyway,
+you can either go back into town to the east, or head for the
+palace to the west.
 
 >
 w
 Grasslands
-The terrain here is very identical to the terrain you just left, so there's
-really not much point in describing it, right?  You do notice a slight breeze,
-though.
+The terrain here is very identical to the terrain you just left, so
+there's really not much point in describing it, right?  You do
+notice a slight breeze, though.
 
 >
 uncork bottle
@@ -416,8 +429,8 @@ The bottle's corked.
 >
 uncork bottle
 You pull out the cork with a satisfying pop.
-A mild breeze wanders into the bottle.  It's about a pint of breeze, and not
-nearly westerly enough.
+A mild breeze wanders into the bottle.  It's about a pint of
+breeze, and not nearly westerly enough.
 
 >
 put message in bottle
@@ -430,23 +443,25 @@ You push the cork back in.
 >
 w
 Grasslands
-The wind is stronger here, and seems to blow from the direction of the palace.
-As you peer at it, the palace seems to waver a bit, and gives the impression
-that if you don't watch it like a hawk it will get up and go for a quick jaunt
-at the tavern or perhaps the Happy Hotel.
+The wind is stronger here, and seems to blow from the direction of
+the palace.  As you peer at it, the palace seems to waver a bit,
+and gives the impression that if you don't watch it like a hawk it
+will get up and go for a quick jaunt at the tavern or perhaps the
+Happy Hotel.
 
 >
 w
 Grasslands Near Palace
-A gale force wind whips at your body so hard you have to lean towards the
-palace to keep from being blown over like a beach umbrella.  The wind in your
-eyes makes the palace look almost transparent.
+A gale force wind whips at your body so hard you have to lean
+towards the palace to keep from being blown over like a beach
+umbrella.  The wind in your eyes makes the palace look almost
+transparent.
 
 >
 uncork bottle
 You pull out the cork with a satisfying pop.
-The gale howls across the neck of the bottle like a foghorn, but can't get in:
-the rolled-up message is stuck in the neck.
+The gale howls across the neck of the bottle like a foghorn, but
+can't get in: the rolled-up message is stuck in the neck.
 
 >
 put message in bottle
@@ -455,21 +470,21 @@ The message is already in a bottle.
 >
 get message
 You fish the message out of the neck of the bottle.
-The gale rushes into the bottle with a whoop, and the bottle bucks and tugs in
-your hand like a dog on a leash.
+The gale rushes into the bottle with a whoop, and the bottle bucks
+and tugs in your hand like a dog on a leash.
 
 >
 x bottle
-A quart bottle of thick green glass, the kind that washes up on beaches with
-messages in it.  It's uncorked.
+A quart bottle of thick green glass, the kind that washes up on
+beaches with messages in it.  It's uncorked.
 The bottle contains:
    - the West Wind
 
 >
 e
 Grasslands
-With a rude noise, the West Wind escapes from the open bottle and heads for
-home.
+With a rude noise, the West Wind escapes from the open bottle and
+heads for home.
 
 >
 look in bottle
@@ -478,33 +493,34 @@ The bottle is empty.
 >
 w
 Grasslands Near Palace
-The gale rushes into the bottle with a whoop, and the bottle bucks and tugs in
-your hand like a dog on a leash.
+The gale rushes into the bottle with a whoop, and the bottle bucks
+and tugs in your hand like a dog on a leash.
 
 >
 x wind
-You can't see the wind, of course, but you can see what it's doing: flattening
-the grass, whipping up dust, and threatening to carry off anything not nailed
-down.  Including you.
+You can't see the wind, of course, but you can see what it's doing:
+flattening the grass, whipping up dust, and threatening to carry
+off anything not nailed down.  Including you.
 
 >
 x bottle
-A quart bottle of thick green glass, the kind that washes up on beaches with
-messages in it.  It's uncorked.
+A quart bottle of thick green glass, the kind that washes up on
+beaches with messages in it.  It's uncorked.
 The bottle contains:
    - the West Wind
 
 >
 cork bottle
-You jam the cork in tight, with the wind inside.  The bottle hums faintly, and
-tugs westward.
+You jam the cork in tight, with the wind inside.  The bottle hums
+faintly, and tugs westward.
 [Your score just went up by 12 points.]
 
 >
 goals
-You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
-man again.
-Next: Find someone who can help you.  Somebody in town must know something.
+You're a skeleton, and you'd rather not be.  Your goal: to be a
+real, living man again.
+Next: Find someone who can help you.  Somebody in town must know
+something.
 
 >
 e
@@ -525,8 +541,8 @@ It looks like the bottle contains:
 
 >
 x west wind
-You can't see it, of course, but you can hear it: a thin westerly whistle
-inside the glass.  The bottle tugs gently westward.
+You can't see it, of course, but you can hear it: a thin westerly
+whistle inside the glass.  The bottle tugs gently westward.
 
 >
 get west wind
@@ -535,8 +551,8 @@ It's in the bottle.  That's rather the point.
 >
 uncork bottle
 You pull out the cork with a satisfying pop.
-WHOOSH!  The West Wind roars out of the bottle and away across the countryside,
-rattling every shutter in town.
+WHOOSH!  The West Wind roars out of the bottle and away across the
+countryside, rattling every shutter in town.
 
 >
 cork bottle
@@ -557,17 +573,17 @@ Grasslands Near Palace
 >
 uncork bottle
 You pull out the cork with a satisfying pop.
-The gale rushes into the bottle with a whoop, and the bottle bucks and tugs in
-your hand like a dog on a leash.
+The gale rushes into the bottle with a whoop, and the bottle bucks
+and tugs in your hand like a dog on a leash.
 
 >
 cork bottle
-You jam the cork in tight, with the wind inside.  The bottle hums faintly, and
-tugs westward.
+You jam the cork in tight, with the wind inside.  The bottle hums
+faintly, and tugs westward.
 
 >
 score
-You have 27 points, out of 400 possible.  Most recently, you got 12 points for
-bottling the West Wind.
+You have 27 points, out of 400 possible.  Most recently, you got 12
+points for bottling the West Wind.
 
 >

@@ -566,7 +566,7 @@ drawStatus = function(x,y)
 	secs = ceil(max(0, timeLeft))
 	secStr = str(secs % 60)
 	if secStr.len < 2 then secStr = "0" + secStr
-	drawLabel "Time  " + floor(secs / 60) + ":" + secStr, x, y
+	drawLabel "Shift " + floor(secs / 60) + ":" + secStr, x, y
 	drawLabel "Score " + score, x, y - 1
 end function
 
@@ -587,21 +587,21 @@ showResults = function
 	else
 		comment = "You're lucky we're not charging you for the food."
 	end if
-	coins = " coins"
-	if pay == 1 then coins = " coin"
+	coins = " coin" + "s" * (pay != 1)
 	text.clear
-	row = 17
-	for line in ["YOUR SHIFT IS OVER!", "", "Score: " + score, "Your pay: " + pay + coins, "",
-	  comment, "", "", "[Press any key.]"]
+	text.row = 17
+	lines = ["YOUR SHIFT IS OVER!", "", "Score: " + score, 
+	  "Your pay: " + pay + coins, "", comment, "", ""]
+	for i in lines.indexes
+		line = lines[i]
 		text.color = "#C8C8FFFF"
-		if row == 17 or row == 14 then text.color = "#FFFF00"
-		text.column = floor((68 - line.len) / 2); text.row = row
-		text.print line, ""
-		row -= 1
+		if i == 0 or i == 3 then text.color = "#FFFF00"
+		textUtil.printCenteredAt 34, text.row, line
 	end for
 	// Ignore any keys still being mashed as the shift ended.
-	wait 1
+	wait 2
 	key.clear
+	textUtil.printCenteredAt 34, text.row, "[Press any key.]"
 	key.get
 end function
 

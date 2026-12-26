@@ -38,6 +38,7 @@ Type commands in plain English: `look`, `get key`, `put key and toothbrush in po
 | `oak-ms/game.ms` | The game |
 | `oak-ms/strings.txt` | The game's descriptions and other long text |
 | `oak-ms/textAdventure.ms` | The text adventure library: world model and sentence parser |
+| `oak-ms/saveLoad.ms` | Saves and restores the whole game, on disk or in memory |
 | `oak-ms/gargoyle.ms` | *The Greedy Gargoyle*, a five-minute demo puzzle built on the same library |
 | `play.sh` | Plays a game one turn at a time from the shell, by replaying a saved session (handy for automated testing) |
 | `ai_play.py` | Has an OpenAI model playtest the game and write a review (needs an API key) |

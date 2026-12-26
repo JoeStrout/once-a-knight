@@ -2,19 +2,20 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -31,18 +32,18 @@ You get a brooch.
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 w
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -80,12 +81,13 @@ You unlock the heavy wooden door to the north.
 n
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -111,24 +113,26 @@ West of Castle
 >
 n
 Castle Gate
-From this location in front of the castle gate you get quite a view in all
-directions.  To the north is the center (and indeed only) street of the town;
-west lie some fields and perhaps a run-down shack or two; east you see a
-mountain range overlooking rolling foothills; and south the stone castle
-overshadows the town.  The gate here was apparently not subject to the
-aforementioned cutbacks.
-A surly guard watches you from his post by the gate.  His eyes rove about
-restlessly, as if searching for something he knows he's forgotten but can't
-quite remember what it is, and his hands hold his nasty-looking polearm in a
-casual position.  A battered tin flask hangs at his belt.
+From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
 [Your score just went up by 15 points.]
 
 >
 n
 South End of Town
-As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked "Ron
-Company" to the east, and more shops to the north.
+As main streets go, this one seems pretty small.  Even so, it does
+offer a tavern to the west, the castle gate area to the south, a
+shop marked "Ron Company" to the east, and more shops to the north.
 
 >
 s
@@ -138,20 +142,21 @@ The guard is here.
 >
 talk to guard
 The guard grunts, and goes back to watching the road.
-The guard unhooks a battered tin flask from his belt, takes a long swig, and
-smacks his lips.  He gives the flask a shake, frowns at it, and sets it on the
-gatepost.
+The guard unhooks a battered tin flask from his belt, takes a long
+swig, and smacks his lips.  He gives the flask a shake, frowns at
+it, and sets it on the gatepost.
 
 >
 yell there is a skeleton behind you!
-The guard whirls around, polearm leveled, and glares down the road.  "Where?
-WHERE?"
+The guard whirls around, polearm leveled, and glares down the road.
+"Where?  WHERE?"
 
 >
 get flask
-While the guard's back is turned, you palm the flask and tuck it out of sight.
-The guard lowers his polearm.  "Nothing," he mutters.  "Probably nothing."  He
-turns back to his post.
+While the guard's back is turned, you palm the flask and tuck it
+out of sight.
+The guard lowers his polearm.  "Nothing," he mutters.  "Probably
+nothing."  He turns back to his post.
 
 >
 n
@@ -160,18 +165,20 @@ South End of Town
 >
 w
 Tavern
-Filled with smoke, raucous laughter, and the smell of beer, this tavern is
-everything a tavern is supposed to be.  Somewhere in the gloom, a band is
-playing some lively tunes.
-Pushing little pools of beer around on the bar is a man affectionately called
-"Bartender" by his friends.  Judging by physical appearance alone, he is either
-an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
-There are two shot glasses here, like the kind often found lying around
-taverns.
-A young man, perhaps eighteen, is trying to impress some young ladies with his
-minor magical spells.  You see little flashes of light, and a great variety of
-sticks and weeds lies on the table.  Finally, he manages to produce a flower
-for his audience, who clap appreciatively.
+Filled with smoke, raucous laughter, and the smell of beer, this
+tavern is everything a tavern is supposed to be.  Somewhere in the
+gloom, a band is playing some lively tunes.
+Pushing little pools of beer around on the bar is a man
+affectionately called "Bartender" by his friends.  Judging by
+physical appearance alone, he is either an ex-football player, an
+ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying
+around taverns.
+A young man, perhaps eighteen, is trying to impress some young
+ladies with his minor magical spells.  You see little flashes of
+light, and a great variety of sticks and weeds lies on the table.
+Finally, he manages to produce a flower for his audience, who clap
+appreciatively.
 
 >
 sell brooch
@@ -188,9 +195,9 @@ buy beer
 >
 get glasses
 You get two shot glasses.
-The young magician (Nilrem, one of the ladies calls him) gets up and saunters
-out of the tavern.  "Off to the palace, to see the wizard again," sighs one of
-the ladies.
+The young magician (Nilrem, one of the ladies calls him) gets up
+and saunters out of the tavern.  "Off to the palace, to see the
+wizard again," sighs one of the ladies.
 
 >
 e
@@ -201,12 +208,13 @@ Nilrem saunters off to the north.
 >
 e
 Ron Company
-This store seems to be filled with all manner of miscellaneous merchandise and
-gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
-in all shapes and sizes.  Oddly, every one seems to be marked, "Only $19.95!"
-Decked out in corduroys, oxfords, and a button-collar shirt with pencils
-sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
-grin at you.
+This store seems to be filled with all manner of miscellaneous
+merchandise and gobs of gaudy gadgets.  The shelves are lined with
+unrecognizable contraptions in all shapes and sizes.  Oddly, every
+one seems to be marked, "Only $19.95!"
+Decked out in corduroys, oxfords, and a button-collar shirt with
+pencils sticking out of the pocket, Ron is the epitome of fashion.
+He grins a wide grin at you.
 
 >
 buy veg-o-matic
@@ -219,43 +227,49 @@ South End of Town
 >
 n
 In Town
-I'm afraid there's not much to see here.  Except for the umbrella shop on the
-east side of the road, the street just runs north and south like any other
-north-south road.  Of course, you can see a magnificent palace far to the west,
-but you wouldn't be interested in that.
+I'm afraid there's not much to see here.  Except for the umbrella
+shop on the east side of the road, the street just runs north and
+south like any other north-south road.  Of course, you can see a
+magnificent palace far to the west, but you wouldn't be interested
+in that.
 
 >
 n
 In Town
-This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
-and a "Charmz-R-Us" store to the west.  There is one more building to the
-north, which pretty much wraps it up for this town.
-Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
-KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!"
-As you walk onto the scene, the evangelist swings around to point a finger at
-you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
-life!"
+This is about as "uptown" as it gets.  There's a McSlop restaurant
+to the east, and a "Charmz-R-Us" store to the west.  There is one
+more building to the north, which pretty much wraps it up for this
+town.
+Standing on a wooden crate in the street, a man with long grey
+robes and a long grey beard is calling to all who will listen.
+"ZEUS!" he cries.  "Zeus is the KING of gods and men!  And he SPOKE
+to ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he
+will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a
+finger at you.  "You, Brother!" he cries.  "You can spare a coin or
+two, to save my life!"
 
 >
 give 1 to evangelist
-The evangelist accepts the money gratefully, bending toward your ear.
-"Listen," he whispers, "Only pray when you're very, very hurt."  He then
-resumes calling to the townspeople.
+The evangelist accepts the money gratefully, bending toward your
+ear.  "Listen," he whispers, "Only pray when you're very, very
+hurt."  He then resumes calling to the townspeople.
 
 >
 w
 Charmz-R-Us
-As far as the shops in this town go, this is a pretty nice one.  The floor is
-covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
-generates cooling currents, and light music is being piped in from somewhere.
-The proprietor here sports the latest in clothing styles, a mustache, and a few
-strands of hair combed over a bald spot.  He seems to be continually washing
-his hands in the air, as if there was something very bad on them, and the wide
-smile is apparently etched on his face.
-The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, "All charms backed by our Satisfaction Guarantee!"
+As far as the shops in this town go, this is a pretty nice one.
+The floor is covered with plush furs (doubtless from ferocious
+jungle beasts), a ceiling fan generates cooling currents, and light
+music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a
+mustache, and a few strands of hair combed over a bald spot.  He
+seems to be continually washing his hands in the air, as if there
+was something very bad on them, and the wide smile is apparently
+etched on his face.
+The shelves are lined with a variety of charms in all shapes and
+sizes.  A sign proudly states, "All charms backed by our
+Satisfaction Guarantee!"
 
 >
 buy charm
@@ -270,8 +284,9 @@ The evangelist is here.
 w
 Brainz-R-Us
 The proprietor is here.
-The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, "All brains backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of brains in all shapes and
+sizes.  A sign proudly states, "All brains backed by our
+Satisfaction Guarantee!"
 
 >
 buy brain
@@ -286,14 +301,15 @@ The evangelist is here.
 w
 Skinz-R-Us
 The proprietor is here.
-The shelves are lined with a variety of skins in all shapes and sizes.  A sign
-proudly states, "All skins backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of skins in all shapes and
+sizes.  A sign proudly states, "All skins backed by our
+Satisfaction Guarantee!"
 
 >
 buy skin
-When the proprietor sees that you don't have enough money, he becomes very
-angry and tells you kindly to stick a tree up your nose and light it.  The
-price is 9 gold pieces.
+When the proprietor sees that you don't have enough money, he
+becomes very angry and tells you kindly to stick a tree up your
+nose and light it.  The price is 9 gold pieces.
 
 >
 i
@@ -332,17 +348,18 @@ In Town
 >
 e
 Umbrella Shop
-This is a small store with racks of blue umbrellas, red umbrellas, green
-umbrellas, clear umbrellas, clearly blue umbrellas, and other items which
-appear to be mostly umbrellas.
-The umbrella salesman wears a little nametag bearing the inscription, "Hi!  My
-name's Ian!" and a little umbrella shielding the message from tiny raindrops.
+This is a small store with racks of blue umbrellas, red umbrellas,
+green umbrellas, clear umbrellas, clearly blue umbrellas, and other
+items which appear to be mostly umbrellas.
+The umbrella salesman wears a little nametag bearing the
+inscription, "Hi!  My name's Ian!" and a little umbrella shielding
+the message from tiny raindrops.
 
 >
 buy umbrella
-"No charge!" Ian beams, and hands it over.  "Every customer gets a free
-umbrella.  You're my first customer this year, so it hasn't been a big
-expense."
+"No charge!" Ian beams, and hands it over.  "Every customer gets a
+free umbrella.  You're my first customer this year, so it hasn't
+been a big expense."
 
 >
 w
@@ -352,32 +369,35 @@ Nilrem comes in from the grasslands and heads south.
 >
 w
 Grasslands Near Town
-The terrain here is pretty flat and covered with short grasses.  There's really
-not much more that can be said for it, but I'm sure the grasses in question
-feel very strongly about the area.  Anyway, you can either go back into town to
-the east, or head for the palace to the west.
+The terrain here is pretty flat and covered with short grasses.
+There's really not much more that can be said for it, but I'm sure
+the grasses in question feel very strongly about the area.  Anyway,
+you can either go back into town to the east, or head for the
+palace to the west.
 
 >
 w
 Grasslands
-The terrain here is very identical to the terrain you just left, so there's
-really not much point in describing it, right?  You do notice a slight breeze,
-though.
+The terrain here is very identical to the terrain you just left, so
+there's really not much point in describing it, right?  You do
+notice a slight breeze, though.
 
 >
 w
 Grasslands
-The wind is stronger here, and seems to blow from the direction of the palace.
-As you peer at it, the palace seems to waver a bit, and gives the impression
-that if you don't watch it like a hawk it will get up and go for a quick jaunt
-at the tavern or perhaps the Happy Hotel.
+The wind is stronger here, and seems to blow from the direction of
+the palace.  As you peer at it, the palace seems to waver a bit,
+and gives the impression that if you don't watch it like a hawk it
+will get up and go for a quick jaunt at the tavern or perhaps the
+Happy Hotel.
 
 >
 w
 Grasslands Near Palace
-A gale force wind whips at your body so hard you have to lean towards the
-palace to keep from being blown over like a beach umbrella.  The wind in your
-eyes makes the palace look almost transparent.
+A gale force wind whips at your body so hard you have to lean
+towards the palace to keep from being blown over like a beach
+umbrella.  The wind in your eyes makes the palace look almost
+transparent.
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -388,55 +408,59 @@ Suddenly, the air is calm!
 >
 w
 Wizard's Shack
-What you thought was a palace is actually, under closer inspection, a simple
-shack!  It is obviously a place of magic; besides that neat palace trick, you
-see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
-light was in the middle of the room when you entered, but quickly ducked out of
-sight behind a bookcase.
-A white-bearded old man is batting at a gruesome little demon clinging to his
-blue robes.  The creature seems to be trying to eat the tip of his beard; you
-can understand how that could be distracting.  The wizard has an absent air
-about him, giving the impression that if you said "Hello" his reply would be,
-"Yes, isn't it?"
+What you thought was a palace is actually, under closer inspection,
+a simple shack!  It is obviously a place of magic; besides that
+neat palace trick, you see heaps of strange ingredients, and rows
+of ancient books.  A glowing ball of light was in the middle of the
+room when you entered, but quickly ducked out of sight behind a
+bookcase.
+A white-bearded old man is batting at a gruesome little demon
+clinging to his blue robes.  The creature seems to be trying to eat
+the tip of his beard; you can understand how that could be
+distracting.  The wizard has an absent air about him, giving the
+impression that if you said "Hello" his reply would be, "Yes, isn't
+it?"
 [Your score just went up by 8 points.]
 
 >
 talk to wizard
-Then his eyes focus on you, and his eyebrows climb halfway up his forehead.
-"Oh!  A visitor.  A rather bony one."
-"You'll be wanting your body back, I expect," says the wizard, swatting at the
-demon.  "They always do.  Well, it can be done, but not all at once, and I
-can't do a thing with someone thinking through an empty skull.  How are you
-thinking, come to that?  Never mind.  Bring me a brain, we'll see what we can
-do."
+Then his eyes focus on you, and his eyebrows climb halfway up his
+forehead.  "Oh!  A visitor.  A rather bony one."
+"You'll be wanting your body back, I expect," says the wizard,
+swatting at the demon.  "They always do.  Well, it can be done, but
+not all at once, and I can't do a thing with someone thinking
+through an empty skull.  How are you thinking, come to that?  Never
+mind.  Bring me a brain, we'll see what we can do."
 
 >
 give brain to wizard
-The wizard takes the brain, examines it critically, and finally nods in
-satisfaction.  A word and gesture sends you into blackness, and when you wake
-up, you have a new brain!
-"There," says the wizard, as you blink yourself awake.  "Much better.  Now you
-can worry properly."
-"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
-"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
-post.  He's a gnome, an inventor, in the caves up in the hills east of the
-castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+The wizard takes the brain, examines it critically, and finally
+nods in satisfaction.  A word and gesture sends you into blackness,
+and when you wake up, you have a new brain!
+"There," says the wizard, as you blink yourself awake.  "Much
+better.  Now you can worry properly."
+"Now, flesh," says the wizard, tugging his beard out of the demon's
+mouth.  "Not my line at all.  But my old friend Gnolan could grow
+flesh on a fence post.  He's a gnome, an inventor, in the caves up
+in the hills east of the castle.  His guards are a dreadful
+nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I
+sent you, or he'll swear he's too busy.  He always does."
 [Your score just went up by 12 points.]
 
 >
 talk to wizard
-"And skin!" the wizard adds, as though it has only just occurred to him.
-"Flesh on its own is a bit... raw.  You'll need some skin in game, eh?  Eh?"
-The wizard finds himself quite witty.
+"And skin!" the wizard adds, as though it has only just occurred to
+him.  "Flesh on its own is a bit... raw.  You'll need some skin in
+game, eh?  Eh?"  The wizard finds himself quite witty.
 
 >
 talk to wizard
-"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
-"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
-post.  He's a gnome, an inventor, in the caves up in the hills east of the
-castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+"Now, flesh," says the wizard, tugging his beard out of the demon's
+mouth.  "Not my line at all.  But my old friend Gnolan could grow
+flesh on a fence post.  He's a gnome, an inventor, in the caves up
+in the hills east of the castle.  His guards are a dreadful
+nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I
+sent you, or he'll swear he's too busy.  He always does."
 
 >
 e
@@ -470,65 +494,73 @@ The guard is here.
 >
 e
 Foothills
-As you look out over the terrain, you see that it goes up and down and up and
-down and up and down, and you promptly fall over with dizziness.  Flatter
-ground can be found to the west, and paths between the hills also lead
-northeast and east.
+As you look out over the terrain, you see that it goes up and down
+and up and down and up and down, and you promptly fall over with
+dizziness.  Flatter ground can be found to the west, and paths
+between the hills also lead northeast and east.
 
 >
 e
 Hills
-Standing among the hills at the base of a tall mountain range effectively
-blocks your view of the sun which, for some unknown reason, has slouched about
-in the eastern sky all day.  (Perhaps it has a hangover.)  Anyway, you can go
-back to the west or climb up a trail to a largish cave.
+Standing among the hills at the base of a tall mountain range
+effectively blocks your view of the sun which, for some unknown
+reason, has slouched about in the eastern sky all day.  (Perhaps it
+has a hangover.)  Anyway, you can go back to the west or climb up a
+trail to a largish cave.
 
 >
 u
 Cave Entrance
-The path leads to a large cave entrance, through which sounds of machinery and
-glimpses of odd contraptions and many little people reach your senses.  Looking
-up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
-can go back down, or east into the cave (if the guards will let you!).
-Standing rigidly in front of the cave mouth is a tall (three feet tall) gnome.
-His bright red coat is adorned with shiny metal buttons, and a badge
-designating him a captain.  He wears a bulky gun.
-On the other side of the entrance is a gnome almost as tall as the first.  He
-doesn't wear the captain's insignia, but his coat is just as bright and his
-buttons as shiny.  He looks up at you, and puffs his chest out a bit more.
+The path leads to a large cave entrance, through which sounds of
+machinery and glimpses of odd contraptions and many little people
+reach your senses.  Looking up the mountain, you see a breathtaking
+peak tipped with ice like crystal.  You can go back down, or east
+into the cave (if the guards will let you!).
+Standing rigidly in front of the cave mouth is a tall (three feet
+tall) gnome.  His bright red coat is adorned with shiny metal
+buttons, and a badge designating him a captain.  He wears a bulky
+gun.
+On the other side of the entrance is a gnome almost as tall as the
+first.  He doesn't wear the captain's insignia, but his coat is
+just as bright and his buttons as shiny.  He looks up at you, and
+puffs his chest out a bit more.
 
 >
 give veg-o-matic to captain
-The guards' eyes light up at the device, and they begin babbling excitedly,
-turning it this way and that.  For the moment, they have eyes for nothing else.
+The guards' eyes light up at the device, and they begin babbling
+excitedly, turning it this way and that.  For the moment, they have
+eyes for nothing else.
 
 >
 e
-The gnome guards are so interested in their new gadget that they fail to notice
-as you enter the cave.
+The gnome guards are so interested in their new gadget that they
+fail to notice as you enter the cave.
 
 [Your score just went up by 10 points.]
 Gnome Shaft
-You discover upon entering the gnomes' cave that it isn't really a cave at all,
-but more like a shaft twelve stories high, er, deep, I mean.  Sunlight slants
-in from the open top, lighting literally hundreds of little gnomes bustling
-about, running here or there, and working their contraptions.
-A gnome hustles up to you, wearing overalls and carrying a metal staff.  "I am
-sorry," he says, "but you'll have to leave.  Very busy today.  No time; come
-back tomorrow."  He turns to leave.
+You discover upon entering the gnomes' cave that it isn't really a
+cave at all, but more like a shaft twelve stories high, er, deep, I
+mean.  Sunlight slants in from the open top, lighting literally
+hundreds of little gnomes bustling about, running here or there,
+and working their contraptions.
+A gnome hustles up to you, wearing overalls and carrying a metal
+staff.  "I am sorry," he says, "but you'll have to leave.  Very
+busy today.  No time; come back tomorrow."  He turns to leave.
 
 >
 say the wizard sent me
 You say, "the wizard sent me"
-"Oh, the wizard sent you?" Gnolan asks.  "Well, that's different then!"  He
-listens attentively as you describe your plight.  "Regrow flesh!" he finally
-says.  "Unusual, but... yes, I think I can."
+"Oh, the wizard sent you?" Gnolan asks.  "Well, that's different
+then!"  He listens attentively as you describe your plight.
+"Regrow flesh!" he finally says.  "Unusual, but... yes, I think I
+can."
 "Please disrobe, so I may study your bones for a moment."
 
 >
 remove robe
 Okay, you're no longer wearing the robe.
-"Please take off the gauntlets, so I may study your bones for a moment."
+"Please take off the gauntlets, so I may study your bones for a
+moment."
 
 >
 remove gauntlets
@@ -538,54 +570,58 @@ Gnolan asks that you permit him to study your bones for a moment.
 >
 z
 Time passes.
-Gnolan begins poking at your bones with a finger, and making notes on a pad.
+Gnolan begins poking at your bones with a finger, and making notes
+on a pad.
 
 >
 z
 Time passes.
-Gnolan counts your ribs, writes down a number, frowns, and counts them again.
+Gnolan counts your ribs, writes down a number, frowns, and counts
+them again.
 
 >
 z
 Time passes.
-Gnolan raps on your shin with his staff, listens, and says "Hmm" in B flat.
+Gnolan raps on your shin with his staff, listens, and says "Hmm" in
+B flat.
 
 >
 z
 Time passes.
-Gnolan measures you from top to toe, and sends an underling off for "the big
-bucket."
+Gnolan measures you from top to toe, and sends an underling off for
+"the big bucket."
 
 >
 z
 Time passes.
-Gnolan has you hold out your arms, and draws a man-shaped outline around you on
-his pad.
+Gnolan has you hold out your arms, and draws a man-shaped outline
+around you on his pad.
 
 >
 z
 Time passes.
-The underling comes back with the big bucket, and is sent away again for the
-wires.
+The underling comes back with the big bucket, and is sent away
+again for the wires.
 
 >
 z
 Time passes.
-"Nearly there," says Gnolan, turning over a page.  "Hold still.  This is the
-part where people usually ask what the wires are for."
+"Nearly there," says Gnolan, turning over a page.  "Hold still.
+This is the part where people usually ask what the wires are for."
 
 >
 z
 Time passes.
-Finally, Gnolan sets to work.  Gnolan signals an underling, who brings him a
-large bucket of thick paste.  This he applies generously to your bones.  Then
-he carefully hooks you up with two wires to an electrical device, and pulls a
-switch.  You feel prickly all over, and the pain becomes so great you pass out.
-When you come to, some unknown amount of time later, your flesh and muscles are
-whole.
-"Splendid, splendid!" says Gnolan, admiring his work.  "A bit raw, of course;
-you'll want some skin on that.  Off you go, now.  The wizard will want to see
-how you turned out."
+Finally, Gnolan sets to work.  Gnolan signals an underling, who
+brings him a large bucket of thick paste.  This he applies
+generously to your bones.  Then he carefully hooks you up with two
+wires to an electrical device, and pulls a switch.  You feel
+prickly all over, and the pain becomes so great you pass out.  When
+you come to, some unknown amount of time later, your flesh and
+muscles are whole.
+"Splendid, splendid!" says Gnolan, admiring his work.  "A bit raw,
+of course; you'll want some skin on that.  Off you go, now.  The
+wizard will want to see how you turned out."
 [Your score just went up by 25 points.]
 
 >
@@ -594,8 +630,8 @@ Time passes.
 
 >
 wear skin
-The skin stretches over your flesh snugly, and closes permanently without a
-seam!
+The skin stretches over your flesh snugly, and closes permanently
+without a seam!
 
 >
 wear robe
@@ -635,93 +671,101 @@ West of Castle
 >
 s
 Edge of Forest
-You could probably see the forest very well from here if all those darned trees
-weren't in the way.  There is a path through them to the south which may
-provide a better view.  North is ye olde run-down shack.
+You could probably see the forest very well from here if all those
+darned trees weren't in the way.  There is a path through them to
+the south which may provide a better view.  North is ye olde
+run-down shack.
 
 >
 s
 Forest Path
-The trees rise tall and thick around you, blocking off both most of the
-sunlight and your view of that forest you keep hearing about.  The path curves
-from north to southeast.
+The trees rise tall and thick around you, blocking off both most of
+the sunlight and your view of that forest you keep hearing about.
+The path curves from north to southeast.
 
 >
 se
 Fork in Path
-Sadly, it is a fact of life that you cannot avoid making decisions without
-locking yourself in a box for the majority of your life, which is in itself a
-rather major decision.  Currently, you must decide whether to go northwest,
-east, or south.
+Sadly, it is a fact of life that you cannot avoid making decisions
+without locking yourself in a box for the majority of your life,
+which is in itself a rather major decision.  Currently, you must
+decide whether to go northwest, east, or south.
 
 >
 e
 Forest Path
-The gloom deepens as you can no longer see the light at the end of the path.
-You can still see well enough to know that the path bends from west to
-southeast.
+The gloom deepens as you can no longer see the light at the end of
+the path.  You can still see well enough to know that the path
+bends from west to southeast.
 
 >
 se
 You get a sudden, painful sinking feeling...
 
 In the Pit
-You are in a six-foot deep pit lined with spikes, upon some of which you are
-rather uncomfortably impaled.  There seems to be no way out.
+You are in a six-foot deep pit lined with spikes, upon some of
+which you are rather uncomfortably impaled.  There seems to be no
+way out.
 
 >
 pray
-The heavens part... a shaft of heavenly light shines down at your feet.  A
-figure descends, sliding down that shaft...
+The heavens part... a shaft of heavenly light shines down at your
+feet.  A figure descends, sliding down that shaft...
 
-The being before you stands seven feet high, proportioned perfectly.  His skin
-is smooth and bronze-colored; beneath it, muscles ripple like the sea at night.
-His eyes are dark and piercing, and seem to peer directly into your soul.  He
-looks like Conan crossed with Don Johnson and topped off with Tom Cruise, but
+The being before you stands seven feet high, proportioned
+perfectly.  His skin is smooth and bronze-colored; beneath it,
+muscles ripple like the sea at night.  His eyes are dark and
+piercing, and seem to peer directly into your soul.  He looks like
+Conan crossed with Don Johnson and topped off with Tom Cruise, but
 wearing a toga.  He is Mercury, the messenger god.
 
-"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well, I guess
-I'll help you this time."  He waves his hand, and you are not only completely
-healed, but standing on firm ground, the trap nowhere in sight.  "Oh, and
-here," Mercury adds, handing you a flask of healing elixir.  "You might need
-this later.  See you later, much."  The heavens part again and Mercury leaps
-up.  In a moment, he is gone and the heavens close with a clang.
+"Tsk tsk," chastises the deity.  "Walking right into a trap.  Well,
+I guess I'll help you this time."  He waves his hand, and you are
+not only completely healed, but standing on firm ground, the trap
+nowhere in sight.  "Oh, and here," Mercury adds, handing you a
+flask of healing elixir.  "You might need this later.  See you
+later, much."  The heavens part again and Mercury leaps up.  In a
+moment, he is gone and the heavens close with a clang.
 
 [Your score just went up by 15 points.]
 
 Jungle Path
-The ground here is very smooth and covered with soft green grass, as if a god
-had spaded the turf himself.  Probably some bungling fool fell in a trap and
-had to pray for help.  Anyway, you can now go northwest or east without fear of
-injury.
+The ground here is very smooth and covered with soft green grass,
+as if a god had spaded the turf himself.  Probably some bungling
+fool fell in a trap and had to pray for help.  Anyway, you can now
+go northwest or east without fear of injury.
 
 >
 e
 Another Fork
-The normal jungle sounds seem to be mixed with the booming of a drum, coming
-from the east.  The path also heads southeast, and back to the west.
+The normal jungle sounds seem to be mixed with the booming of a
+drum, coming from the east.  The path also heads southeast, and
+back to the west.
 
 >
 se
 Jungle Path
-You're in the thickest part of the jungle now.  Ferns as big as trees surround
-trees that would give an Ewok vertigo.  There is a large pit of slowsand
-blocking your southern progress, but you can still go east or northwest.
+You're in the thickest part of the jungle now.  Ferns as big as
+trees surround trees that would give an Ewok vertigo.  There is a
+large pit of slowsand blocking your southern progress, but you can
+still go east or northwest.
 
 >
 x slowsand
-It's a wide pit of slowsand.  Quicksand's lazier cousin, it will swallow you
-just as surely, given time.  The far side is a good fifteen feet away.
+It's a wide pit of slowsand.  Quicksand's lazier cousin, it will
+swallow you just as surely, given time.  The far side is a good
+fifteen feet away.
 
 >
 e
 You take one step east, and the ground gives way beneath your feet!
 Persontrap
-Since "mantrap" is a term used only by male chauvinist swine, we'd better call
-what you've fallen into a "persontrap."  More specifically, you're stuck
-(unhurt, though!) in a hole ten feet deep.  The walls are slick clay, the floor
-is ankle deep in dead leaves, and high above you a gnarled root pokes out just
-below the rim.
+Since "mantrap" is a term used only by male chauvinist swine, we'd
+better call what you've fallen into a "persontrap."  More
+specifically, you're stuck (unhurt, though!) in a hole ten feet
+deep.  The walls are slick clay, the floor is ankle deep in dead
+leaves, and high above you a gnarled root pokes out just below the
+rim.
 
 >
 search
@@ -734,7 +778,8 @@ You miss by a mile.  This looks like a skill that needs practice.
 
 >
 g
-Closer.  Well, a little closer.  The vine slithers back down onto your head.
+Closer.  Well, a little closer.  The vine slithers back down onto
+your head.
 
 >
 g
@@ -746,7 +791,8 @@ That one was worse.  Perhaps it's hopeless after all.
 
 >
 g
-The vine sails up, catches on the root... and slips off again.  So close!
+The vine sails up, catches on the root... and slips off again.  So
+close!
 
 >
 g
@@ -766,8 +812,8 @@ You can almost feel it now.  Almost.
 
 >
 g
-The vine sails up in a perfect arc, loops around the root, and pulls tight.
-Practice makes perfect!  Or at least good enough.
+The vine sails up in a perfect arc, loops around the root, and
+pulls tight.  Practice makes perfect!  Or at least good enough.
 Hand over hand, you haul yourself up the vine and over the rim.
 
 [Your score just went up by 8 points.]
@@ -776,59 +822,64 @@ Jungle Path
 
 >
 put vine across slowsand
-You tie one end of the vine to the trunk of a giant fern and, with all that
-practice behind you, lasso a tree on the far side on the very first throw.  The
-vine stretches across the slowsand: a fine, if wobbly, bridge.
+You tie one end of the vine to the trunk of a giant fern and, with
+all that practice behind you, lasso a tree on the far side on the
+very first throw.  The vine stretches across the slowsand: a fine,
+if wobbly, bridge.
 
 [Your score just went up by 7 points.]
 
 >
 s
 Jungle Path
-There's a flower here bigger than Hans' beer gut; imagine what the bees must be
-like!  To the north is the pit of slowsand, bridged with the vine, and a small
-path runs west.
+There's a flower here bigger than Hans' beer gut; imagine what the
+bees must be like!  To the north is the pit of slowsand, bridged
+with the vine, and a small path runs west.
 
 >
 w
 Base of Tree Cave
-Out of the gloom rises a gargantuan tree with a hollow, cave-like opening at
-the base.  You can't see far into the blackness of the tree cave, but the faint
-noises therein tell you you probably wouldn't want to anyway.  The bark is very
-rough and torn, as if a large beast had sharpened its claws there.  (Hint,
-hint.)  The cave is to the north, and the path goes off to the east.
+Out of the gloom rises a gargantuan tree with a hollow, cave-like
+opening at the base.  You can't see far into the blackness of the
+tree cave, but the faint noises therein tell you you probably
+wouldn't want to anyway.  The bark is very rough and torn, as if a
+large beast had sharpened its claws there.  (Hint, hint.)  The cave
+is to the north, and the path goes off to the east.
 
 >
 u
 In the Tree
-After climbing up the rough bark, you come to rest on a limb as wide as a
-carriage seat.  There is another hole here, and through it you can see a green
-dragon snoozing lightly.  You can climb down the way you got up, or, if you so
-choose, jump through the hole into the dragon's den.
+After climbing up the rough bark, you come to rest on a limb as
+wide as a carriage seat.  There is another hole here, and through
+it you can see a green dragon snoozing lightly.  You can climb down
+the way you got up, or, if you so choose, jump through the hole
+into the dragon's den.
 
 >
 drop sandwich through hole
-The sandwich drops through the hole and lands right under the dragon's nose.
-One nostril twitches.  Then the other.  In a single gulp, the sandwich is gone.
-The dragon's eyes cross, its stomach makes a noise like a collapsing mine, and
-with a groan it rolls over onto its back, legs in the air, in a deep food coma.
+The sandwich drops through the hole and lands right under the
+dragon's nose.  One nostril twitches.  Then the other.  In a single
+gulp, the sandwich is gone.  The dragon's eyes cross, its stomach
+makes a noise like a collapsing mine, and with a groan it rolls
+over onto its back, legs in the air, in a deep food coma.
 
 >
 jump
 You take a deep breath you don't strictly need, and jump.
 
 Dragon's Den
-You find yourself lying on a soft bed of earth, leaves, and Posturpedic
-mattresses.  The cave is small but dark with smoke that hangs in the air
-like... well, like smoke.  Actually, you don't know this, but in a parallel
-dimension this area is industrial London and the air looks much the same.
-A green dragon lies here on its back, belly up and snoring.  In its navel is a
-wad of lint the size of a hen's egg.
+You find yourself lying on a soft bed of earth, leaves, and
+Posturpedic mattresses.  The cave is small but dark with smoke that
+hangs in the air like... well, like smoke.  Actually, you don't
+know this, but in a parallel dimension this area is industrial
+London and the air looks much the same.
+A green dragon lies here on its back, belly up and snoring.  In its
+navel is a wad of lint the size of a hen's egg.
 
 >
 get lint
-Gingerly, you reach into the dragon's navel and pluck out the lint.  The dragon
-giggles in its sleep.
+Gingerly, you reach into the dragon's navel and pluck out the lint.
+The dragon giggles in its sleep.
 
 [Your score just went up by 15 points.]
 
@@ -851,34 +902,37 @@ Another Fork
 >
 e
 Tribal Village
-In the middle of a large clearing is a bonfire, and around the perimeter is a
-circle of grass huts.  Dominating the village is a huge oak tree, its trunk
-carved all over on the side facing the clearing.  The trees between the huts
-are thick and tall, blocking off any movement but west.
-One man sits in a tree which through persuasion of axes and saws has been
-shaped into a simple throne, much to the tree's chagrin.  He wears colored
-beads around his neck, leaf rings on his ankles and wrists, and shades on his
-head.  When he notices you studying him, he says, "Sqr (7) * tan (43pi - log
-(1))," and quite feelingly, too.  Besides the chief, there are six or seven
-armed warriors dancing around a bonfire, and numerous other tribespeople
-lounging about the clearing.  They watch you with various states of interest.
-Hanging high on the trunk of the tree is a shiny trinket.  From its elevated
-position (and because I'm telling you), you can assume it is some sort of
-tribal ornament.
+In the middle of a large clearing is a bonfire, and around the
+perimeter is a circle of grass huts.  Dominating the village is a
+huge oak tree, its trunk carved all over on the side facing the
+clearing.  The trees between the huts are thick and tall, blocking
+off any movement but west.
+One man sits in a tree which through persuasion of axes and saws
+has been shaped into a simple throne, much to the tree's chagrin.
+He wears colored beads around his neck, leaf rings on his ankles
+and wrists, and shades on his head.  When he notices you studying
+him, he says, "Sqr (7) * tan (43pi - log (1))," and quite
+feelingly, too.  Besides the chief, there are six or seven armed
+warriors dancing around a bonfire, and numerous other tribespeople
+lounging about the clearing.  They watch you with various states of
+interest.
+Hanging high on the trunk of the tree is a shiny trinket.  From its
+elevated position (and because I'm telling you), you can assume it
+is some sort of tribal ornament.
 
 >
 say "E = mc^2"
 You say, "E = mc^2"
-The tribespeople all stop what they're doing and stare at you.  Then, just as
-suddenly, they all begin to talk at once.
+The tribespeople all stop what they're doing and stare at you.
+Then, just as suddenly, they all begin to talk at once.
 [Your score just went up by 10 points.]
 
 >
 get ornament
-The tribe is so busy arguing about the new formula that they fail to even
-notice you've taken it.  (I wouldn't press my luck too long, though!)  Up
-close, the ornament turns out to be no trinket at all, but some sort of
-communications device.
+The tribe is so busy arguing about the new formula that they fail
+to even notice you've taken it.  (I wouldn't press my luck too
+long, though!)  Up close, the ornament turns out to be no trinket
+at all, but some sort of communications device.
 The tribespeople's discussion is becoming quite heated.
 
 >
@@ -887,8 +941,8 @@ Another Fork
 
 >
 open communicator
-The communicator is now open.  A voice, apparently from Scotland, says, "Aye,
-sir."
+The communicator is now open.  A voice, apparently from Scotland,
+says, "Aye, sir."
 
 >
 say beam me up
@@ -896,29 +950,32 @@ You say, "beam me up"
 Your stomach does flip-flops as the scenery fades around you...
 
 Transporter Room
-This room is made of the same dull grey metal of which all movie spaceships are
-made.  For the sake of simplicity, let's call the direction towards the door
-west; this would put the quietly humming platform to the north.  A voice from
-nowhere is calling, "Alert!  Security to transporter room, el pronto!"
+This room is made of the same dull grey metal of which all movie
+spaceships are made.  For the sake of simplicity, let's call the
+direction towards the door west; this would put the quietly humming
+platform to the north.  A voice from nowhere is calling, "Alert!
+Security to transporter room, el pronto!"
 [Your score just went up by 12 points.]
 
 >
 w
 Corridor
-This is the north end of a short corridor.  From around the bend, you hear
-footsteps.  Luckily, there is a door to the west, opposite the transporter
-room.  Beside it, a small round viewport looks down on the world.
+This is the north end of a short corridor.  From around the bend,
+you hear footsteps.  Luckily, there is a door to the west, opposite
+the transporter room.  Beside it, a small round viewport looks down
+on the world.
 
 >
 w
 Locker
-As fate would have it, this is a sparsely equipped equipment locker.  As fate
-would also have it, there is just enough room for your whole body to fit
-inside, and still allow the door to close.  Appreciate it; you can't imagine
-how annoying it is when you have to leave an arm or leg outside!
-There's a metallic suit here which would cover a body from head to toe.  And if
-that's not astonishing enough, it looks just the right size to fit you.  You
-figure it out.
+As fate would have it, this is a sparsely equipped equipment
+locker.  As fate would also have it, there is just enough room for
+your whole body to fit inside, and still allow the door to close.
+Appreciate it; you can't imagine how annoying it is when you have
+to leave an arm or leg outside!
+There's a metallic suit here which would cover a body from head to
+toe.  And if that's not astonishing enough, it looks just the right
+size to fit you.  You figure it out.
 You see a box here.
 
 >
@@ -940,72 +997,74 @@ Transporter Room
 >
 say beam me to the mountain
 You say, "beam me to the mountain"
-"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your stomach does
-flip-flops as the room fades around you...
+"Aye, sir," says the voice.  "One wee mountain, comin' up."  Your
+stomach does flip-flops as the room fades around you...
 
 Mountain Top
-From your vantage point on the icy top of the mountain, you feel that you are
-now the highest man in the world, and that nothing can reach you.  Until, of
-course, you notice in the distance a sort of metal ship sailing in a
-geosynchronous orbit.  You also notice an ice slide that will return you to the
-lower hills with ease.
-Sitting in a snowdrift, his chin in his enormous hands, is an Abominable
-Snowman: eight feet of shaggy white fur, fangs and claws.  He is sighing fit to
-start an avalanche.
+From your vantage point on the icy top of the mountain, you feel
+that you are now the highest man in the world, and that nothing can
+reach you.  Until, of course, you notice in the distance a sort of
+metal ship sailing in a geosynchronous orbit.  You also notice an
+ice slide that will return you to the lower hills with ease.
+Sitting in a snowdrift, his chin in his enormous hands, is an
+Abominable Snowman: eight feet of shaggy white fur, fangs and
+claws.  He is sighing fit to start an avalanche.
 [Your score just went up by 5 points.]
 
 >
 give charm to snowman
-The snowman turns the charm over in his huge paw.  Then something happens.  He
-sits up straighter, smooths down his fur, and flashes you a smile with every
-one of his fangs in it.  He is, all at once, utterly charming.  "Do you know,"
-he says, "I think I'll go and see Yvette."  He reaches into his chest, pulls
-out his heart of ice, and presses it into your hands.  "Here.  Where I'm going,
-I'll want a warmer one."  Then he leaps onto the ice slide and whizzes off down
-the mountain, whistling.
+The snowman turns the charm over in his huge paw.  Then something
+happens.  He sits up straighter, smooths down his fur, and flashes
+you a smile with every one of his fangs in it.  He is, all at once,
+utterly charming.  "Do you know," he says, "I think I'll go and see
+Yvette."  He reaches into his chest, pulls out his heart of ice,
+and presses it into your hands.  "Here.  Where I'm going, I'll want
+a warmer one."  Then he leaps onto the ice slide and whizzes off
+down the mountain, whistling.
 [Your score just went up by 15 points.]
 
 >
 d
-Whee!  You whiz down the ice slide, faster than you'd like, and land in a heap
-at the bottom.
+Whee!  You whiz down the ice slide, faster than you'd like, and
+land in a heap at the bottom.
 Hills
 You're in the middle of the hills.  You can go north or southwest.
 
 >
 n
 Hills
-You're in the hills, which are broken here by a steaming fissure at the base of
-a mountain.  You can't do anything with it, though, so don't get any ideas.
-What you CAN do is go south or northeast.
+You're in the hills, which are broken here by a steaming fissure at
+the base of a mountain.  You can't do anything with it, though, so
+don't get any ideas.  What you CAN do is go south or northeast.
 
 >
 ne
 Base of a Cliff
-A cliff face looms menacingly over you, as cliff faces often do when you stand
-too close.  Set into the cliff to the north is a small cave.  There's also a
-path to the west, heading towards town, and another southwest, back to the
-steaming fissure.
+A cliff face looms menacingly over you, as cliff faces often do
+when you stand too close.  Set into the cliff to the north is a
+small cave.  There's also a path to the west, heading towards town,
+and another southwest, back to the steaming fissure.
 
 >
 w
 Hills
-As you round a heady knoll, you see to the west the back side of the Happy
-Hotel.  A fire escape would seem to provide easy access, unless of course it
-falls and crushes you like an eggshell.
+As you round a heady knoll, you see to the west the back side of
+the Happy Hotel.  A fire escape would seem to provide easy access,
+unless of course it falls and crushes you like an eggshell.
 
 >
 climb fire escape
 Happy Hotel
-Entering from the fire escape puts you in a small hotel room containing a large
-bed, a mirrored ceiling, and a bathroom with a shower.
+Entering from the fire escape puts you in a small hotel room
+containing a large bed, a mirrored ceiling, and a bathroom with a
+shower.
 Out in the hall you hear footsteps coming this way, and a giggle.
 
 >
 hide under bed
 You duck out of sight under the bed.
-The door opens, and a young couple come in, giggling softly.  They close the
-door behind them, and pause a moment in a kiss...
+The door opens, and a young couple come in, giggling softly.  They
+close the door behind them, and pause a moment in a kiss...
 
 >
 z
@@ -1020,23 +1079,24 @@ You can no longer see what's happening, but it sounds interesting.
 >
 z
 Time passes.
-Various unmentionable articles of clothing leap to the floor, out of your
-reach.  Soft sounds are coming from the bed, and the air is dripping with
-desire.
+Various unmentionable articles of clothing leap to the floor, out
+of your reach.  Soft sounds are coming from the bed, and the air is
+dripping with desire.
 Desire shimmers on the floor beside the bed.
 
 >
 z
 Time passes.
-The mattress is for some unfathomable reason describing wavelike vibrations
-with a period of several seconds.
+The mattress is for some unfathomable reason describing wavelike
+vibrations with a period of several seconds.
 
 >
 put desire in flask
-You hold the flask to the floor, and the shimmer pours into it as if it had
-been waiting for one.  You screw the cap on tight.
+You hold the flask to the floor, and the shimmer pours into it as
+if it had been waiting for one.  You screw the cap on tight.
 [Your score just went up by 14 points.]
-The oscillations subside, and all is quiet except for some soft whispers.
+The oscillations subside, and all is quiet except for some soft
+whispers.
 
 >
 z
@@ -1095,19 +1155,22 @@ Fork in Path
 >
 s
 Jungle Path
-With vines hanging from and exotic plants growing under trees as big around as
-Dolly Parton's, er, hands, this section of the forest is more aptly described
-as "jungle."  The path, such as it is, heads north and southwest.
+With vines hanging from and exotic plants growing under trees as
+big around as Dolly Parton's, er, hands, this section of the forest
+is more aptly described as "jungle."  The path, such as it is,
+heads north and southwest.
 
 >
 sw
 Jungle Path
-The path seems to be growing smaller and less worn, while the sounds of jungle
-birds and other beasts grow louder and closer.  From somewhere to the northwest
-comes a low, dangerous hissing.  You can only go northeast or northwest.
-A small monkey comes crashing out of the undergrowth to the northwest,
-squealing and rubbing furiously at its eyes.  It runs smack into a tree, picks
-itself up, and staggers off to the northeast, still rubbing.
+The path seems to be growing smaller and less worn, while the
+sounds of jungle birds and other beasts grow louder and closer.
+From somewhere to the northwest comes a low, dangerous hissing.
+You can only go northeast or northwest.
+A small monkey comes crashing out of the undergrowth to the
+northwest, squealing and rubbing furiously at its eyes.  It runs
+smack into a tree, picks itself up, and staggers off to the
+northeast, still rubbing.
 
 >
 wear glasses
@@ -1116,14 +1179,16 @@ Okay, you now look very silly, peering through two shot glasses.
 >
 nw
 Dead End
-The path comes to a dead end here, and it looks possible you will too.  As you
-blunder into this tiny clearing, the animals you've grown used to hearing
-freeze.  The only thing you hear is a dangerous hissing, and the only thing you
-see is the ten-foot-high serpent making it.
-SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva sstraight
-into the glasssess sshielding your eyess.  SSaid sserpent is sstruck
-sspeechless, ass it sseess you sstill sstanding.
-You lower the glasses carefully, keeping the saliva from slopping out.
+The path comes to a dead end here, and it looks possible you will
+too.  As you blunder into this tiny clearing, the animals you've
+grown used to hearing freeze.  The only thing you hear is a
+dangerous hissing, and the only thing you see is the ten-foot-high
+serpent making it.
+SSuddenly, the sserpent sstrikess, ssucceeding in sspurting ssaliva
+sstraight into the glasssess sshielding your eyess.  SSaid sserpent
+is sstruck sspeechless, ass it sseess you sstill sstanding.
+You lower the glasses carefully, keeping the saliva from slopping
+out.
 [Your score just went up by 14 points.]
 
 >
@@ -1175,26 +1240,28 @@ The evangelist is here.
 >
 n
 North End of Town
-The only building here, the "Happy Hotel", is to the east.  There is nothing
-interesting to the north; south lies the rest of this bustling metropolis.
+The only building here, the "Happy Hotel", is to the east.  There
+is nothing interesting to the north; south lies the rest of this
+bustling metropolis.
 
 >
 n
 Edge of World
-Boy, if Christopher Columbus could only see this!  After walking for a while
-you've stumbled across, well, the edge of the world!  No, really!  It just
-stops, and all is blackness underneath!  You can see the superstructure and the
-glowing blue grid supporting the ground.  It's as if the creator never got
-around to finishing this part of the world.  The only way you can move is
-south.
-Just below the edge, a corked bottle is wedged in the glowing grid, as if it
-had washed up there.
+Boy, if Christopher Columbus could only see this!  After walking
+for a while you've stumbled across, well, the edge of the world!
+No, really!  It just stops, and all is blackness underneath!  You
+can see the superstructure and the glowing blue grid supporting the
+ground.  It's as if the creator never got around to finishing this
+part of the world.  The only way you can move is south.
+Just below the edge, a corked bottle is wedged in the glowing grid,
+as if it had washed up there.
 
 >
 get bottle with umbrella
-You lie flat at the edge of the world, reach down with the umbrella, and hook
-its crook handle around the neck of the bottle.  A careful tug, and the bottle
-pops free of the grid.  You reel it in.
+You lie flat at the edge of the world, reach down with the
+umbrella, and hook its crook handle around the neck of the bottle.
+A careful tug, and the bottle pops free of the grid.  You reel it
+in.
 
 >
 pull cork
@@ -1232,13 +1299,13 @@ Grasslands
 >
 w
 Grasslands Near Palace
-The gale rushes into the bottle with a whoop, and the bottle bucks and tugs in
-your hand like a dog on a leash.
+The gale rushes into the bottle with a whoop, and the bottle bucks
+and tugs in your hand like a dog on a leash.
 
 >
 cork bottle
-You jam the cork in tight, with the wind inside.  The bottle hums faintly, and
-tugs westward.
+You jam the cork in tight, with the wind inside.  The bottle hums
+faintly, and tugs westward.
 [Your score just went up by 12 points.]
 
 >
@@ -1255,60 +1322,63 @@ Okay, you're now wearing the suit.
 
 >
 open umbrella
-As you open the umbrella, the storm clouds which were building on the horizon
-suddenly vanish.
+As you open the umbrella, the storm clouds which were building on
+the horizon suddenly vanish.
 
-Suddenly, the wind catches your umbrella and lifts you high into the sky!  You
-are thrown into the air as if you weighed no more than a feather, and the
-ground lurches sickeningly away.  As you drift towards the mountains in the
-east, you seem to be approaching one mountain in particular.  It seems very
-angry about it, too - smoking and spitting fire and all that.  You rise up over
-the cone, then slowly sink down, gently supported by the heated air...
+Suddenly, the wind catches your umbrella and lifts you high into
+the sky!  You are thrown into the air as if you weighed no more
+than a feather, and the ground lurches sickeningly away.  As you
+drift towards the mountains in the east, you seem to be approaching
+one mountain in particular.  It seems very angry about it, too -
+smoking and spitting fire and all that.  You rise up over the cone,
+then slowly sink down, gently supported by the heated air...
 
-You touch down on a crust of black rock in the middle of the crater.  The suit
-creaks and pings in the heat, but it holds.  The umbrella, singed and a little
-battered, folds itself shut.
+You touch down on a crust of black rock in the middle of the
+crater.  The suit creaks and pings in the heat, but it holds.  The
+umbrella, singed and a little battered, folds itself shut.
 
 Volcano
-Imagine... a pot of chili.  On a stove.  With you floating on, say, a meatball.
-Make the pot out of blackened, rough volcanic rock.  Now turn the stove very
-high, so that the chili bubbles and hisses and steams like a demon with a
-hangover, and despite the mixed metaphor you have a very good likeness of your
-surroundings.  The only way out, if you can call it that, is down into the
-magma.
-Among the spatters of molten rock at your feet, one ember glows brighter than
-all the rest.
+Imagine... a pot of chili.  On a stove.  With you floating on, say,
+a meatball.  Make the pot out of blackened, rough volcanic rock.
+Now turn the stove very high, so that the chili bubbles and hisses
+and steams like a demon with a hangover, and despite the mixed
+metaphor you have a very good likeness of your surroundings.  The
+only way out, if you can call it that, is down into the magma.
+Among the spatters of molten rock at your feet, one ember glows
+brighter than all the rest.
 [Your score just went up by 10 points.]
 
 >
 get ember
-You pick up the ember in your gloved hand.  Even through the suit, you can feel
-the heat.  Whatever else you're carrying isn't so well protected.
+You pick up the ember in your gloved hand.  Even through the suit,
+you can feel the heat.  Whatever else you're carrying isn't so well
+protected.
 
 >
 put ember in box
-You drop the ember into the box.  Its thick walls tick and ping as they warm,
-but they hold.
+You drop the ember into the box.  Its thick walls tick and ping as
+they warm, but they hold.
 
 >
 d
 In the Magma
-You are swimming through magma.  You may have mistaken it for lava, but you see
-you can't call it lava until it actually spews out onto the surface.  Then it
-will be lava, but for now it is mere magma, and that is definitely what you are
-swimming through.  But, I digress.  You can only swim to the west, or back up.
+You are swimming through magma.  You may have mistaken it for lava,
+but you see you can't call it lava until it actually spews out onto
+the surface.  Then it will be lava, but for now it is mere magma,
+and that is definitely what you are swimming through.  But, I
+digress.  You can only swim to the west, or back up.
 
 >
 w
 Still in the Magma
-The temperature seems to be growing cooler here, but not enough to keep you
-from growing warmer.  These environment suits are only good for so long, you
-know.  I suggest you swim west.
+The temperature seems to be growing cooler here, but not enough to
+keep you from growing warmer.  These environment suits are only
+good for so long, you know.  I suggest you swim west.
 
 >
 w
-You haul yourself up through the steaming fissure and out into the cool air of
-the hills, smoking gently.
+You haul yourself up through the steaming fissure and out into the
+cool air of the hills, smoking gently.
 Hills
 
 >
@@ -1330,29 +1400,30 @@ Base of a Cliff
 >
 n
 Cave
-Except for the crude paintings on the walls of stick figures engaged in
-exciting pursuit of wild beasts and other stick figures, the rough stone
-fireplace by the entrance, the beer can pyramid in the back, and the furniture
-(all of it rocks), this looks like a wholly unremarkable cave.  The
-aforementioned entrance is to the south, where you can see some (can you
-guess?) hills.
-A caveman squats by the fireplace: low brow, big shoulders, and a bearskin that
-has seen better bears.  He thumps his chest.  "Ugo," he says.  Then he grins,
-and you wish he hadn't.  His teeth are green and furry, like cheese left too
-long in the back of the larder.
+Except for the crude paintings on the walls of stick figures
+engaged in exciting pursuit of wild beasts and other stick figures,
+the rough stone fireplace by the entrance, the beer can pyramid in
+the back, and the furniture (all of it rocks), this looks like a
+wholly unremarkable cave.  The aforementioned entrance is to the
+south, where you can see some (can you guess?) hills.
+A caveman squats by the fireplace: low brow, big shoulders, and a
+bearskin that has seen better bears.  He thumps his chest.  "Ugo,"
+he says.  Then he grins, and you wish he hadn't.  His teeth are
+green and furry, like cheese left too long in the back of the
+larder.
 
 >
 give toothbrush to ugo
-Ugo turns the toothbrush over in his hands, sniffs it, and then lights up.  He
-scrubs furiously at his teeth, spits into the fire (which flares green), and
-grins at you with teeth that are very nearly white.  "Ugo happy!  You take
-gift!" he says, and sweeps an arm at his furniture.  "Pillow rock, bed rock,
-chair rock?"
+Ugo turns the toothbrush over in his hands, sniffs it, and then
+lights up.  He scrubs furiously at his teeth, spits into the fire
+(which flares green), and grins at you with teeth that are very
+nearly white.  "Ugo happy!  You take gift!" he says, and sweeps an
+arm at his furniture.  "Pillow rock, bed rock, chair rock?"
 
 >
 ask ugo for the bed rock
-Ugo squats, heaves up the bed rock, and dumps it in your arms.  Your bones
-creak alarmingly.
+Ugo squats, heaves up the bed rock, and dumps it in your arms.
+Your bones creak alarmingly.
 "Ugo sleep on floor," he says with a shrug.  "Ugo tough."
 [Your score just went up by 10 points.]
 
@@ -1435,51 +1506,60 @@ Grasslands Near Palace
 
 >
 w
-The gale howls and tugs at you, but for once, the wind can't budge you.
+The gale howls and tugs at you, but for once, the wind can't budge
+you.
 You lug the bed rock west.
 Wizard's Shack
-A note lies in the middle of the floor, weighted down with a petrified toad.
+A note lies in the middle of the floor, weighted down with a
+petrified toad.
 [Your score just went up by 10 points.]
 
-The door bangs open, and in walks the wizard, humming.  His beard is singed,
-his eyebrows are gone, and he carries a rod that glows a cheerful, unhealthy
-green.  He sets it on the bookcase, where it makes Fred hide even harder, and
-beams at nothing in particular.  "Fission!" he says.  "Marvellous sport.  You
-should try it sometime."  Then he notices you, and your heap of oddments.  "Oh!
-A visitor.  And you've brought...  things.  How nice.  What are they for?"
+The door bangs open, and in walks the wizard, humming.  His beard
+is singed, his eyebrows are gone, and he carries a rod that glows a
+cheerful, unhealthy green.  He sets it on the bookcase, where it
+makes Fred hide even harder, and beams at nothing in particular.
+"Fission!" he says.  "Marvellous sport.  You should try it
+sometime."  Then he notices you, and your heap of oddments.  "Oh!
+A visitor.  And you've brought...  things.  How nice.  What are
+they for?"
 
 >
 look
 Wizard's Shack
-What you thought was a palace is actually, under closer inspection, a simple
-shack!  It is obviously a place of magic; besides that neat palace trick, you
-see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
-light was in the middle of the room when you entered, but quickly ducked out of
-sight behind a bookcase.
-A note lies in the middle of the floor, weighted down with a petrified toad.
+What you thought was a palace is actually, under closer inspection,
+a simple shack!  It is obviously a place of magic; besides that
+neat palace trick, you see heaps of strange ingredients, and rows
+of ancient books.  A glowing ball of light was in the middle of the
+room when you entered, but quickly ducked out of sight behind a
+bookcase.
+A note lies in the middle of the floor, weighted down with a
+petrified toad.
 The wizard is here.
 
 >
 x wizard
-The wizard is back from his fission trip, beardless at the edges and
-eyebrowless altogether, and very pleased with himself.  The demon seems to have
-gone elsewhere, which is the trip's other benefit.  He has the absent air of a
-man who has forgotten something, and expects it to turn up.
+The wizard is back from his fission trip, beardless at the edges
+and eyebrowless altogether, and very pleased with himself.  The
+demon seems to have gone elsewhere, which is the trip's other
+benefit.  He has the absent air of a man who has forgotten
+something, and expects it to turn up.
 
 >
 x rod
-A metal rod about a foot long, glowing a gentle green.  The wizard calls it his
-isotope rod, and it hums faintly when you look at it, which you probably
-shouldn't do for long.
+A metal rod about a foot long, glowing a gentle green.  The wizard
+calls it his isotope rod, and it hums faintly when you look at it,
+which you probably shouldn't do for long.
 
 >
 get rod
-"Ah-ah," says the wizard.  "Not without lead gloves.  Or lead hands, ideally."
+"Ah-ah," says the wizard.  "Not without lead gloves.  Or lead
+hands, ideally."
 
 >
 talk to wizard
-"Have we met?" asks the wizard, peering at you.  "You do look familiar.  It'll
-come to me.  These things usually do, if they're written down."
+"Have we met?" asks the wizard, peering at you.  "You do look
+familiar.  It'll come to me.  These things usually do, if they're
+written down."
 
 >
 say hello
@@ -1488,15 +1568,16 @@ The wizard replies, "Yes, isn't it?"
 
 >
 ask wizard about resurrection
-"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I meant to do
-one for somebody.  I expect I wrote it down; I write everything down.  Then I
-lose it."
+"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I
+meant to do one for somebody.  I expect I wrote it down; I write
+everything down.  Then I lose it."
 
 >
 ask wizard about fission
-"Went fission," says the wizard happily.  "Caught a beauty, too."  He nods at
-the glowing rod.  "Uranium.  Put up a terrific fight.  You should have seen the
-one that got away; it took half a mountain with it."
+"Went fission," says the wizard happily.  "Caught a beauty, too."
+He nods at the glowing rod.  "Uranium.  Put up a terrific fight.
+You should have seen the one that got away; it took half a mountain
+with it."
 
 >
 show note to wizard
@@ -1508,12 +1589,13 @@ You get a note.
 
 >
 read note
-I've gone fission; but if you got your flesh and skin put on, you're now at
-zombie status.  The next step is resurrection; and there's a few little things
-I'll need for that.  Mainly, I need (1) 1 pt. Healing Elixir, (2) 1 Heart of
-Ice, (3) 1 Flame 560 deg., (4) 1 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask
-Desire, (7) 3 drops Poison Saliva, and (8) Navel Lint from a Green Dragon.
-Some substitution may be acceptabobble.
+I've gone fission; but if you got your flesh and skin put on,
+you're now at zombie status.  The next step is resurrection; and
+there's a few little things I'll need for that.  Mainly, I need (1)
+1 pt. Healing Elixir, (2) 1 Heart of Ice, (3) 1 Flame 560 deg., (4)
+1 lb. Bedrock, (5) 1 qt. West Wind, (6) 1 flask Desire, (7) 3 drops
+Poison Saliva, and (8) Navel Lint from a Green Dragon.  Some
+substitution may be acceptabobble.
 
 >
 drop elixir
@@ -1526,8 +1608,8 @@ Grasslands Near Palace
 
 >
 goals
-You're a zombie now, which is progress.  Your goal is still to be a real,
-living man again.
+You're a zombie now, which is progress.  Your goal is still to be a
+real, living man again.
 Gather what the wizard's note asks for:
    ☑ 1 pt. Healing Elixir
    ☑ 1 Heart of Ice
@@ -1540,7 +1622,8 @@ Gather what the wizard's note asks for:
 
 >
 w
-The gale howls and tugs at you, but for once, the wind can't budge you.
+The gale howls and tugs at you, but for once, the wind can't budge
+you.
 You lug the bed rock west.
 Wizard's Shack
 The wizard is here.
@@ -1552,15 +1635,16 @@ Game saved as "shack".
 
 >
 ask wizard about resurrection
-"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I meant to do
-one for somebody.  I expect I wrote it down; I write everything down.  Then I
-lose it."
+"Resurrection?" says the wizard.  "Now there's a thing.  I'm sure I
+meant to do one for somebody.  I expect I wrote it down; I write
+everything down.  Then I lose it."
 
 >
 ask wizard about fission
-"Went fission," says the wizard happily.  "Caught a beauty, too."  He nods at
-the glowing rod.  "Uranium.  Put up a terrific fight.  You should have seen the
-one that got away; it took half a mountain with it."
+"Went fission," says the wizard happily.  "Caught a beauty, too."
+He nods at the glowing rod.  "Uranium.  Put up a terrific fight.
+You should have seen the one that got away; it took half a mountain
+with it."
 
 >
 e
@@ -1573,7 +1657,8 @@ You drop the Heart of Ice.
 
 >
 w
-The gale howls and tugs at you, but for once, the wind can't budge you.
+The gale howls and tugs at you, but for once, the wind can't budge
+you.
 You lug the bed rock west.
 Wizard's Shack
 The wizard is here.
@@ -1581,45 +1666,49 @@ You see a flask of healing elixir here.
 
 >
 show note to wizard
-The wizard reads the note, then looks over your collection, counting on his
-fingers.  "No, no.  Not all here.  I said eight, and I meant eight.  Come back
-when you have the lot."
+The wizard reads the note, then looks over your collection,
+counting on his fingers.  "No, no.  Not all here.  I said eight,
+and I meant eight.  Come back when you have the lot."
 
 >
 restore shack
 Restored "shack".
 
 Wizard's Shack
-What you thought was a palace is actually, under closer inspection, a simple
-shack!  It is obviously a place of magic; besides that neat palace trick, you
-see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
-light was in the middle of the room when you entered, but quickly ducked out of
-sight behind a bookcase.
+What you thought was a palace is actually, under closer inspection,
+a simple shack!  It is obviously a place of magic; besides that
+neat palace trick, you see heaps of strange ingredients, and rows
+of ancient books.  A glowing ball of light was in the middle of the
+room when you entered, but quickly ducked out of sight behind a
+bookcase.
 The wizard is here.
 You see a flask of healing elixir here.
 
 >
 show the wizard the note
-The wizard reads the note, and his face lights up.  "Of course!  The
-resurrection!  I knew I'd been meaning to do something."  He gathers up your
-ingredients, mutters over them, and tips them one by one into a pot.  The
-elixir goes in with a glug, the lint with a sort of apologetic fluff, and the
-saliva with a hiss.  The Heart of Ice cracks; the ember roars; the bedrock
-sinks with a thud.  He uncorks the West Wind, and it whistles round the pot
-like a kettle.  Last of all goes the Desire, and the whole brew turns a deep,
-warm red.  "Drink up," says the wizard, "and try not to think about the lint."
+The wizard reads the note, and his face lights up.  "Of course!
+The resurrection!  I knew I'd been meaning to do something."  He
+gathers up your ingredients, mutters over them, and tips them one
+by one into a pot.  The elixir goes in with a glug, the lint with a
+sort of apologetic fluff, and the saliva with a hiss.  The Heart of
+Ice cracks; the ember roars; the bedrock sinks with a thud.  He
+uncorks the West Wind, and it whistles round the pot like a kettle.
+Last of all goes the Desire, and the whole brew turns a deep, warm
+red.  "Drink up," says the wizard, "and try not to think about the
+lint."
 
-You drink.  It tastes of thunder and dragon and, a little, of lint.  Warmth
-floods through you; it starts at your toes and doesn't stop.  Your heart gives
-a thump, then another, then gets the hang of it.  You take a deep breath, the
-first in fifty years, and sneeze.  You're alive!
+You drink.  It tastes of thunder and dragon and, a little, of lint.
+Warmth floods through you; it starts at your toes and doesn't stop.
+Your heart gives a thump, then another, then gets the hang of it.
+You take a deep breath, the first in fifty years, and sneeze.
+You're alive!
 
 [Your score just went up by 30 points.]
 
       *** Congratulations! ***
 
-You are a living man again.  You have scored 257 out of 400 points, in 234
-turns.
+You are a living man again.  You have scored 257 out of 400 points,
+in 234 turns.
 
 >
 i
@@ -1645,49 +1734,51 @@ You are a living knight again.  What more could you want?
 
 >
 diagnose
-You feel alive.  Gloriously, ordinarily alive, with a pulse and everything.
+You feel alive.  Gloriously, ordinarily alive, with a pulse and
+everything.
 
 >
 x me
-Peeking under your robe and gauntlets, you see two arms, two legs, and a chest
-going gently up and down without being told to.  You watch it for a while, in
-case it stops.
+Peeking under your robe and gauntlets, you see two arms, two legs,
+and a chest going gently up and down without being told to.  You
+watch it for a while, in case it stops.
 
 >
 talk to wizard
-"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
-you go, then, and live a little.  That's what it's for."
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't
+take.  Off you go, then, and live a little.  That's what it's for."
 
 >
 show note to wizard
-"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
-you go, then, and live a little.  That's what it's for."
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't
+take.  Off you go, then, and live a little.  That's what it's for."
 
 >
 ask wizard about resurrection
-"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't take.  Off
-you go, then, and live a little.  That's what it's for."
+"Still alive?" asks the wizard.  "Good, good.  It sometimes doesn't
+take.  Off you go, then, and live a little.  That's what it's for."
 
 >
 score
-You have 257 points, out of 400 possible.  Most recently, you got 30 points for
-coming back to life.
+You have 257 points, out of 400 possible.  Most recently, you got
+30 points for coming back to life.
 
 >
 x bookcase
-The bookcase sags under the weight of ancient books.  At one end, holding them
-upright, is a small bronze statuette of a horse.
+The bookcase sags under the weight of ancient books.  At one end,
+holding them upright, is a small bronze statuette of a horse.
 
 >
 x statuette
-It's a bronze warhorse, rearing, about a foot high, and heavy enough to hold up
-a shelf of spellbooks.  It's worn smooth in places, as if someone held it
-often.  Your new brain stirs.  You've seen this horse before.  You had it made,
-a long time ago, for someone.  But for whom?  And now, with blood in your veins
-again, the memory comes back in full: a big-hearted grey charger who would
-carry you through anything for a biscuit.  So that's what you named him.
-Biscuit.  You had him cast in bronze for your lady, to keep while you were
-away.
+It's a bronze warhorse, rearing, about a foot high, and heavy
+enough to hold up a shelf of spellbooks.  It's worn smooth in
+places, as if someone held it often.  Your new brain stirs.  You've
+seen this horse before.  You had it made, a long time ago, for
+someone.  But for whom?  And now, with blood in your veins again,
+the memory comes back in full: a big-hearted grey charger who would
+carry you through anything for a biscuit.  So that's what you named
+him.  Biscuit.  You had him cast in bronze for your lady, to keep
+while you were away.
 
 >
 e
@@ -1717,27 +1808,28 @@ South End of Town
 w
 Tavern
 The bartender is here.
-The bartender looks up, and his rag stops dead on the bar.  "Well, I'll be.
-The wizard really did it, didn't he?  Welcome back to the land of the living,
-friend.  First beer's on the house."  He thinks about it.  "Second one isn't."
+The bartender looks up, and his rag stops dead on the bar.  "Well,
+I'll be.  The wizard really did it, didn't he?  Welcome back to the
+land of the living, friend.  First beer's on the house."  He thinks
+about it.  "Second one isn't."
 
 >
 ask bartender about beer
-"For you, my resurrected friend, the first one's on the house," says the
-bartender.
+"For you, my resurrected friend, the first one's on the house,"
+says the bartender.
 
 >
 buy beer
-The bartender takes your mug, sniffs it, and winces.  "How long have you been
-carrying this?"  He empties it into a bucket, fills it to the brim, and waves
-away your money.  "On the house.  It's not every day a fellow comes back from
-the dead."
+The bartender takes your mug, sniffs it, and winces.  "How long
+have you been carrying this?"  He empties it into a bucket, fills
+it to the brim, and waves away your money.  "On the house.  It's
+not every day a fellow comes back from the dead."
 
 >
 drink beer
-You raise the mug and take a long, satisfying pull: the first beer you've
-tasted in fifty years.  It's cold, it's bitter, and it stays inside you, where
-it belongs.  Being alive has its points.
+You raise the mug and take a long, satisfying pull: the first beer
+you've tasted in fifty years.  It's cold, it's bitter, and it stays
+inside you, where it belongs.  Being alive has its points.
 
 >
 buy beer
@@ -1762,8 +1854,8 @@ buy beer
 
 >
 ask bartender about beer
-"Best beer in town," says the bartender.  "Only beer in town, come to that.
-One gold piece."
+"Best beer in town," says the bartender.  "Only beer in town, come
+to that.  One gold piece."
 
 >
 remove robe
@@ -1775,10 +1867,10 @@ Okay, you're no longer wearing the gauntlets.
 
 >
 ask bartender about broach
-The bartender fishes out the brooch and holds it up for you to see, though not
-to touch.  On the back, worn almost smooth, is the inscription: "...ever yours,
-C-nst--ce."  Your heart (you have one again) gives a thump.  Constance.  Her
-name was Constance.
+The bartender fishes out the brooch and holds it up for you to see,
+though not to touch.  On the back, worn almost smooth, is the
+inscription: "...ever yours, C-nst--ce."  Your heart (you have one
+again) gives a thump.  Constance.  Her name was Constance.
 
 >
 e
@@ -1793,25 +1885,26 @@ The guard is here.
 
 >
 s
-The guard's polearm swings down across the gateway.  "Not so fast.  Orders.
-The Baroness's knight goes in, and nobody else."  He squints at you.  "You're
-not him, are you?"
+The guard's polearm swings down across the gateway.  "Not so fast.
+Orders.  The Baroness's knight goes in, and nobody else."  He
+squints at you.  "You're not him, are you?"
 
 >
 ask guard about knight
-The guard looks you up and down, then up again, and his eyes narrow.  "Flesh
-and blood, and walking out of that castle.  You've got the look of somebody."
-He leans on his polearm.  "Before she went off, the young Baroness gave me a
-key and my orders: let her knight into the castle, give him the key, and nobody
-else.  Well, anybody could say he's the knight.  So I'll ask you three things
+The guard looks you up and down, then up again, and his eyes
+narrow.  "Flesh and blood, and walking out of that castle.  You've
+got the look of somebody."  He leans on his polearm.  "Before she
+went off, the young Baroness gave me a key and my orders: let her
+knight into the castle, give him the key, and nobody else.  Well,
+anybody could say he's the knight.  So I'll ask you three things
 only he would know."
 "First: what was the lady's name?"
 
 >
 say Connie
 You say, "connie"
-"Hmm.  No."  The guard shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  The guard shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 cliff, give me the key
@@ -1820,8 +1913,8 @@ cliff, give me the key
 
 >
 answer it was Daisy
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 cliff, hello
@@ -1835,8 +1928,8 @@ Cliff nods slowly.  "Could be," he says.
 
 >
 answer it was Daisy
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 ask cliff for questions
@@ -1846,8 +1939,8 @@ ask cliff for questions
 >
 say "Dobbin"
 You say, "Dobbin"
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 ask cliff about key
@@ -1856,8 +1949,8 @@ ask cliff about key
 
 >
 answer horsey
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 say "biscuit"
@@ -1869,8 +1962,8 @@ Cliff nods slowly.  "Could be," he says.
 >
 say once more unto the breach
 You say, "once more unto the breach"
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 cliff, open the door
@@ -1879,8 +1972,8 @@ cliff, open the door
 
 >
 once a knight, forever your knight
-"Hmm.  No."  Cliff shakes his head.  "Come back when you've remembered
-yourself."
+"Hmm.  No."  Cliff shakes his head.  "Come back when you've
+remembered yourself."
 
 >
 cliff, hello
@@ -1889,14 +1982,15 @@ cliff, hello
 
 >
 a gold broach
-"A gold brooch, that's right," says Cliff.  "Still got it, have you?"  There is
-an awkward pause.  "...None of my business."
-Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.  "It's you!
-She said you'd come back.  She never said it'd take fifty years."  He digs in
-his pocket and presses a heavy steel key into your hand, then stands aside from
-the castle gate.  "There.  Orders done, after all this time."  He clears his
-throat.  "And if you should happen to see the Baroness, you might mention my
-back pay."
+"A gold brooch, that's right," says Cliff.  "Still got it, have
+you?"  There is an awkward pause.  "...None of my business."
+Cliff's polearm clatters to the ground.  "Sir Ossian!" he cries.
+"It's you!  She said you'd come back.  She never said it'd take
+fifty years."  He digs in his pocket and presses a heavy steel key
+into your hand, then stands aside from the castle gate.  "There.
+Orders done, after all this time."  He clears his throat.  "And if
+you should happen to see the Baroness, you might mention my back
+pay."
 [Your score just went up by 50 points.]
 
 >
@@ -1905,91 +1999,98 @@ Cliff hasn't asked you anything.
 
 >
 score
-You have 307 points, out of 400 possible.  Most recently, you got 50 points for
-remembering who you were.
+You have 307 points, out of 400 possible.  Most recently, you got
+50 points for remembering who you were.
 
 >
 goals
-You are Sir Ossian, a living knight again.  What more could you want?
+You are Sir Ossian, a living knight again.  What more could you
+want?
 
 >
 talk to guard
-"Sir Ossian," says Cliff, and stands up very straight.  "Castle's yours, sir.
-Go on in."
+"Sir Ossian," says Cliff, and stands up very straight.  "Castle's
+yours, sir.  Go on in."
 
 >
 ask cliff about pay
-"Thirty years I've stood this gate," says Cliff, "and not one gold piece since
-the old Baron passed.  It's all written down, mind."  He pats a pocket.  "When
-the Baroness comes back, I'll collect every penny."
+"Thirty years I've stood this gate," says Cliff, "and not one gold
+piece since the old Baron passed.  It's all written down, mind."
+He pats a pocket.  "When the Baroness comes back, I'll collect
+every penny."
 
 >
 s
 Castle Courtyard
-The castle courtyard is a broad square of flagstones, with weeds pushing up
-between them as if they'd been waiting thirty years for the chance, which they
-had.  A dry fountain stands in the middle, its stone dolphin spouting nothing
-but cobwebs.  The gate is to the north, and the great doors of the castle hall
-stand ajar to the south.
+The castle courtyard is a broad square of flagstones, with weeds
+pushing up between them as if they'd been waiting thirty years for
+the chance, which they had.  A dry fountain stands in the middle,
+its stone dolphin spouting nothing but cobwebs.  The gate is to the
+north, and the great doors of the castle hall stand ajar to the
+south.
 
 >
 x gate
-The castle gate: iron-bound oak, and in much better repair than anything else
-around here.
+The castle gate: iron-bound oak, and in much better repair than
+anything else around here.
 
 >
 x fountain
-A stone dolphin balanced on its tail in a dry stone basin.  It looks like it
-misses the water.
+A stone dolphin balanced on its tail in a dry stone basin.  It
+looks like it misses the water.
 
 >
 x cobwebs
-A stone dolphin balanced on its tail in a dry stone basin.  It looks like it
-misses the water.
+A stone dolphin balanced on its tail in a dry stone basin.  It
+looks like it misses the water.
 
 >
 x great doors
-The great oak doors of the castle hall stand ajar.  They've been waiting for
-somebody to come in, or somebody to come out.
+The great oak doors of the castle hall stand ajar.  They've been
+waiting for somebody to come in, or somebody to come out.
 
 >
 s
 Castle Hall
-This was once a grand hall.  Faded banners hang from the rafters, a long oak
-table runs down the middle under a chandelier wearing a shawl of cobwebs, and
-thirty years of dust lie over everything.  The courtyard is north.  To the
-south is the back of a solid steel door, and through an archway to the east
-comes a faint clanking and hissing, as of machinery thinking to itself.
+This was once a grand hall.  Faded banners hang from the rafters, a
+long oak table runs down the middle under a chandelier wearing a
+shawl of cobwebs, and thirty years of dust lie over everything.
+The courtyard is north.  To the south is the back of a solid steel
+door, and through an archway to the east comes a faint clanking and
+hissing, as of machinery thinking to itself.
 
 >
 x banners
-Faded banners in blue and silver, with a sun on each one, a gold sun just like
-the one on the brooch.
+Faded banners in blue and silver, with a sun on each one, a gold
+sun just like the one on the brooch.
 
 >
 x rafters
-They're great oak beams, black with old smoke, and hung with banners.
+They're great oak beams, black with old smoke, and hung with
+banners.
 
 >
 x archway
-Through the archway comes a faint clanking and hissing, and now and then a
-small puff of steam.
+Through the archway comes a faint clanking and hissing, and now and
+then a small puff of steam.
 
 >
 e
 Mechanical Room
-Whoever built this room loved machinery the way other people love their
-children, only more so.  Every inch of the walls is covered with dials,
-switches, gauges, levers, buttons and pipes, all connected to each other by
-more pipes, which hiss gently.  Glass displays glow with columns of numbers.
-In the middle of the south wall, surrounded by all of this, is a round steel
-vault door with no handle at all, and beside it a brass plate engraved with
+Whoever built this room loved machinery the way other people love
+their children, only more so.  Every inch of the walls is covered
+with dials, switches, gauges, levers, buttons and pipes, all
+connected to each other by more pipes, which hiss gently.  Glass
+displays glow with columns of numbers.  In the middle of the south
+wall, surrounded by all of this, is a round steel vault door with
+no handle at all, and beside it a brass plate engraved with
 instructions.  The hall is back to the west.
 
 >
 open vault door
-You push the vault door, pull at its rim, and knock on it politely.  It doesn't
-notice.  There's no handle, no keyhole, and no obvious way to open it at all.
+You push the vault door, pull at its rim, and knock on it politely.
+It doesn't notice.  There's no handle, no keyhole, and no obvious
+way to open it at all.
 
 >
 s
@@ -1997,55 +2098,58 @@ The vault door is shut, and it has no handle.
 
 >
 read plate
-The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR DER
-GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER FACHMANN MIT DER
-PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN MACHEN.  ZUM ÖPENEN, FOLLOWEN
-DIESE SIMPLEN INSTRUKTIONEN:  1. RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2.
-NICHT PANIKEN.  3. DER REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND
-LEVERSTICKEN: KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
+The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR
+DER GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER
+FACHMANN MIT DER PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN
+MACHEN.  ZUM ÖPENEN, FOLLOWEN DIESE SIMPLEN INSTRUKTIONEN:  1.
+RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2. NICHT PANIKEN.  3. DER
+REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND LEVERSTICKEN:
+KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
 
 >
 x display
-The glass displays, labeled "BLINKENLICHTEN," glow green.  Columns of numbers
-scroll slowly up them, and never seem to add up to anything.
+The glass displays, labeled "BLINKENLICHTEN," glow green.  Columns
+of numbers scroll slowly up them, and never seem to add up to
+anything.
 
 >
 turn dial
-You turn a dial from 7 to 8.  Deep in the wall, something goes "ka-chunk."
-Nothing else happens.
+You turn a dial from 7 to 8.  Deep in the wall, something goes
+"ka-chunk."  Nothing else happens.
 
 >
 flip switch
-You flip a switch from OFFEN to ONNEN.  A row of little lamps lights up,
-blinks, and goes out again, as though embarrassed.
+You flip a switch from OFFEN to ONNEN.  A row of little lamps
+lights up, blinks, and goes out again, as though embarrassed.
 
 >
 pull lever
-You heave on a lever.  It moves with a deeply satisfying clunk, and a puff of
-steam escapes from a pipe near the ceiling.  The vault door doesn't so much as
-twitch.
+You heave on a lever.  It moves with a deeply satisfying clunk, and
+a puff of steam escapes from a pipe near the ceiling.  The vault
+door doesn't so much as twitch.
 
 >
 press button
-You press a red button.  A brass bell goes "ding," and the numbers on the
-displays scroll a little faster.
+You press a red button.  A brass bell goes "ding," and the numbers
+on the displays scroll a little faster.
 
 >
 tap gauge
-You tap a gauge.  Its needle jumps, wobbles, and settles back exactly where it
-was, which is the gauge's way of telling you to mind your own business.
+You tap a gauge.  Its needle jumps, wobbles, and settles back
+exactly where it was, which is the gauge's way of telling you to
+mind your own business.
 
 >
 turn valve
-You turn a valve wheel.  The hissing changes pitch, from a hiss to a slightly
-different hiss.
-On the largest display, a little green fish swims in among the numbers, looks
-around, and decides to stay.
+You turn a valve wheel.  The hissing changes pitch, from a hiss to
+a slightly different hiss.
+On the largest display, a little green fish swims in among the
+numbers, looks around, and decides to stay.
 
 >
 x display
-The glass displays glow green with scrolling numbers.  On the largest one, a
-little green fish swims back and forth among them.
+The glass displays glow green with scrolling numbers.  On the
+largest one, a little green fish swims back and forth among them.
 
 >
 fiddle with controls
@@ -2053,54 +2157,58 @@ You tap the glass.  The numbers ignore you.
 
 >
 play with controls
-You turn another dial all the way round to 11.  The needle on a nearby gauge
-leaps to "DANGERSTUFF," thinks better of it, and sinks back.
+You turn another dial all the way round to 11.  The needle on a
+nearby gauge leaps to "DANGERSTUFF," thinks better of it, and sinks
+back.
 
 >
 fiddle with controls
-You flip a switch from ONNEN to OFFEN.  Somewhere far off, a bell rings once.
+You flip a switch from ONNEN to OFFEN.  Somewhere far off, a bell
+rings once.
 
 >
 twiddle dials
-You turn a dial from 7 to 8.  Deep in the wall, something goes "ka-chunk."
-Nothing else happens.
-On the largest display, the little fish slowly turns red, from the nose back,
-as though it had been caught at something.
+You turn a dial from 7 to 8.  Deep in the wall, something goes
+"ka-chunk."  Nothing else happens.
+On the largest display, the little fish slowly turns red, from the
+nose back, as though it had been caught at something.
 
 >
 x display
-The glass displays glow green with scrolling numbers.  On the largest one, a
-little red fish swims back and forth among them.
+The glass displays glow green with scrolling numbers.  On the
+largest one, a little red fish swims back and forth among them.
 
 [Tip: enter HELP to list some of the available commands.]
 
 >
 fiddle with controls
-You press a green button.  A little door in the wall pops open, revealing a
-smaller button.  You press that too.  A smaller door pops open, revealing
-nothing at all, and both doors close again.
+You press a green button.  A little door in the wall pops open,
+revealing a smaller button.  You press that too.  A smaller door
+pops open, revealing nothing at all, and both doors close again.
 
 >
 pull levers
-You push a lever back the other way.  The pipes gurgle thoughtfully.
+You push a lever back the other way.  The pipes gurgle
+thoughtfully.
 
 >
 push buttons
-You press a red button.  A brass bell goes "ding," and the numbers on the
-displays scroll a little faster.
+You press a red button.  A brass bell goes "ding," and the numbers
+on the displays scroll a little faster.
 
 >
 tap pipe
-You bang on a pipe.  It bangs back, three times, from somewhere inside the
-wall.  You decide not to ask.
-Look, since you're still at it: the display is now, quite literally, showing a
-red herring.  That's what all these controls are.  Red herrings.  The narrator
-thought you'd want to know.
+You bang on a pipe.  It bangs back, three times, from somewhere
+inside the wall.  You decide not to ask.
+Look, since you're still at it: the display is now, quite
+literally, showing a red herring.  That's what all these controls
+are.  Red herrings.  The narrator thought you'd want to know.
 
 >
 x display
-The glass displays glow green with scrolling numbers.  On the largest one, a
-red herring swims back and forth among them, looking pleased with itself.
+The glass displays glow green with scrolling numbers.  On the
+largest one, a red herring swims back and forth among them, looking
+pleased with itself.
 
 >
 hans, open the door
@@ -2116,13 +2224,14 @@ The steel door to the south is locked.
 
 >
 x me
-Looking down at yourself, you see the arms and legs of Sir Ossian.  They're a
-bit out of practice, but they seem to remember whose they are.
+Looking down at yourself, you see the arms and legs of Sir Ossian.
+They're a bit out of practice, but they seem to remember whose they
+are.
 
 >
 x steel door
-It's a door of solid steel, with a keyhole the skeleton key would rattle around
-in.
+It's a door of solid steel, with a keyhole the skeleton key would
+rattle around in.
 
 >
 unlock steel door with key
@@ -2142,17 +2251,18 @@ Guard Room
 w
 You open the door to the west.
 Bathroom
-For those of you who equate "comfort station" with "bathroom", you're much more
-correct than those who equate it with, say, "hat rack."  This is a rather
-unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
-the west wall is missing, the water in the stool is murky enough to hide any
-beasts that lurk within, and, well, you get the picture.  This section of the
-castle has apparently been the victim of budget cutbacks.
+For those of you who equate "comfort station" with "bathroom",
+you're much more correct than those who equate it with, say, "hat
+rack."  This is a rather unkempt lavatory: the mirror above the
+porcelain sink is cracked, the window in the west wall is missing,
+the water in the stool is murky enough to hide any beasts that lurk
+within, and, well, you get the picture.  This section of the castle
+has apparently been the victim of budget cutbacks.
 
 >
 x mirror
-Sir Ossian looks back at you from the cracked mirror, more or less.  Fifty
-years in a dungeon will do that to a fellow.
+Sir Ossian looks back at you from the cracked mirror, more or less.
+Fifty years in a dungeon will do that to a fellow.
 
 >
 e
@@ -2167,12 +2277,14 @@ The rat in the corner twitches its whiskers at you.
 
 >
 w
-You squeeze through the grate.  It was roomier when you were all bones.
+You squeeze through the grate.  It was roomier when you were all
+bones.
 West of Castle
 
 >
 e
-You squeeze through the grate.  It was roomier when you were all bones.
+You squeeze through the grate.  It was roomier when you were all
+bones.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
@@ -2180,8 +2292,9 @@ A scraggly, portly man is chained to the wall.
 >
 free hans
 (with the key)
-The skeleton key fits the shackles too; it must be a master key.  They fall
-open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The skeleton key fits the shackles too; it must be a master key.
+They fall open with a clank, and Hans rubs his wrists in disbelief.
+Hans is now free!
 
 >
 n
@@ -2198,8 +2311,9 @@ e
 Mechanical Room
 Hans follows faithfully.
 Hans spots the brass plate and lets out a happy cry.  "Ach, a
-Vaultendoorenöpenenmachine!  Ve had vun just like it at home."  He reads the
-instructions with his lips moving, nodding all the way down.
+Vaultendoorenöpenenmachine!  Ve had vun just like it at home."  He
+reads the instructions with his lips moving, nodding all the way
+down.
 
 >
 z
@@ -2211,12 +2325,13 @@ The vault door is shut, and it has no handle.
 
 >
 x plate
-The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR DER
-GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER FACHMANN MIT DER
-PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN MACHEN.  ZUM ÖPENEN, FOLLOWEN
-DIESE SIMPLEN INSTRUKTIONEN:  1. RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2.
-NICHT PANIKEN.  3. DER REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND
-LEVERSTICKEN: KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
+The brass plate reads: "ACHTUNG!  DIESE VAULTENDOOR IST NICHT FÜR
+DER GEFINGERPOKEN BEI DUMMKOPFEN UND LOOKENPEEPERS.  NUR DER
+FACHMANN MIT DER PROPERLY GERMANISCHEN TRAININGEN KANN DAS ÖPENEN
+MACHEN.  ZUM ÖPENEN, FOLLOWEN DIESE SIMPLEN INSTRUKTIONEN:  1.
+RELAXEN UND WATCHEN DER BLINKENLICHTEN.  2. NICHT PANIKEN.  3. DER
+REST IST OBVIOUS.  DAS BUTTONS, SWITCHENKNOBBEN UND LEVERSTICKEN:
+KEEPEN DAS COTTONPICKEN HÄNDER OFF!"
 
 >
 say hello
@@ -2226,11 +2341,12 @@ Hans gives you a wobbly smile and edges a little farther away.
 >
 say what do you make of this mechanism?
 You say, "what do you make of this mechanism"
-"Oh ya, ve yust do zis," says Hans, as if it were obvious.  He cracks his
-knuckles, rolls up his sleeves, reaches past every dial, switch and lever
-you've touched, and knocks on the vault door: twice, a pause, then once more.
-From deep inside comes a polite click and a long sigh of steam, and the vault
-door swings slowly open.
+"Oh ya, ve yust do zis," says Hans, as if it were obvious.  He
+cracks his knuckles, rolls up his sleeves, reaches past every dial,
+switch and lever you've touched, and knocks on the vault door:
+twice, a pause, then once more.  From deep inside comes a polite
+click and a long sigh of steam, and the vault door swings slowly
+open.
 
 >
 hans, open the door
@@ -2239,40 +2355,41 @@ hans, open the door
 >
 s
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
-On the bed, her hands folded and her dark hair spread on the pillow, lies
-Baroness Constance, fast asleep.  She was eighteen when you saw her last.
-She's thirty-eight now, and has been for thirty years.  Your heart, which
-you've only just got back, does something complicated.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
+On the bed, her hands folded and her dark hair spread on the
+pillow, lies Baroness Constance, fast asleep.  She was eighteen
+when you saw her last.  She's thirty-eight now, and has been for
+thirty years.  Your heart, which you've only just got back, does
+something complicated.
 Hans follows faithfully.
 
 >
 x baroness
-Baroness Constance lies asleep on the bed, breathing slow and even, her hands
-folded.  Not a speck of dust has settled on her.  She's older than the girl you
-remember, and lovelier.
+Baroness Constance lies asleep on the bed, breathing slow and even,
+her hands folded.  Not a speck of dust has settled on her.  She's
+older than the girl you remember, and lovelier.
 
 [Tip: enter HELP to list some of the available commands.]
 
 >
 kiss baroness
-Dude!  You don't kiss somebody while they're sleeping.  Ever heard of
-"consent"?
+Dude!  You don't kiss somebody while they're sleeping.  Ever heard
+of "consent"?
 
 >
 wake constance
-You say her name, softly, and then not so softly.  She sleeps on.  Whatever
-spell holds her, it isn't going to break for that.
+You say her name, softly, and then not so softly.  She sleeps on.
+Whatever spell holds her, it isn't going to break for that.
 
 >
 say hello, Constance
 You say, "hello constance"
-You say her name, softly, and then not so softly.  She sleeps on.  Whatever
-spell holds her, it isn't going to break for that.
+You say her name, softly, and then not so softly.  She sleeps on.
+Whatever spell holds her, it isn't going to break for that.
 "Ja, ja," Hans mumbles, nodding vaguely.
 
 >
@@ -2281,15 +2398,17 @@ Better not.  She might wake up, and then how would you explain it?
 
 >
 x bed
-A canopied bed with blue curtains, drawn back.  The Baroness lies on it,
-asleep.  There are words carved into the headboard above her.
+A canopied bed with blue curtains, drawn back.  The Baroness lies
+on it, asleep.  There are words carved into the headboard above
+her.
 
 >
 read headboard
-Carved into the headboard, in a clear and determined hand: "Though sleep may
-hold me, spells may bind, / And years may leave the world behind, / I'll wait
-for you, love, day and night, / To hear the promise of my knight."  It reads
-like an answer to something.  You wish you could remember what.
+Carved into the headboard, in a clear and determined hand: "Though
+sleep may hold me, spells may bind, / And years may leave the world
+behind, / I'll wait for you, love, day and night, / To hear the
+promise of my knight."  It reads like an answer to something.  You
+wish you could remember what.
 
 >
 recite verse
@@ -2317,27 +2436,30 @@ The rat in the corner twitches its whiskers at you.
 
 >
 x wall
-The walls are slick with centuries of grime.  Low down by the shackles, where a
-prisoner might have sat for a long, long time, scratches show through it, as if
-someone had written something there.
+The walls are slick with centuries of grime.  Low down by the
+shackles, where a prisoner might have sat for a long, long time,
+scratches show through it, as if someone had written something
+there.
 
 >
 clean wall
-You rub away the grime.  The scratches are letters, cut deep and patient into
-the stone, in a hand that got shakier as it went.
-Scratched into the wall, low down by the shackles: "Though stone may hold me,
-chains may bind, / And years may leave but bones behind, / Wait for me,
-Constance, day and night: / Once a knight, forever your knight."  Your new
-heart aches.  You know these lines.  You wrote them for her once, and you
-scratched them here, a letter a day, when you knew you weren't getting out.
+You rub away the grime.  The scratches are letters, cut deep and
+patient into the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone
+may hold me, chains may bind, / And years may leave but bones
+behind, / Wait for me, Constance, day and night: / Once a knight,
+forever your knight."  Your new heart aches.  You know these lines.
+You wrote them for her once, and you scratched them here, a letter
+a day, when you knew you weren't getting out.
 
 >
 read verse
-Scratched into the wall, low down by the shackles: "Though stone may hold me,
-chains may bind, / And years may leave but bones behind, / Wait for me,
-Constance, day and night: / Once a knight, forever your knight."  Your new
-heart aches.  You know these lines.  You wrote them for her once, and you
-scratched them here, a letter a day, when you knew you weren't getting out.
+Scratched into the wall, low down by the shackles: "Though stone
+may hold me, chains may bind, / And years may leave but bones
+behind, / Wait for me, Constance, day and night: / Once a knight,
+forever your knight."  Your new heart aches.  You know these lines.
+You wrote them for her once, and you scratched them here, a letter
+a day, when you knew you weren't getting out.
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -2360,10 +2482,11 @@ Baroness Constance sleeps on the bed.
 
 >
 x headboard
-Carved into the headboard, in a clear and determined hand: "Though sleep may
-hold me, spells may bind, / And years may leave the world behind, / I'll wait
-for you, love, day and night, / To hear the promise of my knight."  You know
-this rhythm.  It's yours.  She's answering you.
+Carved into the headboard, in a clear and determined hand: "Though
+sleep may hold me, spells may bind, / And years may leave the world
+behind, / I'll wait for you, love, day and night, / To hear the
+promise of my knight."  You know this rhythm.  It's yours.  She's
+answering you.
 
 >
 save chamber
@@ -2371,34 +2494,35 @@ Game saved as "chamber".
 
 >
 recite the verse
-You say it aloud, and your voice only cracks once.  "Once a knight, forever
-your knight."
+You say it aloud, and your voice only cracks once.  "Once a knight,
+forever your knight."
 
-All around the room, the candles flicker, for the first time in thirty years.
-Constance draws a long breath.  Her eyes open, and go to the canopy, and then
-to you, and stay there.
+All around the room, the candles flicker, for the first time in
+thirty years.  Constance draws a long breath.  Her eyes open, and
+go to the canopy, and then to you, and stay there.
 
 "You're late," she says.
 
 >
 look
-She takes your hand, turns it over, and looks you up and down as if checking an
-inventory.  "Where's my brooch?" she asks.
+She takes your hand, turns it over, and looks you up and down as if
+checking an inventory.  "Where's my brooch?" she asks.
 
-There's no good way to say it, so you say it the short way.  You sold it to buy
-a brain.
+There's no good way to say it, so you say it the short way.  You
+sold it to buy a brain.
 
-Constance stares at you.  Then she laughs until she has to hold on to the
-bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
-never once came up with that."
+Constance stares at you.  Then she laughs until she has to hold on
+to the bedpost.  "Fifty years I've wondered what you'd say to me,"
+she says, "and I never once came up with that."
 
 >
 z
-Her smile slips.  "I've a confession too," she says.  "The little bronze horse
-you gave me.  The wizard needed sincere payment for the spell, and it was the
-only thing I had that was truly mine."  She looks at her hands.  "I gave him
-the Biscuit statuette.  I kissed him on the nose first, if that helps."  (You
-assume she means Biscuit, not the wizard.)
+Her smile slips.  "I've a confession too," she says.  "The little
+bronze horse you gave me.  The wizard needed sincere payment for
+the spell, and it was the only thing I had that was truly mine."
+She looks at her hands.  "I gave him the Biscuit statuette.  I
+kissed him on the nose first, if that helps."  (You assume she
+means Biscuit, not the wizard.)
 
 You tell her the statue is well.  It's holding up some books.
 
@@ -2406,16 +2530,18 @@ You tell her the statue is well.  It's holding up some books.
 xyzzy
 Neither of you says anything for a moment.
 
-"So you sold my gift to get back to me," Constance says slowly, "and I sold
-yours to wait for you."
+"So you sold my gift to get back to me," Constance says slowly,
+"and I sold yours to wait for you."
 
 It was, you agree, a terrible way to look after presents.
 
-"It doesn't matter," she says, and tightens her grip on your hand.  "They're
-only things.  All that matters is that we are together again."
+"It doesn't matter," she says, and tightens her grip on your hand.
+"They're only things.  All that matters is that we are together
+again."
 
-From somewhere behind you comes a sound like a goose falling down a flight of
-stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+From somewhere behind you comes a sound like a goose falling down a
+flight of stairs.  Hans is blowing his nose.  "Is only ze dust," he
+says.
 
 >
 i
@@ -2438,223 +2564,235 @@ You are carrying:
 
 >
 z
-Constance swings her feet to the floor, stands, wobbles, and takes your arm.
-"Come on," she says.  "I haven't had breakfast in thirty years."
+Constance swings her feet to the floor, stands, wobbles, and takes
+your arm.  "Come on," she says.  "I haven't had breakfast in thirty
+years."
 
-You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
-only gold, and somewhere a bronze horse is only holding up books.  None of them
-ever waited for anybody.  You two did.
+You walk out together through the vault, the hall and the
+courtyard, into the sunlight.  The sun on the banners is only
+cloth, and the sun on the brooch is only gold, and somewhere a
+bronze horse is only holding up books.  None of them ever waited
+for anybody.  You two did.
 
-At the gate, Cliff salutes, and clears his throat, and mentions a small matter
-of thirty years' back pay.
+At the gate, Cliff salutes, and clears his throat, and mentions a
+small matter of thirty years' back pay.
 
-And if your knees creak a little on the way down the road, well, they're old.
-Once a knight, forever her knight.
+And if your knees creak a little on the way down the road, well,
+they're old.  Once a knight, forever her knight.
 
       *** THE END ***
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 368 turns.
+You finished the game with a score of 357 out of a possible 400, in
+368 turns.
 
-Would you like to RESTORE your last saved game, RESTART from the beginning, or
-QUIT?
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
 >
 restore
 Restored "chamber".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
 Baroness Constance sleeps on the bed.
 Hans is here, keeping close to you.
 
 >
 once a knight, forever your knight
-You say it aloud, and your voice only cracks once.  "Once a knight, forever
-your knight."
+You say it aloud, and your voice only cracks once.  "Once a knight,
+forever your knight."
 
-All around the room, the candles flicker, for the first time in thirty years.
-Constance draws a long breath.  Her eyes open, and go to the canopy, and then
-to you, and stay there.
+All around the room, the candles flicker, for the first time in
+thirty years.  Constance draws a long breath.  Her eyes open, and
+go to the canopy, and then to you, and stay there.
 
 "You're late," she says.
 
 >
 say hello
-"Hello, Ossian," she says.  It sounds a good deal better than when Cliff says
-it.
+"Hello, Ossian," she says.  It sounds a good deal better than when
+Cliff says it.
 
 >
 say I'm sorry I'm late
-You point out that the spell said fifty years.  "Fifty years, and then some,"
-says Constance.  "What kept you?"  You try to think where to begin.  There was
-a serpent.  There was some lint.
+You point out that the spell said fifty years.  "Fifty years, and
+then some," says Constance.  "What kept you?"  You try to think
+where to begin.  There was a serpent.  There was some lint.
 
 >
 tell constance about biscuit
-You tell her you've seen her Biscuit statuette, on the wizard's bookcase,
-holding up some books.
+You tell her you've seen her Biscuit statuette, on the wizard's
+bookcase, holding up some books.
 
-Constance goes pink.  "The wizard needed sincere payment for the spell," she
-says, "and he was the only thing I had that was truly mine.  I kissed him on
-the nose first, if that helps."  (You assume she means the Biscuit, not the
-wizard.)
+Constance goes pink.  "The wizard needed sincere payment for the
+spell," she says, "and he was the only thing I had that was truly
+mine.  I kissed him on the nose first, if that helps."  (You assume
+she means the Biscuit, not the wizard.)
 
 >
 say I love you
-You tell her you love her.  "I should hope so," she says impishly.  "I had it
-carved into the furniture."
+You tell her you love her.  "I should hope so," she says impishly.
+"I had it carved into the furniture."
 
 >
 z
-She takes your hand, turns it over, and looks you up and down as if checking an
-inventory.  "Well, that's my confession," she says.  "Now yours.  Where's my
-brooch?"
+She takes your hand, turns it over, and looks you up and down as if
+checking an inventory.  "Well, that's my confession," she says.
+"Now yours.  Where's my brooch?"
 
-There's no good way to say it, so you say it the short way.  You sold it to buy
-a brain.
+There's no good way to say it, so you say it the short way.  You
+sold it to buy a brain.
 
-Constance stares at you.  Then she laughs until she has to hold on to the
-bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
-never once came up with that."
+Constance stares at you.  Then she laughs until she has to hold on
+to the bedpost.  "Fifty years I've wondered what you'd say to me,"
+she says, "and I never once came up with that."
 
 >
 kiss constance
-Dude!  Much better.  You ask first, and she says yes.  The narrator studies the
-ceiling for a while.  It's a very nice ceiling.
+Dude!  Much better.  You ask first, and she says yes.  The narrator
+studies the ceiling for a while.  It's a very nice ceiling.
 
 >
 kiss constance
 Neither of you says anything for a moment.
 
-"So you sold my gift to get back to me," Constance says slowly, "and I sold
-yours to wait for you."
+"So you sold my gift to get back to me," Constance says slowly,
+"and I sold yours to wait for you."
 
 It was, you agree, a terrible way to look after presents.
 
-"It doesn't matter," she says, and tightens her grip on your hand.  "They're
-only things.  All that matters is that we are together again."
+"It doesn't matter," she says, and tightens her grip on your hand.
+"They're only things.  All that matters is that we are together
+again."
 
-From somewhere behind you comes a sound like a goose falling down a flight of
-stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+From somewhere behind you comes a sound like a goose falling down a
+flight of stairs.  Hans is blowing his nose.  "Is only ze dust," he
+says.
 
 >
 say Cliff wants his back pay
-"Cliff's still at the gate?" says Constance.  She counts on her fingers, and
-winces.  "We're going to owe that man a great deal of money."
+"Cliff's still at the gate?" says Constance.  She counts on her
+fingers, and winces.  "We're going to owe that man a great deal of
+money."
 
 >
 wait
-Constance swings her feet to the floor, stands, wobbles, and takes your arm.
-"Come on," she says.  "I haven't had breakfast in thirty years."
+Constance swings her feet to the floor, stands, wobbles, and takes
+your arm.  "Come on," she says.  "I haven't had breakfast in thirty
+years."
 
-You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
-only gold, and somewhere a bronze horse is only holding up books.  None of them
-ever waited for anybody.  You two did.
+You walk out together through the vault, the hall and the
+courtyard, into the sunlight.  The sun on the banners is only
+cloth, and the sun on the brooch is only gold, and somewhere a
+bronze horse is only holding up books.  None of them ever waited
+for anybody.  You two did.
 
-And if your knees creak a little on the way down the road, well, they're old.
-Once a knight, forever her knight.
+And if your knees creak a little on the way down the road, well,
+they're old.  Once a knight, forever her knight.
 
       *** THE END ***
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 372 turns.
+You finished the game with a score of 357 out of a possible 400, in
+372 turns.
 
-Would you like to RESTORE your last saved game, RESTART from the beginning, or
-QUIT?
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
 >
 restore
 Restored "chamber".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
 Baroness Constance sleeps on the bed.
 Hans is here, keeping close to you.
 
 >
 say "Once a knight, forever your knight."
-You say it aloud, and your voice only cracks once.  "Once a knight, forever
-your knight."
+You say it aloud, and your voice only cracks once.  "Once a knight,
+forever your knight."
 
-All around the room, the candles flicker, for the first time in thirty years.
-Constance draws a long breath.  Her eyes open, and go to the canopy, and then
-to you, and stay there.
+All around the room, the candles flicker, for the first time in
+thirty years.  Constance draws a long breath.  Her eyes open, and
+go to the canopy, and then to you, and stay there.
 
 "You're late," she says.
 
 >
 n
-You turn toward the door, and find that Constance has already got hold of your
-arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
-tell each other, we can tell each other on the way."
+You turn toward the door, and find that Constance has already got
+hold of your arm.  "Not without me," she says.  "Not this time.
+Whatever else we have to tell each other, we can tell each other on
+the way."
 
-You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
-only gold, and somewhere a bronze horse is only holding up books.  None of them
-ever waited for anybody.  You two did.
+You walk out together through the vault, the hall and the
+courtyard, into the sunlight.  The sun on the banners is only
+cloth, and the sun on the brooch is only gold, and somewhere a
+bronze horse is only holding up books.  None of them ever waited
+for anybody.  You two did.
 
-At the gate, Cliff salutes, and clears his throat, and mentions a small matter
-of thirty years' back pay.
+At the gate, Cliff salutes, and clears his throat, and mentions a
+small matter of thirty years' back pay.
 
-And if your knees creak a little on the way down the road, well, they're old.
-Once a knight, forever her knight.
+And if your knees creak a little on the way down the road, well,
+they're old.  Once a knight, forever her knight.
 
       *** THE END ***
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 364 turns.
+You finished the game with a score of 357 out of a possible 400, in
+364 turns.
 
-Would you like to RESTORE your last saved game, RESTART from the beginning, or
-QUIT?
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
 >
 restore
 Restored "chamber".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
 Baroness Constance sleeps on the bed.
 Hans is here, keeping close to you.
 
 >
 Constance, once a knight, forever your knight
-You say it aloud, and your voice only cracks once.  "Once a knight, forever
-your knight."
+You say it aloud, and your voice only cracks once.  "Once a knight,
+forever your knight."
 
-All around the room, the candles flicker, for the first time in thirty years.
-Constance draws a long breath.  Her eyes open, and go to the canopy, and then
-to you, and stay there.
+All around the room, the candles flicker, for the first time in
+thirty years.  Constance draws a long breath.  Her eyes open, and
+go to the canopy, and then to you, and stay there.
 
 "You're late," she says.
 
 >
 tell constance I sold the broach to buy a brain
-You tell her about the brooch: that you kept it all through the dungeon, and
-past the end of you, and then sold it to buy a brain.
+You tell her about the brooch: that you kept it all through the
+dungeon, and past the end of you, and then sold it to buy a brain.
 
-Constance stares at you.  Then she laughs until she has to hold on to the
-bedpost.  "Fifty years I've wondered what you'd say to me," she says, "and I
-never once came up with that."
+Constance stares at you.  Then she laughs until she has to hold on
+to the bedpost.  "Fifty years I've wondered what you'd say to me,"
+she says, "and I never once came up with that."
 
 >
 give note to constance
-"Is that what you brought me after fifty years?" she asks.  "No, don't tell me.
-I'm sure it was very hard to get."
+"Is that what you brought me after fifty years?" she asks.  "No,
+don't tell me.  I'm sure it was very hard to get."
 
 >
 save middle
@@ -2665,18 +2803,19 @@ restore middle
 Restored "middle".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
-Baroness Constance is sitting up on the bed, wide awake, looking at you.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
+Baroness Constance is sitting up on the bed, wide awake, looking at
+you.
 Hans is here, keeping close to you.
 
 >
 talk to constance
-"Hello, Ossian," she says.  It sounds a good deal better than when Cliff says
-it.
+"Hello, Ossian," she says.  It sounds a good deal better than when
+Cliff says it.
 
 >
 x headboard
@@ -2684,40 +2823,43 @@ x headboard
 
 >
 say hans opened the door
-You introduce Hans, who opened the vault.  Hans takes off his hat, and
-something falls out of it.  "Vas nussing," he says.  "Ve had vun just like it
-at home."
+You introduce Hans, who opened the vault.  Hans takes off his hat,
+and something falls out of it.  "Vas nussing," he says.  "Ve had
+vun just like it at home."
 
 >
 say the wizard is well
-"Does he remember any of it?" she asks.  You tell her he remembers some fish.
+"Does he remember any of it?" she asks.  You tell her he remembers
+some fish.
 
 >
 say I was dead
-You mention that you were dead for a while.  "You do look thin," she says.
+You mention that you were dead for a while.  "You do look thin,"
+she says.
 
 >
 say you look beautiful
-"I'm thirty-eight," she says.  "I've been thirty-eight for thirty years.  I've
-got rather good at it."
+"I'm thirty-eight," she says.  "I've been thirty-eight for thirty
+years.  I've got rather good at it."
 
 >
 say your father was a hard man
-"He was wrong about you," she says.  "He was wrong about most things, but he
-was wrong about you first."
+"He was wrong about you," she says.  "He was wrong about most
+things, but he was wrong about you first."
 
 >
 say marry me
-"Ask me after breakfast," says Constance, but she's smiling when she says it,
-and she says it very fast.
+"Ask me after breakfast," says Constance, but she's smiling when
+she says it, and she says it very fast.
 
 >
 z
-Her smile slips.  "I've a confession too," she says.  "The little bronze horse
-you gave me.  The wizard needed sincere payment for the spell, and it was the
-only thing I had that was truly mine."  She looks at her hands.  "I gave him
-the Biscuit statuette.  I kissed him on the nose first, if that helps."  (You
-assume she means Biscuit, not the wizard.)
+Her smile slips.  "I've a confession too," she says.  "The little
+bronze horse you gave me.  The wizard needed sincere payment for
+the spell, and it was the only thing I had that was truly mine."
+She looks at her hands.  "I gave him the Biscuit statuette.  I
+kissed him on the nose first, if that helps."  (You assume she
+means Biscuit, not the wizard.)
 
 You tell her the statue is well.  It's holding up some books.
 
@@ -2727,53 +2869,58 @@ You tell her the statue is well.  It's holding up some books.
 talk to constance
 Neither of you says anything for a moment.
 
-"So you sold my gift to get back to me," Constance says slowly, "and I sold
-yours to wait for you."
+"So you sold my gift to get back to me," Constance says slowly,
+"and I sold yours to wait for you."
 
 It was, you agree, a terrible way to look after presents.
 
-"It doesn't matter," she says, and takes your hand.  "They're only things.  All
-that matters is that we are together again."
+"It doesn't matter," she says, and takes your hand.  "They're only
+things.  All that matters is that we are together again."
 
-From somewhere behind you comes a sound like a goose falling down a flight of
-stairs.  Hans is blowing his nose.  "Is only ze dust," he says.
+From somewhere behind you comes a sound like a goose falling down a
+flight of stairs.  Hans is blowing his nose.  "Is only ze dust," he
+says.
 
 >
 flee
-You turn toward the door, and find that Constance has already got hold of your
-arm.  "Not without me," she says.  "Not this time.  Whatever else we have to
-tell each other, we can tell each other on the way."
+You turn toward the door, and find that Constance has already got
+hold of your arm.  "Not without me," she says.  "Not this time.
+Whatever else we have to tell each other, we can tell each other on
+the way."
 
-You walk out together through the vault, the hall and the courtyard, into the
-sunlight.  The sun on the banners is only cloth, and the sun on the brooch is
-only gold, and somewhere a bronze horse is only holding up books.  None of them
-ever waited for anybody.  You two did.
+You walk out together through the vault, the hall and the
+courtyard, into the sunlight.  The sun on the banners is only
+cloth, and the sun on the brooch is only gold, and somewhere a
+bronze horse is only holding up books.  None of them ever waited
+for anybody.  You two did.
 
-At the gate, Cliff salutes, and clears his throat, and mentions a small matter
-of thirty years' back pay.
+At the gate, Cliff salutes, and clears his throat, and mentions a
+small matter of thirty years' back pay.
 
-And if your knees creak a little on the way down the road, well, they're old.
-Once a knight, forever her knight.
+And if your knees creak a little on the way down the road, well,
+they're old.  Once a knight, forever her knight.
 
       *** THE END ***
 
 [Your score just went up by 50 points.]
 
-You finished the game with a score of 357 out of a possible 400, in 376 turns.
+You finished the game with a score of 357 out of a possible 400, in
+376 turns.
 
-Would you like to RESTORE your last saved game, RESTART from the beginning, or
-QUIT?
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
 >
 restore chamber
 Restored "middle".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
-Baroness Constance is sitting up on the bed, wide awake, looking at you.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
+Baroness Constance is sitting up on the bed, wide awake, looking at
+you.
 Hans is here, keeping close to you.
 
 >
@@ -2781,11 +2928,11 @@ restore chamber
 Restored "chamber".
 
 Sleep Chamber
-The vault opens on a small round chamber, cool and quiet after the hissing of
-the machines.  Candles burn in sconces around the walls, and in thirty years
-they haven't burned down at all.  In the middle of the room stands a canopied
-bed, its blue curtains drawn back from a carved headboard.  The vault door is
-back to the north.
+The vault opens on a small round chamber, cool and quiet after the
+hissing of the machines.  Candles burn in sconces around the walls,
+and in thirty years they haven't burned down at all.  In the middle
+of the room stands a canopied bed, its blue curtains drawn back
+from a carved headboard.  The vault door is back to the north.
 Baroness Constance sleeps on the bed.
 Hans is here, keeping close to you.
 
@@ -2819,8 +2966,8 @@ In Town
 e
 Umbrella Shop
 Ian is here.
-Ian beams at you.  "Look at you, all pink and alive!  Now you'll need an
-umbrella more than ever.  Living people get wet."
+Ian beams at you.  "Look at you, all pink and alive!  Now you'll
+need an umbrella more than ever.  Living people get wet."
 
 >
 w
@@ -2831,19 +2978,20 @@ Hans follows faithfully.
 n
 In Town
 The evangelist is here.
-The evangelist flings his arms wide.  "BEHOLD!  A man RAISED from the DEAD!  If
-ZEUS can do THAT, he can surely spare FIFTY THOUSAND coins!"  Nobody is
-listening, but he seems happy anyway.
+The evangelist flings his arms wide.  "BEHOLD!  A man RAISED from
+the DEAD!  If ZEUS can do THAT, he can surely spare FIFTY THOUSAND
+coins!"  Nobody is listening, but he seems happy anyway.
 
 >
 w
 Flamze-R-Us
 The proprietor is here.
-The shelves are lined with a variety of flames in all shapes and sizes.  A sign
-proudly states, "All flames backed by our Satisfaction Guarantee!"
-The proprietor shakes your hand, then counts his fingers.  "All there.  Well,
-congratulations on not being dead.  Very good for business, people not being
-dead."
+The shelves are lined with a variety of flames in all shapes and
+sizes.  A sign proudly states, "All flames backed by our
+Satisfaction Guarantee!"
+The proprietor shakes your hand, then counts his fingers.  "All
+there.  Well, congratulations on not being dead.  Very good for
+business, people not being dead."
 
 >
 e
@@ -2853,15 +3001,15 @@ The evangelist is here.
 >
 e
 McSlop
-You are currently in the favorite eatery in town (next to the tavern, of
-course).  Plastic tables and chairs adorn the room, many harboring paper cups,
-napkins, or boxes.  If you need to knock on wood, or metal for that matter, you
-are in the wrong place.
-Behind the counter is a very cute teenage girl with dimples.  She smiles at you
-and blows a strand of blond hair out of her face.  Her nametag says she is
-"Buff".
-Buff looks up from the counter.  "Oh, hey, you're like, alive now?  That's so
-cool.  Do you want fries with that?"
+You are currently in the favorite eatery in town (next to the
+tavern, of course).  Plastic tables and chairs adorn the room, many
+harboring paper cups, napkins, or boxes.  If you need to knock on
+wood, or metal for that matter, you are in the wrong place.
+Behind the counter is a very cute teenage girl with dimples.  She
+smiles at you and blows a strand of blond hair out of her face.
+Her nametag says she is "Buff".
+Buff looks up from the counter.  "Oh, hey, you're like, alive now?
+That's so cool.  Do you want fries with that?"
 
 [Tip: enter HELP to list some of the available commands.]
 

@@ -2,27 +2,28 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
 >
 
 goals
-You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
-man again.
+You're a skeleton, and you'd rather not be.  Your goal: to be a
+real, living man again.
 Next: Get out of this dungeon.
 
 >
@@ -39,9 +40,9 @@ I beg your pardon?
 
 >
 x hans
-A scraggly, portly man is chained to an adjacent wall.  You can just barely
-make out the words he is mumbling: "Yusta shtinkin shpeedentickit, dat's all it
-vas..."
+A scraggly, portly man is chained to an adjacent wall.  You can
+just barely make out the words he is mumbling: "Yusta shtinkin
+shpeedentickit, dat's all it vas..."
 
 >
 score
@@ -54,16 +55,16 @@ The rat in the corner twitches its whiskers at you.
 
 >
 get hans
-Hans is chained to the wall.  Also, he's heavier than he looks, and he looks
-pretty heavy.
+Hans is chained to the wall.  Also, he's heavier than he looks, and
+he looks pretty heavy.
 
 >
 say hello
 You say, "hello"
-Hans' head snaps up to look at you, causing his hat to do a little flip in its
-surprise.  A startled expression fights with a look of fear for control of his
-face, and finally settles for a compromise.  "Yumpin Yehosophat!" he says
-intelligently.
+Hans' head snaps up to look at you, causing his hat to do a little
+flip in its surprise.  A startled expression fights with a look of
+fear for control of his face, and finally settles for a compromise.
+"Yumpin Yehosophat!" he says intelligently.
 
 >
 hello, Hans
@@ -73,18 +74,18 @@ The rat in the corner twitches its whiskers at you.
 
 >
 get rat
-The rat scurries out of reach, then settles back down to watch you.  It has
-clearly done this before.
+The rat scurries out of reach, then settles back down to watch you.
+It has clearly done this before.
 
 >
 x rat
-It's a fat grey rat with beady eyes and a twitchy nose.  It seems to be eyeing
-your bones with professional interest.
+It's a fat grey rat with beady eyes and a twitchy nose.  It seems
+to be eyeing your bones with professional interest.
 
 >
 x me
-Looking down at yourself, you see nothing but bones.  It's unclear what's
-holding them together, much less making them move.
+Looking down at yourself, you see nothing but bones.  It's unclear
+what's holding them together, much less making them move.
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -106,16 +107,17 @@ The rat in the corner twitches its whiskers at you.
 
 >
 get trash
-You'd need a shovel and a strong stomach.  You don't have a shovel, and come to
-think of it, you don't have a stomach either.
+You'd need a shovel and a strong stomach.  You don't have a shovel,
+and come to think of it, you don't have a stomach either.
 
 >
 search
-You rub away the grime.  The scratches are letters, cut deep and patient into
-the stone, in a hand that got shakier as it went.
-Scratched into the wall, low down by the shackles: "Though stone may hold me,
-chains may bind, / And years may leave but bones behind, / Wait for me,
-Constance, day and night: / Once a knight, forever your knight."
+You rub away the grime.  The scratches are letters, cut deep and
+patient into the stone, in a hand that got shakier as it went.
+Scratched into the wall, low down by the shackles: "Though stone
+may hold me, chains may bind, / And years may leave but bones
+behind, / Wait for me, Constance, day and night: / Once a knight,
+forever your knight."
 
 >
 open door
@@ -134,10 +136,10 @@ You don't have a key for his shackles!
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 close grate. open the grate
@@ -147,10 +149,10 @@ You open the grate to the east.
 >
 w
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -230,8 +232,9 @@ You unlock the heavy wooden door to the north.
 >
 unlock hans
 (with the key)
-The skeleton key fits the shackles too; it must be a master key.  They fall
-open with a clank, and Hans rubs his wrists in disbelief.  Hans is now free!
+The skeleton key fits the shackles too; it must be a master key.
+They fall open with a clank, and Hans rubs his wrists in disbelief.
+Hans is now free!
 The rat in the corner twitches its whiskers at you.
 
 >
@@ -252,12 +255,13 @@ The rat in the corner twitches its whiskers at you.
 north
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 Hans follows faithfully.
@@ -274,36 +278,37 @@ You open the door to the west.
 >
 w
 Bathroom
-For those of you who equate "comfort station" with "bathroom", you're much more
-correct than those who equate it with, say, "hat rack."  This is a rather
-unkempt lavatory: the mirror above the porcelain sink is cracked, the window in
-the west wall is missing, the water in the stool is murky enough to hide any
-beasts that lurk within, and, well, you get the picture.  This section of the
-castle has apparently been the victim of budget cutbacks.
+For those of you who equate "comfort station" with "bathroom",
+you're much more correct than those who equate it with, say, "hat
+rack."  This is a rather unkempt lavatory: the mirror above the
+porcelain sink is cracked, the window in the west wall is missing,
+the water in the stool is murky enough to hide any beasts that lurk
+within, and, well, you get the picture.  This section of the castle
+has apparently been the victim of budget cutbacks.
 Hans follows faithfully.
 
 >
 look in mirror
-A skull grins back at you from the cracked mirror, which is only fair, since
-you're grinning at it.  You have looked better.  You have, presumably, looked
-worse, though you can't remember when.
+A skull grins back at you from the cracked mirror, which is only
+fair, since you're grinning at it.  You have looked better.  You
+have, presumably, looked worse, though you can't remember when.
 
 >
 x myself
-A skull grins back at you from the cracked mirror, which is only fair, since
-you're grinning at it.  You have looked better.  You have, presumably, looked
-worse, though you can't remember when.
+A skull grins back at you from the cracked mirror, which is only
+fair, since you're grinning at it.  You have looked better.  You
+have, presumably, looked worse, though you can't remember when.
 
 >
 look at myself in the mirror
-A skull grins back at you from the cracked mirror, which is only fair, since
-you're grinning at it.  You have looked better.  You have, presumably, looked
-worse, though you can't remember when.
+A skull grins back at you from the cracked mirror, which is only
+fair, since you're grinning at it.  You have looked better.  You
+have, presumably, looked worse, though you can't remember when.
 
 >
 get mirror
-It's screwed to the wall, and seven more years of bad luck is the last thing
-you need.
+It's screwed to the wall, and seven more years of bad luck is the
+last thing you need.
 
 >
 x window
@@ -315,7 +320,8 @@ Obvious exits: east, west.
 
 >
 w
-You climb out through the empty window frame and drop to the ground.
+You climb out through the empty window frame and drop to the
+ground.
 West of Castle
 Hans follows faithfully.
 [Your score just went up by 5 points.]
@@ -323,10 +329,10 @@ Hans follows faithfully.
 >
 look
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 Hans is here, keeping close to you.
 
 >
@@ -359,8 +365,8 @@ Time passes.
 
 >
 score
-You have 5 points, out of 400 possible.  Most recently, you got 5 points for
-getting Hans out of the castle.
+You have 5 points, out of 400 possible.  Most recently, you got 5
+points for getting Hans out of the castle.
 
 >
 help

@@ -2,19 +2,20 @@
                             ONCE A KNIGHT
                          An Interactive Fable
 
-The first thing you are aware of is the sound of dripping water.  As your
-awareness increases, you see that you are in a dungeon of the worst degree.
-Even worse, as you happen to look down, you find you have a bony problem.
-You're a skeleton.
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
 
 [Press Return.]
 Dungeon
-The sound of dripping water pervades this dark and damp dungeon, as is often
-the case in dark and damp dungeons.  Dirty water runs in through a small grate
-in the east wall, across the filthy floor, and out through a similar grate on
-the other side.  A rat watches the scene from one corner.  Chains hang from the
-walls, and despair hangs in the air.  A heavy wooden door in the north wall is
-the only thing here in good repair.
+The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
 
@@ -31,18 +32,18 @@ You get a brooch.
 w
 You squeeze your bony frame through the grate.
 West of Castle
-The castle looms over you to the east, where a small stream of dirty water runs
-out of a grate from the dungeon.  It runs towards a small run-down shack west
-of here.  To the north, you can see the small town, and in the other direction
-appears to be a forest.
+The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
 
 >
 w
 Run-Down Shack
-You're in a small run-down shack (or did I say that already?).  The wooden
-walls are held together mainly with spit and sweat, except for the north wall
-which is held up with chewed gum.  To the east is the castle, and south lies
-the forest.
+You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
@@ -76,12 +77,13 @@ You unlock the heavy wooden door to the north.
 n
 You open the heavy wooden door to the north.
 Guard Room
-At the top of a short flight of steps from the dungeon is a small guard room.
-Or rather, that's what it would be if not for the extreme (and very lucky for
-you) paucity of guards here.  It looks like a largish closet furnished with
-wooden stools, coffee tables (sans coffee) and an empty weapons rack.  A steel
-door to the north is locked for some unfathomable reason, but an
-average-looking door to the west is marked "comfort station."
+At the top of a short flight of steps from the dungeon is a small
+guard room.  Or rather, that's what it would be if not for the
+extreme (and very lucky for you) paucity of guards here.  It looks
+like a largish closet furnished with wooden stools, coffee tables
+(sans coffee) and an empty weapons rack.  A steel door to the north
+is locked for some unfathomable reason, but an average-looking door
+to the west is marked "comfort station."
 You see a pair of gauntlets here.
 You see a sandwich here.
 
@@ -107,54 +109,61 @@ West of Castle
 >
 n
 Castle Gate
-From this location in front of the castle gate you get quite a view in all
-directions.  To the north is the center (and indeed only) street of the town;
-west lie some fields and perhaps a run-down shack or two; east you see a
-mountain range overlooking rolling foothills; and south the stone castle
-overshadows the town.  The gate here was apparently not subject to the
-aforementioned cutbacks.
-A surly guard watches you from his post by the gate.  His eyes rove about
-restlessly, as if searching for something he knows he's forgotten but can't
-quite remember what it is, and his hands hold his nasty-looking polearm in a
-casual position.  A battered tin flask hangs at his belt.
+From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
 [Your score just went up by 15 points.]
 
 >
 ask guard about spoons
-The guard shrugs, which takes a while in that armor.  "I just do the gate."
+The guard shrugs, which takes a while in that armor.  "I just do
+the gate."
 
 >
 n
 South End of Town
-As main streets go, this one seems pretty small.  Even so, it does offer a
-tavern to the west, the castle gate area to the south, a shop marked "Ron
-Company" to the east, and more shops to the north.
+As main streets go, this one seems pretty small.  Even so, it does
+offer a tavern to the west, the castle gate area to the south, a
+shop marked "Ron Company" to the east, and more shops to the north.
 
 >
 w
 Tavern
-Filled with smoke, raucous laughter, and the smell of beer, this tavern is
-everything a tavern is supposed to be.  Somewhere in the gloom, a band is
-playing some lively tunes.
-Pushing little pools of beer around on the bar is a man affectionately called
-"Bartender" by his friends.  Judging by physical appearance alone, he is either
-an ex-football player, an ex-blacksmith, or an ex-model for the He-Man toys.
-There are two shot glasses here, like the kind often found lying around
-taverns.
-A young man, perhaps eighteen, is trying to impress some young ladies with his
-minor magical spells.  You see little flashes of light, and a great variety of
-sticks and weeds lies on the table.  Finally, he manages to produce a flower
-for his audience, who clap appreciatively.
+Filled with smoke, raucous laughter, and the smell of beer, this
+tavern is everything a tavern is supposed to be.  Somewhere in the
+gloom, a band is playing some lively tunes.
+Pushing little pools of beer around on the bar is a man
+affectionately called "Bartender" by his friends.  Judging by
+physical appearance alone, he is either an ex-football player, an
+ex-blacksmith, or an ex-model for the He-Man toys.
+There are two shot glasses here, like the kind often found lying
+around taverns.
+A young man, perhaps eighteen, is trying to impress some young
+ladies with his minor magical spells.  You see little flashes of
+light, and a great variety of sticks and weeds lies on the table.
+Finally, he manages to produce a flower for his audience, who clap
+appreciatively.
 
 >
 ask bartender about desire
-"There's a lot of it about," says the bartender.  "The Happy Hotel's always
-full, and it's never the same couple twice.  I don't ask."
+"There's a lot of it about," says the bartender.  "The Happy
+Hotel's always full, and it's never the same couple twice.  I don't
+ask."
 
 >
 ask bartender about hotel
-"There's a lot of it about," says the bartender.  "The Happy Hotel's always
-full, and it's never the same couple twice.  I don't ask."
+"There's a lot of it about," says the bartender.  "The Happy
+Hotel's always full, and it's never the same couple twice.  I don't
+ask."
 
 >
 sell brooch
@@ -168,17 +177,18 @@ Nilrem wanders onto the scene.
 >
 e
 Ron Company
-This store seems to be filled with all manner of miscellaneous merchandise and
-gobs of gaudy gadgets.  The shelves are lined with unrecognizable contraptions
-in all shapes and sizes.  Oddly, every one seems to be marked, "Only $19.95!"
-Decked out in corduroys, oxfords, and a button-collar shirt with pencils
-sticking out of the pocket, Ron is the epitome of fashion.  He grins a wide
-grin at you.
+This store seems to be filled with all manner of miscellaneous
+merchandise and gobs of gaudy gadgets.  The shelves are lined with
+unrecognizable contraptions in all shapes and sizes.  Oddly, every
+one seems to be marked, "Only $19.95!"
+Decked out in corduroys, oxfords, and a button-collar shirt with
+pencils sticking out of the pocket, Ron is the epitome of fashion.
+He grins a wide grin at you.
 
 >
 ask ron about merchandise
-"It's the Veg-O-Matic!" cries Ron.  "It slices!  It dices!  How much would you
-pay?  Don't answer!  It's fifteen gold pieces!"
+"It's the Veg-O-Matic!" cries Ron.  "It slices!  It dices!  How
+much would you pay?  Don't answer!  It's fifteen gold pieces!"
 
 >
 buy veg-o-matic
@@ -186,13 +196,13 @@ buy veg-o-matic
 
 >
 ask ron about merchandise
-"You've got the only one!" cries Ron.  "Aren't you glad you acted now?"  He
-waves at the shelves.  "These are just display models."
+"You've got the only one!" cries Ron.  "Aren't you glad you acted
+now?"  He waves at the shelves.  "These are just display models."
 
 >
 talk to ron
-Ron grins wider, which you wouldn't have thought possible.  "Operators are
-standing by!"  You see no operators.
+Ron grins wider, which you wouldn't have thought possible.
+"Operators are standing by!"  You see no operators.
 
 >
 w
@@ -201,47 +211,54 @@ South End of Town
 >
 n
 In Town
-I'm afraid there's not much to see here.  Except for the umbrella shop on the
-east side of the road, the street just runs north and south like any other
-north-south road.  Of course, you can see a magnificent palace far to the west,
-but you wouldn't be interested in that.
+I'm afraid there's not much to see here.  Except for the umbrella
+shop on the east side of the road, the street just runs north and
+south like any other north-south road.  Of course, you can see a
+magnificent palace far to the west, but you wouldn't be interested
+in that.
 
 >
 n
 In Town
-This is about as "uptown" as it gets.  There's a McSlop restaurant to the east,
-and a "Charmz-R-Us" store to the west.  There is one more building to the
-north, which pretty much wraps it up for this town.
-Standing on a wooden crate in the street, a man with long grey robes and a long
-grey beard is calling to all who will listen.  "ZEUS!" he cries.  "Zeus is the
-KING of gods and men!  And he SPOKE to ME!  He TOLD me to get FIFTY THOUSAND
-coins by winter, or he will STRIKE me DOWN!"
-As you walk onto the scene, the evangelist swings around to point a finger at
-you.  "You, Brother!" he cries.  "You can spare a coin or two, to save my
-life!"
+This is about as "uptown" as it gets.  There's a McSlop restaurant
+to the east, and a "Charmz-R-Us" store to the west.  There is one
+more building to the north, which pretty much wraps it up for this
+town.
+Standing on a wooden crate in the street, a man with long grey
+robes and a long grey beard is calling to all who will listen.
+"ZEUS!" he cries.  "Zeus is the KING of gods and men!  And he SPOKE
+to ME!  He TOLD me to get FIFTY THOUSAND coins by winter, or he
+will STRIKE me DOWN!"
+As you walk onto the scene, the evangelist swings around to point a
+finger at you.  "You, Brother!" he cries.  "You can spare a coin or
+two, to save my life!"
 
 >
 w
 Charmz-R-Us
-As far as the shops in this town go, this is a pretty nice one.  The floor is
-covered with plush furs (doubtless from ferocious jungle beasts), a ceiling fan
-generates cooling currents, and light music is being piped in from somewhere.
-The proprietor here sports the latest in clothing styles, a mustache, and a few
-strands of hair combed over a bald spot.  He seems to be continually washing
-his hands in the air, as if there was something very bad on them, and the wide
-smile is apparently etched on his face.
-The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, "All charms backed by our Satisfaction Guarantee!"
+As far as the shops in this town go, this is a pretty nice one.
+The floor is covered with plush furs (doubtless from ferocious
+jungle beasts), a ceiling fan generates cooling currents, and light
+music is being piped in from somewhere.
+The proprietor here sports the latest in clothing styles, a
+mustache, and a few strands of hair combed over a bald spot.  He
+seems to be continually washing his hands in the air, as if there
+was something very bad on them, and the wide smile is apparently
+etched on his face.
+The shelves are lined with a variety of charms in all shapes and
+sizes.  A sign proudly states, "All charms backed by our
+Satisfaction Guarantee!"
 
 >
 read sign
-The shelves are lined with a variety of charms in all shapes and sizes.  A sign
-proudly states, "All charms backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of charms in all shapes and
+sizes.  A sign proudly states, "All charms backed by our
+Satisfaction Guarantee!"
 
 >
 ask proprietor about merchandise
-"A genuine good luck charm, sir," says the proprietor.  "I carry one myself,
-and look where it's got me.  Only 10 gold pieces."
+"A genuine good luck charm, sir," says the proprietor.  "I carry
+one myself, and look where it's got me.  Only 10 gold pieces."
 
 >
 e
@@ -252,18 +269,20 @@ The evangelist is here.
 w
 Brainz-R-Us
 The proprietor is here.
-The shelves are lined with a variety of brains in all shapes and sizes.  A sign
-proudly states, "All brains backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of brains in all shapes and
+sizes.  A sign proudly states, "All brains backed by our
+Satisfaction Guarantee!"
 
 >
 ask proprietor about merchandise
-"Top quality gray matter, sir, one careful owner," says the proprietor.  "Ready
-to install, though you'll want a professional for that.  Only 19 gold pieces."
+"Top quality gray matter, sir, one careful owner," says the
+proprietor.  "Ready to install, though you'll want a professional
+for that.  Only 19 gold pieces."
 
 >
 ask proprietor about price
-"The brain?  A mere 19 gold pieces," says the proprietor.  "I'm practically
-giving it away.  Practically."
+"The brain?  A mere 19 gold pieces," says the proprietor.  "I'm
+practically giving it away.  Practically."
 
 >
 buy brain
@@ -271,8 +290,9 @@ buy brain
 
 >
 ask proprietor about merchandise
-"Ah, sold out, I'm afraid!" says the proprietor, washing his hands.  "You
-bought the last one.  But do come again; we restock constantly!"
+"Ah, sold out, I'm afraid!" says the proprietor, washing his hands.
+"You bought the last one.  But do come again; we restock
+constantly!"
 
 >
 e
@@ -283,8 +303,9 @@ The evangelist is here.
 w
 Skinz-R-Us
 The proprietor is here.
-The shelves are lined with a variety of skins in all shapes and sizes.  A sign
-proudly states, "All skins backed by our Satisfaction Guarantee!"
+The shelves are lined with a variety of skins in all shapes and
+sizes.  A sign proudly states, "All skins backed by our
+Satisfaction Guarantee!"
 
 >
 buy skin
@@ -313,41 +334,46 @@ The guard is here.
 >
 e
 Foothills
-As you look out over the terrain, you see that it goes up and down and up and
-down and up and down, and you promptly fall over with dizziness.  Flatter
-ground can be found to the west, and paths between the hills also lead
-northeast and east.
+As you look out over the terrain, you see that it goes up and down
+and up and down and up and down, and you promptly fall over with
+dizziness.  Flatter ground can be found to the west, and paths
+between the hills also lead northeast and east.
 
 >
 e
 Hills
-Standing among the hills at the base of a tall mountain range effectively
-blocks your view of the sun which, for some unknown reason, has slouched about
-in the eastern sky all day.  (Perhaps it has a hangover.)  Anyway, you can go
-back to the west or climb up a trail to a largish cave.
+Standing among the hills at the base of a tall mountain range
+effectively blocks your view of the sun which, for some unknown
+reason, has slouched about in the eastern sky all day.  (Perhaps it
+has a hangover.)  Anyway, you can go back to the west or climb up a
+trail to a largish cave.
 
 >
 u
 Cave Entrance
-The path leads to a large cave entrance, through which sounds of machinery and
-glimpses of odd contraptions and many little people reach your senses.  Looking
-up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
-can go back down, or east into the cave (if the guards will let you!).
-Standing rigidly in front of the cave mouth is a tall (three feet tall) gnome.
-His bright red coat is adorned with shiny metal buttons, and a badge
-designating him a captain.  He wears a bulky gun.
-On the other side of the entrance is a gnome almost as tall as the first.  He
-doesn't wear the captain's insignia, but his coat is just as bright and his
-buttons as shiny.  He looks up at you, and puffs his chest out a bit more.
+The path leads to a large cave entrance, through which sounds of
+machinery and glimpses of odd contraptions and many little people
+reach your senses.  Looking up the mountain, you see a breathtaking
+peak tipped with ice like crystal.  You can go back down, or east
+into the cave (if the guards will let you!).
+Standing rigidly in front of the cave mouth is a tall (three feet
+tall) gnome.  His bright red coat is adorned with shiny metal
+buttons, and a badge designating him a captain.  He wears a bulky
+gun.
+On the other side of the entrance is a gnome almost as tall as the
+first.  He doesn't wear the captain's insignia, but his coat is
+just as bright and his buttons as shiny.  He looks up at you, and
+puffs his chest out a bit more.
 
 >
 ask captain about spoons
-"Couldn't tell you," says the captain.  "That's need-to-know, and I don't."
+"Couldn't tell you," says the captain.  "That's need-to-know, and I
+don't."
 
 >
 ask gnome guard about spoons
-The other guard looks at the captain.  The captain looks at the other guard.
-Neither of them seems to know.
+The other guard looks at the captain.  The captain looks at the
+other guard.  Neither of them seems to know.
 
 >
 save window
@@ -355,8 +381,9 @@ Game saved as "window".
 
 >
 give veg-o-matic to captain
-The guards' eyes light up at the device, and they begin babbling excitedly,
-turning it this way and that.  For the moment, they have eyes for nothing else.
+The guards' eyes light up at the device, and they begin babbling
+excitedly, turning it this way and that.  For the moment, they have
+eyes for nothing else.
 
 >
 ask captain about spoons
@@ -365,51 +392,56 @@ The gnomes pocket the device and they return to their posts.
 
 >
 goals
-You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
-man again.
-Next: Find someone who can help you.  Somebody in town must know something.
+You're a skeleton, and you'd rather not be.  Your goal: to be a
+real, living man again.
+Next: Find someone who can help you.  Somebody in town must know
+something.
 
 >
 e
-The gnome guards very politely beg you not to enter, lest they have to blow
-your head off.
+The gnome guards very politely beg you not to enter, lest they have
+to blow your head off.
 
 >
 restore window
 Restored "window".
 
 Cave Entrance
-The path leads to a large cave entrance, through which sounds of machinery and
-glimpses of odd contraptions and many little people reach your senses.  Looking
-up the mountain, you see a breathtaking peak tipped with ice like crystal.  You
-can go back down, or east into the cave (if the guards will let you!).
+The path leads to a large cave entrance, through which sounds of
+machinery and glimpses of odd contraptions and many little people
+reach your senses.  Looking up the mountain, you see a breathtaking
+peak tipped with ice like crystal.  You can go back down, or east
+into the cave (if the guards will let you!).
 The gnome captain stands guard at the cave mouth.
 The other gnome guard puffs out his chest at you.
 
 >
 give veg-o-matic to captain
-The guards' eyes light up at the device, and they begin babbling excitedly,
-turning it this way and that.  For the moment, they have eyes for nothing else.
+The guards' eyes light up at the device, and they begin babbling
+excitedly, turning it this way and that.  For the moment, they have
+eyes for nothing else.
 
 >
 e
-The gnome guards are so interested in their new gadget that they fail to notice
-as you enter the cave.
+The gnome guards are so interested in their new gadget that they
+fail to notice as you enter the cave.
 
 [Your score just went up by 10 points.]
 Gnome Shaft
-You discover upon entering the gnomes' cave that it isn't really a cave at all,
-but more like a shaft twelve stories high, er, deep, I mean.  Sunlight slants
-in from the open top, lighting literally hundreds of little gnomes bustling
-about, running here or there, and working their contraptions.
-A gnome hustles up to you, wearing overalls and carrying a metal staff.  "I am
-sorry," he says, "but you'll have to leave.  Very busy today.  No time; come
-back tomorrow."  He turns to leave.
+You discover upon entering the gnomes' cave that it isn't really a
+cave at all, but more like a shaft twelve stories high, er, deep, I
+mean.  Sunlight slants in from the open top, lighting literally
+hundreds of little gnomes bustling about, running here or there,
+and working their contraptions.
+A gnome hustles up to you, wearing overalls and carrying a metal
+staff.  "I am sorry," he says, "but you'll have to leave.  Very
+busy today.  No time; come back tomorrow."  He turns to leave.
 
 >
 ask gnome about brain
-"Everybody ought to have one," says Gnolan, hurrying past.  "Not my line,
-though.  No moving parts.  I know an old man who does brains."
+"Everybody ought to have one," says Gnolan, hurrying past.  "Not my
+line, though.  No moving parts.  I know an old man who does
+brains."
 
 >
 z
@@ -417,83 +449,92 @@ Time passes.
 
 >
 x gnome
-Gnolan is an average-looking gnome, which means he has reddish skin and sees
-eye to eye with your beltbuckle.  He is wearing practical working overalls and
-carries a staff topped with a shiny, whirling gizmo.  He smiles quickly and
-seems friendly, though perhaps somewhat busy today.
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+Gnolan is an average-looking gnome, which means he has reddish skin
+and sees eye to eye with your beltbuckle.  He is wearing practical
+working overalls and carries a staff topped with a shiny, whirling
+gizmo.  He smiles quickly and seems friendly, though perhaps
+somewhat busy today.
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 ask gnome about brain
-"Everybody ought to have one," says Gnolan, hurrying past.  "Not my line,
-though.  No moving parts.  I know an old man who does brains."
+"Everybody ought to have one," says Gnolan, hurrying past.  "Not my
+line, though.  No moving parts.  I know an old man who does
+brains."
 
 >
 ask gnolan about wires
-"Ah!  You asked!" says Gnolan, delighted.  "Everybody does."  He looks at the
-wires for a while.  "They're for the electricity," he says.
+"Ah!  You asked!" says Gnolan, delighted.  "Everybody does."  He
+looks at the wires for a while.  "They're for the electricity," he
+says.
 
 >
 ask gnolan about bucket
-"It's the big one," says Gnolan.  "There's a small one, but people only laugh."
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+"It's the big one," says Gnolan.  "There's a small one, but people
+only laugh."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 ask gnolan about staff
-"Raps, pokes, whirls, and opens tins," says Gnolan, giving the gizmo on his
-staff a spin.  "I'm still working on what the whirling's for."
+"Raps, pokes, whirls, and opens tins," says Gnolan, giving the
+gizmo on his staff a spin.  "I'm still working on what the
+whirling's for."
 
 >
 ask gnolan for staff
-"Ah-ah!" says Gnolan, whisking it out of reach.  "It isn't finished.  Nothing
-with a whirling part ever is."
+"Ah-ah!" says Gnolan, whisking it out of reach.  "It isn't
+finished.  Nothing with a whirling part ever is."
 
 >
 get gizmo
-"Ah-ah!" says Gnolan, whisking it out of reach.  "It isn't finished.  Nothing
-with a whirling part ever is."
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+"Ah-ah!" says Gnolan, whisking it out of reach.  "It isn't
+finished.  Nothing with a whirling part ever is."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 x staff
-It's a plain metal staff, with a shiny gizmo on the end that whirls, for
-reasons of its own.
+It's a plain metal staff, with a shiny gizmo on the end that
+whirls, for reasons of its own.
 
 >
 ask gnolan about veg-o-matic
-"It slices, and it dices," says Gnolan.  "All very well.  But does it whirl?"
+"It slices, and it dices," says Gnolan.  "All very well.  But does
+it whirl?"
 
 >
 ask gnolan about the palace
-"I've seen the plans for that," says Gnolan.  "Very big plans.  Very small
-budget."
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+"I've seen the plans for that," says Gnolan.  "Very big plans.
+Very small budget."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 ask gnolan about nilrem
-"That boy?" says Gnolan.  "Came to see the machines, once.  He pulled a gear
-out of my ear.  We'd been looking for that gear for a week."
+"That boy?" says Gnolan.  "Came to see the machines, once.  He
+pulled a gear out of my ear.  We'd been looking for that gear for a
+week."
 
 >
 ask gnolan about the wind
-"Somebody's left a fan on," says Gnolan.  "It isn't one of mine.  Mine
-explode."
+"Somebody's left a fan on," says Gnolan.  "It isn't one of mine.
+Mine explode."
 
 >
 show brain to gnolan
-"Everybody ought to have one," says Gnolan, hurrying past.  "Not my line,
-though.  No moving parts.  I know an old man who does brains."
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+"Everybody ought to have one," says Gnolan, hurrying past.  "Not my
+line, though.  No moving parts.  I know an old man who does
+brains."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 give brain to gnolan
-"Everybody ought to have one," says Gnolan, hurrying past.  "Not my line,
-though.  No moving parts.  I know an old man who does brains."
+"Everybody ought to have one," says Gnolan, hurrying past.  "Not my
+line, though.  No moving parts.  I know an old man who does
+brains."
 
 >
 turn off machinery
@@ -502,49 +543,50 @@ A gnome slaps your hand away.  "Don't touch!  That one's live."
 >
 listen
 You hear clanking, mostly, and now and then a small explosion.
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 ask gnolan about contraptions
-"That one runs that one," says Gnolan, pointing, "and that one keeps that one
-from exploding.  That one, nobody remembers, but we don't dare turn it off."
+"That one runs that one," says Gnolan, pointing, "and that one
+keeps that one from exploding.  That one, nobody remembers, but we
+don't dare turn it off."
 
 >
 ask gnolan about tomorrow
-"Tomorrow's looking busy, too," Gnolan admits.  "It generally is, by the time
-it gets here."
+"Tomorrow's looking busy, too," Gnolan admits.  "It generally is,
+by the time it gets here."
 
 >
 ask gnolan about work
-"Best crew in the mountain," says Gnolan.  "Only crew in the mountain.  We've
-never found time to look into it."
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+"Best crew in the mountain," says Gnolan.  "Only crew in the
+mountain.  We've never found time to look into it."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 ask gnolan about guards
-"Good lads," says Gnolan.  "I'd let them in to see the machines, but then who'd
-keep people out?"
+"Good lads," says Gnolan.  "I'd let them in to see the machines,
+but then who'd keep people out?"
 
 >
 ask gnolan about spoons
-"Hm?" says Gnolan.  "Is it broken?  If it's broken, I could look at it.
-Tomorrow."
+"Hm?" says Gnolan.  "Is it broken?  If it's broken, I could look at
+it.  Tomorrow."
 
 >
 ask gnomes about spoons
-The gnomes are far too busy to talk.  One hands you a wrench in passing, and
-another takes it back.
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+The gnomes are far too busy to talk.  One hands you a wrench in
+passing, and another takes it back.
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 x gauges
-Contraptions line the walls of the shaft all the way up: wheels driving belts
-driving wheels, pipes that whistle, sparks that leap between copper balls, and
-a great many gauges whose needles are all in the red.  The gnomes seem pleased
-about that.
+Contraptions line the walls of the shaft all the way up: wheels
+driving belts driving wheels, pipes that whistle, sparks that leap
+between copper balls, and a great many gauges whose needles are all
+in the red.  The gnomes seem pleased about that.
 
 >
 wait until tomorrow
@@ -558,14 +600,15 @@ The other gnome guard puffs out his chest at you.
 
 >
 goals
-You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
-man again.
-Next: Find someone who can help you.  Somebody in town must know something.
+You're a skeleton, and you'd rather not be.  Your goal: to be a
+real, living man again.
+Next: Find someone who can help you.  Somebody in town must know
+something.
 
 >
 ask captain for veg-o-matic
-"Thanks again for the gadget," says the captain.  "Still can't let you in,
-mind.  Not unless somebody important sent you."
+"Thanks again for the gadget," says the captain.  "Still can't let
+you in, mind.  Not unless somebody important sent you."
 
 >
 get veg-o-matic
@@ -573,21 +616,21 @@ The captain won't let go of it.
 
 >
 talk to captain
-"Thanks again for the gadget," says the captain.  "Still can't let you in,
-mind.  Not unless somebody important sent you."
+"Thanks again for the gadget," says the captain.  "Still can't let
+you in, mind.  Not unless somebody important sent you."
 
 [Tip: enter HELP to list some of the available commands.]
 
 >
 say the wizard sent me
 You say, "the wizard sent me"
-"Everybody says they know somebody," says the captain.  "Come back when
-somebody's really sent you."
+"Everybody says they know somebody," says the captain.  "Come back
+when somebody's really sent you."
 
 >
 e
-The gnome guards very politely beg you not to enter, lest they have to blow
-your head off.
+The gnome guards very politely beg you not to enter, lest they have
+to blow your head off.
 
 >
 d
@@ -613,32 +656,35 @@ In Town
 >
 w
 Grasslands Near Town
-The terrain here is pretty flat and covered with short grasses.  There's really
-not much more that can be said for it, but I'm sure the grasses in question
-feel very strongly about the area.  Anyway, you can either go back into town to
-the east, or head for the palace to the west.
+The terrain here is pretty flat and covered with short grasses.
+There's really not much more that can be said for it, but I'm sure
+the grasses in question feel very strongly about the area.  Anyway,
+you can either go back into town to the east, or head for the
+palace to the west.
 
 >
 w
 Grasslands
-The terrain here is very identical to the terrain you just left, so there's
-really not much point in describing it, right?  You do notice a slight breeze,
-though.
+The terrain here is very identical to the terrain you just left, so
+there's really not much point in describing it, right?  You do
+notice a slight breeze, though.
 
 >
 w
 Grasslands
-The wind is stronger here, and seems to blow from the direction of the palace.
-As you peer at it, the palace seems to waver a bit, and gives the impression
-that if you don't watch it like a hawk it will get up and go for a quick jaunt
-at the tavern or perhaps the Happy Hotel.
+The wind is stronger here, and seems to blow from the direction of
+the palace.  As you peer at it, the palace seems to waver a bit,
+and gives the impression that if you don't watch it like a hawk it
+will get up and go for a quick jaunt at the tavern or perhaps the
+Happy Hotel.
 
 >
 w
 Grasslands Near Palace
-A gale force wind whips at your body so hard you have to lean towards the
-palace to keep from being blown over like a beach umbrella.  The wind in your
-eyes makes the palace look almost transparent.
+A gale force wind whips at your body so hard you have to lean
+towards the palace to keep from being blown over like a beach
+umbrella.  The wind in your eyes makes the palace look almost
+transparent.
 
 >
 say "Frippin on the jim jam. Footen on the wazza."
@@ -649,26 +695,30 @@ Suddenly, the air is calm!
 >
 w
 Wizard's Shack
-What you thought was a palace is actually, under closer inspection, a simple
-shack!  It is obviously a place of magic; besides that neat palace trick, you
-see heaps of strange ingredients, and rows of ancient books.  A glowing ball of
-light was in the middle of the room when you entered, but quickly ducked out of
-sight behind a bookcase.
-A white-bearded old man is batting at a gruesome little demon clinging to his
-blue robes.  The creature seems to be trying to eat the tip of his beard; you
-can understand how that could be distracting.  The wizard has an absent air
-about him, giving the impression that if you said "Hello" his reply would be,
-"Yes, isn't it?"
+What you thought was a palace is actually, under closer inspection,
+a simple shack!  It is obviously a place of magic; besides that
+neat palace trick, you see heaps of strange ingredients, and rows
+of ancient books.  A glowing ball of light was in the middle of the
+room when you entered, but quickly ducked out of sight behind a
+bookcase.
+A white-bearded old man is batting at a gruesome little demon
+clinging to his blue robes.  The creature seems to be trying to eat
+the tip of his beard; you can understand how that could be
+distracting.  The wizard has an absent air about him, giving the
+impression that if you said "Hello" his reply would be, "Yes, isn't
+it?"
 [Your score just went up by 8 points.]
 
 >
 give sandwich to demon
-The demon looks at the sandwich, looks at the beard, and stays with the beard.
+The demon looks at the sandwich, looks at the beard, and stays with
+the beard.
 
 >
 read books
-Ancient books bound in leather, and in a few cases in something you'd rather
-not think about.  The titles are in no language you know.
+Ancient books bound in leather, and in a few cases in something
+you'd rather not think about.  The titles are in no language you
+know.
 
 >
 search shack
@@ -676,32 +726,34 @@ You find nothing of interest.
 
 >
 give brain to wizard
-The wizard takes the brain, examines it critically, and finally nods in
-satisfaction.  A word and gesture sends you into blackness, and when you wake
-up, you have a new brain!
-"There," says the wizard, as you blink yourself awake.  "Much better.  Now you
-can worry properly."
-"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
-"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
-post.  He's a gnome, an inventor, in the caves up in the hills east of the
-castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+The wizard takes the brain, examines it critically, and finally
+nods in satisfaction.  A word and gesture sends you into blackness,
+and when you wake up, you have a new brain!
+"There," says the wizard, as you blink yourself awake.  "Much
+better.  Now you can worry properly."
+"Now, flesh," says the wizard, tugging his beard out of the demon's
+mouth.  "Not my line at all.  But my old friend Gnolan could grow
+flesh on a fence post.  He's a gnome, an inventor, in the caves up
+in the hills east of the castle.  His guards are a dreadful
+nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I
+sent you, or he'll swear he's too busy.  He always does."
 [Your score just went up by 12 points.]
 
 >
 ask wizard about gnolan
-"Now, flesh," says the wizard, tugging his beard out of the demon's mouth.
-"Not my line at all.  But my old friend Gnolan could grow flesh on a fence
-post.  He's a gnome, an inventor, in the caves up in the hills east of the
-castle.  His guards are a dreadful nuisance, but they can't resist a gadget.
-Oh, and tell Gnolan I sent you, or he'll swear he's too busy.  He always does."
+"Now, flesh," says the wizard, tugging his beard out of the demon's
+mouth.  "Not my line at all.  But my old friend Gnolan could grow
+flesh on a fence post.  He's a gnome, an inventor, in the caves up
+in the hills east of the castle.  His guards are a dreadful
+nuisance, but they can't resist a gadget.  Oh, and tell Gnolan I
+sent you, or he'll swear he's too busy.  He always does."
 
 >
 goals
-You're a skeleton, and you'd rather not be.  Your goal: to be a real, living
-man again.
-Next: Find Gnolan, the gnome inventor in the hills east of the castle, and get
-him to regrow your flesh.
+You're a skeleton, and you'd rather not be.  Your goal: to be a
+real, living man again.
+Next: Find Gnolan, the gnome inventor in the hills east of the
+castle, and get him to regrow your flesh.
 
 >
 e
@@ -748,14 +800,14 @@ The other gnome guard puffs out his chest at you.
 
 >
 e
-The gnome guards very politely beg you not to enter, lest they have to blow
-your head off.
+The gnome guards very politely beg you not to enter, lest they have
+to blow your head off.
 
 >
 tell captain the wizard sent me
-"The wizard sent you?" says the captain.  "To see Gnolan?  Well, why didn't you
-say so?"  He pats the pocket with the gadget in it.  "And you've already been
-so very polite.  In you go."
+"The wizard sent you?" says the captain.  "To see Gnolan?  Well,
+why didn't you say so?"  He pats the pocket with the gadget in it.
+"And you've already been so very polite.  In you go."
 
 >
 talk to captain
@@ -767,8 +819,8 @@ The gnome guards step smartly aside.
 
 Gnome Shaft
 Gnolan bustles about, looking very busy.
-Gnolan bustles past again.  "Still here?  Very busy today.  Come back
-tomorrow."
+Gnolan bustles past again.  "Still here?  Very busy today.  Come
+back tomorrow."
 
 >
 w
@@ -786,15 +838,17 @@ Gnolan bustles about, looking very busy.
 >
 say the wizard sent me
 You say, "the wizard sent me"
-"Oh, the wizard sent you?" Gnolan asks.  "Well, that's different then!"  He
-listens attentively as you describe your plight.  "Regrow flesh!" he finally
-says.  "Unusual, but... yes, I think I can."
+"Oh, the wizard sent you?" Gnolan asks.  "Well, that's different
+then!"  He listens attentively as you describe your plight.
+"Regrow flesh!" he finally says.  "Unusual, but... yes, I think I
+can."
 "Please disrobe, so I may study your bones for a moment."
 
 >
 remove robe
 Okay, you're no longer wearing the robe.
-"Please take off the gauntlets, so I may study your bones for a moment."
+"Please take off the gauntlets, so I may study your bones for a
+moment."
 
 >
 remove gauntlets
@@ -804,54 +858,58 @@ Gnolan asks that you permit him to study your bones for a moment.
 >
 z
 Time passes.
-Gnolan begins poking at your bones with a finger, and making notes on a pad.
+Gnolan begins poking at your bones with a finger, and making notes
+on a pad.
 
 >
 z
 Time passes.
-Gnolan counts your ribs, writes down a number, frowns, and counts them again.
+Gnolan counts your ribs, writes down a number, frowns, and counts
+them again.
 
 >
 z
 Time passes.
-Gnolan raps on your shin with his staff, listens, and says "Hmm" in B flat.
+Gnolan raps on your shin with his staff, listens, and says "Hmm" in
+B flat.
 
 >
 z
 Time passes.
-Gnolan measures you from top to toe, and sends an underling off for "the big
-bucket."
+Gnolan measures you from top to toe, and sends an underling off for
+"the big bucket."
 
 >
 z
 Time passes.
-Gnolan has you hold out your arms, and draws a man-shaped outline around you on
-his pad.
+Gnolan has you hold out your arms, and draws a man-shaped outline
+around you on his pad.
 
 >
 z
 Time passes.
-The underling comes back with the big bucket, and is sent away again for the
-wires.
+The underling comes back with the big bucket, and is sent away
+again for the wires.
 
 >
 z
 Time passes.
-"Nearly there," says Gnolan, turning over a page.  "Hold still.  This is the
-part where people usually ask what the wires are for."
+"Nearly there," says Gnolan, turning over a page.  "Hold still.
+This is the part where people usually ask what the wires are for."
 
 >
 z
 Time passes.
-Finally, Gnolan sets to work.  Gnolan signals an underling, who brings him a
-large bucket of thick paste.  This he applies generously to your bones.  Then
-he carefully hooks you up with two wires to an electrical device, and pulls a
-switch.  You feel prickly all over, and the pain becomes so great you pass out.
-When you come to, some unknown amount of time later, your flesh and muscles are
-whole.
-"Splendid, splendid!" says Gnolan, admiring his work.  "A bit raw, of course;
-you'll want some skin on that.  Off you go, now.  The wizard will want to see
-how you turned out."
+Finally, Gnolan sets to work.  Gnolan signals an underling, who
+brings him a large bucket of thick paste.  This he applies
+generously to your bones.  Then he carefully hooks you up with two
+wires to an electrical device, and pulls a switch.  You feel
+prickly all over, and the pain becomes so great you pass out.  When
+you come to, some unknown amount of time later, your flesh and
+muscles are whole.
+"Splendid, splendid!" says Gnolan, admiring his work.  "A bit raw,
+of course; you'll want some skin on that.  Off you go, now.  The
+wizard will want to see how you turned out."
 [Your score just went up by 25 points.]
 
 >
@@ -860,8 +918,8 @@ Time passes.
 
 >
 wear skin
-The skin stretches over your flesh snugly, and closes permanently without a
-seam!
+The skin stretches over your flesh snugly, and closes permanently
+without a seam!
 
 >
 ask gnolan about wires
@@ -869,7 +927,8 @@ ask gnolan about wires
 
 >
 remove finger
-You went to a good deal of trouble to get all this put together.  It stays on.
+You went to a good deal of trouble to get all this put together.
+It stays on.
 
 >
 w
@@ -879,18 +938,19 @@ The other gnome guard puffs out his chest at you.
 
 >
 e
-The gnome guards very politely beg you not to enter, lest they have to blow
-your head off.
+The gnome guards very politely beg you not to enter, lest they have
+to blow your head off.
 
 >
 say the wizard sent me
 You say, "the wizard sent me"
-"Gnolan's busy," says the captain.  "Gnolan's always busy.  Nobody goes in."
+"Gnolan's busy," says the captain.  "Gnolan's always busy.  Nobody
+goes in."
 
 >
 talk to captain
-"Thanks again for the gadget," says the captain.  "Can't let you back in, mind.
-Orders."
+"Thanks again for the gadget," says the captain.  "Can't let you
+back in, mind.  Orders."
 
 >
 d
@@ -904,19 +964,19 @@ Foothills
 w
 Castle Gate
 The guard is here.
-"Nice tan," says the guard.  Then he looks closer.  You aren't breathing, you
-haven't blinked, and there's a tag at the back of your neck that says "Do not
-shred."  He gasps in horror.
-He curses at you.  "Say your prayers, you undead vermin!" he adds as he swings
-his polearm at your skull...
+"Nice tan," says the guard.  Then he looks closer.  You aren't
+breathing, you haven't blinked, and there's a tag at the back of
+your neck that says "Do not shred."  He gasps in horror.
+He curses at you.  "Say your prayers, you undead vermin!" he adds
+as he swings his polearm at your skull...
 
       *** YOU HAVE DIED ***
 
     (And this time you're not waking up in 50 years!)
 
-Before your untimely demise, you managed to achieve a score of, well, 70 out of
-a possible 400, in 139 turns.
+Before your untimely demise, you managed to achieve a score of,
+well, 70 out of a possible 400, in 139 turns.
 
-Would you like to RESTORE your last saved game, RESTART from the beginning, or
-QUIT?
+Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
 >

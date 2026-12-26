@@ -1,0 +1,34 @@
+# game: game.ms
+# saves: memory
+# Saving in memory, for when there's no disk to write to (Mini Micro on
+# the web): several saves, restarting, and the menu after a death.
+
+restore
+search trash
+get brooch
+save
+w
+w
+get robe
+save robed
+i
+restart
+
+i
+restore nothing
+restore game
+i
+restore robed
+i
+e
+e
+w
+n
+restore
+i
+save
+restart
+
+restore
+i
+quit

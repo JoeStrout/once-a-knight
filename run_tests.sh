@@ -9,8 +9,9 @@
 #
 # A .cmds file holds one command per line.  Lines starting with # are
 # comments, except "# game: FILE", which names the game script in oak-ms/,
-# and "# seed: N", which sets the random seed (default 1).  (play.sh
-# gives each run an empty folder for saved games.)
+# "# seed: N", which sets the random seed (default 1), and "# saves: memory",
+# which keeps saved games in memory.  (Otherwise play.sh gives each run an
+# empty folder for them.)
 
 here="$(cd "$(dirname "$0")" && pwd)"
 update=0
@@ -27,9 +28,11 @@ for name in "${names[@]}"; do
 	cmds="$here/tests/$name.cmds"
 	game="$(sed -n 's/^# *game: *//p' "$cmds" | head -n 1)"
 	seed="$(sed -n 's/^# *seed: *//p' "$cmds" | head -n 1)"
+	saves=""
+	if grep -q '^# *saves: *memory' "$cmds"; then saves=0; fi
 	grep -v '^#' "$cmds" > "$tmp/session.txt"
 	out="$here/tests/$name.out"
-	TA_LOG=0 TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
+	TA_LOG=0 SAVES="$saves" TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \
 		"$here/play.sh" --transcript > "$out"
 	expected="$here/tests/$name.expected"
 	if [ $update -eq 1 ]; then
