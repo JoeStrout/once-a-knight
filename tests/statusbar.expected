@@ -20,25 +20,25 @@ hangs in the air.  A heavy wooden door in the north wall is the
 only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 [start sound: drip.wav]
 
 >
 
 exits
 Obvious exits: north (heavy wooden door, locked), west.
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 
 >
 search trash
 You find a brooch!
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 
 >
 get brooch
 You get a brooch.
 The rat in the corner twitches its whiskers at you.
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 
 >
 w
@@ -48,13 +48,13 @@ The castle looms over you to the east, where a small stream of
 dirty water runs out of a grate from the dungeon.  It runs towards
 a small run-down shack west of here.  To the north, you can see the
 small town, and in the other direction appears to be a forest.
-[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[ West of Castle          (N S E W NE SW)                   Score: 0 ]
 [stop sound]
 
 >
 save
 Game saved as "game".
-[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[ West of Castle          (N S E W NE SW)                   Score: 0 ]
 
 >
 w
@@ -66,12 +66,12 @@ is the castle, and south lies the forest.
 You see a key here.
 You see a toothbrush here.
 You see a robe here.
-[ Run-Down Shack          Exits: S E                        Score: 0 ]
+[ Run-Down Shack          (S E)                             Score: 0 ]
 
 >
 get robe
 You get a robe.
-[ Run-Down Shack          Exits: S E                        Score: 0 ]
+[ Run-Down Shack          (S E)                             Score: 0 ]
 
 >
 cover eyes with robe
@@ -85,12 +85,12 @@ You can see once again.
 Run-Down Shack
 You see a key here.
 You see a toothbrush here.
-[ Run-Down Shack          Exits: S E                        Score: 0 ]
+[ Run-Down Shack          (S E)                             Score: 0 ]
 
 >
 e
 West of Castle
-[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[ West of Castle          (N S E W NE SW)                   Score: 0 ]
 
 >
 n
@@ -110,7 +110,7 @@ flask hangs at his belt.
 The guard's eyes bug out of their sockets at your skeletal form.
 He curses at you.  "Say your prayers, you undead vermin!" he adds
 as he swings his polearm at your skull...
-[ Castle Gate             Exits: N S E W NE NW SW           Score: 0 ]
+[ Castle Gate             (N S E W NE NW SW)                Score: 0 ]
 
       *** YOU HAVE DIED ***
 
@@ -130,7 +130,7 @@ The castle looms over you to the east, where a small stream of
 dirty water runs out of a grate from the dungeon.  It runs towards
 a small run-down shack west of here.  To the north, you can see the
 small town, and in the other direction appears to be a forest.
-[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[ West of Castle          (N S E W NE SW)                   Score: 0 ]
 
 >
 restart
@@ -157,7 +157,7 @@ hangs in the air.  A heavy wooden door in the north wall is the
 only thing here in good repair.
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 [start sound: drip.wav]
 
 >
@@ -170,7 +170,7 @@ The castle looms over you to the east, where a small stream of
 dirty water runs out of a grate from the dungeon.  It runs towards
 a small run-down shack west of here.  To the north, you can see the
 small town, and in the other direction appears to be a forest.
-[ West of Castle          Exits: N S E W NE SW              Score: 0 ]
+[ West of Castle          (N S E W NE SW)                   Score: 0 ]
 [stop sound]
 
 >
@@ -179,7 +179,7 @@ You squeeze your bony frame through the grate.
 Dungeon
 You see a pile of trash here.
 A scraggly, portly man is chained to the wall.
-[ Dungeon                 Exits: N W                        Score: 0 ]
+[ Dungeon                 (N W)                             Score: 0 ]
 [start sound: drip.wav]
 
 >

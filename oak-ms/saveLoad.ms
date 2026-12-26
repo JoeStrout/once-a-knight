@@ -255,6 +255,21 @@ sameValue = function(a, b)
 	return false
 end function
 
+replacedGlobals = function
+	"Return the names of globals that were here before the game, but which " +
+	"it has replaced.  In Mini Micro these should be avoided, as they break " +
+	"the shell: a global called display, for example, breaks clear."
+	result = []
+	for k in globalsAtImport.indexes
+		// (every import of importUtil replaces these, with the same thing)
+		if k == "importUtil" or k == "ensureImport" then continue
+		old = @globalsAtImport[@k]
+		if @old isa string and old == "PENDING" then continue   // (see importUtil)
+		if not globals.hasIndex(@k) or not sameValue(@globals[@k], @old) then result.push @k
+	end for
+	return result
+end function
+
 // Number every map reachable from the game's globals, in a fixed order, and
 // record what each holds.  Called once, when the game starts.
 takeSnapshot = function

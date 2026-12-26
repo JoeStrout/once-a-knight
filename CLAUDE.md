@@ -285,14 +285,21 @@ with no price, so it won't sell it back), and messages `saleMsg`, `cantAffordMsg
   Anything added there needs a `mock` version too, that `report`s it.
 - `TA_UI=1` makes the mock print what it's told, in brackets.  A
   `# ui: show` line in a `.cmds` file does that (`tests/statusbar.cmds`).
+- Text colors: the library calls `setStyle` with "main", "room", "aside" or
+  "input", which does nothing there; `game.ms` replaces it with
+  `ui.setStyle`, and `ui.textColors` has the colors.  Print the system's
+  own messages (scores, saves, "(with the key)") with `printAside`, and
+  read input with `inputLine`.  A `# ui: styles` line in a `.cmds` file
+  marks each change, like `<room>` (`tests/styles.cmds`).
 - `room.ambience` is the background sound there: a file in
   `oak-ms/sounds/`, or null.  A missing file is just silence.
-- Avoid globals that shadow intrinsics (`text`, `key`...).  Where one does
-  has to, get at the real one as `intrinsics.key`.  A shadow outlives the
-  game and breaks the prompt: a global called `display` broke `clear`.  So
-  it's `skeletonKey`, `displayPart`, `bathroomWindow`, and `playGame` (not
-  `run`).  To check, in Mini Micro after quitting the game:
-  `for k in globals.indexes; if intrinsics.hasIndex(k) then print k; end for`
+- Don't make globals with the names of Mini Micro's own.  In Mini Micro 2,
+  much of what used to be intrinsic (`display`, `key`, `text`...) is now
+  globals made by `/sys/startup.ms`, so ours would replace the real ones,
+  and break the prompt even after the game: a global called `display` broke
+  `clear`.  So it's `skeletonKey`, `displayPart`, `bathroomWindow`,
+  `townWelcome`, and `playGame` (not `run`).  To check, enter `print saveLoad.replacedGlobals`
+  in Mini Micro after quitting the game; it should print `[]`.
 - To add a display, change a layer's mode:
   `display(2).setMode displayMode.text`, then use `display(2)`.
 - Run `ui.ms` by itself (in either host) for a sample status bar.
@@ -439,7 +446,7 @@ dungeon to false ending): with all eight in the Wizard's Shack (on the
 floor or carried; `inShack`), the wizard comes home from fission
 (`resurrection` daemon); SHOW NOTE TO WIZARD and he brews them (30;
 the ember's arrival there is 10), `goals.alive`, and the false ending.
-Then each townsperson welcomes you once (`welcome` daemon), your
+Then each townsperson welcomes you once (`townWelcome` daemon), your
 first beer is free (`bartender.sell`), and Cliff no longer needs the
 disguise.
 Cliff's quiz (the end of `tests/resurrection.cmds`): the clues are the

@@ -11,8 +11,9 @@
 # comments, except "# game: FILE", which names the game script in oak-ms/,
 # "# seed: N", which sets the random seed (default 1), and "# saves: memory",
 # which keeps saved games in memory (otherwise play.sh gives each run an
-# empty folder for them), and "# ui: show", which shows what the mock of
-# Mini Micro's status bar and sounds is told.
+# empty folder for them), "# ui: show", which shows what the mock of Mini
+# Micro's status bar and sounds is told, and "# ui: styles", which marks the
+# style (color) of each bit of text.
 
 here="$(cd "$(dirname "$0")" && pwd)"
 update=0
@@ -33,6 +34,7 @@ for name in "${names[@]}"; do
 	if grep -q '^# *saves: *memory' "$cmds"; then saves=0; fi
 	ui=0
 	if grep -q '^# *ui: *show' "$cmds"; then ui=1; fi
+	if grep -q '^# *ui: *styles' "$cmds"; then ui=styles; fi
 	grep -v '^#' "$cmds" > "$tmp/session.txt"
 	out="$here/tests/$name.out"
 	TA_LOG=0 TA_UI=$ui SAVES="$saves" TA_SEED="${seed:-1}" SESSION="$tmp/session.txt" GAME="$here/oak-ms/${game:-game.ms}" \

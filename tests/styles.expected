@@ -1,0 +1,192 @@
+<main>
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
+
+<aside>[Press Return.]<main>
+<room>Dungeon
+<main>The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+<input>><main>
+
+look
+<room>Dungeon
+<main>The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+<input>><main>
+* a comment
+<aside>(Comment ignored.)
+<main>
+<input>><main>
+search trash
+You find a brooch!
+
+<input>><main>
+get brooch
+You get a brooch.
+The rat in the corner twitches its whiskers at you.
+
+<input>><main>
+save
+<aside>Game saved as "game".
+<main>
+<input>><main>
+restore
+<aside>Restored "game".
+<main>
+<room>Dungeon
+<main>The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+<input>><main>
+restore nothing
+<aside>There's no saved game called "nothing".
+<main>
+<input>><main>
+w
+You squeeze your bony frame through the grate.
+<room>West of Castle
+<main>The castle looms over you to the east, where a small stream of
+dirty water runs out of a grate from the dungeon.  It runs towards
+a small run-down shack west of here.  To the north, you can see the
+small town, and in the other direction appears to be a forest.
+
+<input>><main>
+w
+<room>Run-Down Shack
+<main>You're in a small run-down shack (or did I say that already?).  The
+wooden walls are held together mainly with spit and sweat, except
+for the north wall which is held up with chewed gum.  To the east
+is the castle, and south lies the forest.
+You see a key here.
+You see a toothbrush here.
+You see a robe here.
+
+<input>><main>
+get key and robe
+You get a key.
+You get a robe.
+
+<input>><main>
+wear robe
+Okay, you're now wearing the robe.
+
+<input>><main>
+drop robe
+<aside>(taking it off first)
+<main>You drop a robe.
+
+<input>><main>
+e
+<room>West of Castle
+<main>
+<input>><main>
+e
+You squeeze your bony frame through the grate.
+<room>Dungeon
+<main>You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+<input>><main>
+free hans
+<aside>(with the key)
+<main>The skeleton key fits the shackles too; it must be a master key.
+They fall open with a clank, and Hans rubs his wrists in disbelief.
+Hans is now free!
+
+<input>><main>
+cheat
+<aside>[Cheat: you now have 20 gold pieces.]
+<main>The rat in the corner twitches its whiskers at you.
+
+<input>><main>
+w
+You squeeze your bony frame through the grate.
+<room>West of Castle
+<main>Hans exclaims, "Hey- dat graten's too shmall for mein boden!"
+
+<input>><main>
+n
+<room>Castle Gate
+<main>From this location in front of the castle gate you get quite a view
+in all directions.  To the north is the center (and indeed only)
+street of the town; west lie some fields and perhaps a run-down
+shack or two; east you see a mountain range overlooking rolling
+foothills; and south the stone castle overshadows the town.  The
+gate here was apparently not subject to the aforementioned
+cutbacks.
+A surly guard watches you from his post by the gate.  His eyes rove
+about restlessly, as if searching for something he knows he's
+forgotten but can't quite remember what it is, and his hands hold
+his nasty-looking polearm in a casual position.  A battered tin
+flask hangs at his belt.
+The guard's eyes bug out of their sockets at your skeletal form.
+He curses at you.  "Say your prayers, you undead vermin!" he adds
+as he swings his polearm at your skull...
+
+      *** YOU HAVE DIED ***
+
+    (And this time you're not waking up in 50 years!)
+
+Before your untimely demise, you managed to achieve a score of,
+well, 0 out of a possible 400, in 15 turns.
+
+<aside>Would you like to RESTORE your last saved game, RESTART from the
+beginning, or QUIT?
+<main><input>><main>
+restart
+
+
+                            ONCE A KNIGHT
+                         An Interactive Fable
+
+The first thing you are aware of is the sound of dripping water.
+As your awareness increases, you see that you are in a dungeon of
+the worst degree.  Even worse, as you happen to look down, you find
+you have a bony problem.  You're a skeleton.
+
+<aside>[Press Return.]<main>
+<room>Dungeon
+<main>The sound of dripping water pervades this dark and damp dungeon, as
+is often the case in dark and damp dungeons.  Dirty water runs in
+through a small grate in the east wall, across the filthy floor,
+and out through a similar grate on the other side.  A rat watches
+the scene from one corner.  Chains hang from the walls, and despair
+hangs in the air.  A heavy wooden door in the north wall is the
+only thing here in good repair.
+You see a pile of trash here.
+A scraggly, portly man is chained to the wall.
+
+<input>><main>
+
+
+quit
+<aside>Quitting game.
+<main>

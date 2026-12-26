@@ -9,8 +9,10 @@
 // Mini Micro (what the status bar says, when to change the sound) belongs
 // outside the devices, so that our tests cover it.
 //
-// The mock does nothing, unless the environment variable TA_UI is set (and
-// not "0"): then it prints, in square brackets, what it was asked to do.
+// The mock does nothing, unless the environment variable TA_UI is set.  If
+// that's 1, it prints, in square brackets, what it was asked to do with the
+// status bar and sounds; if it's "styles", it marks each change of text
+// style, like <room>.
 //
 // Run this file by itself to see a sample status bar.
 
@@ -23,6 +25,14 @@ columns = 68        // width of the Mini Micro screen, in characters
 topRow = 25         // the top row of the screen (0 is the bottom)
 exitsColumn = 25    // where the exits usually start in the status bar
 
+// Colors for each style of text in the main display (see setStyle in
+// textAdventure.ms).
+textColors = {}
+textColors.main = "#C0C0C0FF"     // silver
+textColors.room = "#6699FFFF"     // bright blue
+textColors.aside = "#808080FF"    // gray
+textColors.input = "#FFFF00FF"    // yellow
+
 //----------------------------------------------------------------------
 // The device for Mini Micro
 //----------------------------------------------------------------------
@@ -33,6 +43,7 @@ miniMicro.barLayer = 2      // (the usual one is in layer 3)
 miniMicro.barColor = "#FFFFCCFF"
 miniMicro.barBackColor = "#334488FF"
 miniMicro.clearColor = "#00000000"
+miniMicro.oldTextColor = null   // text color to go back to when we're done
 miniMicro.soundDir = null
 miniMicro.sounds = {}       // file name -> Sound, once loaded
 miniMicro.playing = null    // the Sound now playing, if any
@@ -42,6 +53,7 @@ miniMicro.setUp = function(gameDir)
 	self.soundDir = file.child(gameDir, "sounds")
 	clear
 	outer.text = display(3)
+	self.oldTextColor = text.color
 	display(self.barLayer).mode = displayMode.text
 	self.bar = display(self.barLayer)
 	self.hideStatus
@@ -50,6 +62,15 @@ end function
 miniMicro.clearScreen = function
 	text.clear
 	text.row = topRow - 1   // (the status bar covers the top row)
+end function
+
+miniMicro.tearDown = function
+	self.hideStatus
+	text.color = self.oldTextColor
+end function
+
+miniMicro.setStyle = function(style)
+	text.color = textColors[style]
 end function
 
 miniMicro.showStatus = function(line)
@@ -90,12 +111,19 @@ end function
 //----------------------------------------------------------------------
 
 mock = {}
-mock.verbose = ["", "0"].indexOf(env.get("TA_UI", "0")) == null
+mock.verbose = env.get("TA_UI", "0") == "1"
+mock.showStyles = env.get("TA_UI", "0") == "styles"
 mock.report = function(s)
 	if self.verbose then print "[" + s + "]"
 end function
 
 mock.setUp = function(gameDir)
+end function
+mock.tearDown = function
+	self.hideStatus
+end function
+mock.setStyle = function(style)
+	if self.showStyles then print "<" + style + ">", ""
 end function
 mock.clearScreen = function
 	self.report "clear screen"
@@ -119,17 +147,27 @@ if inMiniMicro then device = miniMicro else device = mock
 // What the game calls
 //----------------------------------------------------------------------
 
+currentStyle = null // style of the text now being printed (see textColors)
 soundName = null    // file name of the background sound now playing, or null
 
 setUp = function(gameDir)
 	"Get ready to play.  Sounds are in the sounds folder within gameDir."
 	device.setUp gameDir
+	outer.currentStyle = null
+	setStyle "main"
 end function
 
 tearDown = function
 	"Clean up when the game is over."
 	setSound null
-	device.hideStatus
+	device.tearDown
+end function
+
+setStyle = function(style)
+	"Print what follows in the given style: a key of textColors."
+	if style == currentStyle then return
+	outer.currentStyle = style
+	device.setStyle style
 end function
 
 startScreen = function
@@ -159,7 +197,7 @@ statusLine = function(place, exits, score)
 	left = " " + place
 	middle = ""
 	if exits != null then
-		if exits then middle = "Exits: " + exits.join(" ") else middle = "Exits: none"
+		if exits then middle = "(" + exits.join(" ") + ")" else middle = ""
 	end if
 	right = "Score: " + score + " "
 	// the exits go in the same place every time, unless there are so many
@@ -180,5 +218,9 @@ if locals == globals then
 	setUp file.curdir
 	startScreen
 	setStatus "Test Chamber", ["N", "SE", "UP"], 42
+	for style in ["room", "main", "aside", "input", "main"]
+		setStyle style
+		print "This is the """ + style + """ style."
+	end for
 	print "This is a test of ui.ms.  To play the game, run game.ms."
 end if

@@ -14,6 +14,8 @@ ensureImport "textAdventure"
 textAdventure.useGlobals
 ensureImport "ui"        // status bar and sounds (Mini Micro), or a mock of them
 saveLoad.ignoreKeys["ui"] = 1
+textAdventure.setStyle = @ui.setStyle   // (what the library calls...
+setStyle = @ui.setStyle                 // ...and what we do)
 
 addVerbs ["free", "release", "unchain", "drink", "quaff", "sip", "taste", "donate", "tip"], true
 addVerbs ["pay", "pray", "diagnose", "status", "cover", "uncover", "hold",
@@ -88,7 +90,7 @@ Place.handleCommand = function(cmd, pass)
 		amount = 20
 		if words.len > 1 then amount = val(words[1])
 		Player.receive amount
-		printWrap "[Cheat: you now have " + moneyPhrase(Player.cash) + ".]"
+		printAside "[Cheat: you now have " + moneyPhrase(Player.cash) + ".]"
 		return true
 	end if
 	if words[0] == "hide" then
@@ -796,7 +798,7 @@ hans.free = function(tool)
 	else if skeletonKey.location != Player then
 		printWrap "You don't have a key for his shackles!"
 	else
-		if tool == null then printWrap "(with the key)"
+		if tool == null then printAside "(with the key)"
 		self.isFree = true
 		self.following = true
 		self.spoken = true   // (too late to be startled by you)
@@ -4364,7 +4366,7 @@ bottle.hookWith = function(tool)
 		printWrap "The " + tool.name + " doesn't reach, and has no hook on the end."
 	else
 		if umbrella.isOpen then
-			printWrap "(closing the umbrella first)"
+			printAside "(closing the umbrella first)"
 			umbrella.isOpen = false
 		end if
 		printWrap strings.bottleHooked
@@ -4728,7 +4730,7 @@ vine.throwAt = function(target)
 		return
 	end if
 	if not Player.has(self) then
-		printWrap "(first picking up the vine)"
+		printAside "(first picking up the vine)"
 		self.moveTo Player
 	end if
 	if Player.location == persontrap then
@@ -5926,12 +5928,12 @@ wizard.aboutPlayer = function
 end function
 // Once you're alive, each townsperson welcomes you back, the first
 // time you're in the same place (one a turn).
-welcome = {}
-welcome.people = [[bartender, "bartenderWelcome"], [ron, "ronWelcome"],
+townWelcome = {}
+townWelcome.people = [[bartender, "bartenderWelcome"], [ron, "ronWelcome"],
   [ian, "ianWelcome"], [proprietor, "proprietorWelcome"],
   [evangelist, "evangelistWelcome"], [buff, "buffWelcome"]]
-welcome.done = {}   // name -> true, once they've welcomed you
-welcome.tick = function
+townWelcome.done = {}   // name -> true, once they've welcomed you
+townWelcome.tick = function
 	if not goals.alive then return
 	for pair in self.people
 		who = pair[0]
@@ -5941,7 +5943,7 @@ welcome.tick = function
 		return
 	end for
 end function
-addDaemon welcome
+addDaemon townWelcome
 
 // Topics about the plan, after his return: reply, unless he's done it
 // already, or the ember burnt the note (then he remembers anyway).
@@ -6647,7 +6649,7 @@ playGame = function(intro=null)
 			continue
 		end if
 		print
-		line = input(state.prompt)
+		line = inputLine(state.prompt)
 		if line == null then return   // (end of input: only in the CLI)
 		handleInput line
 	end while

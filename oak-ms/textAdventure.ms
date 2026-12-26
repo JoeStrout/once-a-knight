@@ -84,6 +84,31 @@ printWrap = function(s)
 	end for
 end function
 
+// Text styles.  We call setStyle to say what kind of text comes next:
+//    "main"   ordinary text (the default: always go back to it)
+//    "room"   the name of a room
+//    "aside"  the system talking, rather than the story
+//    "input"  the prompt, and what the player types
+// Here that does nothing; a game that can show them in different colors
+// may replace it (textAdventure.setStyle = @itsOwnFunction).
+setStyle = function(style)
+end function
+
+printAside = function(s)
+	"As printWrap, but for the system talking: scores, saved games, etc."
+	setStyle "aside"
+	printWrap s
+	setStyle "main"
+end function
+
+inputLine = function(prompt)
+	"Get a line of input from the player (or null at the end of input)."
+	setStyle "input"
+	line = input(prompt)
+	setStyle "main"
+	return line
+end function
+
 printIfNonEmpty = function(s)
 	if s then printWrap s
 end function
@@ -95,7 +120,9 @@ end function
 
 waitForReturn = function(msg="[Press Return.]")
 	"Wait for the user to press Return.  (Consumes one line of input.)"
+	setStyle "aside"
 	input msg
+	setStyle "main"
 end function
 
 //----------------------------------------------------------------------
@@ -900,7 +927,7 @@ Exit.handleCommand = function(cmd, pass)
 			if self.locked == (verb == "lock") then
 				self.useKey verb, null    // (reports that it's already so)
 			else if self.key and self.key.location == Player then
-				printWrap "(with " + self.key.fullName + ")"
+				printAside "(with " + self.key.fullName + ")"
 				self.useKey verb, self.key
 			else
 				printWrap "You don't have the key."
@@ -1049,9 +1076,9 @@ Thing.describe = function
 	super.describe
 	if self.location isa Character and self.price != null then
 		if self.price == 0 then
-			printWrap "(It's free for the asking.)"
+			printAside "(It's free for the asking.)"
 		else
-			printWrap "(It's for sale, for " + moneyPhrase(self.price) + ".)"
+			printAside "(It's for sale, for " + moneyPhrase(self.price) + ".)"
 		end if
 	end if
 end function
@@ -2082,7 +2109,7 @@ Player.handleCommand = function(cmd, pass)
 	end if
 
 	if cmd == "quit" then
-		printWrap "Quitting game."
+		printAside "Quitting game."
 		state.done = true
 		return true
 	end if
@@ -2240,7 +2267,7 @@ Player.drop = function(obj)
 		printWrap "You're not holding the " + obj.name + "."
 		return true
 	end if
-	if obj.worn then printWrap "(taking it off first)"
+	if obj.worn then printAside "(taking it off first)"
 	obj.moveTo Player.location
 	printWrap "You drop " + obj.fullName + "."
 	return true
@@ -2504,7 +2531,9 @@ look = function(verbose=false)
 		printWrap Player.blindMsg
 		return
 	end if
+	setStyle "room"
 	print room.name
+	setStyle "main"
 	lit = room.isLit
 	if verbose or not room.visited or not lit then
 		if lit then printWrap room.desc else printWrap room.darkDesc
@@ -2531,7 +2560,7 @@ awardPoints = function(points, forWhat)
 	state.lastAward = points
 	state.lastAwardFor = forWhat
 	state.lastAwardTurn = state.turns
-	printWrap "[Your score just went up by " + pointsPhrase(points) + ".]"
+	printAside "[Your score just went up by " + pointsPhrase(points) + ".]"
 end function
 
 // Print the score, and the most recent award.
@@ -2592,11 +2621,11 @@ afterDeath = function
 		print
 		slot = saveLoad.latest
 		if slot then
-			printWrap "Would you like to RESTORE your last saved game, RESTART from the beginning, or QUIT?"
+			printAside "Would you like to RESTORE your last saved game, RESTART from the beginning, or QUIT?"
 		else
-			printWrap "Would you like to RESTART from the beginning, or QUIT?"
+			printAside "Would you like to RESTART from the beginning, or QUIT?"
 		end if
-		line = input(state.prompt)
+		line = inputLine(state.prompt)
 		if line == null then
 			state.done = true
 			return
@@ -2606,7 +2635,7 @@ afterDeath = function
 		w = words[0]
 		if ["restore", "load", "r"].indexOf(w) != null then
 			if not slot then
-				printWrap "There's no saved game to restore."
+				printAside "There's no saved game to restore."
 			else if restoreGame(slot) then
 				return
 			end if
@@ -2651,7 +2680,7 @@ saveSlotName = function(name)
 	if not name then return "game"
 	for c in name
 		if "abcdefghijklmnopqrstuvwxyz0123456789-_".indexOf(c) == null then
-			printWrap "Please use only letters and numbers in the name of a saved game."
+			printAside "Please use only letters and numbers in the name of a saved game."
 			return null
 		end if
 	end for
@@ -2663,20 +2692,20 @@ saveGame = function(slot)
 	if saveLoad.save(slot) == "memory" then
 		msg += "  (It's only in memory, so it will be gone once you leave the game.)"
 	end if
-	printWrap msg
+	printAside msg
 end function
 
 restoreGame = function(slot)
 	"Restore the saved game called slot.  Return true on success."
 	if not saveLoad.exists(slot) then
-		printWrap "There's no saved game called """ + slot + """."
+		printAside "There's no saved game called """ + slot + """."
 		return false
 	end if
 	if not saveLoad.load(slot) then
-		printWrap "That saved game is from a different version of this game, so it can't be restored."
+		printAside "That saved game is from a different version of this game, so it can't be restored."
 		return false
 	end if
-	printWrap "Restored """ + slot + """."
+	printAside "Restored """ + slot + """."
 	print
 	look true
 	return true
@@ -2711,7 +2740,7 @@ metaCommand = function(cmd)
 			slot = saveSlotName(rest)
 		else
 			slot = saveLoad.latest
-			if not slot then printWrap "There's no saved game to restore."
+			if not slot then printAside "There's no saved game to restore."
 		end if
 		if slot then restoreGame slot
 		return false
@@ -2933,7 +2962,7 @@ helpTip = function
 	if state.turns - since <= helpTipTurns then return
 	state.lastTipTurn = state.turns
 	print
-	printWrap "[Tip: enter HELP to list some of the available commands.]"
+	printAside "[Tip: enter HELP to list some of the available commands.]"
 end function
 
 // Execute one parsed command.  Return true if it was understood.
@@ -2996,7 +3025,7 @@ handleInput = function(line)
 		note = note[1:].trim
 		if not note then return
 		logEntry "NOTE", state.lastCommand, note
-		if state.logPath then printWrap "Noted." else printWrap "(Comment ignored.)"
+		if state.logPath then printAside "Noted." else printAside "(Comment ignored.)"
 		return
 	end if
 	state.dropRest = false
@@ -3007,7 +3036,7 @@ handleInput = function(line)
 		left -= 1
 		if not execute(cmd) then
 			if left and ["restore", "load", "restart"].indexOf(cmd.split[0]) != null then
-				printWrap "(The rest of that line is ignored.)"
+				printAside "(The rest of that line is ignored.)"
 			end if
 			break
 		end if
@@ -3033,7 +3062,7 @@ playGame = function(intro=null)
 			continue
 		end if
 		print
-		line = input(state.prompt)
+		line = inputLine(state.prompt)
 		if line == null then break
 		handleInput line
 	end while

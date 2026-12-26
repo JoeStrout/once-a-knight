@@ -1,0 +1,26 @@
+# game: game.ms
+# ui: styles
+# The style (color) of each bit of text: room names, the story, the system's
+# asides, and input.
+
+look
+* a comment
+search trash
+get brooch
+save
+restore
+restore nothing
+w
+w
+get key and robe
+wear robe
+drop robe
+e
+e
+free hans
+cheat
+w
+n
+restart
+
+quit
